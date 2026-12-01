@@ -1,4 +1,7 @@
 # NekoPlayer
+<p align = "center">
+<img width="256" height="256" alt="image" src="https://github.com/user-attachments/assets/5a60aa09-62f4-426e-bd4f-03c6af226620" />
+</p>
 
 基于 WinUI 3 的 Windows 桌面音乐播放器，支持本地、网易云音乐，兼顾无损播放、专业音频处理和动态歌词。
 
@@ -18,21 +21,27 @@
 - 按歌曲、艺术家、专辑、文件夹或收藏夹多维分类浏览
 - 手动添加本地文件夹扫描，自动重新扫描实时同步文件变动
 - 网易云全站搜索**音乐**与**歌单**\
- <img width="449" height="95" alt="image" src="https://github.com/user-attachments/assets/09e6c0fa-e8ff-4933-84cb-2e4bee0b5e1e" 
- width="45%"> <img width="1347" height="601" alt="image" src="https://github.com/user-attachments/assets/9c69e80e-7fd6-47a9-b70a-180a053915d3" 
+<p align = "center">
+<img width="500" alt="image" src="https://github.com/user-attachments/assets/09e6c0fa-e8ff-4933-84cb-2e4bee0b5e1e" 
+ width="45%"> <img width="500"  alt="image" src="https://github.com/user-attachments/assets/9c69e80e-7fd6-47a9-b70a-180a053915d3" 
  width="45%">
-
+</p>
 - 空库支持拖放导入
 - 以文件夹的形式个性化展示
 - 自动识别账号创建的歌单
 - 支持**缓存与批量缓存，缓存按设置转码为本地音频文件转码为MP4等**，默认尝试账号支持的最高来源音质；选择 FLAC 时，仅无损音源保存为 FLAC，有损音源回退 MP3
+<p align = "center">
 <img width="2327" height="1238" alt="image" src="https://github.com/user-attachments/assets/e76ba2cd-b7db-41be-815f-0eb493c54101" />
+</p>
 
 &nbsp;
 ### 网易云多账号管理
 
 - 支持多个网易云账号登录，按账号和云端歌单组织曲库，以主账号处理vip播放权限与云端读写操作
 - 搜索结果可收藏到自己创建的云端歌单；歌单内支持取消收藏和转移收藏夹
+<p align = "center">
+<img width="2333" height="416" alt="image" src="https://github.com/user-attachments/assets/faff76b1-eed5-46e7-9d7e-9dc319f3d15b" />
+</p>
 
 
 ### 播放控制
@@ -47,26 +56,36 @@
 ### 动态着色器背景与逐字歌词
 
 - 7 种动态着色器背景（流体、PS3 XMB、旋转网格、液态流、渐变流动、波动、色彩共振），按封面取色实时渲染，支持背景光波、雾化等氛围效果，也可使用 **自定义图片背景**
- <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/35573b32-eabd-4d04-ad5d-2d853d5db3ca" />
+<p align = "center">
+<img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/35573b32-eabd-4d04-ad5d-2d853d5db3ca" />
+</p>
 
 &nbsp;
 - 播放页逐字歌词动效：逐字点亮、字符浮动与缩放，换行采用流波弹簧、逐行错峰等缓动曲线（可调），歌词字号、颜色与透明度均可自定义
+ <p align = "center">
  <img width="2560" height="1392" alt="image" src="https://github.com/user-attachments/assets/afb2ab7b-345c-403f-b8f6-b92bf4fe4426" />
+ </p>
 
 &nbsp;
 - 独立桌面歌词窗口：逐字/逐行模式、双行显示（原文+翻译）、描边发光、雾化/飘雪/雨滴特效与自定义配色，锁定不挡操作
 - 歌词翻译与音译：原文+翻译双语对照，兼容 TTML 双语歌词，内置本地发音音译引擎
+ <p align = "center">
  <img width="2323" height="492" alt="image" src="https://github.com/user-attachments/assets/b512f5fe-17f4-4e76-b918-41eaad38cdcb" />
+ </p>
 
 &nbsp;
 - 任务栏歌词与媒体控件：任务栏显示滚动歌词、实时频谱与播放控制
- <img width="960" height="48" alt="image" src="https://github.com/user-attachments/assets/621f2a52-fa5f-4507-b3c3-6c62ee3b9d6c" />
+<p align = "center">
+<img width="960" height="48" alt="image" src="https://github.com/user-attachments/assets/621f2a52-fa5f-4507-b3c3-6c62ee3b9d6c" />
+</p>
 
 &nbsp;
 #### 自动配色与手动选色
 
-**自动配色默认开启，手动关闭后会记住你的选择。** 切歌时，根据背景主色及其占比，从多个相近的配色池中挑选歌词颜色，优先避开上一首；差距过大时使用已选颜色按对比度兜底，不强行归到某一组。现有调色盘同步显示实际颜色，自动模式下不可手动编辑。遇到喜欢的配色可以点击（赞），不喜欢的可以点击（踩）\
-<img width="335" height="122" alt="image" src="https://github.com/user-attachments/assets/56ad2875-aa08-47b0-bc51-9fbb5a30133e" />
+**自动配色默认开启，手动关闭后会记住你的选择。** 切歌时，根据背景主色及其占比，从多个相近的配色池中挑选歌词颜色，优先避开上一首；差距过大时使用已选颜色按对比度兜底，不强行归到某一组。现有调色盘同步显示实际颜色，自动模式下不可手动编辑。遇到喜欢的配色可以点击（赞），不喜欢的可以点击（踩）
+<p align = "center">
+<img width="250"  alt="image" src="https://github.com/user-attachments/assets/56ad2875-aa08-47b0-bc51-9fbb5a30133e" />
+</p>
 
 
 
@@ -84,15 +103,22 @@
 - 支持自动匹配专辑封面与歌词
 - 歌曲/专辑属性标签编辑：专辑艺术家、流派、作曲、作词、指挥、目录编号可编辑并参与搜索与排序，专辑属性支持批量保存（仅写入改动字段）
 - 歌曲详情频谱视图：整曲声谱图，支持缩放、平移、悬停读数与双击跳转，游标跟随播放
-<img width="831" height="259" alt="image" src="https://github.com/user-attachments/assets/31cfeae3-ab9d-4bf4-970d-1c70e22e665f" />
+<p align = "center">
+<img width="700"  alt="image" src="https://github.com/user-attachments/assets/31cfeae3-ab9d-4bf4-970d-1c70e22e665f" />
+</p>
 &nbsp;
 &nbsp;
 
 ### 播放统计
 
+- **播放时长可与计算进云端账号**
 - 总时长、曲目数、活跃天数、时段分布与 Top 歌曲/歌手/专辑
 - 时间范围可选，含「全部时间」
-
+<p align = "center">
+<img width="150" alt="2e60870c0953a4cd3847131f78071209" src="https://github.com/user-attachments/assets/90c3e813-7383-44a3-b922-71a0dba5e0d8" 
+ width="45%"> <img width="500" img width="2000"  alt="image" src="https://github.com/user-attachments/assets/fef342fd-a3b3-462a-b97d-9c8d06cce893" 
+ width="45%">
+</p>
 
 
 ### 界面体验
@@ -103,7 +129,10 @@
 - 集成 SMTC 系统媒体传输控件、托盘图标与任务栏缩略图按钮
 - 单实例运行，二次启动激活已有窗口；支持命令行传入音频文件直接播放
 
-## 音频输出模式
+## 专业音频处理\
+<p align = "center">
+<img width="400" alt="image" src="https://github.com/user-attachments/assets/f29cef95-eeee-4193-9ae9-ab82314eeb43" />
+</p>
 
 - **WASAPI 独占**：推送/事件两种驱动方式，绕过系统混音；独占格式自动协商与缓冲对齐重试；同格式换曲零设备交互
 - **WASAPI 共享 / DirectSound**：源格式直传，采样率与声道转换交给音频引擎；跟随系统默认设备切换与热插拔，播放中静默换输出不中断
@@ -111,9 +140,6 @@
 - **ASIO**：自动枚举驱动并协商缓冲与采样率，支持原生 DSD 扩展（LSB1/MSB1/NER8）
 - **5.1 多声道 PCM 输出**与 **Atmos（E-AC-3/JOC）HDMI 位流直通**（需兼容接收设备）
 - **可靠性**：输出失效看门狗自动恢复并保持进度；曲尾按设备管线真实排空判定结束，不截尾音、不提前切歌；设备选择使用稳定端点 ID
-
-### 专业音频处理
-
 - 支持 DSD、FLAC、WAV、MP3 等 12 种以上音乐格式
 - 音频转换：WAV、FLAC、ALAC、MP3、AAC、OGG、OPUS，有损格式可指定码率
 - 自定义十段均衡器（各频段增益与 Q 可调）与多种预设
