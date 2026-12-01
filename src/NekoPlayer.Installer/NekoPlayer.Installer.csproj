@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>NekoPlayer.Setup</AssemblyName>
+    <RootNamespace>NekoPlayer.Installer</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Product>NekoPlayer 安装程序</Product>
+    <Authors>JHR-deve</Authors>
+    <ApplicationIcon>..\NekoPlayer.App\Assets\icon.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PublishTrimmed>false</PublishTrimmed>
+    <!-- WPF 的 C++/CLI 混合程序集 DirectWriteForwarder.dll 在 .NET 11 单文件内存加载模式下会触发 BadImageFormatException，需启用磁盘自解压。 -->
+    <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <NoWarn>$(NoWarn);NETSDK1244</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\NekoPlayer.App\Helper\PortableUpdateLayout.cs" Link="PortableUpdateLayout.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="..\NekoPlayer.App\Assets\Square44x44Logo.altform-unplated_targetsize-256.png" Link="Assets\AppIcon.png" />
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="NekoPlayer.LICENSE.txt" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,445 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIMusicPlayer.View.SubView.Settings.GeneralSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:customControl="using:WinUIMusicPlayer.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="using:WinUIMusicPlayer.Model"
+    xmlns:settings="using:WinUIMusicPlayer.View.SubView.Settings"
+    xmlns:tool="using:WinUIMusicPlayer.Utils"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    xmlns:ui="using:CommunityToolkit.WinUI"
+    mc:Ignorable="d">
+
+    <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+        <Grid Style="{StaticResource SettingsGridStyle}">
+            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+
+                <TextBlock x:Uid="SettingOutput" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock x:Uid="SettingOutputDevice" TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <ComboBox
+                        x:Name="OutputDeviceComboBox"
+                        Width="300"
+                        ItemsSource="{x:Bind ViewModel.AppViewModel.SettingsOutputDevices, Mode=OneWay}"
+                        SelectedItem="{x:Bind ViewModel.AppViewModel.SettingsOutputDevice, Mode=TwoWay}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="model:BassOutputDevice">
+                                <TextBlock Text="{x:Bind DisplayName}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                </controls:SettingsCard>
+
+                <Expander x:Name="AdvancedOutput" Header="{x:Bind tool:ToolUtils.GetString('SettingsAdvancedOutput')}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                        <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('OutputModeLabel')}">
+                            <ComboBox Width="300" ItemsSource="{x:Bind ViewModel.AppViewModel.OutputModeLabels}"
+                                SelectedIndex="{x:Bind ViewModel.AppViewModel.OutputModeIndex, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard IsEnabled="{x:Bind tools:BindUtils.BoolToBoolReConverter(ViewModel.AppViewModel.IsDopEnabled), Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="DSD2PCMFreq" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <ComboBox
+                                Width="300"
+                                ItemsSource="{x:Bind ViewModel.AppViewModel.DsdPcmFreqs, Mode=OneWay}"
+                                SelectedValue="{x:Bind ViewModel.AppViewModel.DsdPcmFreq, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard IsEnabled="{x:Bind tools:BindUtils.BoolToBoolReConverter(ViewModel.AppViewModel.IsDopEnabled), Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="SettingDSDGain" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <NumberBox
+                                x:Name="DSDGainNumberBox"
+                                Width="300"
+                                Minimum="0"
+                                SmallChange="1"
+                                SpinButtonPlacementMode="Inline"
+                                Value="{x:Bind ViewModel.AppViewModel.DsdGain, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard Description="{x:Bind ViewModel.AppViewModel.DsdCardDescription, Mode=OneWay}" Header="DSD Dop / DSD Native">
+                            <ToggleSwitch MinWidth="0"
+                                IsOn="{x:Bind ViewModel.AppViewModel.IsDopEnabled, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            Header="{x:Bind tool:ToolUtils.GetString('ExperimentalSurround51Title'), Mode=OneWay}"
+                            Description="{x:Bind ViewModel.AppViewModel.Surround51CardDescription, Mode=OneWay}">
+                            <ToggleSwitch MinWidth="0" VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('ExperimentalSurround51Title'), Mode=OneWay}"
+                                IsOn="{x:Bind ViewModel.AppViewModel.ExperimentalSurround51, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppViewModel.ExperimentalSurround51), Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE946;" />
+                            </controls:SettingsCard.HeaderIcon>
+                            <controls:SettingsCard.Header>
+                                <TextBlock Text="{x:Bind ViewModel.AppViewModel.SurroundStatusText, Mode=OneWay}" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            Header="{x:Bind tool:ToolUtils.GetString('ExperimentalAtmosTitle'), Mode=OneWay}"
+                            Description="{x:Bind ViewModel.AppViewModel.AtmosCardDescription, Mode=OneWay}">
+                            <ToggleSwitch MinWidth="0" VerticalAlignment="Center"
+                                AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('ExperimentalAtmosTitle'), Mode=OneWay}"
+                                IsOn="{x:Bind ViewModel.AppViewModel.ExperimentalAtmosPassthrough, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppViewModel.ExperimentalAtmosPassthrough), Mode=OneWay}"
+                            Header="{x:Bind tool:ToolUtils.GetString('AtmosDeviceTitle')}"
+                            Description="{x:Bind tool:ToolUtils.GetString('AtmosDeviceDescription')}">
+                            <ComboBox Width="300"
+                                AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('AtmosDeviceTitle')}"
+                                ItemsSource="{x:Bind ViewModel.AppViewModel.AtmosDevices}"
+                                SelectedItem="{x:Bind ViewModel.AppViewModel.SelectedAtmosDevice, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="model:BassOutputDevice">
+                                        <TextBlock Text="{x:Bind Name}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard
+                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppViewModel.ExperimentalAtmosPassthrough), Mode=OneWay}">
+                            <controls:SettingsCard.HeaderIcon>
+                                <FontIcon Glyph="&#xE946;" />
+                            </controls:SettingsCard.HeaderIcon>
+                            <controls:SettingsCard.Header>
+                                <TextBlock Text="{x:Bind ViewModel.AppViewModel.AtmosStatusText, Mode=OneWay}" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                        </controls:SettingsCard>
+
+                    </StackPanel>
+                </Expander>
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock x:Uid="FadeInOut" TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <ToggleSwitch MinWidth="0" IsOn="{x:Bind ViewModel.AppViewModel.IsFadeEnabled, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
+                <TextBlock x:Uid="SettingInterface" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock x:Uid="DefaultEntryInterface" TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <ComboBox Width="300"
+                        ItemsSource="{x:Bind ViewModel.StartupPageOptions}"
+                        SelectedIndex="{x:Bind ViewModel.StartupPageIndex, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock x:Uid="DefaultMusicEntryInterface" TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <ComboBox
+                        Width="300"
+                        SelectedValue="{x:Bind ViewModel.AppViewModel.DefaultPlayListComboBoxTag, Mode=TwoWay}"
+                        SelectedValuePath="Tag">
+                        <ComboBoxItem x:Uid="SongCombox" Tag="song" />
+                        <ComboBoxItem x:Uid="AlbumCombox" Tag="album" />
+                        <ComboBoxItem x:Uid="ArtistCombox" Tag="artist" />
+                        <ComboBoxItem x:Uid="FavouriteCombox" Tag="favourite" />
+                    </ComboBox>
+                </controls:SettingsCard>
+
+                <controls:SettingsExpander>
+                    <controls:SettingsExpander.Header>
+                        <TextBlock x:Uid="CloseButtonFunction" TextWrapping="Wrap" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="CloseAppRadioButton"
+                                x:Uid="CloseApp"
+                                GroupName="ClosedGroup"
+                                IsChecked="{x:Bind ViewModel.AppViewModel.IsRunningBackend, Mode=TwoWay, Converter={StaticResource BooleanNegationConverter}}"
+                                Tag="Closed" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="RunningBackendRadioButton"
+                                x:Uid="Backgrounder"
+                                GroupName="ClosedGroup"
+                                IsChecked="{x:Bind ViewModel.AppViewModel.IsRunningBackend, Mode=TwoWay}"
+                                Tag="RunningBackend" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <TextBlock x:Uid="Appearance" Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+
+                <controls:SettingsCard
+                    Description="{x:Bind tool:ToolUtils.GetString('FontDualLanguageHint')}"
+                    Header="{x:Bind tool:ToolUtils.GetString('ApplicationFont')}">
+                    <controls:WrapPanel HorizontalSpacing="10" VerticalSpacing="8">
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind tool:ToolUtils.GetString('FontEnglishLabel')}" />
+                            <ComboBox
+                                x:Name="ApplicationFontComboBox"
+                                Width="170"
+                                AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('FontEnglishLabel')}"
+                                ItemsSource="{x:Bind ViewModel.AppViewModel.EnglishFontFamilyList, Mode=OneWay}"
+                                SelectedItem="{x:Bind ViewModel.AppViewModel.ApplicationFontFamily, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="model:FontInfo">
+                                        <TextBlock FontFamily="{x:Bind FontFamily}" Text="{x:Bind DisplayName}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Spacing="4">
+                            <TextBlock
+                                FontSize="12"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind tool:ToolUtils.GetString('FontChineseLabel')}" />
+                            <ComboBox
+                                x:Name="ApplicationChineseFontComboBox"
+                                Width="170"
+                                AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('FontChineseLabel')}"
+                                ItemsSource="{x:Bind ViewModel.AppViewModel.ChineseFontFamilyList, Mode=OneWay}"
+                                SelectedItem="{x:Bind ViewModel.AppViewModel.ApplicationChineseFontFamily, Mode=TwoWay}">
+                                <ComboBox.ItemTemplate>
+                                    <DataTemplate x:DataType="model:FontInfo">
+                                        <TextBlock FontFamily="{x:Bind FontFamily}" Text="{x:Bind DisplayName}" />
+                                    </DataTemplate>
+                                </ComboBox.ItemTemplate>
+                            </ComboBox>
+                        </StackPanel>
+                    </controls:WrapPanel>
+                </controls:SettingsCard>
+
+                <controls:SettingsExpander>
+                    <controls:SettingsExpander.Header>
+                        <TextBlock x:Uid="AppStyle" TextWrapping="Wrap" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="IsUpdateBackDrop" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <ToggleSwitch MinWidth="0" IsOn="{x:Bind ViewModel.AppViewModel.IsUpdateBackDrop, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="TransparentTintRadioButton"
+                                x:Uid="TransparentTintStyle"
+                                Command="{x:Bind ViewModel.AppViewModel.BackdropTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="TransparentTint"
+                                GroupName="BackdropGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.BackdropType,'TransparentTint')}"
+                                Tag="TransparentTint" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="MicaRadioButton"
+                                x:Uid="MicaStyle"
+                                Command="{x:Bind ViewModel.AppViewModel.BackdropTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="Mica"
+                                GroupName="BackdropGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.BackdropType,'Mica')}"
+                                Tag="Mica" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="AcrylicRadioButton"
+                                x:Uid="AcrylicStyle"
+                                Command="{x:Bind ViewModel.AppViewModel.BackdropTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="Acrylic"
+                                GroupName="BackdropGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.BackdropType,'Acrylic')}"
+                                Tag="Acrylic" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="TransparentAcrylicRadioButton"
+                                x:Uid="TransparentAcrylicStyle"
+                                Command="{x:Bind ViewModel.AppViewModel.BackdropTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="TransparentAcrylic"
+                                GroupName="BackdropGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.BackdropType,'TransparentAcrylic')}"
+                                Tag="TransparentAcrylic" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left" Visibility="{x:Bind ViewModel.CheckSystemVersion()}">
+                            <RadioButton
+                                x:Name="CustomAcrylicStyleRadioButton"
+                                x:Uid="CustomAcrylicStyle"
+                                Command="{x:Bind ViewModel.AppViewModel.BackdropTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="CustomAcrylicStyle"
+                                GroupName="BackdropGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.BackdropType,'CustomAcrylicStyle')}"
+                                Tag="CustomAcrylicStyle" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard Visibility="{x:Bind ViewModel.AppViewModel.IsColorPickerVisible, Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="CustomOpacity" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <Slider
+                                Width="245"
+                                Maximum="100"
+                                Minimum="0"
+                                Value="{x:Bind ViewModel.AppViewModel.CustomOpacity, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left" Visibility="{x:Bind ViewModel.AppViewModel.IsColorPickerVisible, Mode=OneWay}">
+                            <ColorPicker
+                                ColorSpectrumShape="Ring"
+                                IsAlphaEnabled="True"
+                                IsAlphaSliderVisible="True"
+                                IsAlphaTextInputVisible="True"
+                                IsColorChannelTextInputVisible="True"
+                                IsColorSliderVisible="True"
+                                IsHexInputVisible="False"
+                                IsMoreButtonVisible="True"
+                                Color="{x:Bind ViewModel.AppViewModel.CustomColor, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <controls:SettingsExpander Header="{x:Bind tool:ToolUtils.GetString('WindowBackgroundTitle')}">
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard Header="{x:Bind tool:ToolUtils.GetString('WindowBackgroundImage')}"
+                            Description="{x:Bind tool:ToolUtils.GetString('WindowBackgroundDescription')}">
+                            <StackPanel Orientation="Horizontal" Spacing="8">
+                                <Button Content="{x:Bind tool:ToolUtils.GetString('WindowBackgroundChoose')}"
+                                    Command="{x:Bind ViewModel.AppViewModel.ChooseWindowBackgroundCommand}" />
+                                <Button Content="{x:Bind tool:ToolUtils.GetString('WindowBackgroundClear')}"
+                                    Command="{x:Bind ViewModel.AppViewModel.ClearWindowBackgroundCommand}" />
+                            </StackPanel>
+                        </controls:SettingsCard>
+                        <controls:SettingsCard ContentAlignment="Left"
+                            Visibility="{x:Bind tool:BindUtils.StringToVisibilityConverter(ViewModel.AppViewModel.WindowBackgroundImagePath), Mode=OneWay}">
+                            <TextBlock Text="{x:Bind ViewModel.AppViewModel.WindowBackgroundImagePath, Mode=OneWay}"
+                                TextWrapping="Wrap" />
+                        </controls:SettingsCard>
+                        <controls:SettingsCard Header="{x:Bind tool:ToolUtils.GetString('WindowBackgroundBlur')}">
+                            <Grid Width="300" ColumnDefinitions="*,80" ColumnSpacing="12">
+                                <Slider Minimum="0" Maximum="100" StepFrequency="1" VerticalAlignment="Center"
+                                    Value="{x:Bind ViewModel.AppViewModel.WindowBackgroundBlurAmount, Mode=TwoWay}"
+                                    AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('WindowBackgroundBlur')}" />
+                                <NumberBox Grid.Column="1" Minimum="0" Maximum="100" SmallChange="1" VerticalAlignment="Center"
+                                    Value="{x:Bind ViewModel.AppViewModel.WindowBackgroundBlurAmount, Mode=TwoWay}"
+                                    AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('WindowBackgroundBlur')}" />
+                            </Grid>
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+                <InfoBar IsClosable="False" Severity="Warning"
+                    IsOpen="{x:Bind tool:BindUtils.IsNotEmptyString(ViewModel.AppViewModel.WindowBackgroundError), Mode=OneWay}"
+                    Visibility="{x:Bind tool:BindUtils.StringToVisibilityConverter(ViewModel.AppViewModel.WindowBackgroundError), Mode=OneWay}"
+                    Message="{x:Bind ViewModel.AppViewModel.WindowBackgroundError, Mode=OneWay}" />
+
+                <controls:SettingsExpander>
+                    <controls:SettingsExpander.Header>
+                        <TextBlock x:Uid="ThemeStyle" TextWrapping="Wrap" />
+                    </controls:SettingsExpander.Header>
+                    <controls:SettingsExpander.Items>
+                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.AppViewModel.IsFluidBackgroundEnabled, Mode=OneWay}">
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="UseImageDominantTheme" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <ToggleSwitch MinWidth="0" IsOn="{x:Bind ViewModel.AppViewModel.UseImageDominantTheme, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="DefaultRadioButton"
+                                x:Uid="SystemDefaultTheme"
+                                Command="{x:Bind ViewModel.AppViewModel.ThemeTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="Default"
+                                GroupName="ThemeGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.ThemeType,'Default')}"
+                                Tag="Default" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="DarkRadioButton"
+                                x:Uid="Dark"
+                                Command="{x:Bind ViewModel.AppViewModel.ThemeTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="Dark"
+                                GroupName="ThemeGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.ThemeType,'Dark')}"
+                                Tag="Dark" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard ContentAlignment="Left">
+                            <RadioButton
+                                x:Name="LightRadioButton"
+                                x:Uid="Light"
+                                Command="{x:Bind ViewModel.AppViewModel.ThemeTypeChangedCommand, Mode=OneWay}"
+                                CommandParameter="Light"
+                                GroupName="ThemeGroup"
+                                IsChecked="{x:Bind tool:BindUtils.RadioButtonTagToBoolConverter(ViewModel.AppViewModel.ThemeType,'Light')}"
+                                Tag="Light" />
+                        </controls:SettingsCard>
+                    </controls:SettingsExpander.Items>
+                </controls:SettingsExpander>
+
+                <Expander x:Name="AdvancedGeneral" Header="{x:Bind tool:ToolUtils.GetString('SettingsAdvancedOptions')}"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                    <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                        <settings:AudioAnalysisSettingsControl />
+
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="FolderWatchEnabled" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <ToggleSwitch MinWidth="0" IsOn="{x:Bind ViewModel.AppViewModel.IsFolderWatchEnabled, Mode=TwoWay}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="ArtistSplitSymbols" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <TextBlock x:Uid="ArtistSplitSymbolsDescription" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Description>
+                            <TextBox Width="240" Text="{x:Bind ViewModel.AppViewModel.ArtistSplitSymbols, Mode=TwoWay, UpdateSourceTrigger=LostFocus}" />
+                        </controls:SettingsCard>
+
+                        <controls:SettingsCard>
+                            <controls:SettingsCard.Header>
+                                <TextBlock x:Uid="WindowBoundsDescription" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Header>
+                            <controls:SettingsCard.Description>
+                                <TextBlock x:Uid="WindowBoundsHint" TextWrapping="Wrap" />
+                            </controls:SettingsCard.Description>
+                            <Button
+                                x:Uid="ResetWindowBounds"
+                                MinWidth="0"
+                                Command="{x:Bind ViewModel.AppViewModel.ResetWindowBoundsCommand, Mode=OneWay}" />
+                        </controls:SettingsCard>
+                    </StackPanel>
+                </Expander>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

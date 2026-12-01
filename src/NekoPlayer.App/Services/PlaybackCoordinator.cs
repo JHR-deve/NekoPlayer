@@ -1,0 +1,417 @@
+using CommunityToolkit.WinUI;
+using Microsoft.Extensions.Logging;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
+using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.WebDav;
+using WinUIMusicPlayer.State;
+using WinUIMusicPlayer.ViewModel;
+
+namespace WinUIMusicPlayer.Services;
+
+/// <summary>所有选曲与失败恢复入口；立即发布待播选择，开始播放时再提交曲目展示与统计。</summary>
+public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCommandService player,
+    PlaybackStatsService statistics, ApplicationTasks tasks, ShutdownCoordinator shutdown,
+    ILogger<PlaybackCoordinator> logger, RemotePlaybackService remote, WebDavLibraryService library, IpcService ipc, Netease.NeteaseSourceService netease) : IDisposable
+{
+    private CancellationTokenSource? _presentation;
+    private bool _disposed;
+    private bool _registered;
+    private long _selectionVersion;
+    private long _playingVersion, _playingGeneration;
+    private readonly HashSet<long> _failedEntries = [];
+    private (Music Music, long Generation, bool Advance)? _deferredFailure;
+    private (Music Music, long Entry, bool Exact, bool MayAdvance, bool Confirmed)? _activeIntent;
+    private long _activeSelectionVersion;
+    private readonly HashSet<int> _attemptedVersions = [];
+    private readonly HashSet<int> _probedVersionSources = [];
+    private Music? _intentMusic;
+    private long _intentEntry;
+    private int _intentScope = -1;
+    private bool _intentExact, _intentMayAdvance, _versionConfirmed;
+    private long _versionDeadline;
+    public event Action<Music, CancellationToken>? TrackStarted;
+    /// <summary>UI-thread notification after the engine confirms this playback occurrence.</summary>
+    public event Action<Music, BassPlayerIpc.Shared.ProgressSnapshot>? PlaybackConfirmed;
+    public event Action? SelectionChanged;
+
+    /// <summary>连续点击上下首从正在探测的条目继续，不反复命中尚未开始播放的同一首。</summary>
+    public int GetNavigationIndex()
+    {
+        return state.GetSelectedPlaybackIndex();
+    }
+
+    public Task PlayAtAsync(int index, int direction = 1, bool stopWhenUnavailable = false)
+    {
+        if (index < 0 || index >= state.CurrentPlayingList.Count) return Task.CompletedTask;
+        if (direction is not (1 or -1)) throw new ArgumentOutOfRangeException(nameof(direction));
+        _failedEntries.Clear();
+        return RunSelectionAsync(token => PlayQueueCoreAsync(index, direction, stopWhenUnavailable, token),
+            state.CurrentPlayingList[index], state.State.Queue.EntryIdAt(index));
+    }
+
+    public Task PlayAsync(Music music, long entryId = 0, bool exactVersion = false)
+        => SelectMusicAsync(music, entryId, resumeInterrupted: false, exactVersion);
+
+    /// <summary>播放按钮恢复同一首断流歌曲；主动选曲仍从曲首开始。</summary>
+    public Task ResumeCurrentAsync()
+    {
+        var music = state.CurrentPlayingMusic;
+        if (music is null || !PlaybackRoute.UsesRemoteStream(music)) return Task.CompletedTask;
+        return SelectMusicAsync(music, state.State.Queue.CurrentEntryId, resumeInterrupted: true,
+            exactVersion: !music.IsMissing && !music.IsDetached);
+    }
+
+    private Task SelectMusicAsync(Music music, long entryId, bool resumeInterrupted, bool exactVersion)
+    {
+        if (_disposed || !state.CanStartPlayback || music is null) return Task.CompletedTask;
+        _failedEntries.Clear();
+        if (entryId == 0) entryId = state.State.Queue.EntryIdAt(state.State.Queue.IndexOf(music));
+        if (exactVersion && !resumeInterrupted) state.State.Queue.SetRequestedVersion(entryId, music.Id);
+        int requested = state.State.Queue.RequestedVersion(entryId);
+        BeginVersionIntent(music, entryId, exactVersion || requested > 0, false);
+        return RunSelectionAsync(async token =>
+        {
+            if (!await PlayVersionIntentAsync(token, resumeInterrupted)) ShowVersionFailure();
+        }, music, entryId);
+    }
+
+    private Task RunSelectionAsync(Func<CancellationToken, Task> operation, Music? music, long entryId)
+    {
+        if (_disposed || !state.CanStartPlayback) return Task.CompletedTask;
+        CancelGaplessPlan();
+        long version = ++_selectionVersion;
+        _presentation?.Cancel(); // 收到新意图即停止上一轮等待，不等 ApplicationTasks 的下一次调度。
+        SetPending(music is null ? null : new(music, entryId));
+        if (!_registered)
+        {
+            _registered = true;
+            shutdown.RegisterCleanup(Dispose);
+            remote.Failed += OnRemoteFailed;
+            remote.PlaybackStarted += OnRemotePlaybackStarted;
+        }
+        return tasks.RunAsync(stoppingToken => RunSelectionCoreAsync(operation, stoppingToken, version));
+    }
+
+    private async Task RunSelectionCoreAsync(Func<CancellationToken, Task> operation, CancellationToken stoppingToken, long version)
+    {
+        if (_disposed || !state.CanStartPlayback || version != _selectionVersion) return;
+        _presentation?.Cancel();
+        _presentation?.Dispose();
+        _presentation = CancellationTokenSource.CreateLinkedTokenSource(stoppingToken);
+        var token = _presentation.Token;
+        try { await operation(token); }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception ex) { logger.LogError(ex, "播放音乐失败"); }
+        finally
+        {
+            if (version == _selectionVersion)
+            {
+                SetPending(null);
+                bool failedExact = _intentExact && _activeSelectionVersion != version;
+                if (_activeSelectionVersion != version && _activeIntent is { } active && ReferenceEquals(state.CurrentPlayingMusic, active.Music))
+                {
+                    // 新选曲未开始时，当前会话仍由原有播放意图负责失败恢复。
+                    BeginVersionIntent(active.Music, active.Entry, active.Exact, active.MayAdvance);
+                    _attemptedVersions.Add(active.Music.Id);
+                    _versionConfirmed = active.Confirmed;
+                }
+                _playingVersion = version;
+                var failure = _deferredFailure;
+                _deferredFailure = null;
+                if (!failedExact && failure is { } deferred) OnRemoteFailed(deferred.Music, deferred.Generation, deferred.Advance);
+            }
+        }
+    }
+
+    public void CancelPendingSelection()
+    {
+        CancelGaplessPlan();
+        _playingVersion = ++_selectionVersion;
+        _deferredFailure = null;
+        _presentation?.Cancel();
+        SetPending(null);
+    }
+
+    private void SetPending(PlaybackSelection? selection)
+    {
+        if (state.State.Playback.PendingSelection == selection) return;
+        state.State.Playback.PendingSelection = selection;
+        SelectionChanged?.Invoke();
+    }
+
+    private void OnRemoteFailed(Music music, long generation, bool advance)
+    {
+        // 已有新选曲时，只保留来源状态更新；旧失败不得取消新等待或夺回选中行。
+        if (_disposed || !state.CanStartPlayback || !advance || generation != _playingGeneration ||
+            !ReferenceEquals(state.CurrentPlayingMusic, music)) return;
+        if (_playingVersion != _selectionVersion)
+        {
+            _deferredFailure = (music, generation, advance);
+            return;
+        }
+        if (!_versionConfirmed && !_intentExact && _intentMusic?.SongId > 0)
+        {
+            _ = RunSelectionAsync(async token =>
+            {
+                if (!await PlayVersionIntentAsync(token)) AdvanceAfterVersionFailure();
+            }, _intentMusic, _intentEntry);
+            return;
+        }
+        if (HasRadioSession && _intentMayAdvance) { AdvanceAfterVersionFailure(); return; }
+        if (_intentExact || !_intentMayAdvance) { ShowVersionFailure(); return; }
+        AdvanceAfterVersionFailure();
+    }
+
+    private void AdvanceAfterVersionFailure()
+    {
+        if (!_intentMayAdvance) { ShowVersionFailure(); return; }
+        _failedEntries.Add(state.State.Queue.CurrentEntryId);
+        if (HasRadioSession) { _ = TryAdvanceRadioAsync(); return; }
+        int count = state.CurrentPlayingList.Count;
+        if (count == 0) { player.MusicEnd(); return; }
+        int index = (state.GetCurrentIndex() + 1) % count;
+        _ = RunSelectionAsync(token => PlayQueueCoreAsync(index, 1, true, token, preserveInterruptedProgress: true),
+            state.CurrentPlayingList[index], state.State.Queue.EntryIdAt(index));
+    }
+
+    private async Task PlayQueueCoreAsync(int index, int direction, bool stopWhenUnavailable, CancellationToken token,
+        bool preserveInterruptedProgress = false)
+    {
+        var list = state.CurrentPlayingList;
+        int count = list.Count;
+        long originalEntry = state.State.Queue.EntryIdAt(state.GetCurrentIndex());
+        // 最多一遍队列；跨请求的来源重试期限由 library 负责，不能在此跳过同源的缓存歌曲。
+        for (int attempted = 0; attempted < count; attempted++)
+        {
+            token.ThrowIfCancellationRequested();
+            if (_disposed || !state.CanStartPlayback || !ReferenceEquals(list, state.CurrentPlayingList) || list.Count != count) return;
+            if (index < 0 || index >= count) return;
+            var music = list[index];
+            long entryId = state.State.Queue.EntryIdAt(index);
+            if (attempted > 0 && entryId == originalEntry) break;
+            SetPending(new(music, entryId));
+            if (!_failedEntries.Contains(entryId))
+            {
+                BeginVersionIntent(music, entryId, state.State.Queue.RequestedVersion(entryId) > 0, true);
+                var available = await ResolveVersionAsync(token);
+                token.ThrowIfCancellationRequested();
+                // 等待网络期间换队列、删除或重排条目时，不让旧导航请求覆盖新选择。
+                if (!ReferenceEquals(list, state.CurrentPlayingList) || list.Count != count ||
+                    state.State.Queue.EntryIdAt(index) != entryId || !ReferenceEquals(list[index], music)) return;
+                if (available is not null)
+                {
+                    await PlayCoreAsync(available, entryId, token);
+                    return;
+                }
+            }
+            index = (index + direction + count) % count;
+        }
+        if (stopWhenUnavailable && !_disposed && state.CanStartPlayback && !token.IsCancellationRequested)
+            player.MusicEnd(preserveInterruptedProgress);
+    }
+
+    private async Task<bool> IsAvailableAsync(Music music, CancellationToken token, bool retryImmediately = false)
+    {
+        var kind = PlaybackRoute.KindOf(music);
+        if (kind == MusicSourceKind.Local)
+            return music.IsPlayable && (music.SongId <= 0 || await Task.Run(() => File.Exists(music.Path), token));
+        // 网易云的可播性由取址结果决定，不存在磁盘路径；此处不做文件存在性检查。
+        if (kind != MusicSourceKind.WebDav) return music.IsPlayable;
+        try
+        {
+            return await library.CanPlayAsync(music, retryImmediately, token);
+        }
+        catch (WebDavException) { return false; }
+    }
+
+    private void BeginVersionIntent(Music music, long entryId, bool exact, bool mayAdvance)
+    {
+        _intentMusic = music;
+        _intentEntry = entryId;
+        _intentScope = state.State.Queue.SourceScope(entryId);
+        _intentExact = exact;
+        _intentMayAdvance = mayAdvance;
+        _versionConfirmed = false;
+        _versionDeadline = Environment.TickCount64 + 30000;
+        _attemptedVersions.Clear();
+        _probedVersionSources.Clear();
+    }
+
+    private List<Music> OrderedVersions(Music music, int sourceScope)
+    {
+        List<Music> versions = [];
+        if (music.SongId > 0)
+            foreach (var version in state.FindVersions(music.SongId))
+                if (version.SongId == music.SongId && SongVersionPolicy.InScope(version, sourceScope)) versions.Add(version);
+        if (versions.Count == 0 && SongVersionPolicy.InScope(music, sourceScope)) versions.Add(music);
+        return SongVersionPolicy.Order(versions, music.SongPreferredMusicId, forPlayback: true);
+    }
+
+    private async Task<Music?> ResolveVersionAsync(CancellationToken token)
+    {
+        if (_intentMusic is not { } requested) return null;
+        List<Music> versions = _intentExact ? [requested] : OrderedVersions(requested, _intentScope);
+        int pinned = state.State.Queue.RequestedVersion(_intentEntry);
+        if (_intentExact && pinned > 0 && pinned != requested.Id)
+        {
+            versions.Clear();
+            if (state.FindById(pinned) is { IsDetached: false } version) versions.Add(version);
+        }
+        foreach (var version in versions)
+        {
+            token.ThrowIfCancellationRequested();
+            if (Environment.TickCount64 >= _versionDeadline) return null;
+            if (!SongVersionPolicy.InScope(version, _intentScope) || !_attemptedVersions.Add(version.Id)) continue;
+            using var probe = CancellationTokenSource.CreateLinkedTokenSource(token);
+            probe.CancelAfter(TimeSpan.FromMilliseconds(Math.Max(1, _versionDeadline - Environment.TickCount64)));
+            bool retryImmediately = !_intentMayAdvance && _probedVersionSources.Add(version.SourceId);
+            try { if (await IsAvailableAsync(version, probe.Token, retryImmediately)) return version; }
+            catch (OperationCanceledException) when (!token.IsCancellationRequested) { return null; }
+        }
+        return null;
+    }
+
+    private async Task<bool> PlayVersionIntentAsync(CancellationToken token, bool resumeInterrupted = false)
+    {
+        var version = await ResolveVersionAsync(token);
+        if (version is null) return false;
+        await PlayCoreAsync(version, _intentEntry, token, resumeInterrupted);
+        return true;
+    }
+
+    private void ShowVersionFailure()
+    {
+        state.State.Shell.InfoBarTitle = Utils.ToolUtils.GetString("Error");
+        state.State.Shell.InfoBarMessage = Utils.ToolUtils.GetString("SongVersionsUnavailable");
+        state.State.Shell.InfoBarIsOpen = true;
+    }
+
+    private void OnRemotePlaybackStarted(Music music, BassPlayerIpc.Shared.ProgressSnapshot progress, bool resumed)
+    {
+        ConfirmVersion(music);
+        PlaybackConfirmed?.Invoke(music, progress);
+    }
+
+    private void ConfirmVersion(Music music)
+    {
+        if (ReferenceEquals(state.CurrentPlayingMusic, music) && _activeIntent is { } active)
+        {
+            _activeIntent = active with { Confirmed = true, MayAdvance = active.MayAdvance || !active.Exact };
+            if (_playingVersion == _selectionVersion)
+            {
+                _versionConfirmed = true;
+                _intentExact = active.Exact;
+                _intentMayAdvance |= !_intentExact;
+            }
+        }
+    }
+
+    private async Task PlayCoreAsync(Music music, long entryId, CancellationToken token, bool resumeInterrupted = false)
+    {
+        token.ThrowIfCancellationRequested();
+        if (_disposed || !state.CanStartPlayback) return;
+        bool exact = _intentExact && (!resumeInterrupted || state.State.Queue.RequestedVersion(entryId) > 0);
+        bool mayAdvance = _intentMayAdvance;
+        long previousEpoch = 0;
+        bool usesRemoteStream = PlaybackRoute.UsesRemoteStream(music);
+        long remoteGeneration = usesRemoteStream ? remote.BeginSelection(music, resumeInterrupted) : 0;
+        _playingGeneration = remoteGeneration;
+        _playingVersion = _selectionVersion;
+        _deferredFailure = null;
+        if (!usesRemoteStream)
+        {
+            // 服务同步登记停止代次，后台执行可能同步 Flush(true) 的缓存收尾。
+            await remote.StopAsync().WaitAsync(token);
+            token.ThrowIfCancellationRequested();
+            previousEpoch = ipc.TryGetProgressSnapshot(out var before) ? before.Epoch : 0;
+            player.PlayMusic(music);
+        }
+        await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+        {
+            if (_disposed || !state.CanStartPlayback || token.IsCancellationRequested) return;
+            state.State.Queue.SelectEntry(entryId, music);
+            _activeIntent = (music, entryId, exact, mayAdvance, false);
+            _activeSelectionVersion = _selectionVersion;
+            state.CurrentPlayingMusic = music;
+            state.RemotePlaybackStatus = usesRemoteStream ? Utils.ToolUtils.GetString("WebDavOpening") : "";
+            if (usesRemoteStream) { state.IsPlaying = false; state.StopProgressTimer(); }
+            try { if (usesRemoteStream) statistics.FlushSession(); else statistics.StartSession(music); }
+            catch (Exception ex) { logger.LogError(ex, "记录播放统计会话失败"); }
+            state.UILyrics = [];
+            state.LoadLyricsToUI(music);
+            state.UpdateProgressTimerUI();
+            TrackStarted?.Invoke(music, token);
+            PrefetchRadioIfNeeded();
+            StartGapless();
+        });
+        // 远程准备包含 PasswordVault 和缓存文件前置工作；只有展示发布回 UI 线程。
+        if (usesRemoteStream && !token.IsCancellationRequested)
+            await Task.Run(() => remote.PlayAsync(music, remoteGeneration, token), token);
+        else if (!usesRemoteStream)
+            _ = tasks.RunAsync(stopping => ConfirmLocalStartAsync(music, previousEpoch, token, stopping));
+    }
+
+    private async Task ConfirmLocalStartAsync(Music music, long previousEpoch, CancellationToken selection, CancellationToken stopping)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(selection, stopping);
+        var token = linked.Token;
+        try
+        {
+            // Enqueueing a command alone does not prove the decoder started. Seek and
+            // lyric reload never enter this path. Keep confirmation outside selection arbitration.
+            long deadline = Math.Min(Environment.TickCount64 + 10000, _versionDeadline);
+            while (Environment.TickCount64 < deadline)
+            {
+                token.ThrowIfCancellationRequested();
+                if (_disposed || !ReferenceEquals(state.CurrentPlayingMusic, music)) return;
+                if (ipc.TryGetProgressSnapshot(out var progress) && progress.Playing && progress.Epoch != previousEpoch)
+                {
+                    await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+                    {
+                        if (!_disposed && state.CanPublishState && !token.IsCancellationRequested
+                            && ReferenceEquals(state.CurrentPlayingMusic, music))
+                        {
+                            ConfirmVersion(music);
+                            PlaybackConfirmed?.Invoke(music, progress);
+                        }
+                    });
+                    await statistics.RecordPlaybackStartAsync(music);
+                    return;
+                }
+                await Task.Delay(50, token);
+            }
+            await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+            {
+                if (_disposed || token.IsCancellationRequested || !ReferenceEquals(state.CurrentPlayingMusic, music)) return;
+                if (_intentExact || _intentMusic?.SongId <= 0) { ShowVersionFailure(); return; }
+                _ = RunSelectionAsync(async retry =>
+                {
+                    if (!await PlayVersionIntentAsync(retry)) AdvanceAfterVersionFailure();
+                }, _intentMusic!, _intentEntry);
+            });
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (Exception ex) { logger.LogError(ex, "确认播放开始失败"); }
+    }
+
+    public void Dispose()
+    {
+        if (_disposed) return;
+        StopGapless();
+        StopRadioSession();
+        _disposed = true;
+        _presentation?.Cancel();
+        _presentation?.Dispose();
+        _presentation = null;
+        remote.Failed -= OnRemoteFailed;
+        remote.PlaybackStarted -= OnRemotePlaybackStarted;
+        state.State.Playback.PendingSelection = null;
+        SelectionChanged = null;
+        TrackStarted = null;
+        PlaybackConfirmed = null;
+    }
+}

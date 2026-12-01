@@ -1,0 +1,3148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="ProgressConnecting" xml:space="preserve">
+    <value>正在连接音频引擎</value>
+  </data>
+  <data name="ProgressLoadingLibrary" xml:space="preserve">
+    <value>正在加载音乐库</value>
+  </data>
+  <data name="ProgressScanning" xml:space="preserve">
+    <value>正在扫描音乐库</value>
+  </data>
+  <data name="ProgressRescanning" xml:space="preserve">
+    <value>正在重新扫描音乐库</value>
+  </data>
+  <data name="ProgressTransmitting" xml:space="preserve">
+    <value>正在传输到USB设备</value>
+  </data>
+  <data name="SongTab.Text" xml:space="preserve">
+    <value>歌曲</value>
+  </data>
+  <data name="AlbumTab.Text" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="AddFolder.Text" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="MusicBrowse.Text" xml:space="preserve">
+    <value>音乐库</value>
+  </data>
+  <data name="PlayLists.Text" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="Stats.Text" xml:space="preserve">
+    <value>统计</value>
+  </data>
+  <data name="StatsPageTimeRange.Text" xml:space="preserve">
+    <value>时间范围</value>
+  </data>
+  <data name="StatsRangePastWeek.Content" xml:space="preserve">
+    <value>过去一周</value>
+  </data>
+  <data name="StatsRangePastMonth.Content" xml:space="preserve">
+    <value>过去一个月</value>
+  </data>
+  <data name="StatsRangePastQuarter.Content" xml:space="preserve">
+    <value>过去一季度</value>
+  </data>
+  <data name="StatsRangePastYear.Content" xml:space="preserve">
+    <value>过去一年</value>
+  </data>
+  <data name="StatsRangeAllTime.Content" xml:space="preserve">
+    <value>全部时间</value>
+  </data>
+  <data name="StatsRangeCustom.Content" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="StatsCustomStart.Header" xml:space="preserve">
+    <value>开始</value>
+  </data>
+  <data name="StatsCustomEnd.Header" xml:space="preserve">
+    <value>结束</value>
+  </data>
+  <data name="StatsTotalDuration.Text" xml:space="preserve">
+    <value>累计收听时长</value>
+  </data>
+  <data name="StatsTracksPlayed.Text" xml:space="preserve">
+    <value>已收听曲目</value>
+  </data>
+  <data name="StatsTopAlbums.Text" xml:space="preserve">
+    <value>Top 5 专辑</value>
+  </data>
+  <data name="StatsActiveDays.Text" xml:space="preserve">
+    <value>活跃天数</value>
+  </data>
+  <data name="StatsHeatmap.Text" xml:space="preserve">
+    <value>收听热度图</value>
+  </data>
+  <data name="StatsActivityByHour.Text" xml:space="preserve">
+    <value>时段活跃度</value>
+  </data>
+  <data name="StatsMostActive.Text" xml:space="preserve">
+    <value>最活跃时段</value>
+  </data>
+  <data name="StatsLeastActive.Text" xml:space="preserve">
+    <value>最不活跃时段</value>
+  </data>
+  <data name="StatsTopArtists.Text" xml:space="preserve">
+    <value>Top 5 歌手</value>
+  </data>
+  <data name="StatsTopSongs.Text" xml:space="preserve">
+    <value>Top 10 歌曲</value>
+  </data>
+  <data name="StatsTopSongsNext.Text" xml:space="preserve">
+    <value>Top 6-10</value>
+  </data>
+  <data name="StatsTimes.Text" xml:space="preserve">
+    <value>次</value>
+  </data>
+  <data name="AppMainTitle" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="ArtistTab.Text" xml:space="preserve">
+    <value>艺术家</value>
+  </data>
+  <data name="FolderTab.Text" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="FavouriteTab.Text" xml:space="preserve">
+    <value>最爱</value>
+  </data>
+  <data name="FavouritePlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>还没有收藏的音乐</value>
+  </data>
+  <data name="FavouritePlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>播放或浏览时点击歌曲旁的心形图标，喜欢的歌就会出现在这里。</value>
+  </data>
+  <data name="PlaylistTab.Text" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="PlaylistTitle.Text" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="PlayListPageCountSuffix.Text" xml:space="preserve">
+    <value>个播放列表</value>
+  </data>
+  <data name="PlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>还没有播放列表</value>
+  </data>
+  <data name="PlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>创建你的第一个播放列表，按自己的喜好整理音乐。</value>
+  </data>
+  <data name="AddPlayList.Text" xml:space="preserve">
+    <value>新建播放列表</value>
+  </data>
+  <data name="USBDevice.PlaceholderText" xml:space="preserve">
+    <value>USB设备</value>
+  </data>
+  <data name="SortOrder.Text" xml:space="preserve">
+    <value>排序方式</value>
+  </data>
+  <data name="SortOrderDefault" xml:space="preserve">
+    <value>默认排序</value>
+  </data>
+  <data name="SortOrderA_Z" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SearchMusic.PlaceholderText" xml:space="preserve">
+    <value>全站搜索音乐</value>
+  </data>
+  <data name="Settings.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="SettingAudio.Text" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="SettingOutput.Text" xml:space="preserve">
+    <value>输出设置</value>
+  </data>
+  <data name="SettingOutputMode.Header" xml:space="preserve">
+    <value>输出模式</value>
+  </data>
+  <data name="WasapiExclusivePush.Content" xml:space="preserve">
+    <value>Wasapi独占(推送)</value>
+  </data>
+  <data name="WasapiExclusiveEvent.Content" xml:space="preserve">
+    <value>Wasapi独占(事件)</value>
+  </data>
+  <data name="WasapiShared.Content" xml:space="preserve">
+    <value>Wasapi共享</value>
+  </data>
+  <data name="WaveOut.Content" xml:space="preserve">
+    <value>WaveOut</value>
+  </data>
+  <data name="DirectSound.Content" xml:space="preserve">
+    <value>DirectSound</value>
+  </data>
+  <data name="SettingOutputDevice.Text" xml:space="preserve">
+    <value>输出设备</value>
+  </data>
+  <data name="SettingFunction.Text" xml:space="preserve">
+    <value>功能</value>
+  </data>
+  <data name="DefaultEntryInterface.Text" xml:space="preserve">
+    <value>默认进入界面</value>
+  </data>
+  <data name="AddFolderCombox.Content" xml:space="preserve">
+    <value>添加文件夹</value>
+  </data>
+  <data name="MusicBrowseCombox.Content" xml:space="preserve">
+    <value>音乐库</value>
+  </data>
+  <data name="MusicBrowsePageTitle.Text" xml:space="preserve">
+    <value>音乐</value>
+  </data>
+  <data name="MusicBrowseEmptyTitle.Text" xml:space="preserve">
+    <value>音乐库还是空的</value>
+  </data>
+  <data name="MusicBrowseEmptySubtitle.Text" xml:space="preserve">
+    <value>添加本地音乐文件夹，即可开始构建你的音乐库。</value>
+  </data>
+  <data name="PlayListsCombox.Content" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="AlbumCombox.Content" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="FavouriteCombox.Content" xml:space="preserve">
+    <value>最爱</value>
+  </data>
+  <data name="FolderCombox.Content" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="PlaylistCombox.Content" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="SongCombox.Content" xml:space="preserve">
+    <value>歌曲</value>
+  </data>
+  <data name="ArtistCombox.Content" xml:space="preserve">
+    <value>艺术家</value>
+  </data>
+  <data name="DefaultMusicEntryInterface.Text" xml:space="preserve">
+    <value>默认音乐进入界面</value>
+  </data>
+  <data name="SettingInterface.Text" xml:space="preserve">
+    <value>界面设置</value>
+  </data>
+  <data name="SettingCover.Text" xml:space="preserve">
+    <value>封面设置</value>
+  </data>
+  <data name="SettingCoverLyrics.Header" xml:space="preserve">
+    <value>封面歌词设置</value>
+  </data>
+  <data name="SettingLyrics.Text" xml:space="preserve">
+    <value>歌词设置</value>
+  </data>
+  <data name="CoverServiceLrcAPISource.Header" xml:space="preserve">
+    <value>封面服务LrcAPI源</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceDoc" xml:space="preserve">
+    <value>文档说明：https://docs.lrc.cx/docs/QuickStart/</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceAuthCode.Header" xml:space="preserve">
+    <value>封面服务LrcAPI源鉴权码</value>
+  </data>
+  <data name="MaximumNumberOfPreLoadedCovers.Text" xml:space="preserve">
+    <value>最大封面预载数量</value>
+  </data>
+  <data name="AutoCoverMatching.Text" xml:space="preserve">
+    <value>自动封面匹配</value>
+  </data>
+  <data name="AutoLyricMatching.Text" xml:space="preserve">
+    <value>自动歌词匹配</value>
+  </data>
+  <data name="NeedConfigureLrcAPIService" xml:space="preserve">
+    <value>需要配置LrcAPI服务</value>
+  </data>
+  <data name="CloseButtonFunction.Text" xml:space="preserve">
+    <value>关闭按钮功能</value>
+  </data>
+  <data name="CloseApp.Content" xml:space="preserve">
+    <value>关闭应用</value>
+  </data>
+  <data name="Backgrounder.Content" xml:space="preserve">
+    <value>后台运行</value>
+  </data>
+  <data name="Appearance.Text" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="AppStyle.Text" xml:space="preserve">
+    <value>应用样式</value>
+  </data>
+  <data name="MicaStyle.Content" xml:space="preserve">
+    <value>云母</value>
+  </data>
+  <data name="AcrylicStyle.Content" xml:space="preserve">
+    <value>亚克力</value>
+  </data>
+  <data name="TransparentAcrylicStyle.Content" xml:space="preserve">
+    <value>透明亚克力</value>
+  </data>
+  <data name="ThemeStyle.Text" xml:space="preserve">
+    <value>应用主题</value>
+  </data>
+  <data name="SystemDefaultTheme.Content" xml:space="preserve">
+    <value>系统默认</value>
+  </data>
+  <data name="Dark.Content" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="Light.Content" xml:space="preserve">
+    <value>浅色</value>
+  </data>
+  <data name="FlyoutPlayItem" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="FlyoutFavoriteItem" xml:space="preserve">
+    <value>添加/取消最爱</value>
+  </data>
+  <data name="FlyoutAddToPlaylistItem" xml:space="preserve">
+    <value>添加到播放列表</value>
+  </data>
+  <data name="FlyoutConvertItem" xml:space="preserve">
+    <value>转换为</value>
+  </data>
+  <data name="FlyoutConvertWavItem.Text" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3Item.Text" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlacItem.Text" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutOpenLocationItem" xml:space="preserve">
+    <value>打开文件位置</value>
+  </data>
+  <data name="FlyoutPropertiesItem" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="FlyoutDeleteItem" xml:space="preserve">
+    <value>从磁盘中删除</value>
+  </data>
+  <data name="PlayListDeleteMenu.Text" xml:space="preserve">
+    <value>删除播放列表</value>
+  </data>
+  <data name="FlyoutRemoveFromPlaylistItem" xml:space="preserve">
+    <value>从播放列表中移除</value>
+  </data>
+  <data name="CancelFavoriteMenuItem.Text" xml:space="preserve">
+    <value>取消最爱</value>
+  </data>
+  <data name="SendToUsbDevice" xml:space="preserve">
+    <value>发送至USB设备</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="FreeSpace" xml:space="preserve">
+    <value>剩余容量</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="FlyoutProperties" xml:space="preserve">
+    <value>属性</value>
+  </data>
+  <data name="FlyoutAddToPlaylist" xml:space="preserve">
+    <value>添加到播放列表</value>
+  </data>
+  <data name="FlyoutPlay" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="FlyoutFavorite" xml:space="preserve">
+    <value>添加到最爱</value>
+  </data>
+  <data name="AddToFavourite" xml:space="preserve">
+    <value>添加到最爱</value>
+  </data>
+  <data name="EnterPlaylistName" xml:space="preserve">
+    <value>请输入播放列表名称</value>
+  </data>
+  <data name="PrimaryButton" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="DialogClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="ModifyPlaylist" xml:space="preserve">
+    <value>修改播放列表</value>
+  </data>
+  <data name="Converting" xml:space="preserve">
+    <value>正在转换</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>处理中...</value>
+  </data>
+  <data name="AlbumDetailTitleBar.Text" xml:space="preserve">
+    <value>专辑详情</value>
+  </data>
+  <data name="ConfirmFlyout.Text" xml:space="preserve">
+    <value>是否确定保存元信息至专辑内所有音乐</value>
+  </data>
+  <data name="ConfirmButton.Content" xml:space="preserve">
+    <value>确认</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>写入文件</value>
+  </data>
+  <data name="MusicDetailTitleBar.Text" xml:space="preserve">
+    <value>音乐详情</value>
+  </data>
+  <data name="LoadingGrid.Text" xml:space="preserve">
+    <value>正在处理保存，请稍候...</value>
+  </data>
+  <data name="TitleTextBlock.Text" xml:space="preserve">
+    <value>标题</value>
+  </data>
+  <data name="AuthorTextBlock.Text" xml:space="preserve">
+    <value>艺术家</value>
+  </data>
+  <data name="AlbumTextBlock.Text" xml:space="preserve">
+    <value>专辑</value>
+  </data>
+  <data name="YearTextBlock.Text" xml:space="preserve">
+    <value>年份</value>
+  </data>
+  <data name="TrackNumberBox.Text" xml:space="preserve">
+    <value>轨道编号</value>
+  </data>
+  <data name="LyricsTextBox.Content" xml:space="preserve">
+    <value>在线匹配歌词</value>
+  </data>
+  <data name="DurationTextBlock.Text" xml:space="preserve">
+    <value>时长</value>
+  </data>
+  <data name="BitDepthTextBlock.Text" xml:space="preserve">
+    <value>位深</value>
+  </data>
+  <data name="BitRateTextBlock.Text" xml:space="preserve">
+    <value>比特率</value>
+  </data>
+  <data name="SampleRateTextBlock.Text" xml:space="preserve">
+    <value>采样率</value>
+  </data>
+  <data name="LastFolderNameTextBlock.Text" xml:space="preserve">
+    <value>最后目录</value>
+  </data>
+  <data name="PathTextBlock.Text" xml:space="preserve">
+    <value>路径</value>
+  </data>
+  <data name="Lyrics.Text" xml:space="preserve">
+    <value>歌词：</value>
+  </data>
+  <data name="MusicDetailTitle" xml:space="preserve">
+    <value>音乐详情</value>
+  </data>
+  <data name="AlbumDetailTitle" xml:space="preserve">
+    <value>专辑详情</value>
+  </data>
+  <data name="LyricsGetFailed" xml:space="preserve">
+    <value>暂无歌词，请欣赏音乐</value>
+  </data>
+  <data name="NoRecognizableLyrics" xml:space="preserve">
+    <value>没有可识别的歌词</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="LastSong" xml:space="preserve">
+    <value>上一首</value>
+  </data>
+  <data name="NextSong" xml:space="preserve">
+    <value>下一首</value>
+  </data>
+  <data name="PlayNPause" xml:space="preserve">
+    <value>播放/暂停</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="TrayIconInitialized" xml:space="preserve">
+    <value>托盘图标已初始化</value>
+  </data>
+  <data name="UnknownAlbum" xml:space="preserve">
+    <value>未知专辑</value>
+  </data>
+  <data name="UnknownArtist" xml:space="preserve">
+    <value>未知艺术家</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>错误</value>
+  </data>
+  <data name="DSDPlaybackFailed" xml:space="preserve">
+    <value>DSD播放失败</value>
+  </data>
+  <data name="SwitchingToSharedMode" xml:space="preserve">
+    <value>请尝试切换输出模式</value>
+  </data>
+  <data name="FileDoNotExist" xml:space="preserve">
+    <value>文件不存在</value>
+  </data>
+  <data name="UpdatingLyricsFailed" xml:space="preserve">
+    <value>更新歌词失败</value>
+  </data>
+  <data name="NoMusicInUSBDevice" xml:space="preserve">
+    <value>USB设备中没有音乐文件</value>
+  </data>
+  <data name="FailedObtainCover" xml:space="preserve">
+    <value>获取封面失败</value>
+  </data>
+  <data name="FailedObtainLyrics" xml:space="preserve">
+    <value>获取歌词失败</value>
+  </data>
+  <data name="LyricsSaveToDataBase.Content" xml:space="preserve">
+    <value>保存歌词到数据库</value>
+  </data>
+  <data name="AppMainTitleIcon.ToolTipText" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="IconDisplay.Text" xml:space="preserve">
+    <value>显示</value>
+  </data>
+  <data name="IconLastSong.Text" xml:space="preserve">
+    <value>上一首</value>
+  </data>
+  <data name="IconNextSong.Text" xml:space="preserve">
+    <value>下一首</value>
+  </data>
+  <data name="IconPlayNPause.Text" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="IconExit.Text" xml:space="preserve">
+    <value>退出</value>
+  </data>
+  <data name="PleaseDragFolder" xml:space="preserve">
+    <value>请拖拽文件夹，不是文件</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="IconListLoop" xml:space="preserve">
+    <value>列表循环</value>
+  </data>
+  <data name="IconRandomLoop" xml:space="preserve">
+    <value>随机循环</value>
+  </data>
+  <data name="IconSinglePlayback" xml:space="preserve">
+    <value>单曲播放</value>
+  </data>
+  <data name="IconSingleTuneCirculation" xml:space="preserve">
+    <value>单曲循环</value>
+  </data>
+  <data name="IconSinglePlaybackValue.Text" xml:space="preserve">
+    <value>单曲播放</value>
+  </data>
+  <data name="IconRandomLoopValue.Text" xml:space="preserve">
+    <value>随机循环</value>
+  </data>
+  <data name="IconListLoopValue.Text" xml:space="preserve">
+    <value>列表循环</value>
+  </data>
+  <data name="IconSingleTuneCirculationValue.Text" xml:space="preserve">
+    <value>单曲循环</value>
+  </data>
+  <data name="IconSettings.Text" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="IconPlay" xml:space="preserve">
+    <value>播放</value>
+  </data>
+  <data name="IconPause" xml:space="preserve">
+    <value>暂停</value>
+  </data>
+  <data name="SettingDSDGain.Text" xml:space="preserve">
+    <value>DSD增益(+db)</value>
+  </data>
+  <data name="EqualizerDialogTitle.Text" xml:space="preserve">
+    <value>均衡器（db）</value>
+  </data>
+  <data name="EqCustom.Content" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="EqFlat.Content" xml:space="preserve">
+    <value>平调</value>
+  </data>
+  <data name="EqRock.Content" xml:space="preserve">
+    <value>摇滚</value>
+  </data>
+  <data name="EqPop.Content" xml:space="preserve">
+    <value>流行</value>
+  </data>
+  <data name="EqJazz.Content" xml:space="preserve">
+    <value>爵士</value>
+  </data>
+  <data name="EqClassical.Content" xml:space="preserve">
+    <value>古典</value>
+  </data>
+  <data name="EqElectronic.Content" xml:space="preserve">
+    <value>电子</value>
+  </data>
+  <data name="EqVocal.Content" xml:space="preserve">
+    <value>人声</value>
+  </data>
+  <data name="EqSavePresetToolTip" xml:space="preserve">
+    <value>保存修改到选中的自定义预设</value>
+  </data>
+  <data name="EqDeletePresetToolTip" xml:space="preserve">
+    <value>删除选中的自定义预设</value>
+  </data>
+  <data name="EqMoreOptionsToolTip" xml:space="preserve">
+    <value>导入 / 导出</value>
+  </data>
+  <data name="EqImportItem.Text" xml:space="preserve">
+    <value>导入预设</value>
+  </data>
+  <data name="EqExportItem.Text" xml:space="preserve">
+    <value>导出预设</value>
+  </data>
+  <data name="EqPresetNameTitle" xml:space="preserve">
+    <value>输入预设名称</value>
+  </data>
+  <data name="EqDeletePresetConfirm" xml:space="preserve">
+    <value>确定删除选中的自定义预设吗？</value>
+  </data>
+  <data name="EqImportFailed" xml:space="preserve">
+    <value>导入失败：不是有效的均衡器预设文件</value>
+  </data>
+  <data name="EqExportFailed" xml:space="preserve">
+    <value>导出失败</value>
+  </data>
+  <data name="EqAddPresetToolTip" xml:space="preserve">
+    <value>新增预设：把当前均衡器保存为新的自定义预设</value>
+  </data>
+  <data name="EqOverwritePreset" xml:space="preserve">
+    <value>同名预设已存在，是否覆盖？</value>
+  </data>
+  <data name="EqPresetCustom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="EqPresetFlat" xml:space="preserve">
+    <value>平调</value>
+  </data>
+  <data name="EqPresetRock" xml:space="preserve">
+    <value>摇滚</value>
+  </data>
+  <data name="EqPresetPop" xml:space="preserve">
+    <value>流行</value>
+  </data>
+  <data name="EqPresetJazz" xml:space="preserve">
+    <value>爵士</value>
+  </data>
+  <data name="EqPresetClassical" xml:space="preserve">
+    <value>古典</value>
+  </data>
+  <data name="EqPresetElectronic" xml:space="preserve">
+    <value>电子</value>
+  </data>
+  <data name="EqPresetVocal" xml:space="preserve">
+    <value>人声</value>
+  </data>
+  <data name="EqDeleteAction" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="CoverSize.Text" xml:space="preserve">
+    <value>封面缩略图尺寸</value>
+  </data>
+  <data name="CoverSizeToolTip" xml:space="preserve">
+    <value>0为原始尺寸，建议150-200</value>
+  </data>
+  <data name="IconVolume.Text" xml:space="preserve">
+    <value>音量</value>
+  </data>
+  <data name="AnimationSettings.Header" xml:space="preserve">
+    <value>动画设置</value>
+  </data>
+  <data name="EntranceAnimationTime.Header" xml:space="preserve">
+    <value>入口动画时间（毫秒）</value>
+  </data>
+  <data name="SlideAnimationTime.Header" xml:space="preserve">
+    <value>滑动动画时间（毫秒）</value>
+  </data>
+  <data name="DrillInAnimationTime.Header" xml:space="preserve">
+    <value>钻入动画时间（毫秒）</value>
+  </data>
+  <data name="ProcessPriorityFunction.Header" xml:space="preserve">
+    <value>进程优先级</value>
+  </data>
+  <data name="ProcessPriorityNormal.Content" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="ProcessPriorityAboveNormal.Content" xml:space="preserve">
+    <value>高</value>
+  </data>
+  <data name="InfoBarTitleConverter" xml:space="preserve">
+    <value>音频转换</value>
+  </data>
+  <data name="InfoBarMessageConverter" xml:space="preserve">
+    <value>目标格式与原格式相同</value>
+  </data>
+  <data name="InfoBarMessageConverterFailed" xml:space="preserve">
+    <value>音频转换失败，详情请查看日志</value>
+  </data>
+  <data name="InfoBarMessageConverterFailedWithFile" xml:space="preserve">
+    <value>转换失败：{0}</value>
+  </data>
+  <data name="FlyoutConvertWav" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlac" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutConvertOgg" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpus" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="FlyoutConvertAac" xml:space="preserve">
+    <value>M4A (AAC)</value>
+  </data>
+  <data name="FlyoutConvertAlac" xml:space="preserve">
+    <value>M4A (ALAC)</value>
+  </data>
+  <data name="SendOriginalFormat" xml:space="preserve">
+    <value>原始格式</value>
+  </data>
+  <data name="NumberOfSongs" xml:space="preserve">
+    <value>首歌曲</value>
+  </data>
+  <data name="PlayAll.Text" xml:space="preserve">
+    <value>播放全部</value>
+  </data>
+  <data name="AddTo.Text" xml:space="preserve">
+    <value>添加到</value>
+  </data>
+  <data name="Edit.Text" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="NumberOfAlbums" xml:space="preserve">
+    <value>张专辑</value>
+  </data>
+  <data name="NumberOfArtists" xml:space="preserve">
+    <value>位艺术家</value>
+  </data>
+  <data name="Artist" xml:space="preserve">
+    <value>艺术家</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Playlist" xml:space="preserve">
+    <value>播放列表</value>
+  </data>
+  <data name="SaveLyricsTextBox.Content" xml:space="preserve">
+    <value>保存歌词lrc到本地</value>
+  </data>
+  <data name="RemoveFolderTitle" xml:space="preserve">
+    <value>是否要移除文件夹</value>
+  </data>
+  <data name="ShaderBackground.Text" xml:space="preserve">
+    <value>着色器背景</value>
+  </data>
+  <data name="BackgroundShader.Text" xml:space="preserve">
+    <value>背景着色器</value>
+  </data>
+  <data name="BackgroundShader_Fluid.Content" xml:space="preserve">
+    <value>流体</value>
+  </data>
+  <data name="BackgroundShader_PS3XMB.Content" xml:space="preserve">
+    <value>PS3 XMB</value>
+  </data>
+  <data name="BackgroundShader_GradientFlow.Content" xml:space="preserve">
+    <value>渐变流动</value>
+  </data>
+  <data name="BackgroundShader_WavyBackground.Content" xml:space="preserve">
+    <value>波浪背景</value>
+  </data>
+  <data name="BackgroundShader_ChromaticResonance.Content" xml:space="preserve">
+    <value>色彩光带</value>
+  </data>
+  <data name="BackgroundShader_LiquidFlow.Content" xml:space="preserve">
+    <value>液体流动</value>
+  </data>
+  <data name="BackgroundShader_RotatingMesh.Content" xml:space="preserve">
+    <value>旋转网格</value>
+  </data>
+  <data name="ReGetLyrics" xml:space="preserve">
+    <value>重新获取歌词</value>
+  </data>
+  <data name="SettingsAbout.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="ThirdPartyComponents.Content" xml:space="preserve">
+    <value>第三方组件</value>
+  </data>
+  <data name="ThirdPartyComponentsText" xml:space="preserve">
+    <value>第三方组件</value>
+  </data>
+  <data name="FlyoutAddToCurrentPlayList" xml:space="preserve">
+    <value>添加到当前播放列表</value>
+  </data>
+  <data name="CoverCacheDescription" xml:space="preserve">
+    <value>专辑封面原始图像缓存</value>
+  </data>
+  <data name="AppTitleHeader.Header" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="CoverLoadThreadCount.Header" xml:space="preserve">
+    <value>封面加载线程数量</value>
+  </data>
+  <data name="CoverLoadThreadCountDescription" xml:space="preserve">
+    <value>专辑页面加载封面的线程，重启应用生效</value>
+  </data>
+  <data name="FolderWatchEnabled.Text" xml:space="preserve">
+    <value>音乐库文件夹监听</value>
+  </data>
+  <data name="DiskNumberBox.Text" xml:space="preserve">
+    <value>碟号</value>
+  </data>
+  <data name="ReadLyricsFromFile.Content" xml:space="preserve">
+    <value>从文件中重新获取元信息</value>
+  </data>
+  <data name="saveConfirm.Text" xml:space="preserve">
+    <value>是否确定写入元信息至音乐文件</value>
+  </data>
+  <data name="IsCustomAppSize.Text" xml:space="preserve">
+    <value>是否启用自定义窗口大小</value>
+  </data>
+  <data name="AppHeight.Text" xml:space="preserve">
+    <value>窗口高度</value>
+  </data>
+  <data name="AppWidth.Text" xml:space="preserve">
+    <value>窗口宽度</value>
+  </data>
+  <data name="CustomAppSizeDescription" xml:space="preserve">
+    <value>宽高会根据屏幕的dpi自适应</value>
+  </data>
+  <data name="CreateTime.Text" xml:space="preserve">
+    <value>创建时间</value>
+  </data>
+  <data name="SortOrderCreateTimeASC" xml:space="preserve">
+    <value>创建时间升序</value>
+  </data>
+  <data name="SortOrderCreateTimeDESC" xml:space="preserve">
+    <value>创建时间降序</value>
+  </data>
+  <data name="SortOrderUpdateTimeASC" xml:space="preserve">
+    <value>修改日期升序</value>
+  </data>
+  <data name="SortOrderUpdateTimeDESC" xml:space="preserve">
+    <value>修改日期降序</value>
+  </data>
+  <data name="UpdateTime.Text" xml:space="preserve">
+    <value>修改时间</value>
+  </data>
+  <data name="SaveToDataBase.Content" xml:space="preserve">
+    <value>保存到数据库</value>
+  </data>
+  <data name="ImportM3u8" xml:space="preserve">
+    <value>从m3u8导入播放列表</value>
+  </data>
+  <data name="ExportM3u8.Content" xml:space="preserve">
+    <value>导出为m3u8</value>
+  </data>
+  <data name="LogPath.Content" xml:space="preserve">
+    <value>日志目录</value>
+  </data>
+  <data name="LyricsFontFamily.Text" xml:space="preserve">
+    <value>歌词字体</value>
+  </data>
+  <data name="SettingIsGlobalFFmpegEnabled.Header" xml:space="preserve">
+    <value>全局FFmpeg解码</value>
+  </data>
+  <data name="TransparentTintStyle.Content" xml:space="preserve">
+    <value>透明</value>
+  </data>
+  <data name="CustomAcrylicStyle.Content" xml:space="preserve">
+    <value>自定义亚克力</value>
+  </data>
+  <data name="CustomOpacity.Text" xml:space="preserve">
+    <value>不透明度</value>
+  </data>
+  <data name="IsUpdateBackDrop.Text" xml:space="preserve">
+    <value>窗口失焦时停止背景更新</value>
+  </data>
+  <data name="LyricsAlignment.Text" xml:space="preserve">
+    <value>歌词位置</value>
+  </data>
+  <data name="PlayingDetailAlignment.Text" xml:space="preserve">
+    <value>歌曲信息对齐</value>
+  </data>
+  <data name="UseAlignmentInPortrait.Text" xml:space="preserve">
+    <value>开关控制竖屏时是否也应用对齐</value>
+  </data>
+  <data name="ForceLeftWhenOff" xml:space="preserve">
+    <value>关闭时竖屏强制使用左对齐</value>
+  </data>
+  <data name="MusicInfoVisible.Text" xml:space="preserve">
+    <value>音频信息可见</value>
+  </data>
+  <data name="Left.Content" xml:space="preserve">
+    <value>靠左</value>
+  </data>
+  <data name="Center.Content" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="Right.Content" xml:space="preserve">
+    <value>靠右</value>
+  </data>
+  <data name="LyricsMargin.Text" xml:space="preserve">
+    <value>歌词边距</value>
+  </data>
+  <data name="SpectrumVisualization.Header" xml:space="preserve">
+    <value>音频可视化</value>
+  </data>
+  <data name="LyricsFontSize.Text" xml:space="preserve">
+    <value>歌词字号</value>
+  </data>
+  <data name="AreUSureDeleteFromDisk" xml:space="preserve">
+    <value>确定从磁盘删除音乐？</value>
+  </data>
+  <data name="AreUSureDeletePlayList" xml:space="preserve">
+    <value>确定删除此播放列表吗？</value>
+  </data>
+  <data name="SongListCoverEnable.Header" xml:space="preserve">
+    <value>歌曲列表封面</value>
+  </data>
+  <data name="ListCoverEnable.Header" xml:space="preserve">
+    <value>列表封面</value>
+  </data>
+  <data name="ListCoverEnableTooltip" xml:space="preserve">
+    <value>启用列表上的封面显示，如果遇到性能问题请酌情关闭此项</value>
+  </data>
+  <data name="SongCollectionListCoverEnable.Header" xml:space="preserve">
+    <value>歌曲合集封面</value>
+  </data>
+  <data name="FavouriteListCoverEnabled.Header" xml:space="preserve">
+    <value>最爱列表封面</value>
+  </data>
+  <data name="PlayListCoverEnabled.Header" xml:space="preserve">
+    <value>播放列表封面</value>
+  </data>
+  <data name="ChangeMusicCoverCache.Content" xml:space="preserve">
+    <value>更改位置</value>
+  </data>
+  <data name="FolderNumberOfSongs.Text" xml:space="preserve">
+    <value>首歌曲</value>
+  </data>
+  <data name="AddFolderPageTitle.Text" xml:space="preserve">
+    <value>音乐文件夹</value>
+  </data>
+  <data name="AddFolderPageWelcomeTitle.Text" xml:space="preserve">
+    <value>欢迎使用 NekoPlayer</value>
+  </data>
+  <data name="AddFolderPageWelcomeSubtitle.Text" xml:space="preserve">
+    <value>添加本地音乐文件夹，即可开始构建你的音乐库。支持常见音频格式，自动匹配歌词与封面。</value>
+  </data>
+  <data name="AddFolderPageDragHint.Text" xml:space="preserve">
+    <value>或将文件夹 / 音频文件拖拽到此处</value>
+  </data>
+  <data name="AddFolderPageDropOverlayText.Text" xml:space="preserve">
+    <value>松开以导入文件夹或音频文件</value>
+  </data>
+  <data name="AddFolderPageFolderCountSuffix.Text" xml:space="preserve">
+    <value>个文件夹</value>
+  </data>
+  <data name="OpenFolderToolTip.Content" xml:space="preserve">
+    <value>打开文件夹</value>
+  </data>
+  <data name="RescanFolderToolTip.Content" xml:space="preserve">
+    <value>重新扫描</value>
+  </data>
+  <data name="RemoveFolderToolTip.Content" xml:space="preserve">
+    <value>移除文件夹</value>
+  </data>
+  <data name="CoverDiskCache.Text" xml:space="preserve">
+    <value>缓存位置</value>
+  </data>
+  <data name="OfficialWebSite.Content" xml:space="preserve">
+    <value>官方网址</value>
+  </data>
+  <data name="AlbumSongs.Text" xml:space="preserve">
+    <value>首</value>
+  </data>
+  <data name="ExportM3u8List.Text" xml:space="preserve">
+    <value>导出为m3u8</value>
+  </data>
+  <data name="DSD2PCMFreq.Text" xml:space="preserve">
+    <value>DSD到PCM采样率</value>
+  </data>
+  <data name="DsdDopDescription" xml:space="preserve">
+    <value>此模式下均衡器无效，Dop 需 Wasapi 独占、Native 需 ASIO，仅支持硬件音量</value>
+  </data>
+  <data name="DefaultDevice" xml:space="preserve">
+    <value>默认设备</value>
+  </data>
+  <data name="FlyoutConvertOggItem.Text" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpusItem.Text" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="WasapiExclusivePushText" xml:space="preserve">
+    <value>Wasapi独占(推送)</value>
+  </data>
+  <data name="WasapiExclusiveEventText" xml:space="preserve">
+    <value>Wasapi独占(事件)</value>
+  </data>
+  <data name="WasapiSharedText" xml:space="preserve">
+    <value>Wasapi共享</value>
+  </data>
+  <data name="MainGitHub.Content" xml:space="preserve">
+    <value>主程序GitHub</value>
+  </data>
+  <data name="PlayerGitHub.Content" xml:space="preserve">
+    <value>播放程序GitHub</value>
+  </data>
+  <data name="FadeInOutDescription" xml:space="preserve">
+    <value>只在DirectSound下生效</value>
+  </data>
+  <data name="FadeInOut.Text" xml:space="preserve">
+    <value>淡入淡出</value>
+  </data>
+  <data name="WFWLyricsEnabled.Header" xml:space="preserve">
+    <value>逐字歌词效果</value>
+  </data>
+  <data name="LyricsBlurAmount.Text" xml:space="preserve">
+    <value>歌词模糊程度</value>
+  </data>
+  <data name="CharFloatAmount.Text" xml:space="preserve">
+    <value>字符浮动幅度</value>
+  </data>
+  <data name="CharScaleAmount.Text" xml:space="preserve">
+    <value>字符缩放幅度</value>
+  </data>
+  <data name="GlowAmount.Text" xml:space="preserve">
+    <value>发光效果强度</value>
+  </data>
+  <data name="LongSyllableThreshold.Text" xml:space="preserve">
+    <value>长音节阈值(ms)</value>
+  </data>
+  <data name="UnplayedOpacity.Text" xml:space="preserve">
+    <value>未播放歌词透明度</value>
+  </data>
+  <data name="TranslatedOpacity.Text" xml:space="preserve">
+    <value>翻译歌词透明度</value>
+  </data>
+  <data name="PlayingLineTopOffset.Text" xml:space="preserve">
+    <value>当前行位置偏移</value>
+  </data>
+  <data name="TargetFrameRate.Text" xml:space="preserve">
+    <value>歌词刷新率</value>
+  </data>
+  <data name="WFWLyricsDescription" xml:space="preserve">
+    <value>效果预览，并非真正的逐字歌词</value>
+  </data>
+  <data name="LrcTranslation.Text" xml:space="preserve">
+    <value>Lrc翻译</value>
+  </data>
+  <data name="UseImageDominantTheme.Text" xml:space="preserve">
+    <value>使用专辑封面主题</value>
+  </data>
+  <data name="EnableLightWave.Text" xml:space="preserve">
+    <value>启用背景光波效果</value>
+  </data>
+  <data name="PaletteAlgorithm.Text" xml:space="preserve">
+    <value>取色算法</value>
+  </data>
+  <data name="RebootToApply" xml:space="preserve">
+    <value>重启应用生效</value>
+  </data>
+  <data name="Win2dAnimatedTitle.Text" xml:space="preserve">
+    <value>Win2d动画文本块</value>
+  </data>
+  <data name="TextDefaultEffect" xml:space="preserve">
+    <value>默认效果（较低GPU开销）</value>
+  </data>
+  <data name="TextFadeEffect" xml:space="preserve">
+    <value>淡入淡出（低GPU开销）</value>
+  </data>
+  <data name="TextWipeEffect" xml:space="preserve">
+    <value>擦除效果（低GPU开销）</value>
+  </data>
+  <data name="TextBlurEffect" xml:space="preserve">
+    <value>模糊效果（高GPU开销）</value>
+  </data>
+  <data name="TextElasticEffect" xml:space="preserve">
+    <value>弹性效果（较低GPU开销）</value>
+  </data>
+  <data name="TextMotionBlurEffect" xml:space="preserve">
+    <value>运动模糊（高GPU开销）</value>
+  </data>
+  <data name="TextPivotEffect" xml:space="preserve">
+    <value>轴心旋转（高GPU开销）</value>
+  </data>
+  <data name="TextZoomEffect" xml:space="preserve">
+    <value>缩放效果（较低GPU开销）</value>
+  </data>
+  <data name="KrcTranslation.Text" xml:space="preserve">
+    <value>Krc翻译</value>
+  </data>
+  <data name="LyricsTimeOffset.Content" xml:space="preserve">
+    <value>歌词时间偏移</value>
+  </data>
+  <data name="LyricsTimeOffsetTag.Text" xml:space="preserve">
+    <value>歌词时间偏移</value>
+  </data>
+  <data name="EnableAdvancedLyricsEffect.Text" xml:space="preserve">
+    <value>启用高级逐字歌词特效</value>
+  </data>
+  <data name="EnableCustomLyricsColor.Text" xml:space="preserve">
+    <value>自定义歌词颜色</value>
+  </data>
+  <data name="EnableCustomLyricsColorHint.Text" xml:space="preserve">
+    <value>仅高级歌词生效</value>
+  </data>
+  <data name="SettingsContent.Content" xml:space="preserve">
+    <value>设置</value>
+  </data>
+  <data name="FogEffect.Text" xml:space="preserve">
+    <value>雾化效果</value>
+  </data>
+  <data name="SnowEffect.Text" xml:space="preserve">
+    <value>飘雪效果</value>
+  </data>
+  <data name="RaindropEffect.Text" xml:space="preserve">
+    <value>雨滴效果</value>
+  </data>
+  <data name="ShaderBackgroundExpander.Text" xml:space="preserve">
+    <value>着色器背景</value>
+  </data>
+  <data name="ShortcutTextBoxPlaceholder" xml:space="preserve">
+    <value>点击录制快捷键</value>
+  </data>
+  <data name="ShortcutTextBoxClearToolTip.Content" xml:space="preserve">
+    <value>清除快捷键</value>
+  </data>
+  <data name="ShortcutTextBoxCheckToolTip.Content" xml:space="preserve">
+    <value>检测快捷键注册</value>
+  </data>
+  <data name="SettingsPageShortcuts.Text" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="SettingsPagePlayPauseShortcut.Text" xml:space="preserve">
+    <value>播放 / 暂停</value>
+  </data>
+  <data name="SettingsPageNextSongShortcut.Text" xml:space="preserve">
+    <value>下一首</value>
+  </data>
+  <data name="SettingsPagePreviousSongShortcut.Text" xml:space="preserve">
+    <value>上一首</value>
+  </data>
+  <data name="ShortcutCheckTitle" xml:space="preserve">
+    <value>检测</value>
+  </data>
+  <data name="ShortcutCheckNoKey" xml:space="preserve">
+    <value>未设置快捷键。</value>
+  </data>
+  <data name="ShortcutCheckRegistered" xml:space="preserve">
+    <value>快捷键已注册。</value>
+  </data>
+  <data name="ShortcutCheckConflict" xml:space="preserve">
+    <value>快捷键注册可能与其他应用冲突。</value>
+  </data>
+  <data name="SettingsPageVolumeUpShortcut.Text" xml:space="preserve">
+    <value>音量增加</value>
+  </data>
+  <data name="SettingsPageVolumeDownShortcut.Text" xml:space="preserve">
+    <value>音量减小</value>
+  </data>
+  <data name="SettingsPageTogglePlayingDetailShortcut.Text" xml:space="preserve">
+    <value>切换播放详情</value>
+  </data>
+  <data name="SettingsPageBackShortcut.Text" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="SettingsPageShowWindowShortcut.Text" xml:space="preserve">
+    <value>显示 / 隐藏主窗口</value>
+  </data>
+  <data name="SettingsPageToggleFullScreenShortcut.Text" xml:space="preserve">
+    <value>切换全屏</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>显示 / 隐藏桌面歌词</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsLockShortcut.Text" xml:space="preserve">
+    <value>锁定 / 解锁桌面歌词</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsKaraokeShortcut.Text" xml:space="preserve">
+    <value>启用 / 关闭桌面逐字歌词</value>
+  </data>
+  <data name="SettingsPageResetDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>重置桌面歌词窗口</value>
+  </data>
+  <data name="SettingsPageEnableGlobalHotKey.Text" xml:space="preserve">
+    <value>全局快捷键</value>
+  </data>
+  <data name="SettingsPageEnableGlobalHotKeyDescription.Text" xml:space="preserve">
+    <value>注册的全局快捷键可能会和其他程序冲突</value>
+  </data>
+  <data name="GlobalHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>全局快捷键被占用：{0}</value>
+  </data>
+  <data name="GlobalHotKeyConflictPlayPause" xml:space="preserve">
+    <value>播放 / 暂停</value>
+  </data>
+  <data name="GlobalHotKeyConflictNextSong" xml:space="preserve">
+    <value>下一首</value>
+  </data>
+  <data name="GlobalHotKeyConflictPreviousSong" xml:space="preserve">
+    <value>上一首</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeUp" xml:space="preserve">
+    <value>音量增加</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeDown" xml:space="preserve">
+    <value>音量减小</value>
+  </data>
+  <data name="GlobalHotKeyConflictTogglePlayingDetail" xml:space="preserve">
+    <value>切换播放详情</value>
+  </data>
+  <data name="GlobalHotKeyConflictBack" xml:space="preserve">
+    <value>返回</value>
+  </data>
+  <data name="GlobalHotKeyConflictShowWindow" xml:space="preserve">
+    <value>显示 / 隐藏主窗口</value>
+  </data>
+  <data name="GlobalHotKeyConflictToggleFullScreen" xml:space="preserve">
+    <value>切换全屏</value>
+  </data>
+  <data name="GlobalHotKeyConflictToggleDesktopLyrics" xml:space="preserve">
+    <value>显示 / 隐藏桌面歌词</value>
+  </data>
+  <data name="GlobalHotKeyConflictToggleDesktopLyricsLock" xml:space="preserve">
+    <value>锁定 / 解锁桌面歌词</value>
+  </data>
+  <data name="GlobalHotKeyConflictToggleDesktopLyricsKaraoke" xml:space="preserve">
+    <value>启用 / 关闭桌面逐字歌词</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetDesktopLyrics" xml:space="preserve">
+    <value>重置桌面歌词窗口</value>
+  </data>
+  <data name="Advanced.Text" xml:space="preserve">
+    <value>高级</value>
+  </data>
+  <data name="ArtistSplitSymbols.Text" xml:space="preserve">
+    <value>艺术家分隔符号</value>
+  </data>
+  <data name="ArtistSplitSymbolsDescription.Text" xml:space="preserve">
+    <value>艺术家字段中用于分隔多个艺术家的符号（逗号分隔）。例如 ", ; / 、 &amp; feat. :"，修改后立即生效。</value>
+  </data>
+  <data name="SelectArtist" xml:space="preserve">
+    <value>选择艺术家</value>
+  </data>
+  <data name="WindowBoundsDescription.Text" xml:space="preserve">
+    <value>主窗口位置</value>
+  </data>
+  <data name="WindowBoundsHint.Text" xml:space="preserve">
+    <value>应用退出时会自动保存窗口位置与大小，下次启动时自动恢复。若窗口脱屏可点击重置。</value>
+  </data>
+  <data name="ResetWindowBounds.Content" xml:space="preserve">
+    <value>重置窗口位置</value>
+  </data>
+  <data name="StarOnGitHub.Text" xml:space="preserve">
+    <value>如果喜欢这个项目，请在 GitHub 上点个 Star 支持我们！</value>
+  </data>
+  <data name="UpdateGuide.Text" xml:space="preserve">
+    <value>使用指南</value>
+  </data>
+  <data name="GuideLink.Content" xml:space="preserve">
+    <value>查看使用指南</value>
+  </data>
+  <data name="UpdateFaq.Text" xml:space="preserve">
+    <value>常见问题</value>
+  </data>
+  <data name="FaqLink.Content" xml:space="preserve">
+    <value>查看常见问题</value>
+  </data>
+  <data name="ScrollEasingType.Text" xml:space="preserve">
+    <value>滚动缓动曲线</value>
+  </data>
+  <data name="EasingTypeDescription" xml:space="preserve">
+    <value>歌词行间滚动动画曲线的形状</value>
+  </data>
+  <data name="ScrollEasingMode.Text" xml:space="preserve">
+    <value>滚动缓动方向</value>
+  </data>
+  <data name="EaseModeDescription" xml:space="preserve">
+    <value>缓动在开头、末尾或两侧应用</value>
+  </data>
+  <data name="EasingTypeLinear.Content" xml:space="preserve">
+    <value>线性</value>
+  </data>
+  <data name="EasingTypeSmoothStep.Content" xml:space="preserve">
+    <value>平滑步进</value>
+  </data>
+  <data name="EasingTypeSine.Content" xml:space="preserve">
+    <value>正弦</value>
+  </data>
+  <data name="EasingTypeQuad.Content" xml:space="preserve">
+    <value>二次方</value>
+  </data>
+  <data name="EasingTypeCubic.Content" xml:space="preserve">
+    <value>三次方</value>
+  </data>
+  <data name="EasingTypeQuart.Content" xml:space="preserve">
+    <value>四次方</value>
+  </data>
+  <data name="EasingTypeQuint.Content" xml:space="preserve">
+    <value>五次方</value>
+  </data>
+  <data name="EasingTypeExpo.Content" xml:space="preserve">
+    <value>指数</value>
+  </data>
+  <data name="EasingTypeCircle.Content" xml:space="preserve">
+    <value>圆形</value>
+  </data>
+  <data name="EasingTypeBack.Content" xml:space="preserve">
+    <value>回退</value>
+  </data>
+  <data name="EasingTypeElastic.Content" xml:space="preserve">
+    <value>弹性</value>
+  </data>
+  <data name="EasingTypeBounce.Content" xml:space="preserve">
+    <value>弹跳</value>
+  </data>
+  <data name="EaseModeIn.Content" xml:space="preserve">
+    <value>缓入</value>
+  </data>
+  <data name="EaseModeOut.Content" xml:space="preserve">
+    <value>缓出</value>
+  </data>
+  <data name="EaseModeInOut.Content" xml:space="preserve">
+    <value>缓入缓出</value>
+  </data>
+  <data name="EaseModeContinuous.Content" xml:space="preserve">
+    <value>连续追逐</value>
+  </data>
+  <data name="DesktopLyricsPreview" xml:space="preserve">
+    <value>预览</value>
+  </data>
+  <data name="DesktopLyricsPreviewProgress" xml:space="preserve">
+    <value>预览进度</value>
+  </data>
+  <data name="DesktopLyricsEnabled" xml:space="preserve">
+    <value>显示歌词</value>
+  </data>
+  <data name="DesktopLyricsTopmost" xml:space="preserve">
+    <value>悬浮窗置顶</value>
+  </data>
+  <data name="DesktopLyricsDirection" xml:space="preserve">
+    <value>文字方向</value>
+  </data>
+  <data name="DesktopLyricsHorizontal" xml:space="preserve">
+    <value>横排</value>
+  </data>
+  <data name="DesktopLyricsVertical" xml:space="preserve">
+    <value>竖排</value>
+  </data>
+  <data name="DesktopLyricsLineLayout" xml:space="preserve">
+    <value>歌词行数</value>
+  </data>
+  <data name="DesktopLyricsSingleLine" xml:space="preserve">
+    <value>单行</value>
+  </data>
+  <data name="DesktopLyricsTwoLines" xml:space="preserve">
+    <value>双行</value>
+  </data>
+  <data name="DesktopLyricsAlignment" xml:space="preserve">
+    <value>歌词对齐</value>
+  </data>
+  <data name="DesktopLyricsLeft" xml:space="preserve">
+    <value>靠左</value>
+  </data>
+  <data name="DesktopLyricsCenter" xml:space="preserve">
+    <value>居中</value>
+  </data>
+  <data name="DesktopLyricsRight" xml:space="preserve">
+    <value>靠右</value>
+  </data>
+  <data name="DesktopLyricsOutline" xml:space="preserve">
+    <value>文字描边</value>
+  </data>
+  <data name="DesktopLyricsPlayedColor" xml:space="preserve">
+    <value>已播放颜色</value>
+  </data>
+  <data name="DesktopLyricsUnplayedColor" xml:space="preserve">
+    <value>未播放颜色</value>
+  </data>
+  <data name="DesktopLyricsAutoColorHint" xml:space="preserve">
+    <value>使用播放页的自动配色。关闭后恢复手选的两种颜色。</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine1" xml:space="preserve">
+    <value>听见|你的|旋律</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine2" xml:space="preserve">
+    <value>让音乐|继续</value>
+  </data>
+  <data name="DesktopLyricsPreviewTranslation" xml:space="preserve">
+    <value>Listen to the melody</value>
+  </data>
+  <data name="IconDesktopLyrics.Text" xml:space="preserve">
+    <value>桌面歌词</value>
+  </data>
+  <data name="DesktopLyricsModeMenu.Text" xml:space="preserve">
+    <value>桌面歌词模式</value>
+  </data>
+  <data name="DesktopLyricsModeFloating" xml:space="preserve">
+    <value>悬浮窗口</value>
+  </data>
+  <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
+    <value>任务栏</value>
+  </data>
+  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
+    <value>上一首</value>
+  </data>
+  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
+    <value>播放或暂停</value>
+  </data>
+  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
+    <value>下一首</value>
+  </data>
+  <data name="IconLockDesktopLyrics" xml:space="preserve">
+    <value>锁定桌面歌词</value>
+  </data>
+  <data name="IconUnlockDesktopLyrics" xml:space="preserve">
+    <value>解锁桌面歌词</value>
+  </data>
+  <data name="IconShowDesktopLyrics" xml:space="preserve">
+    <value>显示桌面歌词</value>
+  </data>
+  <data name="IconHideDesktopLyrics" xml:space="preserve">
+    <value>隐藏桌面歌词</value>
+  </data>
+  <data name="IconEnableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>开启桌面歌词逐字</value>
+  </data>
+  <data name="IconDisableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>关闭桌面歌词逐字</value>
+  </data>
+  <data name="IconResetDesktopLyrics.Text" xml:space="preserve">
+    <value>重置桌面歌词窗口</value>
+  </data>
+  <data name="DesktopLyricsFontSize.Text" xml:space="preserve">
+    <value>桌面歌词字号</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Header" xml:space="preserve">
+    <value>任务栏歌词宽度</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Description" xml:space="preserve">
+    <value>调整任务栏媒体控件右侧预留的歌词区域宽度（像素）。</value>
+  </data>
+  <data name="DesktopLyricsFontFamily.Text" xml:space="preserve">
+    <value>桌面歌词字体</value>
+  </data>
+  <data name="DesktopLyricsColor.Text" xml:space="preserve">
+    <value>桌面歌词颜色</value>
+  </data>
+  <data name="DesktopLyricsTranslation.Text" xml:space="preserve">
+    <value>桌面歌词翻译</value>
+  </data>
+  <data name="DesktopLyricsPronunciation.Text" xml:space="preserve">
+    <value>桌面歌词发音</value>
+  </data>
+  <data name="DesktopLyricsKaraoke.Text" xml:space="preserve">
+    <value>桌面歌词逐字效果</value>
+  </data>
+  <data name="DesktopLyricsGlow.Text" xml:space="preserve">
+    <value>桌面歌词发光</value>
+  </data>
+  <data name="DesktopLyricsCharFloat.Text" xml:space="preserve">
+    <value>桌面歌词字浮</value>
+  </data>
+  <data name="DesktopLyricsCharScale.Text" xml:space="preserve">
+    <value>桌面歌词字缩</value>
+  </data>
+  <data name="DesktopLyricsLongSyllableThreshold.Text" xml:space="preserve">
+    <value>桌面歌词长音节阈值(ms)</value>
+  </data>
+  <data name="DesktopLyricsGlowAmount.Text" xml:space="preserve">
+    <value>桌面歌词发光强度</value>
+  </data>
+  <data name="DesktopLyricsCharFloatAmount.Text" xml:space="preserve">
+    <value>桌面歌词字浮强度</value>
+  </data>
+  <data name="DesktopLyricsCharScaleAmount.Text" xml:space="preserve">
+    <value>桌面歌词字缩强度</value>
+  </data>
+  <data name="DesktopLyricsShadowAmount.Text" xml:space="preserve">
+    <value>桌面歌词阴影强度</value>
+  </data>
+  <data name="DesktopLyricsFontWeight.Text" xml:space="preserve">
+    <value>桌面歌词字重</value>
+  </data>
+  <data name="DesktopLyricsWeightNormal.Content" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="DesktopLyricsWeightMedium.Content" xml:space="preserve">
+    <value>中等</value>
+  </data>
+  <data name="DesktopLyricsWeightSemiBold.Content" xml:space="preserve">
+    <value>半粗</value>
+  </data>
+  <data name="DesktopLyricsWeightBold.Content" xml:space="preserve">
+    <value>粗体</value>
+  </data>
+  <data name="LyricsFontWeight.Text" xml:space="preserve">
+    <value>歌词字重</value>
+  </data>
+  <data name="RtssWarningTitle" xml:space="preserve">
+    <value>与注入类软件不兼容（FPS 监控 / 系统美化）</value>
+  </data>
+  <data name="RtssWarningBody" xml:space="preserve">
+    <value>同时启用「桌面歌词」与「着色器背景」时，会与 RTSS / MSI Afterburner 等 FPS 监控软件的 DXGI 挂钩冲突；Windhawk、StartAllBack 等注入式系统美化软件同样可能导致崩溃。请关闭上述软件，或将本程序加入其挂钩 / 注入排除列表。</value>
+  </data>
+  <data name="SettingsSectionAudio.Text" xml:space="preserve">
+    <value>音频</value>
+  </data>
+  <data name="SettingsSectionGeneral.Text" xml:space="preserve">
+    <value>常规</value>
+  </data>
+  <data name="SettingsSectionShortcuts.Text" xml:space="preserve">
+    <value>快捷键</value>
+  </data>
+  <data name="SettingsSectionCoverBackground.Text" xml:space="preserve">
+    <value>封面与背景</value>
+  </data>
+  <data name="SettingsSectionLyrics.Text" xml:space="preserve">
+    <value>歌词</value>
+  </data>
+  <data name="SettingsSectionAppearance.Text" xml:space="preserve">
+    <value>外观</value>
+  </data>
+  <data name="SettingsSectionAbout.Text" xml:space="preserve">
+    <value>关于</value>
+  </data>
+  <data name="AboutAppTitle.Text" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="AboutSlogan.Text" xml:space="preserve">
+    <value>兼顾本地无损与网易云音乐的桌面音乐播放器</value>
+  </data>
+  <data name="AboutSloganSub.Text" xml:space="preserve">
+    <value>沉浸视听 · 高精度音频管线 · 逐字桌面歌词</value>
+  </data>
+  <data name="OpenCacheFolderButton.Content" xml:space="preserve">
+    <value>打开缓存文件夹</value>
+  </data>
+  <data name="AboutLogCard.Header" xml:space="preserve">
+    <value>日志</value>
+  </data>
+  <data name="AboutLogCard.Description" xml:space="preserve">
+    <value>应用运行日志的保存位置，用于问题排查</value>
+  </data>
+  <data name="OpenLogFolderButton.Content" xml:space="preserve">
+    <value>打开日志文件夹</value>
+  </data>
+  <data name="AboutSettingsCard.Header" xml:space="preserve">
+    <value>设置文件</value>
+  </data>
+  <data name="AboutSettingsCard.Description" xml:space="preserve">
+    <value>应用配置与状态数据（Settings.json 等）所在的文件夹</value>
+  </data>
+  <data name="OpenSettingsFolderButton.Content" xml:space="preserve">
+    <value>打开设置文件夹</value>
+  </data>
+  <data name="AboutDisclaimerHeader.Text" xml:space="preserve">
+    <value>免责声明</value>
+  </data>
+  <data name="ClearCoverCacheButton.Content" xml:space="preserve">
+    <value>清理封面缓存</value>
+  </data>
+  <data name="AreUSureClearCoverCache" xml:space="preserve">
+    <value>确定清空封面缓存吗？</value>
+  </data>
+  <data name="EqQDescription" xml:space="preserve">
+    <value>Q 值越大，频段越窄；越小，频段越宽。范围 0.1–20，默认 1。</value>
+  </data>
+  <data name="SettingsSectionDsp.Text" xml:space="preserve">
+    <value>音效</value>
+  </data>
+  <data name="DspEqualizer" xml:space="preserve">
+    <value>均衡器</value>
+  </data>
+  <data name="DspEqualizerDescription" xml:space="preserve">
+    <value>调节十段 EQ 和预设。</value>
+  </data>
+  <data name="DspOpenEqualizer.Content" xml:space="preserve">
+    <value>打开均衡器</value>
+  </data>
+  <data name="DspNormalize" xml:space="preserve">
+    <value>音量均一化</value>
+  </data>
+  <data name="DspNormalizeDescription" xml:space="preserve">
+    <value>播放时后台分析当前歌曲，完成后平滑应用固定增益并缓存。</value>
+  </data>
+  <data name="DspTarget" xml:space="preserve">
+    <value>目标响度（LUFS）</value>
+  </data>
+  <data name="DspTargetDescription" xml:space="preserve">
+    <value>默认 −12。峰值余量不足时减少提升量，优先保留动态。</value>
+  </data>
+  <data name="DspHeadroom" xml:space="preserve">
+    <value>前级增益（dB）</value>
+  </data>
+  <data name="DspHeadroomDescription" xml:space="preserve">
+    <value>统一作用于 EQ 与卷积。自动模式将合成频响峰值调整到 −1 dB，最高提升 +24 dB；这不是响度均一化或限幅器。</value>
+  </data>
+  <data name="DspChannels.Text" xml:space="preserve">
+    <value>声道与耳机</value>
+  </data>
+  <data name="DspBalance" xml:space="preserve">
+    <value>左右平衡</value>
+  </data>
+  <data name="DspBalanceDescription" xml:space="preserve">
+    <value>−100：左声道；0：居中；100：右声道。</value>
+  </data>
+  <data name="DspSwap" xml:space="preserve">
+    <value>左右声道互换</value>
+  </data>
+  <data name="DspMono" xml:space="preserve">
+    <value>合并为单声道</value>
+  </data>
+  <data name="DspCrossfeed" xml:space="preserve">
+    <value>耳机交叉馈送（Crossfeed）</value>
+  </data>
+  <data name="DspCrossfeedDescription" xml:space="preserve">
+    <value>将少量低频送入另一声道，缓和左右极端分离的听感。</value>
+  </data>
+  <data name="DspCrossfeedOff.Content" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="DspCrossfeedLight.Content" xml:space="preserve">
+    <value>轻度</value>
+  </data>
+  <data name="DspCrossfeedMedium.Content" xml:space="preserve">
+    <value>适中</value>
+  </data>
+  <data name="DspWidth" xml:space="preserve">
+    <value>立体声宽度（%）</value>
+  </data>
+  <data name="DspWidthDescription" xml:space="preserve">
+    <value>100 为原始宽度，0 为单声道；扩宽时自动衰减以预留峰值空间。</value>
+  </data>
+  <data name="DspReset.Content" xml:space="preserve">
+    <value>重置此页音效</value>
+  </data>
+  <data name="DspBitstreamBypass" xml:space="preserve">
+    <value>正在播放 DoP / Native DSD：所有 DSP 均已旁路，设置已保留，回到 PCM 后恢复。</value>
+  </data>
+  <data name="DspStateUnavailable" xml:space="preserve">
+    <value>正在等待播放端状态，音效控件暂不可用。</value>
+  </data>
+  <data name="DspStereoOnly" xml:space="preserve">
+    <value>当前布局旁路双声道效果；多声道卷积和响度分析仍按支持情况生效。</value>
+  </data>
+  <data name="DspAnalyzing" xml:space="preserve">
+    <value>正在后台分析当前歌曲；暂以保守衰减播放，完成后平滑调整并缓存。</value>
+  </data>
+  <data name="DspApplied" xml:space="preserve">
+    <value>综合响度 {0:F1} LUFS · 固定增益 {1:+0.0;-0.0;0.0} dB</value>
+  </data>
+  <data name="DspPeakLimited" xml:space="preserve">
+    <value>综合响度 {0:F1} LUFS · 固定增益 {1:+0.0;-0.0;0.0} dB；受峰值余量或增益上限约束，保留动态。</value>
+  </data>
+  <data name="DspAnalysisUnavailable" xml:space="preserve">
+    <value>此曲暂无法分析（例如多声道、静音或片段过短）；保持保守衰减。</value>
+  </data>
+  <data name="DspAnalysisFailed" xml:space="preserve">
+    <value>响度分析失败，保持保守衰减。重新启用可重试。</value>
+  </data>
+  <data name="DspAnalysisOff" xml:space="preserve">
+    <value>响度均一化未启用或尚未打开 PCM 曲目。</value>
+  </data>
+  <data name="DspMaster" xml:space="preserve">
+    <value>DSP 总开关</value>
+  </data>
+  <data name="DspMasterDescription" xml:space="preserve">
+    <value>关闭后旁路倍速、压限及其他 PCM 音效，并保留设置。无缝播放独立控制。</value>
+  </data>
+  <data name="DspMasterBypass" xml:space="preserve">
+    <value>DSP 总开关已关闭：所有音效已旁路，设置已保留。可在「设置 → 音效」重新开启。</value>
+  </data>
+  <data name="DspConvolutionSection.Text" xml:space="preserve"><value>卷积校正</value></data>
+  <data name="DspConvolution" xml:space="preserve"><value>启用卷积校正</value></data>
+  <data name="DspConvolutionToggle.AutomationProperties.Name" xml:space="preserve"><value>启用卷积校正</value></data>
+  <data name="DspIrDescription.Text" xml:space="preserve"><value>导入 1–8 声道 WAV IR；单声道用于所有输出，其余必须与输出声道数一致。含重采样后最多 2 秒、每声道 262144 点、总输出 1048576 点。DSD 位流旁路。</value></data>
+  <data name="DspIrFile" xml:space="preserve"><value>脉冲响应文件</value></data>
+  <data name="DspIrImport.Content" xml:space="preserve"><value>导入 WAV…</value></data>
+  <data name="DspIrClear.Content" xml:space="preserve"><value>移除</value></data>
+  <data name="DspIrEmpty" xml:space="preserve"><value>尚未导入 IR</value></data>
+  <data name="DspIrTrim" xml:space="preserve"><value>校正增益（dB）</value></data>
+  <data name="DspIrTrimInput.AutomationProperties.Name" xml:space="preserve"><value>卷积校正增益，单位分贝</value></data>
+  <data name="DspIrTrimDescription" xml:space="preserve"><value>默认 −6 dB，为校正预留峰值余量。若出现失真，请进一步降低增益。</value></data>
+  <data name="DspIrBypass" xml:space="preserve"><value>卷积校正已旁路；已导入的文件和设置会保留。</value></data>
+  <data name="DspIrLoading" xml:space="preserve"><value>正在加载并准备脉冲响应…</value></data>
+  <data name="DspIrActive" xml:space="preserve"><value>卷积校正已生效。</value></data>
+  <data name="DspIrFailed" xml:space="preserve"><value>IR 无法用于当前输出：文件丢失、无效、声道不匹配，或超过时长／抽头预算。请重新导入。</value></data>
+  <data name="DspIrUnsupported" xml:space="preserve"><value>卷积支持 1–8 声道 PCM；IR 必须为单声道或与输出声道数一致。</value></data>
+  <data name="DspIrOff" xml:space="preserve"><value>卷积校正未生效。导入 IR 并启用校正后，将在 PCM 播放时应用。</value></data>
+  <data name="DspIrImportError" xml:space="preserve"><value>请选择符合声道、时长和抽头预算的有效 WAV IR。</value></data>
+  <data name="ResponseTitle.Text" xml:space="preserve"><value>合成频响</value></data>
+  <data name="ResponsePlotName" xml:space="preserve"><value>EQ 与卷积合成频响图，横轴频率，纵轴分贝</value></data>
+  <data name="ResponseLeft.Content" xml:space="preserve"><value>左声道</value></data>
+  <data name="ResponseRight.Content" xml:space="preserve"><value>右声道</value></data>
+  <data name="ResponseCombinedLegend.Text" xml:space="preserve"><value>━ 合成</value></data>
+  <data name="ResponseEqLegend.Text" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirLegend.Text" xml:space="preserve"><value>┈ 卷积</value></data>
+  <data name="ResponsePreparing" xml:space="preserve"><value>正在计算实际滤波响应…</value></data>
+  <data name="ResponseReady" xml:space="preserve"><value>输出 {0:0.##} kHz · 增益补偿 {1:+0.0;-0.0;0.0} dB · 稳态响应预览</value></data>
+  <data name="ResponseBypass" xml:space="preserve"><value>当前未应用或处于旁路；按 {0:0.##} kHz 预览。增益补偿 {1:+0.0;-0.0;0.0} dB。</value></data>
+  <data name="ResponseScope.Text" xml:space="preserve"><value>合成 = EQ + 卷积 + 统一前级增益。自动模式按两者的合成峰值计算补偿。不含响度均一化、声道混合和主音量；纵轴随响应自动缩放。</value></data>
+  <data name="ResponseFailed" xml:space="preserve"><value>无法计算此 IR 的响应。文件可能不可用，或重采样后超过长度限制；未显示过期曲线。</value></data>
+  <data name="CurveEditorTitle" xml:space="preserve"><value>绘制校正曲线</value></data>
+  <data name="CurveIntro.Text" xml:space="preserve"><value>修改自动生效。全局模式自动保存；设备模式需点击“绑定 / 更新绑定”保存校正，切换输出时恢复绑定。直接调整各频率增益即可生成最小相位 FIR，无需 WAV 文件；此功能不会自动测量耳机或房间。</value></data>
+  <data name="CurveNodeHint.Text" xml:space="preserve"><value>带节点的虚线是设定曲线；“卷积”线是实际 FIR 响应（含增益）。拖动节点或用下面的数值输入编辑。</value></data>
+  <data name="CurveNodePicker.Header" xml:space="preserve"><value>控制点</value></data>
+  <data name="CurveFrequency.Header" xml:space="preserve"><value>频率（Hz）</value></data>
+  <data name="CurveGain.Header" xml:space="preserve"><value>增益（dB）</value></data>
+  <data name="CurveAdd.Content" xml:space="preserve"><value>添加节点</value></data>
+  <data name="CurveRemove.Content" xml:space="preserve"><value>移除节点</value></data>
+  <data name="CurveFlat.Content" xml:space="preserve"><value>恢复平直</value></data>
+  <data name="CurveAutoHeadroom.Content" xml:space="preserve"><value>自动增益/衰减（EQ＋卷积，预留 1 dB）</value></data>
+  <data name="CurveTrim.Header" xml:space="preserve"><value>统一前级增益（dB）</value></data>
+  <data name="CurvePresetHeading.Text" xml:space="preserve"><value>曲线预设</value></data>
+  <data name="CurvePresets.AutomationProperties.Name" xml:space="preserve"><value>曲线预设</value></data>
+  <data name="CurveSavePreset.Content" xml:space="preserve"><value>保存预设…</value></data>
+  <data name="CurvePresetName.Header" xml:space="preserve"><value>预设名称</value></data>
+  <data name="CurveSaveNewPreset.Content" xml:space="preserve"><value>保存新预设</value></data>
+  <data name="CurvePresetError" xml:space="preserve"><value>无法读取或保存曲线预设，请检查文件与写入权限。</value></data>
+  <data name="CurvePresetNameError" xml:space="preserve"><value>请使用非空且不重复的名称，最多保存 100 个预设。</value></data>
+  <data name="CurveSource" xml:space="preserve"><value>校正来源</value></data>
+  <data name="CurveSourceDraw.Content" xml:space="preserve"><value>绘制曲线</value></data>
+  <data name="CurveSourceWave.Content" xml:space="preserve"><value>导入 WAV</value></data>
+  <data name="CurveEditorDescription" xml:space="preserve"><value>无需 IR 文件。编辑频率与增益，并查看与 EQ 叠加后的实际响应。</value></data>
+  <data name="CurveEdit.Content" xml:space="preserve"><value>编辑曲线…</value></data>
+  <data name="ResponseCombinedToggle.Content" xml:space="preserve"><value>━ 合成</value></data>
+  <data name="ResponseEqToggle.Content" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirToggle.Content" xml:space="preserve"><value>┈ 卷积</value></data>
+  <data name="CurveCustom" xml:space="preserve"><value>自定义曲线</value></data>
+  <data name="CurvePresetEmpty" xml:space="preserve"><value>尚无保存的曲线</value></data>
+  <data name="DspAutoPreamp" xml:space="preserve"><value>自动增益/衰减</value></data>
+  <data name="EasingTypeFlowWave.Content" xml:space="preserve">
+    <value>流波（弹簧）</value>
+  </data>
+  <data name="EaseModeFlowWave.Content" xml:space="preserve">
+    <value>流波（逐行错峰）</value>
+  </data>
+  <data name="CurveUpdatePreset.Content" xml:space="preserve">
+    <value>更新所选预设</value>
+  </data>
+  <data name="CurveDeletePreset.Content" xml:space="preserve">
+    <value>删除预设</value>
+  </data>
+  <data name="CurveDeletePresetConfirmation" xml:space="preserve">
+    <value>删除预设“{0}”？当前编辑的曲线会保留。</value>
+  </data>
+  <data name="ExperimentalSurround51Title" xml:space="preserve">
+    <value>5.1 输出</value>
+  </data>
+  <data name="ExperimentalSurround51Description" xml:space="preserve">
+    <value>兼容的5.1 PCM曲目自动切换至WASAPI独占；其他曲目沿用原设置。ASIO模式不变，前六路为L、R、C、LFE、Ls、Rs。失败回退立体声；不渲染Atmos对象。</value>
+  </data>
+  <data name="ExperimentalAtmosTitle" xml:space="preserve">
+    <value>优先 Atmos HDMI 直通</value>
+  </data>
+  <data name="ExperimentalAtmosDescription" xml:space="preserve">
+    <value>兼容曲目自动切至WASAPI独占，其他曲目沿用原输出。支持48 kHz六声道E-AC-3 / Atmos，不支持TrueHD。直通绕过应用音量与音效，音量由功放调节。</value>
+  </data>
+  <data name="DspAtmosBitstreamBypass" xml:space="preserve">
+    <value>实验性 E-AC-3 / Atmos HDMI 位流模式：已绕过应用音量和所有音效，请在功放上调节音量。回到 PCM 后恢复原设置。</value>
+  </data>
+  <data name="ProcessingDataHint.Text" xml:space="preserve">
+    <value>正在处理数据，请稍候...</value>
+  </data>
+  <data name="MetadataWriteQueued" xml:space="preserve"><value>已保存编辑，标签将在文件可写时自动写入；未完成任务会在下次启动继续。</value></data>
+  <data name="DspDeviceMode" xml:space="preserve"><value>按输出设备应用校正</value></data>
+  <data name="DspDeviceDescription" xml:space="preserve"><value>设备模式下，编辑和预设切换仅改变当前播放。点击“绑定 / 更新绑定”保存校正，点击“载入已保存校正”恢复设备快照。未绑定设备默认旁路卷积；卷积开关和前置增益仍全局生效。</value></data>
+  <data name="DspDeviceTarget" xml:space="preserve"><value>绑定到输出设备</value></data>
+  <data name="DspDeviceCurrent" xml:space="preserve"><value>当前实际输出（自动识别）</value></data>
+  <data name="DspDeviceActual" xml:space="preserve"><value>实际输出：{0}</value></data>
+  <data name="DspDeviceNoOutput" xml:space="preserve"><value>尚无实际输出，请开始播放或选择具体设备。</value></data>
+  <data name="DspDeviceUnbound" xml:space="preserve"><value>未绑定；设备模式下旁路卷积。</value></data>
+  <data name="DspDeviceBound" xml:space="preserve"><value>已绑定：{0}（编辑后需更新绑定）</value></data>
+  <data name="DspDeviceBind" xml:space="preserve"><value>绑定当前校正</value></data>
+  <data name="DspDeviceUpdate" xml:space="preserve"><value>更新绑定</value></data>
+  <data name="DspDeviceLoad" xml:space="preserve"><value>载入已保存校正</value></data>
+  <data name="DspDeviceRemove" xml:space="preserve"><value>解除绑定</value></data>
+  <data name="DspDeviceRefresh" xml:space="preserve"><value>刷新</value></data>
+  <data name="DspDeviceError" xml:space="preserve"><value>无法保存或读取设备校正，请重试。</value></data>
+  <data name="DspDeviceRetry" xml:space="preserve"><value>重试保存 / 同步</value></data>
+  <data name="DspDeviceApplyError" xml:space="preserve"><value>校正同步尚未确认。请重试。</value></data>
+  <data name="DspDeviceSaveError" xml:space="preserve"><value>校正保存失败，原有绑定未改变。请重试。</value></data>
+  <data name="CurveLiveSaveError" xml:space="preserve"><value>校正未能保存。请检查存储，然后再次关闭以重试。</value></data>
+  <data name="CurveApplyPreset.Content" xml:space="preserve"><value>应用预设</value></data>
+  <data name="LicenseRestrictedDsp" xml:space="preserve">
+    <value>部分音效功能需要完整许可。购买后可解锁，已保存的设置会保留。</value>
+  </data>
+  <data name="LicenseTrialRemaining" xml:space="preserve">
+    <value>试用期剩余 {0} 天</value>
+  </data>
+  <data name="LicenseDsdLocked" xml:space="preserve">
+    <value>许可未激活：DSD DoP / Native 已锁定，购买完整版以解锁</value>
+  </data>
+  <data name="LicensePurchase" xml:space="preserve">
+    <value>购买完整版</value>
+  </data>
+  <data name="LicenseSurround51Locked" xml:space="preserve"><value>许可未激活：5.1 输出已锁定，请在“设置 → 关于”购买完整版以解锁</value></data>
+  <data name="LicenseAtmosLocked" xml:space="preserve"><value>许可未激活：Atmos HDMI 直通已锁定，请在“设置 → 关于”购买完整版以解锁</value></data>
+  <data name="LicenseRestrictedOutput" xml:space="preserve"><value>部分高级输出功能需要完整许可。购买后可解锁，已保存的设置会保留。</value></data>
+  <data name="DesktopLyricsAutoHide.Header" xml:space="preserve">
+    <value>在播放详情页时隐藏桌面歌词</value>
+  </data>
+  <data name="DesktopLyricsAutoHide.Description" xml:space="preserve">
+    <value>仅在桌面歌词已开启时生效；离开播放详情页或将播放器收进托盘后自动恢复。</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Header" xml:space="preserve">
+    <value>播放详情页隐藏悬浮桌面歌词</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Description" xml:space="preserve">
+    <value>仅控制悬浮桌面歌词窗口。</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Header" xml:space="preserve">
+    <value>播放详情页隐藏任务栏桌面歌词</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Description" xml:space="preserve">
+    <value>仅控制任务栏桌面歌词窗口。</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloatingMode.Text" xml:space="preserve">
+    <value>悬浮窗口</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbarMode.Text" xml:space="preserve">
+    <value>任务栏窗口</value>
+  </data>
+  <data name="DesktopLyricsIconLabel.Text" xml:space="preserve">
+    <value>词</value>
+  </data>
+  <data name="LicenseRestrictedFeatures" xml:space="preserve"><value>部分功能需要完整许可。购买后可解锁，已保存的设置会保留。</value></data>
+  <data name="LicenseConvolutionLocked" xml:space="preserve"><value>卷积校正需要完整许可，购买后可解锁。</value></data>
+  <data name="LicenseStatusHeader" xml:space="preserve"><value>许可状态</value></data>
+  <data name="LicenseFull" xml:space="preserve"><value>已拥有完整版，全部功能可用。</value></data>
+  <data name="LicenseUnavailable" xml:space="preserve"><value>无法通过 Microsoft Store 确认许可，完整版功能已锁定。</value></data>
+  <data name="AgreementTitle" xml:space="preserve"><value>使用前请阅读</value></data>
+  <data name="AgreementAccept" xml:space="preserve"><value>同意并继续</value></data>
+  <data name="AgreementDecline" xml:space="preserve"><value>不同意并退出</value></data>
+  <data name="AgreementIntroduction" xml:space="preserve"><value>请阅读以下文件。选择“同意并继续”表示你接受用户协议，并已阅读隐私政策和免责声明。全文可离线阅读，可切换中文或英文。</value></data>
+  <data name="AgreementDocument" xml:space="preserve"><value>协议文件</value></data>
+  <data name="AgreementLanguage" xml:space="preserve"><value>正文语言</value></data>
+  <data name="AgreementSaveFailed" xml:space="preserve"><value>无法保存同意记录。请检查本地存储权限后重试，或退出应用。</value></data>
+  <data name="AgreementImportant" xml:space="preserve"><value>重要条款</value></data>
+  <data name="LegalTerms" xml:space="preserve"><value>用户协议</value></data>
+  <data name="LegalPrivacy" xml:space="preserve"><value>隐私政策</value></data>
+  <data name="AgreementOnline" xml:space="preserve"><value>在线查看</value></data>
+  <data name="CurveOfflineEditing" xml:space="preserve">
+    <value>当前尚无音频输出。自定义草稿将在播放开始后实时生效，并跟随输出设备切换。选择或重新应用预设后恢复按设备自动绑定。未保存草稿在退出应用时失效。</value>
+  </data>
+  <data name="OneShotOpenFailedTitle" xml:space="preserve"><value>无法播放文件</value></data>
+  <data name="OneShotOpenFailedContent" xml:space="preserve"><value>无法解析或打开所选音乐文件：{0}</value></data>
+  <data name="AnimatedTextHoverScroll" xml:space="preserve">
+    <value>Win2d动画文本悬停滚动</value>
+  </data>
+  <data name="AnimatedTextHoverScrollDescription" xml:space="preserve">
+    <value>鼠标移入时滚动显示完整歌名、专辑和艺术家，文字切换动画结束后开始。</value>
+  </data>
+  <data name="AtmosNotificationTitle" xml:space="preserve">
+    <value>Atmos HDMI 直通提示</value>
+  </data>
+  <data name="AtmosWaiting" xml:space="preserve">
+    <value>等待兼容曲目；普通曲目使用原输出设置。</value>
+  </data>
+  <data name="AtmosReady" xml:space="preserve">
+    <value>已准备直通；恢复播放时检测设备并尝试独占。</value>
+  </data>
+  <data name="AtmosActive" xml:space="preserve">
+    <value>E-AC-3 / Atmos 位流输出已建立 · WASAPI 独占。请在功放调节音量；Atmos 解码状态以功放显示为准。</value>
+  </data>
+  <data name="AtmosFallback" xml:space="preserve">
+    <value>Atmos 直通未生效，已改用普通 PCM 播放。</value>
+  </data>
+  <data name="AtmosStopped" xml:space="preserve">
+    <value>Atmos 直通失败，播放已停止。请检查或重新选择输出设备。</value>
+  </data>
+  <data name="AtmosOff" xml:space="preserve">
+    <value>Atmos 自动直通已关闭。</value>
+  </data>
+  <data name="AtmosUnsupported" xml:space="preserve">
+    <value>设备不接受当前 E-AC-3 / Atmos 位流格式。</value>
+  </data>
+  <data name="AtmosDeviceUnavailable" xml:space="preserve">
+    <value>输出设备已断开、发生变化或暂时不可用。</value>
+  </data>
+  <data name="AtmosDeviceBusy" xml:space="preserve">
+    <value>输出设备被其他程序占用。</value>
+  </data>
+  <data name="AtmosExclusiveDenied" xml:space="preserve">
+    <value>Windows 或驱动不允许此设备使用独占模式。</value>
+  </data>
+  <data name="AtmosOutputFailed" xml:space="preserve">
+    <value>设备未能启动或维持位流输出。</value>
+  </data>
+  <data name="AtmosDecodeFailed" xml:space="preserve">
+    <value>音源位流读取失败或包含不支持的数据。</value>
+  </data>
+  <data name="AtmosSelectDevice" xml:space="preserve">
+    <value>使用 ASIO 时，请先在下方明确选择 Atmos HDMI 输出设备。</value>
+  </data>
+  <data name="AtmosCurrentDevice" xml:space="preserve">
+    <value>沿用当前输出设备（ASIO 除外）</value>
+  </data>
+  <data name="AtmosSavedDeviceUnavailable" xml:space="preserve">
+    <value>已保存的设备（当前未连接）</value>
+  </data>
+  <data name="AtmosDeviceTitle" xml:space="preserve">
+    <value>Atmos 输出设备</value>
+  </data>
+  <data name="AtmosDeviceDescription" xml:space="preserve">
+    <value>只影响兼容曲目的直通及失败回退。列表不代表设备已通过 Atmos 验证；播放时检测，不自动改选其他设备。</value>
+  </data>
+  <data name="SurroundNotificationTitle" xml:space="preserve">
+    <value>5.1 输出提示</value>
+  </data>
+  <data name="SurroundWaiting" xml:space="preserve">
+    <value>等待兼容的 5.1 PCM 曲目；其他曲目使用原输出设置。</value>
+  </data>
+  <data name="SurroundReady" xml:space="preserve">
+    <value>5.1 曲目已准备；恢复播放时协商独占或 ASIO 输出。</value>
+  </data>
+  <data name="SurroundActive" xml:space="preserve">
+    <value>5.1 PCM 输出已建立；音量和兼容音效仍可使用。</value>
+  </data>
+  <data name="SurroundFallback" xml:space="preserve">
+    <value>5.1 输出失败，已在同一设备回退普通 PCM 播放。</value>
+  </data>
+  <data name="SurroundStopped" xml:space="preserve">
+    <value>5.1 输出失败或设备已变化，播放已停止；请检查输出设备。</value>
+  </data>
+  <data name="SurroundOff" xml:space="preserve">
+    <value>5.1 自动输出已关闭。</value>
+  </data>
+  <data name="ExternalImportsFolderName" xml:space="preserve">
+    <value>外部导入</value>
+  </data>
+  <data name="RemoveExternalImportsTitle" xml:space="preserve">
+    <value>是否要移除全部外部导入的歌曲</value>
+  </data>
+  <data name="MusicSourceAll" xml:space="preserve">
+    <value>全部来源</value>
+  </data>
+  <data name="MusicSourceLocal" xml:space="preserve">
+    <value>本地</value>
+  </data>
+  <data name="WebDavOpening" xml:space="preserve">
+    <value>正在打开远程歌曲…</value>
+  </data>
+  <data name="WebDavBuffering" xml:space="preserve">
+    <value>正在缓冲…</value>
+  </data>
+  <data name="WebDavReady" xml:space="preserve">
+    <value>就绪</value>
+  </data>
+  <data name="WebDavPlaying" xml:space="preserve">
+    <value>网络播放</value>
+  </data>
+  <data name="WebDavPaused" xml:space="preserve">
+    <value>已暂停</value>
+  </data>
+  <data name="WebDavEnded" xml:space="preserve">
+    <value>播放结束</value>
+  </data>
+  <data name="WebDavStopped" xml:space="preserve">
+    <value>已停止</value>
+  </data>
+  <data name="WebDavFailed" xml:space="preserve">
+    <value>连接失败，可重试</value>
+  </data>
+  <data name="WebDavCancelled" xml:space="preserve">
+    <value>已暂停扫描</value>
+  </data>
+  <data name="WebDavReadOnly" xml:space="preserve">
+    <value>远程文件为只读，不能写回标签或执行本地文件操作。</value>
+  </data>
+  <data name="WebDavErrorConnectionFailed" xml:space="preserve">
+    <value>无法读取远程资源，请检查连接后重试。</value>
+  </data>
+  <data name="OpenLocationFileMissing" xml:space="preserve">
+    <value>文件不存在或已被移动。</value>
+  </data>
+  <data name="WebDavAuthenticationError" xml:space="preserve">
+    <value>账号、密码或访问权限无效，请编辑来源重新连接。</value>
+  </data>
+  <data name="WebDavAddressError" xml:space="preserve">
+    <value>请输入有效的 HTTP(S) WebDAV 地址。重定向必须保持安全且在允许范围内。</value>
+  </data>
+  <data name="WebDavNameError" xml:space="preserve">
+    <value>请输入与现有来源不同的名称。</value>
+  </data>
+  <data name="WebDavMissingError" xml:space="preserve">
+    <value>来源已禁用或歌曲已移除，请更新来源。</value>
+  </data>
+  <data name="WebDavChangedError" xml:space="preserve">
+    <value>远程文件已变化，请更新目录后重新播放。</value>
+  </data>
+  <data name="WebDavRangeError" xml:space="preserve">
+    <value>此资源不支持分段读取，可能无法定位或补全标签。</value>
+  </data>
+  <data name="MusicSources.Text" xml:space="preserve"><value>音乐来源</value></data>
+  <data name="MusicSourcesSubtitle.Text" xml:space="preserve">
+    <value>管理本地文件夹与网络音乐，在同一个音乐库中聆听。</value>
+  </data>
+  <data name="MusicSourcesAdd" xml:space="preserve">
+    <value>添加本地文件夹</value>
+  </data>
+  <data name="MusicSourcesLocal" xml:space="preserve">
+    <value>本地文件夹</value>
+  </data>
+  <data name="MusicSourcesLocalEmpty.Text" xml:space="preserve">
+    <value>添加本地文件夹，或将文件夹拖到此处。</value>
+  </data>
+  <data name="CacheRootDescription" xml:space="preserve"><value>更改位置后按需生成缓存，旧目录中的文件会保留。</value></data>
+  <data name="WebDavTlsError" xml:space="preserve">
+    <value>无法建立 HTTPS 安全连接。请检查 NAS 证书和 TLS 设置。</value>
+  </data>
+  <data name="WebDavCertificateUntrusted" xml:space="preserve">
+    <value>服务器证书未通过验证。编辑连接并检查证书后，可仅对此来源确认信任。</value>
+  </data>
+  <data name="WebDavCertificateChanged" xml:space="preserve">
+    <value>服务器证书与已保存的证书不同。请编辑连接并重新核对证书。</value>
+  </data>
+  <data name="WebDavCachedAudio" xml:space="preserve">
+    <value>WebDAV · 音频已缓存</value>
+  </data>
+  <data name="GaplessPlayback" xml:space="preserve">
+    <value>无缝播放</value>
+  </data>
+  <data name="GaplessPlaybackDescription" xml:space="preserve">
+    <value>提前载入下一曲，无停顿衔接兼容格式的本地 PCM 音频；不交叉淡化。位流、网络和格式变化使用普通切歌。</value>
+  </data>
+  <data name="DspPlaybackRate" xml:space="preserve">
+    <value>播放倍速</value>
+  </data>
+  <data name="DspPlaybackRateDescription" xml:space="preserve">
+    <value>0.25–5 倍，保留音调。修改时从当前进度重新缓冲；1 倍保持原始采样。 不支持定位的网络流固定使用 1 倍。</value>
+  </data>
+  <data name="DspCompressor" xml:space="preserve">
+    <value>压限器</value>
+  </data>
+  <data name="DspCompressorDescription" xml:space="preserve">
+    <value>压低响亮段落，通过补偿增益抬升安静段落。声道联动，采样峰值使用下方共用上限。</value>
+  </data>
+  <data name="DspCompressorThreshold" xml:space="preserve">
+    <value>压缩阈值（dBFS）</value>
+  </data>
+  <data name="DspCompressorRatio" xml:space="preserve">
+    <value>压缩比（:1）</value>
+  </data>
+  <data name="DspCompressorMakeup" xml:space="preserve">
+    <value>补偿增益（dB）</value>
+  </data>
+  <data name="WindowBackgroundTitle" xml:space="preserve"><value>主窗口图片背景</value></data>
+  <data name="WindowBackgroundImage" xml:space="preserve"><value>背景图片</value></data>
+  <data name="WindowBackgroundDescription" xml:space="preserve"><value>选择本地图片作为主窗口背景；清除后恢复原有窗口材质。关闭着色器背景并启用高级逐字歌词时，图片会由歌词画布统一绘制。</value></data>
+  <data name="WindowBackgroundChoose" xml:space="preserve"><value>选择图片</value></data>
+  <data name="WindowBackgroundClear" xml:space="preserve"><value>清除图片</value></data>
+  <data name="WindowBackgroundBlur" xml:space="preserve"><value>模糊程度</value></data>
+  <data name="WindowBackgroundLoadError" xml:space="preserve"><value>无法加载背景图片，请重新选择可访问的 JPG、PNG、BMP 或 WebP 图片。</value></data>
+  <data name="LyricsFilePriority.Header" xml:space="preserve">
+    <value>歌词文件优先级</value>
+  </data>
+  <data name="LyricsFilePriority.Description" xml:space="preserve">
+    <value>按顺序使用第一个有效的同名歌词文件；翻译优先读取 _Translated.lrc。</value>
+  </data>
+  <data name="LyricsOriginalTab.Text" xml:space="preserve">
+    <value>歌词</value>
+  </data>
+  <data name="LyricsTranslationTab.Text" xml:space="preserve">
+    <value>翻译</value>
+  </data>
+  <data name="LyricsRestoreLegacyLrc.Content" xml:space="preserve">
+    <value>恢复旧 LRC</value>
+  </data>
+  <data name="LyricsRestoreLegacyKrc.Content" xml:space="preserve">
+    <value>恢复旧 KRC</value>
+  </data>
+  <data name="LyricsEditConflict" xml:space="preserve">
+    <value>歌词已被其他操作修改。请保留当前草稿，重新打开后再保存。</value>
+  </data>
+  <data name="LyricsInvalid" xml:space="preserve">
+    <value>歌词格式、时间或文件操作无效。</value>
+  </data>
+  <data name="LyricsMigrationDiagnostic" xml:space="preserve">
+    <value>部分旧歌词无法转换，原始内容仍保留，可使用恢复按钮查看。</value>
+  </data>
+  <data name="LyricsFilePriorityLabel" xml:space="preserve">
+    <value>歌词文件优先级</value>
+  </data>
+  <data name="LyricsFilesSaved" xml:space="preserve">
+    <value>歌词文件已保存：</value>
+  </data>
+  <data name="LyricsSourcePriority.Header" xml:space="preserve"><value>歌词来源优先级</value></data>
+  <data name="LyricsSourcePriority.Description" xml:space="preserve"><value>优先使用所选来源的有效歌词，不可用时再尝试下一来源。</value></data>
+  <data name="LyricsSourceFile" xml:space="preserve"><value>歌词文件</value></data>
+  <data name="LyricsSourceDatabase" xml:space="preserve"><value>数据库</value></data>
+  <data name="LyricsPriorityFirst" xml:space="preserve"><value>第 1 优先级</value></data>
+  <data name="LyricsPrioritySecond" xml:space="preserve"><value>第 2 优先级</value></data>
+  <data name="LyricsPriorityThird" xml:space="preserve"><value>第 3 优先级</value></data>
+  <data name="LyricsPriorityFourth" xml:space="preserve"><value>第 4 优先级</value></data>
+  <data name="PlayListEdit" xml:space="preserve">
+    <value>编辑</value>
+  </data>
+  <data name="PlayListEditDone" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="PlayListSelectAll.Text" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="PlayListBatchDelete.Text" xml:space="preserve">
+    <value>删除</value>
+  </data>
+  <data name="AreUSureDeletePlayLists" xml:space="preserve">
+    <value>确定删除选中的播放列表吗？</value>
+  </data>
+
+  <data name="LlmTranslation.Header" xml:space="preserve"><value>大模型歌词翻译</value></data>
+  <data name="LlmTranslation.Description" xml:space="preserve"><value>播放开始时，为缺少翻译的歌词调用 OpenAI 兼容或 Anthropic 服务。</value></data>
+  <data name="LlmBaseUrl.Header" xml:space="preserve"><value>API 地址</value></data>
+  <data name="LlmModel.Header" xml:space="preserve"><value>模型</value></data>
+  <data name="LlmTargetLanguage.Header" xml:space="preserve"><value>目标语言</value></data>
+  <data name="LlmThinkingLevel.Header" xml:space="preserve"><value>思考强度</value></data>
+  <data name="LlmApiKey.Header" xml:space="preserve"><value>API 密钥（保存在 Windows 凭据管理器）</value></data>
+  <data name="LlmSave.Content" xml:space="preserve"><value>保存</value></data>
+  <data name="LlmClearApiKey.Content" xml:space="preserve"><value>清除已保存密钥</value></data>
+  <data name="LlmSaved" xml:space="preserve"><value>大模型翻译设置已保存。</value></data>
+  <data name="LlmApiKeyCleared" xml:space="preserve"><value>已清除保存的 API 密钥。</value></data>
+
+  <data name="LlmApiKeyConfigured" xml:space="preserve"><value>已配置保存的 API 密钥。</value></data>
+  <data name="LlmApiKeyNotConfigured" xml:space="preserve"><value>未保存 API 密钥。</value></data>
+
+  <data name="LlmConfigure.Content" xml:space="preserve"><value>配置大模型翻译</value></data>
+  <data name="LlmClose.Content" xml:space="preserve"><value>关闭</value></data>
+  <data name="LlmEnabled.Header" xml:space="preserve"><value>播放时翻译缺少译文的歌词</value></data>
+  <data name="LlmWorking" xml:space="preserve"><value>处理中…</value></data>
+  <data name="LlmTranslationInProgress" xml:space="preserve"><value>大模型正在翻译，可能需要较长时间，请稍候…</value></data>
+  <data name="LlmDialogSaveButton" xml:space="preserve"><value>保存</value></data>
+  <data name="LlmDialogCloseButton" xml:space="preserve"><value>关闭</value></data>
+  <data name="LlmBaseUrl.Description" xml:space="preserve"><value>协议会根据地址自动识别：包含 /anthropic 使用 Anthropic，其它兼容 /v1 地址使用 OpenAI。</value></data>
+
+  <data name="LlmTranslateButton.Content" xml:space="preserve"><value>使用大模型翻译歌词</value></data>
+  <data name="LlmManualTranslationFailed" xml:space="preserve"><value>大模型歌词翻译失败，请检查配置和日志。</value></data>
+  <data name="LlmManualTranslationCompleted" xml:space="preserve"><value>大模型歌词翻译已生成，请保存歌词以写入文件或数据库。</value></data>
+  <data name="LyricsPronunciationTab.Text" xml:space="preserve"><value>发音</value></data>
+  <data name="LyricsShowTranslation.Header" xml:space="preserve"><value>显示歌词翻译</value></data>
+  <data name="LyricsShowTranslation.Description" xml:space="preserve"><value>有可用翻译时显示翻译轨。</value></data>
+  <data name="LyricsShowPronunciation.Header" xml:space="preserve"><value>显示歌词发音</value></data>
+  <data name="LyricsShowPronunciation.Description" xml:space="preserve"><value>有可用发音时显示发音轨。</value></data>
+  <data name="LyricsPronunciationLanguages.Header" xml:space="preserve"><value>发音语言</value></data>
+  <data name="LyricsPronunciationLanguages.Description" xml:space="preserve"><value>根据歌词标签或文字脚本选择发音；粤语需要明确语言标签。</value></data>
+  <data name="LyricsPronunciationMandarin.Header" xml:space="preserve"><value>普通话</value></data>
+  <data name="LyricsPronunciationMandarin.Description" xml:space="preserve"><value>显示普通话发音。</value></data>
+  <data name="LyricsPronunciationCantonese.Header" xml:space="preserve"><value>粤语</value></data>
+  <data name="LyricsPronunciationCantonese.Description" xml:space="preserve"><value>显示粤语发音。</value></data>
+  <data name="LyricsPronunciationJapanese.Header" xml:space="preserve"><value>日语</value></data>
+  <data name="LyricsPronunciationJapanese.Description" xml:space="preserve"><value>显示日语发音。</value></data>
+  <data name="LyricsPronunciationKorean.Header" xml:space="preserve"><value>韩语</value></data>
+  <data name="LyricsPronunciationKorean.Description" xml:space="preserve"><value>显示韩语发音。</value></data>
+  <data name="LyricsTranslationToggle" xml:space="preserve"><value>切换歌词翻译</value></data>
+  <data name="LyricsPronunciationToggle" xml:space="preserve"><value>切换歌词发音</value></data>
+  <data name="LyricsTranslationIcon.Text" xml:space="preserve"><value>译</value></data>
+  <data name="LyricsPronunciationIcon.Text" xml:space="preserve"><value>音</value></data>
+  <data name="SpectralEnhancementTitle" xml:space="preserve"><value>升频</value></data>
+  <data name="SpectralEnhancementDescription" xml:space="preserve"><value>补全高频并升采样，仅适用于 ≤48 kHz 单/双声道 PCM。</value></data>
+  <data name="SpectralEnhancementOff" xml:space="preserve"><value>关闭</value></data>
+  <data name="SpectralEnhancementLossy" xml:space="preserve"><value>仅有损歌曲</value></data>
+  <data name="SpectralEnhancementAll" xml:space="preserve"><value>有损及 ≤48 kHz 无损歌曲</value></data>
+  <data name="LastFmEnable" xml:space="preserve"><value>上报到 Last.fm</value></data>
+  <data name="LastFmEnableDescription" xml:space="preserve"><value>上报正在播放、达标听歌记录和收藏状态；保留现有本地统计。</value></data>
+  <data name="LastFmCredentials" xml:space="preserve"><value>应用凭据</value></data>
+  <data name="LastFmCredentialsHelp" xml:space="preserve"><value>请自行申请 API Key 和 Shared Secret。保存后再授权账号；更换凭据会解绑并清空待补报记录。</value></data>
+  <data name="LastFmSecretSaved" xml:space="preserve"><value>已安全保存；留空可继续使用已保存的 Secret。</value></data>
+  <data name="LastFmSecretRequired" xml:space="preserve"><value>请填写申请应用时获得的 Shared Secret。</value></data>
+  <data name="LastFmSaveCredentials" xml:space="preserve"><value>保存凭据</value></data>
+  <data name="LastFmApplyCredentials" xml:space="preserve"><value>申请凭据</value></data>
+  <data name="LastFmAuthorize" xml:space="preserve"><value>连接账号</value></data>
+  <data name="LastFmCompleteAuthorization" xml:space="preserve"><value>完成授权</value></data>
+  <data name="LastFmDisconnect" xml:space="preserve"><value>解绑</value></data>
+  <data name="LastFmDisconnectHelp" xml:space="preserve"><value>解绑会停止上报并清空待补报记录。若要撤销账号权限，请同时在 Last.fm 的应用设置中移除授权。</value></data>
+  <data name="LastFmManageApplications" xml:space="preserve"><value>管理 Last.fm 应用授权</value></data>
+  <data name="LastFmWorking" xml:space="preserve"><value>正在处理…</value></data>
+  <data name="LastFmAuthorizationHelp" xml:space="preserve"><value>请在浏览器中允许访问，然后回到播放器点击“完成授权”。</value></data>
+  <data name="LastFmUsageHelp" xml:space="preserve"><value>仅实际收听计入上报：歌曲超过 30 秒，听满一半或 4 分钟（取较早者）。缺少歌手信息的歌曲不上传。</value></data>
+  <data name="LastFmPendingCount" xml:space="preserve"><value>待补报：{0} 条</value></data>
+  <data name="LastFmQueueHelp" xml:space="preserve"><value>联网后自动按顺序补报。关闭上报会暂停补报，重新开启后继续；队列最多保存 10,000 条。</value></data>
+  <data name="LastFmRetry" xml:space="preserve"><value>立即重试</value></data>
+  <data name="LastFmBrowserError" xml:space="preserve"><value>无法打开浏览器，请重新点击“连接账号”。</value></data>
+  <data name="LastFmConnected" xml:space="preserve"><value>已连接：{0}</value></data>
+  <data name="LastFmNotConnected" xml:space="preserve"><value>尚未连接 Last.fm</value></data>
+  <data name="LastFmErrorNetwork" xml:space="preserve"><value>暂时无法连接 Last.fm。听歌记录会保存在本地，稍后自动重试。</value></data>
+  <data name="LastFmErrorCredentials" xml:space="preserve"><value>请检查 API Key 和 Shared Secret 是否正确，并重新保存凭据。</value></data>
+  <data name="LastFmErrorAuthorizationPending" xml:space="preserve"><value>尚未获得授权。请在浏览器中允许访问后再次点击“完成授权”。</value></data>
+  <data name="LastFmErrorAuthorizationExpired" xml:space="preserve"><value>授权请求已失效，请重新点击“连接账号”。</value></data>
+  <data name="LastFmErrorSessionExpired" xml:space="preserve"><value>账号授权已失效，请重新连接。已有待补报记录会为原账号保留。</value></data>
+  <data name="LastFmErrorRejected" xml:space="preserve"><value>Last.fm 未接受一条记录（例如歌曲信息无效或时间过旧），已跳过该条。</value></data>
+  <data name="LastFmErrorStorage" xml:space="preserve"><value>无法读取或保存 Last.fm 配置或队列。请检查文件访问权限后重试；原有文件会保留。</value></data>
+  <data name="LastFmErrorQueueFull" xml:space="preserve"><value>待补报队列已满。请联网完成补报后继续；已有记录会保留。</value></data>
+  <data name="LastFmAccountActions" xml:space="preserve"><value>账号授权</value></data>
+  <data name="LastFmHistoryTitle" xml:space="preserve"><value>本地播放历史</value></data>
+  <data name="LastFmHistoryHelp" xml:space="preserve"><value>默认按原时间补报最近 14 天的已保存记录。可开启上方选项补报更早历史；联网核对已有记录后再上传。</value></data>
+  <data name="LastFmImportHistory" xml:space="preserve"><value>补报本地历史</value></data>
+  <data name="LastFmCancelHistory" xml:space="preserve"><value>取消补报</value></data>
+  <data name="LastFmHistoryResult" xml:space="preserve"><value>已入队 {0} 条；其中按导入当天 {5} 条；已有 {1} 条；超过 14 天未导入 {2} 条；不达标或缺少信息 {3} 条；暂缓 {4} 条（其中旧版映射不明、待核对 {6} 条）。</value></data>
+  <data name="LastFmIncludeOlderHistory" xml:space="preserve"><value>允许按导入当天补报更早历史</value></data>
+  <data name="LastFmIncludeOlderHistoryHelp" xml:space="preserve"><value>默认关闭。开启后，超过 14 天的记录会计入 Last.fm 导入当天的统计，本地原始播放时间保持不变；此选项仅对手动补报生效。</value></data>
+  <data name="ApplicationFont" xml:space="preserve">
+    <value>程序字体</value>
+  </data>
+  <data name="UseIndependentLyricsFont" xml:space="preserve">
+    <value>使用独立歌词字体</value>
+  </data>
+  <data name="IndependentLyricsFontDescription" xml:space="preserve">
+    <value>关闭时歌词跟随程序字体，保留已选的独立字体。</value>
+  </data>
+  <data name="UseIndependentDesktopLyricsFont" xml:space="preserve">
+    <value>使用独立桌面歌词字体</value>
+  </data>
+  <data name="IndependentDesktopLyricsFontDescription" xml:space="preserve">
+    <value>关闭时桌面歌词跟随程序字体，保留已选的独立字体。</value>
+  </data>
+  <data name="LastFmFavoritesTitle" xml:space="preserve"><value>收藏上报</value></data>
+  <data name="LastFmFavoritesHelp" xml:space="preserve"><value>本地收藏和取消收藏会单向上报到 Last.fm；不下载远端收藏，也不改变本地列表或顺序。断网或关闭上报时保留最新操作，恢复后继续；解绑或切换账号会清空待上报操作。原有收藏需手动上报。</value></data>
+  <data name="LastFmFavoritePendingCount" xml:space="preserve"><value>收藏待上报：{0} 首</value></data>
+  <data name="LastFmImportFavorites" xml:space="preserve"><value>上报现有收藏</value></data>
+  <data name="LastFmFavoriteResult" xml:space="preserve"><value>已加入上报队列 {0} 首；缺少歌曲或歌手信息 {1} 首。</value></data>
+  <data name="LastFmCancelFavoriteImport" xml:space="preserve"><value>取消导入</value></data>
+  <data name="LastFmFavoriteImportCanceled" xml:space="preserve"><value>已取消继续导入；已入队的收藏会继续上报。</value></data>
+  <data name="DspPcmResample" xml:space="preserve"><value>PCM 重采样</value></data>
+  <data name="DspPcmResampleHelp" xml:space="preserve"><value>更改时从当前进度重新缓冲；DSD 位流旁路，设备不支持时沿用现有回退。</value></data>
+  <data name="DspPcmSourceRate" xml:space="preserve"><value>保持源采样率</value></data>
+  <data name="DspPcmFixedRate" xml:space="preserve"><value>指定采样率</value></data>
+  <data name="DspPcmIntegerRate" xml:space="preserve"><value>源采样率整数倍</value></data>
+  <data name="DspPcmTargetRate" xml:space="preserve"><value>目标采样率</value></data>
+  <data name="DspTruePeakLimiter" xml:space="preserve"><value>True Peak 保护限幅</value></data>
+  <data name="DspTruePeakHelp" xml:space="preserve"><value>四倍插值检测与 5 ms 前瞻；作用于最终 PCM，不能约束系统混音或设备内部处理。</value></data>
+  <data name="DspTruePeakCeiling" xml:space="preserve"><value>共用峰值上限（dB）</value></data>
+  <data name="DspPcmDither" xml:space="preserve"><value>整数输出 TPDF 抖动</value></data>
+  <data name="DspPcmDitherHelp" xml:space="preserve"><value>默认关闭。用于处理后降低位深；开启会改变样本，原始位透明播放应关闭。</value></data>
+  <data name="DspCrossfeedCutoff" xml:space="preserve"><value>Crossfeed 截止频率（Hz）</value></data>
+  <data name="DspCrossfeedAmount" xml:space="preserve"><value>Crossfeed 强度（%）</value></data>
+  <data name="MusicTagAlbumArtist.Text" xml:space="preserve">
+    <value>专辑艺术家</value>
+  </data>
+  <data name="MusicTagAlbumArtistInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="MusicTagGenre.Text" xml:space="preserve">
+    <value>流派</value>
+  </data>
+  <data name="MusicTagGenreInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="MusicTagComposer.Text" xml:space="preserve">
+    <value>作曲者</value>
+  </data>
+  <data name="MusicTagComposerInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="MusicTagLyricist.Text" xml:space="preserve">
+    <value>作词者</value>
+  </data>
+  <data name="MusicTagLyricistInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="MusicTagConductor.Text" xml:space="preserve">
+    <value>指挥</value>
+  </data>
+  <data name="MusicTagConductorInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="MusicTagCatalogNumber.Text" xml:space="preserve">
+    <value>目录编号</value>
+  </data>
+  <data name="MusicTagCatalogNumberInput.PlaceholderText" xml:space="preserve">
+    <value>未提供（可选）</value>
+  </data>
+  <data name="DspPcmIntegerLimit" xml:space="preserve"><value>整数倍采样率上限</value></data>
+  <data name="DspPeakCeilingHelp" xml:space="preserve"><value>三项共用此上限：响度标准化限制源峰值估计，压限器限制音量处理前的采样峰值，True Peak 保护最终 PCM 的真峰值估计。</value></data>
+  <data name="DspCrossfeedCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="HomeNav.Text" xml:space="preserve"><value>首页</value></data>
+  <data name="HomeTitle.Text" xml:space="preserve"><value>首页</value></data>
+  <data name="HomeCombox.Content" xml:space="preserve"><value>首页</value></data>
+  <data name="HomeRefresh.Content" xml:space="preserve"><value>换一批</value></data>
+  <data name="HomeFeatured.Text" xml:space="preserve"><value>从你的音乐中精选</value></data>
+  <data name="HomePlay.Text" xml:space="preserve"><value>开始播放</value></data>
+  <data name="HomePlayTheme.AutomationProperties.Name" xml:space="preserve"><value>播放精选主题</value></data>
+  <data name="HomePlaySong.AutomationProperties.Name" xml:space="preserve"><value>播放这首歌曲</value></data>
+  <data name="HomeFavorite.AutomationProperties.Name" xml:space="preserve"><value>切换收藏</value></data>
+  <data name="HomeAddToQueue.AutomationProperties.Name" xml:space="preserve"><value>加入当前播放队列</value></data>
+  <data name="HomePrevious.AutomationProperties.Name" xml:space="preserve"><value>上一个主题</value></data>
+  <data name="HomeNext.AutomationProperties.Name" xml:space="preserve"><value>下一个主题</value></data>
+  <data name="HomeFamiliarTitle.Text" xml:space="preserve"><value>最近常听</value></data>
+  <data name="HomeSoundalikesTitle.Text" xml:space="preserve"><value>相似听感</value></data>
+  <data name="HomeRediscoverTitle.Text" xml:space="preserve"><value>好久没听</value></data>
+  <data name="HomeReasonRediscover" xml:space="preserve"><value>以前播放过，近 30 天没有有效收听记录</value></data>
+  <data name="HomeDiscoveryTitle.Text" xml:space="preserve"><value>换个流派听听</value></data>
+  <data name="HomeLoading.Text" xml:space="preserve"><value>正在准备你的音乐</value></data>
+  <data name="HomeEmptyTitle.Text" xml:space="preserve"><value>从你的音乐开始</value></data>
+  <data name="HomeEmptySubtitle.Text" xml:space="preserve"><value>添加音乐文件夹，探索曲库中的旋律。随着收听和收藏，首页会逐渐了解你的偏好。</value></data>
+  <data name="HomeAddFolder.Content" xml:space="preserve"><value>添加音乐文件夹</value></data>
+  <data name="HomeUnavailable" xml:space="preserve"><value>音乐来源暂时不可用。请检查连接，或在音乐来源页面管理你的音乐。</value></data>
+  <data name="HomeRetry.Content" xml:space="preserve"><value>重试</value></data>
+  <data name="HomeExplore" xml:space="preserve"><value>探索曲库</value></data>
+  <data name="HomeForYou" xml:space="preserve"><value>为你推荐</value></data>
+  <data name="HomeFamiliar" xml:space="preserve"><value>最近常听</value></data>
+  <data name="HomeDiscovery" xml:space="preserve"><value>换个流派听听</value></data>
+  <data name="HomeFeaturedDescription" xml:space="preserve"><value>熟悉的旋律与新的发现，都在你的音乐库里。</value></data>
+  <data name="HomeFamiliarDescription" xml:space="preserve"><value>重温最近认真听过的音乐。</value></data>
+  <data name="HomeDiscoveryDescription" xml:space="preserve"><value>让不同的流派，为今天带来一点变化。</value></data>
+  <data name="HomeReasonArtist" xml:space="preserve"><value>因为你常听 {0}</value></data>
+  <data name="HomeReasonGenre" xml:space="preserve"><value>来自你喜欢的流派：{0}</value></data>
+  <data name="HomeReasonFavorite" xml:space="preserve"><value>来自你的收藏</value></data>
+  <data name="HomeReasonFamiliar" xml:space="preserve"><value>最近常听的旋律</value></data>
+  <data name="HomeReasonExplore" xml:space="preserve"><value>发现曲库中的另一面</value></data>
+  <data name="HomeError" xml:space="preserve"><value>暂时无法更新推荐，请重试。</value></data>
+  <data name="HomePlaybackError" xml:space="preserve"><value>暂时无法播放这首音乐，请重试。</value></data>
+  <data name="HomeFollowing.AutomationProperties.Name" xml:space="preserve"><value>切换到另一个主题</value></data>
+  <data name="HomeFavorite.ToolTipService.ToolTip" xml:space="preserve"><value>切换收藏</value></data>
+  <data name="HomePlaySong.ToolTipService.ToolTip" xml:space="preserve"><value>播放这首歌曲</value></data>
+  <data name="HomePrevious.ToolTipService.ToolTip" xml:space="preserve"><value>上一个主题</value></data>
+  <data name="HomeNext.ToolTipService.ToolTip" xml:space="preserve"><value>下一个主题</value></data>
+  <data name="HomeAddToQueue.ToolTipService.ToolTip" xml:space="preserve"><value>加入当前播放队列</value></data>
+  <data name="HomeShelfPrevious.AutomationProperties.Name" xml:space="preserve"><value>上一组歌曲</value></data>
+  <data name="HomeShelfPrevious.ToolTipService.ToolTip" xml:space="preserve"><value>上一组歌曲</value></data>
+  <data name="HomeShelfNext.AutomationProperties.Name" xml:space="preserve"><value>下一组歌曲</value></data>
+  <data name="HomeShelfNext.ToolTipService.ToolTip" xml:space="preserve"><value>下一组歌曲</value></data>
+  <data name="HomeNoPlaylists" xml:space="preserve"><value>暂无播放列表</value></data>
+  <data name="HomePlaylistAddFailed" xml:space="preserve"><value>添加到播放列表失败，请重试。</value></data>
+  <data name="HomeSongTags.Text" xml:space="preserve"><value>歌曲信息</value></data>
+  <data name="HomeSongAudio.Text" xml:space="preserve"><value>音频属性</value></data>
+  <data name="HomeSongChannels.Text" xml:space="preserve"><value>声道</value></data>
+  <data name="HomeSongFormat.Text" xml:space="preserve"><value>格式</value></data>
+  <data name="HomeSongOpen.AutomationProperties.HelpText" xml:space="preserve"><value>打开歌曲属性</value></data>
+  <data name="HomeDetailsOpenLocation.AutomationProperties.Name" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="HomeDetailsOpenLocation.ToolTipService.ToolTip" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="HomeDetailsReadEmbedded.AutomationProperties.Name" xml:space="preserve"><value>从文件中重新获取元信息</value></data>
+  <data name="HomeDetailsReadEmbedded.ToolTipService.ToolTip" xml:space="preserve"><value>从文件中重新获取元信息</value></data>
+  <data name="HomeDetailsExportLyrics.AutomationProperties.Name" xml:space="preserve"><value>保存歌词lrc到本地</value></data>
+  <data name="HomeDetailsExportLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>保存歌词lrc到本地</value></data>
+  <data name="HomeDetailsRefreshLyrics.AutomationProperties.Name" xml:space="preserve"><value>在线匹配歌词</value></data>
+  <data name="HomeDetailsRefreshLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>在线匹配歌词</value></data>
+  <data name="HomeDetailsFindCover.AutomationProperties.Name" xml:space="preserve"><value>在线匹配封面</value></data>
+  <data name="HomeDetailsFindCover.ToolTipService.ToolTip" xml:space="preserve"><value>在线匹配封面</value></data>
+  <data name="HomeDetailsExportCover.AutomationProperties.Name" xml:space="preserve"><value>保存到本地</value></data>
+  <data name="HomeDetailsExportCover.ToolTipService.ToolTip" xml:space="preserve"><value>保存到本地</value></data>
+  <data name="HomeDetailsChooseCover.AutomationProperties.Name" xml:space="preserve"><value>编辑封面</value></data>
+  <data name="HomeDetailsChooseCover.ToolTipService.ToolTip" xml:space="preserve"><value>编辑封面</value></data>
+  <data name="HomeDetailsFiles.Text" xml:space="preserve"><value>文件信息</value></data>
+  <data name="HomeDetailsCredits.Header" xml:space="preserve"><value>创作与发行</value></data>
+  <data name="HomeDetailsArtworkMenu.AutomationProperties.Name" xml:space="preserve"><value>封面选项</value></data>
+  <data name="HomeDetailsArtworkMenu.ToolTipService.ToolTip" xml:space="preserve"><value>封面选项</value></data>
+  <data name="HomeDetailsLyricsTools.AutomationProperties.Name" xml:space="preserve"><value>歌词操作</value></data>
+  <data name="HomeDetailsLyricsTools.ToolTipService.ToolTip" xml:space="preserve"><value>歌词操作</value></data>
+  <data name="HomeDetailsLyricsTab.Text" xml:space="preserve"><value>歌词</value></data>
+  <data name="HomeDetailsRestoreLrc.Text" xml:space="preserve"><value>恢复旧 LRC</value></data>
+  <data name="HomeDetailsRestoreKrc.Text" xml:space="preserve"><value>恢复旧 KRC</value></data>
+  <data name="HomeDetailsOpenLocation.Content" xml:space="preserve"><value>打开文件位置</value></data>
+  <data name="HomeDetailsFindCover.Text" xml:space="preserve"><value>在线匹配封面</value></data>
+  <data name="HomeDetailsChooseCover.Text" xml:space="preserve"><value>编辑封面</value></data>
+  <data name="HomeDetailsExportCover.Text" xml:space="preserve"><value>保存到本地</value></data>
+  <data name="HomeDetailsReadEmbedded.Text" xml:space="preserve"><value>从文件中重新获取元信息</value></data>
+  <data name="HomeDetailsRefreshLyrics.Text" xml:space="preserve"><value>在线匹配歌词</value></data>
+  <data name="HomeDetailsExportLyrics.Text" xml:space="preserve"><value>保存歌词lrc到本地</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>定位当前播放歌曲</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>定位当前播放歌曲</value></data>
+  <data name="AnalysisTitle" xml:space="preserve"><value>后台音乐分析</value></data>
+  <data name="AnalysisDescription" xml:space="preserve"><value>提取本地可用音频的音色和节奏特征。</value></data>
+  <data name="AnalysisProgress" xml:space="preserve"><value>已完成 {0} / 已发现 {1} · 排队 {2} · 失败 {3}</value></data>
+  <data name="AnalysisIdle" xml:space="preserve"><value>等待新增曲目</value></data>
+  <data name="AnalysisDisabled" xml:space="preserve"><value>分析已关闭</value></data>
+  <data name="AnalysisScanning" xml:space="preserve"><value>正在检查可分析文件</value></data>
+  <data name="AnalysisRunning" xml:space="preserve"><value>正在分析</value></data>
+  <data name="AnalysisError" xml:space="preserve"><value>分析中断，稍后重试</value></data>
+  <data name="HomeReasonAudio" xml:space="preserve"><value>音乐风格相似</value></data>
+  <data name="HomeReasonCommunity" xml:space="preserve"><value>Last.fm 相似推荐</value></data>
+  <data name="AnalysisScope" xml:space="preserve"><value>分析本地可用的音频，后台低占用运行。</value></data>
+  <data name="AlbumDetailsInfoTab.Text" xml:space="preserve"><value>专辑信息</value></data>
+  <data name="AlbumDetailsTracksTab.Text" xml:space="preserve"><value>曲目</value></data>
+  <data name="AlbumDetailsWriteFailed" xml:space="preserve"><value>{0} 个文件未能写入：{1}</value></data>
+  <data name="SpectrumTab.Text" xml:space="preserve"><value>频谱分析</value></data>
+  <data name="SpectrumReset.ToolTipService.ToolTip" xml:space="preserve"><value>重置视图</value></data>
+  <data name="SpectrumOptions.ToolTipService.ToolTip" xml:space="preserve"><value>频谱选项</value></data>
+  <data name="SpectrumChannel.Header" xml:space="preserve"><value>声道</value></data>
+  <data name="SpectrumCombined.Content" xml:space="preserve"><value>合并</value></data>
+  <data name="SpectrumLeft.Content" xml:space="preserve"><value>左声道</value></data>
+  <data name="SpectrumRight.Content" xml:space="preserve"><value>右声道</value></data>
+  <data name="SpectrumResolution.Header" xml:space="preserve"><value>频率分辨率（FFT）</value></data>
+  <data name="SpectrumMinimum.Header" xml:space="preserve"><value>强度下限（dBFS）</value></data>
+  <data name="SpectrumMaximum.Header" xml:space="preserve"><value>强度上限（dBFS）</value></data>
+  <data name="SpectrumAnalyzing" xml:space="preserve"><value>正在分析音频…</value></data>
+  <data name="SpectrumNeedsCache" xml:space="preserve"><value>完整缓存后可查看此歌曲的频谱。</value></data>
+  <data name="SpectrumFailed" xml:space="preserve"><value>暂时无法分析此歌曲，请重试。</value></data>
+  <data name="SpectrumDownmix" xml:space="preserve"><value>立体声下混</value></data>
+  <data name="SpectrumChart.AutomationProperties.Name" xml:space="preserve"><value>音频声谱图</value></data>
+  <data name="SpectrumChart.AutomationProperties.HelpText" xml:space="preserve"><value>滚轮横向缩放，Shift+滚轮纵向缩放；拖动平移，左右键横向平移，上下键纵向缩放，Home 重置；双击跳转当前歌曲。</value></data>
+  <data name="SpectrumReset.AutomationProperties.Name" xml:space="preserve"><value>重置视图</value></data>
+  <data name="SpectrumOptions.AutomationProperties.Name" xml:space="preserve"><value>频谱选项</value></data>
+  <data name="SpectrumTransparency.ToolTipService.ToolTip" xml:space="preserve"><value>不透明模式（未选中时为低响度透明）</value></data>
+  <data name="SpectrumTransparency.AutomationProperties.Name" xml:space="preserve"><value>不透明模式</value></data>
+  <data name="SpectrumInteractionHint.Text" xml:space="preserve"><value>滚轮缩放时间 · Shift+滚轮缩放频率 · 拖动平移</value></data>
+  <data name="HomeNoNewRecommendations" xml:space="preserve"><value>暂无新的推荐。收藏和播放列表中的同名歌曲不再重复推荐；可以添加更多音乐后再试。</value></data>
+  <data name="FolderBrowserTitle" xml:space="preserve">
+    <value>歌单库</value>
+  </data>
+  <data name="FolderBrowserEmpty" xml:space="preserve">
+    <value>此目录暂无歌曲</value>
+  </data>
+  <data name="FolderBrowserEmptyHint" xml:space="preserve">
+    <value>在左侧目录树中选择文件夹，或先添加音乐文件夹。</value>
+  </data>
+  <data name="FolderBrowserLoadError" xml:space="preserve">
+    <value>无法加载文件夹，请重试。</value>
+  </data>
+  <data name="FolderBrowserSummary" xml:space="preserve">
+    <value>{0} 首歌曲</value>
+  </data>
+  <data name="FolderBrowserRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="FolderBrowserResizePanes" xml:space="preserve">
+    <value>调整文件夹和歌曲区域宽度</value>
+  </data>
+  <data name="SongVersions" xml:space="preserve"><value>版本</value></data>
+  <data name="SongVersionsAuto" xml:space="preserve"><value>自动播放优先使用可用的本地文件，其次是完整缓存和在线版本。同类版本优先选择较高音质。</value></data>
+  <data name="SongVersionsRemoveMissing" xml:space="preserve"><value>移除缺失版本</value></data>
+  <data name="SongVersionsManual" xml:space="preserve"><value>已固定首选版本；不可用时普通播放可回退。</value></data>
+  <data name="SongVersionsPreferred" xml:space="preserve"><value>首选</value></data>
+  <data name="SongVersionsPlaying" xml:space="preserve"><value>正在播放</value></data>
+  <data name="SongVersionsOwnLyrics" xml:space="preserve"><value>独立歌词</value></data>
+  <data name="SongVersionsMissing" xml:space="preserve"><value>文件缺失</value></data>
+  <data name="SongVersionsOffline" xml:space="preserve"><value>离线</value></data>
+  <data name="SongVersionsAvailable" xml:space="preserve"><value>可用</value></data>
+  <data name="SongVersionsPlay" xml:space="preserve"><value>播放此版本</value></data>
+  <data name="SongVersionsSetPreferred" xml:space="preserve"><value>设为首选</value></data>
+  <data name="SongVersionsUseAuto" xml:space="preserve"><value>自动选择</value></data>
+  <data name="SongVersionsLink" xml:space="preserve"><value>关联已有版本</value></data>
+  <data name="SongVersionsSplit" xml:space="preserve"><value>拆出为独立歌曲</value></data>
+  <data name="SongVersionsUndo" xml:space="preserve"><value>撤销上次分组操作</value></data>
+  <data name="SongVersionsUseSharedLyrics" xml:space="preserve"><value>使用共享歌词</value></data>
+  <data name="SongVersionsNoCandidates" xml:space="preserve"><value>没有标题、艺术家、专辑一致的其他库内歌曲。</value></data>
+  <data name="SongVersionsLinkDescription" xml:space="preserve"><value>选择标题、艺术家、专辑相同的文件。标签和封面各自保留；重制版或不同演出请保持独立。</value></data>
+  <data name="SongVersionsMergeTitle" xml:space="preserve"><value>确认歌曲分组</value></data>
+  <data name="SongVersionsMergeDescription" xml:space="preserve"><value>文件不会被删除或改写。收藏合并；歌单原位置默认保留并跟随歌曲选版。选择默认歌词；不同的旧歌词保留为版本覆盖及恢复资料。当前播放不中断。</value></data>
+  <data name="SongVersionsSharedLyricsChoice" xml:space="preserve"><value>默认共享歌词</value></data>
+  <data name="SongVersionsLyricsTarget" xml:space="preserve"><value>使用当前歌曲的歌词</value></data>
+  <data name="SongVersionsLyricsOther" xml:space="preserve"><value>使用关联歌曲的歌词</value></data>
+  <data name="SongVersionsCollapseDuplicates" xml:space="preserve"><value>折叠歌单中的重复位置（默认保留）</value></data>
+  <data name="SongVersionsConfirm" xml:space="preserve"><value>确认</value></data>
+  <data name="SongVersionsCancel" xml:space="preserve"><value>取消</value></data>
+  <data name="SongVersionsConflict" xml:space="preserve"><value>歌曲资料已变化或版本不匹配，请刷新后重新检查。</value></data>
+  <data name="SongVersionsRecoveryConflict" xml:space="preserve"><value>操作后已有新修改，不能一键撤销覆盖；请保留当前资料并按版本拆分。</value></data>
+  <data name="SongVersionsNoOperation" xml:space="preserve"><value>没有可撤销的分组操作。</value></data>
+  <data name="SongVersionsSaved" xml:space="preserve"><value>已保存。</value></data>
+  <data name="SongVersionsUnavailable" xml:space="preserve"><value>此版本或歌曲范围内的所有版本当前不可播放。</value></data>
+  <data name="SongVersionsFileChanged" xml:space="preserve"><value>文件身份已变化，已保留待写任务，请重新检查目标文件。</value></data>
+  <data name="MusicMetadataConflict" xml:space="preserve"><value>此版本的标签已被其他操作修改，请保留草稿并重新检查。</value></data>
+  <data name="SongVersionsDraftHint" xml:space="preserve"><value>请先保存各版本的草稿，再关联、拆分或撤销。</value></data>
+  <data name="SongVersionsMergeStats" xml:space="preserve"><value>{0} 个版本；{1} 组已收藏；{2} 个歌单位置，其中 {3} 个重复位置可选折叠。</value></data>
+  <data name="MusicDetailsDatabaseSaveFailed" xml:space="preserve"><value>歌曲修改保存失败。请重新打开歌曲详情后重试。</value></data>
+  <data name="UsbExportFailed" xml:space="preserve"><value>发送到 {0} 时发生错误：{1}。已复制的文件会保留，完整详情请查看日志。</value></data>
+  <data name="UsbExportIncomplete" xml:space="preserve"><value>发送未全部完成</value></data>
+  <data name="UsbExportSummary" xml:space="preserve"><value>{0}：已发送音频 {1}/{2} 首，未发送 {3} 首，歌词未完成 {4} 首。</value></data>
+  <data name="UsbExportFailureExamples" xml:space="preserve"><value>失败示例：
+{0}
+完整详情请查看日志。</value></data>
+  <data name="UsbExportStatusFailed" xml:space="preserve"><value>已复制的文件会保留，但发送记录未能完整更新。</value></data>
+  <data name="UsbExportPathConflict" xml:space="preserve"><value>目标路径冲突或无法确认文件归属，已跳过以避免覆盖：{0}</value></data>
+
+  <data name="NeteaseSignIn" xml:space="preserve">
+    <value>扫码登录</value>
+  </data>
+  <data name="NeteaseRefresh" xml:space="preserve">
+    <value>刷新</value>
+  </data>
+  <data name="NeteaseSignOut" xml:space="preserve">
+    <value>退出登录</value>
+  </data>
+  <data name="NeteaseSignedIn" xml:space="preserve">
+    <value>已登录</value>
+  </data>
+  <data name="NeteaseSignedOut" xml:space="preserve">
+    <value>未登录，扫码后可同步歌单与漫游</value>
+  </data>
+  <data name="NeteaseSessionExpired" xml:space="preserve">
+    <value>登录态已失效，请重新扫码</value>
+  </data>
+  <data name="NeteaseRiskControl" xml:space="preserve">
+    <value>接口被风控拦截，请稍后再试</value>
+  </data>
+  <data name="NeteaseRateLimited" xml:space="preserve">
+    <value>调用过于频繁，已暂缓请求</value>
+  </data>
+  <data name="NeteaseLoadFailed" xml:space="preserve">
+    <value>网易云请求失败</value>
+  </data>
+  <data name="NeteasePlaylistCount" xml:space="preserve">
+    <value>已同步 {0} 个歌单</value>
+  </data>
+  <data name="NeteaseLoginClose" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="NeteaseLoginHint" xml:space="preserve">
+    <value>请用网易云音乐 App 扫描二维码并在手机上确认。</value>
+  </data>
+  <data name="NeteaseQrPreparing" xml:space="preserve">
+    <value>正在生成二维码…</value>
+  </data>
+  <data name="NeteaseQrWaiting" xml:space="preserve">
+    <value>等待扫码</value>
+  </data>
+  <data name="NeteaseQrScanned" xml:space="preserve">
+    <value>已扫码，请在手机上确认</value>
+  </data>
+  <data name="NeteaseQrExpired" xml:space="preserve">
+    <value>二维码已过期</value>
+  </data>
+  <data name="NeteaseQrAuthorized" xml:space="preserve">
+    <value>授权成功</value>
+  </data>
+  <data name="NeteaseQrRefresh" xml:space="preserve">
+    <value>重新生成</value>
+  </data>
+  <data name="NeteaseUnofficialNotice" xml:space="preserve">
+    <value>非官方接口，仅供个人学习使用；异常调用可能导致账号被风控。</value>
+  </data>
+
+  <data name="NeteaseImport" xml:space="preserve">
+    <value>同步歌单</value>
+  </data>
+  <data name="NeteaseImporting" xml:space="preserve">
+    <value>正在同步歌单：{0}/{1}</value>
+  </data>
+  <data name="NeteaseImportDone" xml:space="preserve">
+    <value>歌单同步完成，新增 {0} 首曲目。</value>
+  </data>
+  <data name="DesktopMiniPlayerToggle" xml:space="preserve"><value>桌面迷你播放器</value></data>
+  <data name="DesktopMiniPlayerDescription" xml:space="preserve"><value>在桌面上显示悬浮圆角迷你控制卡片，支持拖拽定位、切歌与音量进度调节。</value></data>
+  <data name="DesktopMiniPlayerShow" xml:space="preserve"><value>显示桌面迷你播放器</value></data>
+  <data name="DesktopMiniPlayerHide" xml:space="preserve"><value>隐藏桌面迷你播放器</value></data>
+  <data name="DesktopMiniPlayerExpand" xml:space="preserve"><value>展开主窗口</value></data>
+  <data name="DesktopMiniPlayerPin" xml:space="preserve"><value>置顶显示</value></data>
+  <data name="DesktopMiniPlayerUnpin" xml:space="preserve"><value>取消置顶</value></data>
+  <data name="DesktopMiniPlayerClose" xml:space="preserve"><value>关闭迷你播放器</value></data>
+  <data name="DesktopMiniPlayerResetPosition" xml:space="preserve"><value>重置位置</value></data>
+  <data name="DesktopMiniPlayerNoTrack" xml:space="preserve"><value>未播放曲目</value></data>
+  <data name="GreetingMorning" xml:space="preserve"><value>早上好</value></data>
+  <data name="GreetingNoon" xml:space="preserve"><value>中午好</value></data>
+  <data name="GreetingAfternoon" xml:space="preserve"><value>下午好</value></data>
+  <data name="GreetingEvening" xml:space="preserve"><value>晚上好</value></data>
+  <data name="SongViewList" xml:space="preserve"><value>列表视图</value></data>
+  <data name="SongViewGrid" xml:space="preserve"><value>网格视图</value></data>
+  <data name="NeteasePlaylistFolder" xml:space="preserve">
+    <value>网易云歌单</value>
+  </data>
+  <data name="NeteaseCacheFolder" xml:space="preserve">
+    <value>网易云缓存</value>
+  </data>
+  <data name="NeteaseCacheOpenFolder" xml:space="preserve">
+    <value>打开缓存目录</value>
+  </data>
+  <data name="NeteaseCacheOpenFailed" xml:space="preserve">
+    <value>无法打开缓存目录</value>
+  </data>
+  <data name="NeteaseCacheAction" xml:space="preserve">
+    <value>转码并缓存到本地</value>
+  </data>
+  <data name="NeteaseCacheUnavailable" xml:space="preserve">
+    <value>当前账号无法获取这首歌的完整音频。</value>
+  </data>
+  <data name="NeteaseCacheFailed" xml:space="preserve">
+    <value>缓存失败。请检查网络和磁盘空间后重试。</value>
+  </data>
+  <data name="NeteaseCacheFormat" xml:space="preserve">
+    <value>缓存文件格式</value>
+  </data>
+  <data name="NeteaseCacheFormatDescription" xml:space="preserve">
+    <value>MP4 使用 AAC 编码。选择 FLAC 时优先获取无损音源，只有有损音源时自动缓存为 MP3。</value>
+  </data>
+  <data name="NeteaseCacheQuality" xml:space="preserve">
+    <value>缓存来源音质</value>
+  </data>
+  <data name="NeteaseCacheQualityDescription" xml:space="preserve">
+    <value>所选档位不可完整播放时，使用可用的较低档位。</value>
+  </data>
+  <data name="NeteaseCacheQualityHighest" xml:space="preserve">
+    <value>最高可用</value>
+  </data>
+  <data name="NeteaseCacheQualityLossless" xml:space="preserve">
+    <value>无损</value>
+  </data>
+  <data name="NeteaseCacheQualityHigh" xml:space="preserve">
+    <value>高音质</value>
+  </data>
+  <data name="NeteaseCacheQualityStandard" xml:space="preserve">
+    <value>标准</value>
+  </data>
+  <data name="CacheQueueTitle" xml:space="preserve">
+    <value>缓存列表</value>
+  </data>
+  <data name="CacheQueueAdded" xml:space="preserve">
+    <value>已加入缓存列表</value>
+  </data>
+  <data name="CacheQueueOpenLibrary" xml:space="preserve">
+    <value>前往网易云缓存</value>
+  </data>
+  <data name="CacheQueueEmpty" xml:space="preserve">
+    <value>暂无缓存任务</value>
+  </data>
+  <data name="CacheJobWaiting" xml:space="preserve">
+    <value>等待中</value>
+  </data>
+  <data name="CacheJobDownloading" xml:space="preserve">
+    <value>正在下载</value>
+  </data>
+  <data name="CacheJobEncoding" xml:space="preserve">
+    <value>正在转码</value>
+  </data>
+  <data name="CacheJobRegistering" xml:space="preserve">
+    <value>正在加入曲库</value>
+  </data>
+  <data name="CacheJobResolving" xml:space="preserve">
+    <value>正在获取音源</value>
+  </data>
+  <data name="CacheJobRetry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="CacheJobDismiss" xml:space="preserve">
+    <value>移除</value>
+  </data>
+  <data name="CacheBatchConfirm" xml:space="preserve">
+    <value>缓存所选（{0}）</value>
+  </data>
+  <data name="CacheBatchTitle" xml:space="preserve">
+    <value>批量缓存</value>
+  </data>
+  <data name="CacheBatchCancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="CacheStatusAvailable" xml:space="preserve">
+    <value>已缓存</value>
+  </data>
+  <data name="OnlineMusicSources" xml:space="preserve">
+    <value>在线来源</value>
+  </data>
+  <data name="CacheQueueActive" xml:space="preserve">
+    <value>正在进行</value>
+  </data>
+  <data name="CacheQueueCompleted" xml:space="preserve">
+    <value>已完成</value>
+  </data>
+  <data name="CacheQueueNoCompleted" xml:space="preserve">
+    <value>暂无已完成的缓存</value>
+  </data>
+  <data name="CacheSelectAll" xml:space="preserve">
+    <value>全选</value>
+  </data>
+  <data name="CacheClearSelection" xml:space="preserve">
+    <value>取消全选</value>
+  </data>
+  <data name="GlobalSearchTitle" xml:space="preserve">
+    <value>全站搜索音乐</value>
+  </data>
+  <data name="GlobalSearchLoading" xml:space="preserve">
+    <value>正在搜索…</value>
+  </data>
+  <data name="GlobalSearchEmpty" xml:space="preserve">
+    <value>没有找到匹配的歌曲</value>
+  </data>
+  <data name="GlobalSearchLoadMore" xml:space="preserve">
+    <value>加载更多在线结果</value>
+  </data>
+  <data name="GlobalSearchFailed" xml:space="preserve">
+    <value>暂时无法搜索曲库，请重试。</value>
+  </data>
+  <data name="GlobalSearchOnlineFailed" xml:space="preserve">
+    <value>网易云在线搜索暂不可用，仍可查看曲库匹配结果。</value>
+  </data>
+  <data name="NeteaseSourceTitle" xml:space="preserve">
+    <value>网易云音乐</value>
+  </data>
+  <data name="NeteaseSongCollect" xml:space="preserve">
+    <value>添加到网易云歌单</value>
+  </data>
+  <data name="NeteaseSongCollected" xml:space="preserve">
+    <value>已在网易云歌单中</value>
+  </data>
+  <data name="NeteaseSongCollectFailed" xml:space="preserve">
+    <value>添加到网易云歌单失败，请重试。</value>
+  </data>
+  <data name="NeteaseSongCollectedIn" xml:space="preserve">
+    <value>已添加到「{0}」并同步到网易云。</value>
+  </data>
+  <data name="NeteaseSongCollectedCloudOnly" xml:space="preserve">
+    <value>已添加到云端「{0}」。本地歌单库将在下次同步后更新。</value>
+  </data>
+  <data name="NeteaseSongCollectionsUnavailable" xml:space="preserve">
+    <value>暂时无法读取网易云歌单</value>
+  </data>
+  <data name="NeteaseSongNoOwnedPlaylists" xml:space="preserve">
+    <value>没有自建的网易云歌单</value>
+  </data>
+  <data name="NeteaseAccessNoRights" xml:space="preserve">
+    <value>无播放版权</value>
+  </data>
+  <data name="NeteaseAccessFull" xml:space="preserve">
+    <value>可播整首</value>
+  </data>
+  <data name="NeteaseAccessTrialSeconds" xml:space="preserve">
+    <value>仅试听 {0} 秒</value>
+  </data>
+  <data name="NeteaseAccessTrial" xml:space="preserve">
+    <value>仅试听</value>
+  </data>
+  <data name="NeteaseAccessMember" xml:space="preserve">
+    <value>需会员</value>
+  </data>
+  <data name="NeteaseAccessPaid" xml:space="preserve">
+    <value>需购买</value>
+  </data>
+  <data name="NeteaseAccessUnavailable" xml:space="preserve">
+    <value>当前不可播</value>
+  </data>
+  <data name="NeteaseAccessUnknown" xml:space="preserve">
+    <value>播放权限待确认</value>
+  </data>
+  <data name="NeteaseAccessHigher" xml:space="preserve">
+    <value>较高音质</value>
+  </data>
+  <data name="NeteaseRemoveFromPlaylist" xml:space="preserve">
+    <value>取消收藏</value>
+  </data>
+  <data name="NeteaseMoveToPlaylist" xml:space="preserve">
+    <value>转移到歌单</value>
+  </data>
+  <data name="NeteasePlaylistEditFailed" xml:space="preserve">
+    <value>暂时无法修改网易云歌单，请重试。</value>
+  </data>
+  <data name="NeteaseMoveNoDestination" xml:space="preserve">
+    <value>没有其他可转入的自建歌单。</value>
+  </data>
+  <data name="NeteaseMoveOriginUnconfirmed" xml:space="preserve">
+    <value>已加入「{0}」，原歌单中的移除尚未确认。</value>
+  </data>
+  <data name="NeteasePlaylistEditCloudOnly" xml:space="preserve">
+    <value>云端歌单已更新，本地歌单库将在下次同步后刷新。</value>
+  </data>
+  <data name="NeteaseMoveDone" xml:space="preserve">
+    <value>已转移到「{0}」。</value>
+  </data>
+  <data name="NeteaseRemoveDone" xml:space="preserve">
+    <value>已从「{0}」取消收藏。</value>
+  </data>
+  <data name="NeteaseMenuQueue" xml:space="preserve"><value>加入播放队列</value></data>
+  <data name="NeteaseMenuCache" xml:space="preserve"><value>缓存到本地</value></data>
+  <data name="NeteaseMenuLocalPlaylist" xml:space="preserve"><value>添加到本地歌单</value></data>
+  <data name="NeteaseMenuMore" xml:space="preserve"><value>更多</value></data>
+  <data name="LocateTrackOutsideLibrary" xml:space="preserve"><value>当前歌曲在歌单库里找不到。</value></data>
+
+  <data name="CloudSourceRemoveTitle" xml:space="preserve">
+    <value>删除此来源</value>
+  </data>
+  <data name="CloudSourceRemoveConfirm" xml:space="preserve">
+    <value>将从音乐库移除来源「{0}」及其 {1} 首曲目。云端歌单不会被删除，重新登录并同步后可恢复。</value>
+  </data>
+  <data name="CloudSourceRemoveAction" xml:space="preserve">
+    <value>删除来源</value>
+  </data>
+  <data name="NeteaseSourceBadge" xml:space="preserve">
+    <value>网易云音乐</value>
+  </data>
+
+  <data name="NeteaseAddAccount" xml:space="preserve">
+    <value>添加账号</value>
+  </data>
+  <data name="NeteasePrimaryBadge" xml:space="preserve">
+    <value>主账号</value>
+  </data>
+  <data name="NeteasePrimaryHint" xml:space="preserve">
+    <value>取址与云端改动均使用此账号</value>
+  </data>
+  <data name="NeteaseSetPrimary" xml:space="preserve">
+    <value>设为主账号</value>
+  </data>
+  <data name="NeteasePrimarySwitched" xml:space="preserve">
+    <value>已切换主账号：{0}</value>
+  </data>
+  <data name="NeteaseNoAccountHint" xml:space="preserve">
+    <value>还没有登录网易云账号，点「添加账号」扫码登录。</value>
+  </data>
+  <data name="NeteasePrimaryRequired" xml:space="preserve">
+    <value>云端改动只能由主账号「{0}」执行，请先设为主账号或切换到该账号。</value>
+  </data>
+  <data name="StatsNeteaseSync.Text" xml:space="preserve"><value>登录网易云后，网易云曲目的实际收听时长会同步上报；云端统计可能延迟更新。</value></data>
+  <data name="LyricsAutoColor" xml:space="preserve">
+    <value>自动匹配</value>
+  </data>
+  <data name="LyricsAutoColorHint" xml:space="preserve">
+    <value>按播放背景匹配歌词颜色。关闭后恢复上次手选色。</value>
+  </data>
+  <data name="OutputFollowSystemDefault" xml:space="preserve">
+    <value>跟随系统默认</value>
+  </data>
+  <data name="OutputDevicesRefreshing" xml:space="preserve">
+    <value>正在刷新设备…</value>
+  </data>
+  <data name="OutputDevicesRefreshFailed" xml:space="preserve">
+    <value>设备刷新失败，请重新打开</value>
+  </data>
+  <data name="OutputModeLabel" xml:space="preserve"><value>输出模式</value></data>
+  <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>下载与缓存</value></data>
+  <data name="DownloadDirectoryLabel" xml:space="preserve"><value>缓存文件夹</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>新下载存入所选目录下的 NeteaseCache 文件夹；已有文件保留，并继续在歌单库显示。</value></data>
+  <data name="CacheChangeFolder" xml:space="preserve"><value>更改位置</value></data>
+  <data name="CacheOpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
+  <data name="CacheShowLibrary" xml:space="preserve"><value>在歌单库查看</value></data>
+  <data name="DownloadedStorageLabel" xml:space="preserve"><value>已下载音乐占用（含旧目录）</value></data>
+  <data name="CoverStorageLabel" xml:space="preserve"><value>封面缓存占用</value></data>
+  <data name="ProcessMemoryLabel" xml:space="preserve"><value>主程序内存占用（当前快照）</value></data>
+  <data name="DecodedCoverMemory" xml:space="preserve"><value>封面像素缓存</value></data>
+  <data name="DownloadDiskLabel" xml:space="preserve"><value>下载所在磁盘</value></data>
+  <data name="CacheDiskUsage" xml:space="preserve"><value>总容量 {0} · 可用 {1}</value></data>
+  <data name="CacheRefreshUsage" xml:space="preserve"><value>刷新占用统计</value></data>
+  <data name="CacheActionFailed" xml:space="preserve"><value>操作失败，请检查目录权限或磁盘连接。</value></data>
+  <data name="LyricsColorLikeFeedback" xml:space="preserve"><value>喜欢当前歌词配色；右键撤销上次反馈</value></data>
+  <data name="LyricsColorDislikeFeedback" xml:space="preserve"><value>不喜欢并切换歌词配色；右键撤销上次反馈</value></data>
+  <data name="HomeTitleLabel" xml:space="preserve"><value>首页</value></data>
+  <data name="HomeMorning" xml:space="preserve"><value>早上好</value></data>
+  <data name="HomeAfternoon" xml:space="preserve"><value>下午好</value></data>
+  <data name="HomeEvening" xml:space="preserve"><value>晚上好</value></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>让音乐陪你度过美好的时光</value></data>
+  <data name="HomeLogin" xml:space="preserve"><value>登录网易云</value></data>
+  <data name="HomeDaily" xml:space="preserve"><value>每日推荐</value></data>
+  <data name="HomeDailyHint" xml:space="preserve"><value>根据你的口味精选</value></data>
+  <data name="HomeRadio" xml:space="preserve"><value>私人雷达</value></data>
+  <data name="HomeRadioHint" xml:space="preserve"><value>推荐音乐，点击开播</value></data>
+  <data name="HomeFavorites" xml:space="preserve"><value>我喜欢的音乐</value></data>
+  <data name="HomeFavoritesHint" xml:space="preserve"><value>听你喜欢的音乐</value></data>
+  <data name="HomeRecent" xml:space="preserve"><value>最近播放</value></data>
+  <data name="HomeRecentHint" xml:space="preserve"><value>继续熟悉的旋律</value></data>
+  <data name="HomeRecommended" xml:space="preserve"><value>推荐歌单</value></data>
+  <data name="HomePlaylistSearch" xml:space="preserve"><value>歌单搜索</value></data>
+  <data name="HomeSearchHint" xml:space="preserve"><value>搜索歌单或点击标签</value></data>
+  <data name="HomeRefreshLabel" xml:space="preserve"><value>刷新</value></data>
+  <data name="HomePlayAll" xml:space="preserve"><value>播放全部</value></data>
+  <data name="HomeLoadMore" xml:space="preserve"><value>加载更多</value></data>
+  <data name="HomeBannerEmpty" xml:space="preserve"><value>暂无可播放的推荐单曲</value></data>
+  <data name="HomeRequestFailed" xml:space="preserve"><value>部分内容暂时无法获取，请刷新重试</value></data>
+  <data name="HomeNoNewPlaylistRecommendations" xml:space="preserve"><value>暂时没有新的推荐歌单，稍后可再刷新。</value></data>
+  <data name="HomeNoResults" xml:space="preserve"><value>没有找到相关歌单</value></data>
+  <data name="HomeAdding" xml:space="preserve"><value>正在加入本地歌单库…</value></data>
+  <data name="HomeAdded" xml:space="preserve"><value>已加入本地歌单库</value></data>
+  <data name="HomeJump" xml:space="preserve"><value>前往歌单</value></data>
+  <data name="HomeCollectFailed" xml:space="preserve"><value>加入本地歌单库失败，请重试</value></data>
+  <data name="HomeNoPlayable" xml:space="preserve"><value>暂无可播放的歌曲</value></data>
+  <data name="HomeCountLarge" xml:space="preserve"><value>{0:0.#}亿</value></data>
+  <data name="HomeCountMedium" xml:space="preserve"><value>{0:0.#}万</value></data>
+  <data name="LocalPlaylistRemoveAction" xml:space="preserve"><value>从本地歌单库移除</value></data>
+  <data name="LocalPlaylistRemoveTitle" xml:space="preserve"><value>移除歌单</value></data>
+  <data name="LocalPlaylistRemoveConfirm" xml:space="preserve"><value>从本地歌单库移除「{0}」？保留其他歌单和歌曲，云端收藏不变。</value></data>
+  <data name="LocalPlaylistRemoveFailed" xml:space="preserve"><value>移除本地歌单失败，请重试</value></data>
+  <data name="HomeSavePlaylist" xml:space="preserve"><value>本地收藏</value></data>
+  <data name="RadioNoFreshTracks" xml:space="preserve"><value>暂时没有新的私人雷达推荐，请点击下一首重试。</value></data>
+  <data name="SettingsAdvancedOptions" xml:space="preserve"><value>高级选项</value></data>
+  <data name="SettingsAdvancedOutput" xml:space="preserve"><value>高级输出选项</value></data>
+  <data name="StartupMusicLibrary" xml:space="preserve"><value>音乐库</value></data>
+  <data name="StartupStatistics" xml:space="preserve"><value>统计</value></data>
+  <data name="StartupSources" xml:space="preserve"><value>音乐来源</value></data>
+  <data name="DesktopLyricsModeLabel" xml:space="preserve"><value>桌面歌词模式</value></data>
+  <data name="DesktopLyricsFontShort" xml:space="preserve"><value>字体</value></data>
+  <data name="DesktopLyricsFontSizeShort" xml:space="preserve"><value>字号</value></data>
+  <data name="DesktopLyricsFontSizeTaskbarLimit" xml:space="preserve"><value>字号 (≤{0})</value></data>
+  <data name="DesktopLyricsWeightShort" xml:space="preserve"><value>字粗</value></data>
+  <data name="DesktopLyricsOutlineShort" xml:space="preserve"><value>描边</value></data>
+  <data name="DesktopLyricsOutlineNone" xml:space="preserve"><value>无描边</value></data>
+  <data name="DesktopLyricsOutlineOn" xml:space="preserve"><value>描边</value></data>
+  <data name="DesktopLyricsTaskbarWidthShort" xml:space="preserve"><value>歌词宽度</value></data>
+  <data name="DesktopLyricsLayoutStyle" xml:space="preserve"><value>调整排版样式</value></data>
+  <data name="DesktopLyricsColorScheme" xml:space="preserve"><value>更改配色方案</value></data>
+  <data name="DesktopLyricsColorFollowBackground" xml:space="preserve"><value>跟随背景</value></data>
+  <data name="DesktopLyricsColorAutoMatch" xml:space="preserve"><value>自动配色</value></data>
+  <data name="DesktopLyricsColorCustom" xml:space="preserve"><value>自定义</value></data>
+  <data name="DesktopLyricsPlayedShort" xml:space="preserve"><value>已播放</value></data>
+  <data name="DesktopLyricsUnplayedShort" xml:space="preserve"><value>未播放</value></data>
+  <data name="DesktopLyricsPreviewToggle" xml:space="preserve"><value>播放或暂停预览</value></data>
+  <data name="DesktopLyricsAutoHideShort" xml:space="preserve"><value>播放详情页隐藏</value></data>
+  <data name="DesktopLyricsShowTranslationShort" xml:space="preserve"><value>显示翻译</value></data>
+  <data name="DesktopLyricsShowPronunciationShort" xml:space="preserve"><value>显示发音</value></data>
+  <data name="DesktopLyricsReuseMainEffects" xml:space="preserve"><value>复用常规歌词逐字效果</value></data>
+  <data name="DesktopLyricsReuseMainEffectsHint" xml:space="preserve"><value>开启时沿用上方常规歌词的高级逐字特效与参数；关闭后可单独调整桌面歌词动效。</value></data>
+  <data name="FontEnglishLabel" xml:space="preserve"><value>英文</value></data>
+  <data name="FontChineseLabel" xml:space="preserve"><value>中文</value></data>
+  <data name="FontDualLanguageHint" xml:space="preserve"><value>英文（含数字及其他非中文）与中文可分别选择字体。</value></data>
+  <data name="DesktopLyricsEnglishFontShort" xml:space="preserve"><value>英文字体</value></data>
+  <data name="DesktopLyricsChineseFontShort" xml:space="preserve"><value>中文字体</value></data>
+  <data name="DesktopLyricsResetBoundsTooltip" xml:space="preserve"><value>重置窗口位置和大小</value></data>
+  <data name="DesktopLyricsTaskbarAutoSize" xml:space="preserve"><value>字号（自动适配）</value></data>
+  <data name="DesktopLyricsTaskbarAutoSizeHint" xml:space="preserve"><value>开启时根据任务栏实际高度与当前显示行数自动适配字号；关闭后可手动调整任务栏歌词大小。</value></data>
+  <data name="AboutSectionUpdate" xml:space="preserve">
+    <value>软件更新</value>
+  </data>
+  <data name="AboutSectionProject" xml:space="preserve">
+    <value>开源与声明</value>
+  </data>
+  <data name="AboutSectionData" xml:space="preserve">
+    <value>日志与配置</value>
+  </data>
+  <data name="AboutGitHubHeader" xml:space="preserve">
+    <value>GitHub 仓库</value>
+  </data>
+  <data name="AboutGitHubDescription" xml:space="preserve">
+    <value>https://github.com/JHR-deve/NekoPlayer</value>
+  </data>
+  <data name="AboutLicenseHeader" xml:space="preserve">
+    <value>免责声明与开源许可</value>
+  </data>
+  <data name="AboutLicenseDescription" xml:space="preserve">
+    <value>查看本地使用说明、免责声明与 AGPL-3.0 开源协议</value>
+  </data>
+  <data name="AboutLicenseDialogTitle" xml:space="preserve">
+    <value>免责声明与开源许可</value>
+  </data>
+  <data name="AboutLicenseDialogBody" xml:space="preserve">
+    <value>NekoPlayer 是一款基于 AGPL-3.0 开源协议发布的免费开源桌面音乐播放器（源码仓库：https://github.com/JHR-deve/NekoPlayer）。
+
+1. 本软件仅用于个人本地音频播放、音质增强与个人云端音乐库体验，不托管任何受版权保护的音频内容，也不收集或上传用户隐私与遥测数据。
+2. 第三方在线音乐接口仅供学习与技术交流使用，请遵守所在地区法律法规及内容服务平台的使用条款。
+3. 本项目基于 Johnwikix/original-sound-hq-player（AGPL-3.0）二次开发，特此致谢原作者的音频引擎与界面基础工作。
+4. 随程序分发的 AGPL-3.0、FFmpeg (LGPL-2.1+) 与 WavPack (BSD) 许可证全文均位于程序目录 Licenses\ 文件夹下。</value>
+  </data>
+  <data name="AboutThirdPartyDescription" xml:space="preserve">
+    <value>查看音频解码、WinUI 3 界面与歌词解析等第三方开源组件许可</value>
+  </data>
+  <data name="UpdateCurrentVersionFormat" xml:space="preserve">
+    <value>当前版本 {0}</value>
+  </data>
+  <data name="UpdateIdleSubtitle" xml:space="preserve">
+    <value>点击「检查更新」从 GitHub Releases 获取最新版本与更新日志</value>
+  </data>
+  <data name="UpdateCheckButton" xml:space="preserve">
+    <value>检查更新</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>正在检查更新...</value>
+  </data>
+  <data name="UpdateCheckingSubtitle" xml:space="preserve">
+    <value>正在连接 GitHub Releases 获取最新版本信息</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>当前已是最新版本</value>
+  </data>
+  <data name="UpdateUpToDateSubtitle" xml:space="preserve">
+    <value>无需升级</value>
+  </data>
+  <data name="UpdateLastCheckedFormat" xml:space="preserve">
+    <value>上次检查于 {0}</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>发现新版本 {0}</value>
+  </data>
+  <data name="UpdateAvailableBannerTitle" xml:space="preserve">
+    <value>发现新版本</value>
+  </data>
+  <data name="UpdateDialogTitle" xml:space="preserve">
+    <value>软件更新</value>
+  </data>
+  <data name="UpdateViewNotesButton" xml:space="preserve">
+    <value>查看更新日志</value>
+  </data>
+  <data name="UpdateDownloadAndInstall" xml:space="preserve">
+    <value>立即下载并更新</value>
+  </data>
+  <data name="UpdateOpenGitHubRelease" xml:space="preserve">
+    <value>前往 GitHub 下载</value>
+  </data>
+  <data name="UpdateOpenReleasePage" xml:space="preserve">
+    <value>查看 Release 页面</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>正在下载更新包...</value>
+  </data>
+  <data name="UpdatePreparingInstall" xml:space="preserve">
+    <value>正在解压并准备重启安装...</value>
+  </data>
+  <data name="UpdateCancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="UpdateSkipVersion" xml:space="preserve">
+    <value>跳过此版本</value>
+  </data>
+  <data name="UpdateRemindLater" xml:space="preserve">
+    <value>稍后提醒</value>
+  </data>
+  <data name="UpdateAutoCheckHeader" xml:space="preserve">
+    <value>自动检查与推送更新</value>
+  </data>
+  <data name="UpdateAutoCheckDescription" xml:space="preserve">
+    <value>在启动及使用期间后台检测 GitHub 新版本，发现新版本时主动推送并展示更新日志</value>
+  </data>
+  <data name="UpdatePublishedFormat" xml:space="preserve">
+    <value>发布于 {0}</value>
+  </data>
+  <data name="UpdateEmptyNotes" xml:space="preserve">
+    <value>该版本未提供详细更新说明，可前往 GitHub 查看提交记录。</value>
+  </data>
+  <data name="UpdateErrorTitle" xml:space="preserve">
+    <value>检查更新失败</value>
+  </data>
+  <data name="UpdateErrorNetwork" xml:space="preserve">
+    <value>无法连接 GitHub Releases，请检查网络或代理设置后重试。</value>
+  </data>
+  <data name="UpdateErrorNotFound" xml:space="preserve">
+    <value>暂未获取到已发布的 GitHub Release（仓库可能尚未发布正式版本或当前不可公开访问）。</value>
+  </data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve">
+    <value>GitHub API 请求频率受限，请稍后再试或直接打开 GitHub 页面查看。</value>
+  </data>
+  <data name="UpdateErrorHttpStatus" xml:space="preserve">
+    <value>检查更新返回状态码 HTTP {0}，请稍后再试。</value>
+  </data>
+  <data name="UpdateErrorDownloadFailed" xml:space="preserve">
+    <value>下载更新包失败，可前往 GitHub 页面手动下载。</value>
+  </data>
+  <data name="UpdateErrorExtractFailed" xml:space="preserve">
+    <value>未在更新压缩包中找到 NekoPlayer.exe，已取消自动安装。</value>
+  </data>
+  <data name="UpdateNotificationTitle" xml:space="preserve">
+    <value>NekoPlayer {0} 已发布</value>
+  </data>
+  <data name="UpdateNotificationBody" xml:space="preserve">
+    <value>{0} — 点击打开播放器查看更新日志并一键升级。</value>
+  </data>
+</root>

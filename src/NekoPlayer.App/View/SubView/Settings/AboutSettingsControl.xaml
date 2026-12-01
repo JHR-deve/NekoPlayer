@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIMusicPlayer.View.SubView.Settings.AboutSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tool="using:WinUIMusicPlayer.Utils"
+    mc:Ignorable="d">
+
+    <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+        <Grid Style="{StaticResource SettingsGridStyle}">
+            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+
+                <!--  顶部品牌名片  -->
+                <Border
+                    Margin="0,12,0,4"
+                    Padding="24,20"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="12">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                        <Image
+                            Grid.Column="0"
+                            Width="72"
+                            Height="72"
+                            VerticalAlignment="Center"
+                            Source="ms-appx:///Assets/Square44x44Logo.altform-unplated_targetsize-256.png" />
+                        <StackPanel
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Spacing="4">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <TextBlock
+                                    x:Uid="AboutAppTitle"
+                                    VerticalAlignment="Center"
+                                    FontSize="24"
+                                    FontWeight="SemiBold" />
+                                <Border
+                                    Padding="9,2"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource BadgePillBackgroundBrush}"
+                                    BorderBrush="{ThemeResource BadgePillBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+                                    <TextBlock
+                                        FontSize="12"
+                                        FontWeight="SemiBold"
+                                        Text="{x:Bind ViewModel.AppUpdate.CurrentVersionTag, Mode=OneWay}" />
+                                </Border>
+                                <Border
+                                    Padding="9,2"
+                                    VerticalAlignment="Center"
+                                    Background="{ThemeResource BadgePillBackgroundBrush}"
+                                    BorderBrush="{ThemeResource BadgePillBorderBrush}"
+                                    BorderThickness="1"
+                                    CornerRadius="10">
+                                    <TextBlock
+                                        FontSize="12"
+                                        Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                        Text="AGPL-3.0" />
+                                </Border>
+                            </StackPanel>
+                            <TextBlock
+                                x:Uid="AboutSlogan"
+                                FontSize="14"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                x:Uid="AboutSloganSub"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                TextWrapping="Wrap" />
+                            <TextBlock
+                                Margin="0,4,0,0"
+                                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                Style="{StaticResource CaptionTextBlockStyle}"
+                                Text="{x:Bind GetCopyrightDescription()}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!--  应用更新模块  -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{x:Bind tool:ToolUtils.GetString('AboutSectionUpdate')}" />
+
+                <Border
+                    Padding="20,16"
+                    Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    CornerRadius="8">
+                    <StackPanel Spacing="14">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14">
+                            <Border
+                                Grid.Column="0"
+                                Width="38"
+                                Height="38"
+                                VerticalAlignment="Center"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                CornerRadius="8">
+                                <FontIcon
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    FontSize="16"
+                                    Glyph="{x:Bind ViewModel.AppUpdate.StatusGlyph, Mode=OneWay}" />
+                            </Border>
+                            <StackPanel
+                                Grid.Column="1"
+                                VerticalAlignment="Center"
+                                Spacing="2">
+                                <TextBlock
+                                    FontSize="14"
+                                    FontWeight="SemiBold"
+                                    Text="{x:Bind ViewModel.AppUpdate.StatusTitle, Mode=OneWay}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind ViewModel.AppUpdate.StatusSubtitle, Mode=OneWay}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <StackPanel
+                                Grid.Column="2"
+                                VerticalAlignment="Center"
+                                Orientation="Horizontal"
+                                Spacing="8">
+                                <ProgressRing
+                                    Width="18"
+                                    Height="18"
+                                    IsActive="{x:Bind ViewModel.AppUpdate.IsChecking, Mode=OneWay}"
+                                    Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.IsChecking), Mode=OneWay}" />
+                                <Button
+                                    Click="ViewUpdateNotes_Click"
+                                    Content="{x:Bind tool:ToolUtils.GetString('UpdateViewNotesButton')}"
+                                    Style="{StaticResource AccentButtonStyle}"
+                                    Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.HasUpdate), Mode=OneWay}" />
+                                <Button
+                                    Command="{x:Bind ViewModel.AppUpdate.CheckForUpdatesCommand, Mode=OneWay}"
+                                    Content="{x:Bind tool:ToolUtils.GetString('UpdateCheckButton')}"
+                                    IsEnabled="{x:Bind ViewModel.AppUpdate.CanCheckUpdates, Mode=OneWay}" />
+                            </StackPanel>
+                        </Grid>
+
+                        <!--  发现新版本时的内联更新详情、更新日志与进度条  -->
+                        <Border
+                            Padding="14,12"
+                            Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.HasUpdate), Mode=OneWay}">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock
+                                            FontSize="14"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind ViewModel.AppUpdate.LatestReleaseTitle, Mode=OneWay}"
+                                            TextWrapping="Wrap" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <TextBlock
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{x:Bind ViewModel.AppUpdate.LatestPublishedText, Mode=OneWay}" />
+                                            <TextBlock
+                                                FontSize="12"
+                                                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                                Text="{x:Bind ViewModel.AppUpdate.LatestAssetSizeText, Mode=OneWay}" />
+                                        </StackPanel>
+                                    </StackPanel>
+                                    <Border
+                                        Grid.Column="1"
+                                        Padding="9,3"
+                                        VerticalAlignment="Top"
+                                        Background="{ThemeResource BadgePillBackgroundBrush}"
+                                        BorderBrush="{ThemeResource BadgePillBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="10">
+                                        <TextBlock
+                                            FontSize="12"
+                                            FontWeight="SemiBold"
+                                            Text="{x:Bind ViewModel.AppUpdate.VersionTransitionText, Mode=OneWay}" />
+                                    </Border>
+                                </Grid>
+
+                                <ScrollViewer MaxHeight="160" VerticalScrollBarVisibility="Auto">
+                                    <StackPanel x:Name="InlineChangelogHost" />
+                                </ScrollViewer>
+
+                                <StackPanel
+                                    Spacing="6"
+                                    Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.IsDownloadingOrPreparing), Mode=OneWay}">
+                                    <ProgressBar
+                                        IsIndeterminate="{x:Bind ViewModel.AppUpdate.IsDownloadIndeterminate, Mode=OneWay}"
+                                        Maximum="100"
+                                        Minimum="0"
+                                        Value="{x:Bind ViewModel.AppUpdate.DownloadProgress, Mode=OneWay}" />
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <TextBlock
+                                            Grid.Column="0"
+                                            VerticalAlignment="Center"
+                                            FontSize="12"
+                                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                            Text="{x:Bind ViewModel.AppUpdate.DownloadProgressText, Mode=OneWay}" />
+                                        <Button
+                                            Grid.Column="1"
+                                            Padding="10,4"
+                                            Command="{x:Bind ViewModel.AppUpdate.CancelDownloadCommand, Mode=OneWay}"
+                                            Content="{x:Bind tool:ToolUtils.GetString('UpdateCancelButton')}"
+                                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.IsDownloading), Mode=OneWay}" />
+                                    </Grid>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Button
+                                        Command="{x:Bind ViewModel.AppUpdate.DownloadOrOpenReleaseCommand, Mode=OneWay}"
+                                        Content="{x:Bind ViewModel.AppUpdate.PrimaryActionText, Mode=OneWay}"
+                                        IsEnabled="{x:Bind ViewModel.AppUpdate.CanCheckUpdates, Mode=OneWay}"
+                                        Style="{StaticResource AccentButtonStyle}" />
+                                    <Button
+                                        Command="{x:Bind ViewModel.AppUpdate.OpenReleasePageCommand, Mode=OneWay}"
+                                        Content="{x:Bind tool:ToolUtils.GetString('UpdateOpenReleasePage')}" />
+                                    <Button
+                                        Command="{x:Bind ViewModel.AppUpdate.SkipVersionCommand, Mode=OneWay}"
+                                        Content="{x:Bind tool:ToolUtils.GetString('UpdateSkipVersion')}"
+                                        Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.CanCheckUpdates), Mode=OneWay}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <!--  手动检查失败提示  -->
+                        <InfoBar
+                            IsClosable="False"
+                            IsOpen="{x:Bind ViewModel.AppUpdate.HasError, Mode=OneWay}"
+                            Message="{x:Bind ViewModel.AppUpdate.ErrorMessage, Mode=OneWay}"
+                            Severity="Warning"
+                            Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.AppUpdate.HasError), Mode=OneWay}">
+                            <InfoBar.ActionButton>
+                                <Button
+                                    Command="{x:Bind ViewModel.AppUpdate.OpenReleasePageCommand, Mode=OneWay}"
+                                    Content="{x:Bind tool:ToolUtils.GetString('UpdateOpenReleasePage')}" />
+                            </InfoBar.ActionButton>
+                        </InfoBar>
+
+                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" />
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+                            <StackPanel Grid.Column="0" Spacing="2">
+                                <TextBlock FontSize="14" Text="{x:Bind tool:ToolUtils.GetString('UpdateAutoCheckHeader')}" />
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind tool:ToolUtils.GetString('UpdateAutoCheckDescription')}"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <ToggleSwitch
+                                Grid.Column="1"
+                                MinWidth="0"
+                                VerticalAlignment="Center"
+                                IsOn="{x:Bind ViewModel.AppUpdate.AutoCheckUpdates, Mode=TwoWay}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!--  开源与法律声明  -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{x:Bind tool:ToolUtils.GetString('AboutSectionProject')}" />
+
+                <controls:SettingsCard
+                    Command="{x:Bind ViewModel.AppViewModel.OpenMainGitHubCommand, Mode=OneWay}"
+                    Description="{x:Bind tool:ToolUtils.GetString('AboutGitHubDescription')}"
+                    Header="{x:Bind tool:ToolUtils.GetString('AboutGitHubHeader')}"
+                    IsClickEnabled="True">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE774;" />
+                    </controls:SettingsCard.HeaderIcon>
+                    <controls:SettingsCard.ActionIcon>
+                        <FontIcon Glyph="&#xE8A7;" />
+                    </controls:SettingsCard.ActionIcon>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard
+                    Click="LicenseCard_Click"
+                    Description="{x:Bind tool:ToolUtils.GetString('AboutLicenseDescription')}"
+                    Header="{x:Bind tool:ToolUtils.GetString('AboutLicenseHeader')}"
+                    IsClickEnabled="True">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE946;" />
+                    </controls:SettingsCard.HeaderIcon>
+                </controls:SettingsCard>
+
+                <controls:SettingsCard
+                    Click="ThirdParty_Click"
+                    Description="{x:Bind tool:ToolUtils.GetString('AboutThirdPartyDescription')}"
+                    Header="{x:Bind tool:ToolUtils.GetString('ThirdPartyComponentsText')}"
+                    IsClickEnabled="True">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE74C;" />
+                    </controls:SettingsCard.HeaderIcon>
+                </controls:SettingsCard>
+
+                <!--  数据与诊断  -->
+                <TextBlock Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" Text="{x:Bind tool:ToolUtils.GetString('AboutSectionData')}" />
+
+                <controls:SettingsCard x:Uid="AboutLogCard">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE7C3;" />
+                    </controls:SettingsCard.HeaderIcon>
+                    <Button x:Uid="OpenLogFolderButton" Command="{x:Bind ViewModel.AppViewModel.OpenLogPathCommand, Mode=OneWay}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard x:Uid="AboutSettingsCard">
+                    <controls:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE8B7;" />
+                    </controls:SettingsCard.HeaderIcon>
+                    <Button x:Uid="OpenSettingsFolderButton" Command="{x:Bind ViewModel.AppViewModel.OpenSettingsFolderCommand, Mode=OneWay}" />
+                </controls:SettingsCard>
+
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

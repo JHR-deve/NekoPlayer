@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<linker>
+	<assembly fullname="OriginalSound HIFI Player">
+		<type fullname="WinUIMusicPlayer.Model.PlayListMusic" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.PlayList" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.Music" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.WebDavSource" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.RemoteTrack" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.WebDavCacheSettings" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.PendingMetadataWrite" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.Folder" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.SaveEqualizer" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.LastPlayListState" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.SubFolder" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.UsbDeviceMusic" preserve="all"/>
+		<type fullname="WinUIMusicPlayer.Model.MusicLyrics" preserve="all"/>
+	</assembly>
+</linker>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>NekoPlayer</AssemblyName>
+    <ApplicationIcon>..\NekoPlayer.App\Assets\icon.ico</ApplicationIcon>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\NekoPlayer.App\Helper\PortableUpdateLayout.cs" Link="PortableUpdateLayout.cs" />
+  </ItemGroup>
+</Project>

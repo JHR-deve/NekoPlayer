@@ -1,0 +1,25 @@
+<UserControl x:Class="WinUIMusicPlayer.View.SubView.Settings.CacheMaintenanceSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:tool="using:WinUIMusicPlayer.Utils">
+    <controls:SettingsExpander Header="{x:Bind tool:ToolUtils.GetString('CoverStorageLabel')}">
+        <TextBlock Text="{x:Bind ViewModel.CoverUsage, Mode=OneWay}" VerticalAlignment="Center" />
+        <controls:SettingsExpander.Items>
+            <controls:SettingsCard Description="{x:Bind tool:ToolUtils.GetString('CacheRootDescription')}">
+                <controls:SettingsCard.Header>
+                    <TextBlock x:Uid="CoverDiskCache" />
+                </controls:SettingsCard.Header>
+                <StackPanel Spacing="8" MaxWidth="420">
+                    <TextBlock Text="{x:Bind ViewModel.AppViewModel.MusicCoverCache, Mode=OneWay}"
+                        TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button x:Uid="ChangeMusicCoverCache" Command="{x:Bind ViewModel.AppViewModel.ChangeCoverCacheLocationCommand}" />
+                        <Button x:Uid="OpenCacheFolderButton" Command="{x:Bind ViewModel.AppViewModel.OpenCoverCacheLocationCommand}" />
+                        <Button x:Uid="ClearCoverCacheButton" Click="ClearCoverCache_Click" />
+                    </StackPanel>
+                </StackPanel>
+            </controls:SettingsCard>
+        </controls:SettingsExpander.Items>
+    </controls:SettingsExpander>
+</UserControl>

@@ -1,0 +1,351 @@
+using Microsoft.Extensions.DependencyInjection;
+using CommunityToolkit.WinUI;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using System;
+using System.Diagnostics;
+using System.Text.Json;
+using System.Threading;
+using System.Threading.Tasks;
+using Windows.Storage;
+using WinUIEx;
+using WinUIMusicPlayer.DesktopLyrics;
+using WinUIMusicPlayer.Helper;
+using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Utils;
+using WinUIMusicPlayer.ViewModel;
+
+namespace WinUIMusicPlayer.Services
+{
+    public class StartupCoordinator
+    {
+        private readonly AppViewModel AppViewModel;
+        private readonly MusicDatabaseService MusicDatabaseService;
+        private Task? _libraryScan;
+        private Task? _engineInitialization;
+        private volatile bool _engineInitialized;
+        public StartupCoordinator(AppViewModel appViewModel, MusicDatabaseService musicDatabaseService)
+        {
+            AppViewModel = appViewModel;
+            MusicDatabaseService = musicDatabaseService;
+        }
+        // 应用启动时执行初始化
+        public async Task StartAsync(CancellationToken cancellationToken)
+        {
+            using var startupCancellation = CancellationTokenSource.CreateLinkedTokenSource(
+                cancellationToken, App.Services.GetRequiredService<AppLifecycle>().StoppingToken);
+            cancellationToken = startupCancellation.Token;
+            var startup = Stopwatch.StartNew();
+            var logger = App.GetLogger<StartupCoordinator>();
+            // 音频进程与解码库预热先于用户协议启动，IPC 在解码依赖就绪后完成握手。
+            // 连接等待与数据库初始化、协议阅读并行；进度由标题栏指示。
+            var shutdown = App.Services.GetRequiredService<ShutdownCoordinator>();
+            shutdown.RegisterStop(UiLayoutDiagnostics.StopAsync);
+            var lifecycle = App.Services.GetRequiredService<AppLifecycle>();
+            // 先停止 USB 发现/扫描，再等待导出任务排空，避免台账提交被长扫描阻塞。
+            var usb = AppViewModel.UsbDeviceService;
+            shutdown.RegisterStop(usb.StopAsync);
+            shutdown.RegisterCleanup(usb.StopWatching);
+            var settings = App.Services.GetRequiredService<SettingsCoordinator>();
+            MusicDatabaseService.AttachSettingsCapture(App.Services.GetRequiredService<SettingsSnapshotFactory>());
+            settings.Start();
+            var libraryBrowse = App.Services.GetRequiredService<LibraryBrowseCoordinator>();
+            libraryBrowse.Start();
+            shutdown.RegisterStop(() => { libraryBrowse.Dispose(); return Task.CompletedTask; });
+            shutdown.RegisterStop(App.Services.GetRequiredService<LibraryProjectionService>().StopAsync);
+            shutdown.RegisterStop(App.Services.GetRequiredService<EditorSessions>().StopAsync);
+            var devices = App.Services.GetRequiredService<OutputDeviceService>();
+            devices.Start();
+            shutdown.RegisterStop(devices.StopAsync);
+            var covers = App.Services.GetRequiredService<CoverPresentationService>();
+            covers.Start();
+            shutdown.RegisterStop(() => { covers.Dispose(); return Task.CompletedTask; });
+            var lyricsPresentation = App.Services.GetRequiredService<LyricsPresentationService>();
+            await lyricsPresentation.StartAsync(cancellationToken);
+            shutdown.RegisterStop(lyricsPresentation.StopAsync);
+            var hotKeys = App.Services.GetRequiredService<HotKeyService>();
+            hotKeys.Start();
+            shutdown.RegisterStop(() => { hotKeys.Dispose(); return Task.CompletedTask; });
+            var shell = App.Services.GetRequiredService<ShellService>();
+            shell.Start();
+            shutdown.RegisterStop(() => { shell.Dispose(); return Task.CompletedTask; });
+            shutdown.RegisterCleanup(settings.Dispose);
+            shutdown.RegisterStop(() => { settings.Dispose(); return Task.CompletedTask; });
+            var ipcService = App.Services.GetRequiredService<IpcService>();
+            var audio = App.Services.GetRequiredService<AudioProcessService>();
+            shutdown.RegisterCleanup(audio.Dispose);
+            audio.Start();
+            shutdown.RegisterCleanup(ipcService.Dispose);
+            AppViewModel.Progress.Begin(ProgressCenter.Keys.IpcConnecting, ToolUtils.GetString("ProgressConnecting"));
+            var ipcInitialization = ipcService.InitializingAsync();
+            await MusicDatabaseService.Initialize();
+            var appViewModel = App.Services.GetRequiredService<AppViewModel>();
+            await Task.WhenAll(
+                MusicDatabaseService.GetEqualizerSettingsAsync(),
+                MusicDatabaseService.GetSettingsAsync());
+            MusicDatabaseService.LoadWindowState();
+            App.MainWindow = App.Services.GetRequiredService<MainWindow>();
+            App.Services.GetRequiredService<PlaybackProgressService>().Attach(ipcService, App.MainWindow.DispatcherQueue);
+            shutdown.RegisterCleanup(App.MainWindow.Dispose);
+            shutdown.RegisterCleanup(appViewModel.StopAsync);
+            var remoteLibrary = App.Services.GetRequiredService<WebDavLibraryService>();
+            var remotePlayback = App.Services.GetRequiredService<RemotePlaybackService>();
+            ipcService.AttachRemoteProgress(remotePlayback.GetProgress);
+            var applicationTasks = App.Services.GetRequiredService<ApplicationTasks>();
+            // Register before the first startup await, including the initialization-failure path.
+            shutdown.RegisterStop(applicationTasks.DrainCommittedAsync);
+            shutdown.RegisterStop(remotePlayback.StopAsync);
+            shutdown.RegisterStop(remoteLibrary.StopAsync);
+            await remoteLibrary.StartAsync(appViewModel);
+            await App.Services.GetRequiredService<MusicSourceFilterViewModel>().LoadAsync();
+            shutdown.RegisterStop(appViewModel.StopAsync);
+            var lyricsLoader = App.Services.GetRequiredService<LyricsLoader>();
+            shutdown.RegisterStop(() => { lyricsLoader.Dispose(); return Task.CompletedTask; });
+            shutdown.RegisterStop(applicationTasks.DrainAsync);
+            _ = applicationTasks.RunAsync(async token =>
+            {
+                try { await MusicDatabaseService.Lyrics.MigrateRemainingAsync(token); }
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+                catch (Exception ex) { logger.LogError(ex, "歌词后台迁移中断，下次启动继续"); }
+            });
+            var folders = App.Services.GetRequiredService<AddFolderViewModel>();
+            folders.Start();
+            shutdown.RegisterStop(folders.StopAsync);
+            shutdown.RegisterStop(App.Services.GetRequiredService<FolderViewModel>().StopAsync);
+            bool trial = PortableUpdateTrial.IsActive;
+            if (!trial) App.MainWindow.InitializeTray();
+            shutdown.RegisterCleanup(App.Services.GetRequiredService<PlaybackCommands>().Dispose);
+            shutdown.RegisterCleanup(App.Services.GetRequiredService<OneShotPlaybackService>().Dispose);
+            var content = (FrameworkElement)App.MainWindow.Content;
+            if (trial)
+            {
+                content.IsHitTestVisible = false;
+                App.MainWindow.AppWindow.Show(false);
+            }
+            else
+            {
+                App.MainWindow.Activate();
+                shell.CompleteWindowCreation();
+            }
+            await WaitForContentLoadedAsync(content);
+            if (trial) App.MainWindow.AppWindow.Hide();
+            logger.LogInformation("启动窗口就绪：{ElapsedMs} ms", startup.ElapsedMilliseconds);
+            // 主界面立即显示：无 Loading 过渡层，缓存库/播放状态/引擎就绪后逐步流入。
+            App.MainWindow.ShowMainPage();
+            lifecycle.TransitionTo(AppPhase.Initializing);
+            startup.Restart();
+            cancellationToken.ThrowIfCancellationRequested();
+            var musicBrowseViewModel = App.Services.GetRequiredService<MusicBrowseViewModel>();
+            shutdown.RegisterCleanup(musicBrowseViewModel.Dispose);
+            settings.ThemeChanged += musicBrowseViewModel.ThemeChangedUpdateCover;
+            shutdown.RegisterCleanup(() => settings.ThemeChanged -= musicBrowseViewModel.ThemeChangedUpdateCover);
+            var commands = App.Services.GetRequiredService<PlaybackCommands>();
+            var media = App.Services.GetRequiredService<SystemMediaControlsService>();
+            shutdown.RegisterStop(media.StopAsync);
+            shutdown.RegisterCleanup(media.Dispose);
+            media.Initialize(commands);
+            var settingsSync = App.Services.GetRequiredService<AudioSettingsSynchronizer>();
+            shutdown.RegisterCleanup(settingsSync.Dispose);
+            settingsSync.Start();
+            var stateStore = App.Services.GetRequiredService<PlaybackStatePersistence>();
+            var statistics = App.Services.GetRequiredService<PlaybackStatsService>();
+            var player = App.Services.GetRequiredService<BassPlayerCommandService>();
+            shutdown.RegisterCleanup(player.Dispose);
+            shutdown.RegisterSave(() => stateStore.SaveAsync(App.MainWindow));
+            shutdown.RegisterSave(MusicDatabaseService.FlushSettingsAsync);
+            shutdown.RegisterSave(statistics.CompleteAsync);
+            shutdown.RegisterCleanup(statistics.Dispose);
+            shutdown.RegisterSave(() => { player.MusicEnd(); App.MainWindow.Hide(); return Task.CompletedTask; });
+            shutdown.RegisterCleanup(() => CoverLoadQueue.Shutdown(TimeSpan.FromSeconds(3)));
+            AppViewModel.Progress.Begin(ProgressCenter.Keys.LibraryLoading, ToolUtils.GetString("ProgressLoadingLibrary"));
+            var libraryInitialization = Task.Run(async () =>
+            {
+                await LoadCachedLibraryAsync(MusicDatabaseService, cancellationToken);
+                // Keep disk enumeration off the UI thread and before cover restoration.
+                ToolUtils.CleanupStaleCacheFiles();
+            }, cancellationToken);
+            // 引擎轨：连接完成后推送首曲与设置，与缓存库并行，不阻塞主界面显示；
+            // 完成前播放入口保持置灰（IsPlaybackEngineReady）。
+            _engineInitialization = Task.Run(() => InitializePlaybackEngineAsync(
+                ipcInitialization, libraryInitialization, cancellationToken));
+            shutdown.RegisterCleanup(() => _engineInitialization ?? Task.CompletedTask);
+            await libraryInitialization.WaitAsync(cancellationToken);
+            AppViewModel.Progress.Complete(ProgressCenter.Keys.LibraryLoading);
+            await musicBrowseViewModel.LoadPlayStateToMusicBrowsePage();
+            // 缓存和播放状态恢复完成后才允许监视器发布音乐库变化。
+            var watcher = App.Services.GetRequiredService<LibraryWatcherService>();
+            shutdown.RegisterStop(watcher.StopAsync);
+            shutdown.RegisterCleanup(watcher.StopAsync);
+            await watcher.StartAsync();
+            cancellationToken.ThrowIfCancellationRequested();
+            var analysis = App.Services.GetRequiredService<AudioAnalysis.AudioAnalysisService>();
+            var analysisSettings = App.Services.GetRequiredService<WinUIMusicPlayer.ViewModel.Pages.AnalysisSettingsViewModel>();
+            analysisSettings.Start(App.MainWindow.DispatcherQueue);
+            shutdown.RegisterStop(analysisSettings.StopAsync);
+            shutdown.RegisterStop(analysis.StopAsync);
+            await analysis.StartAsync();
+            cancellationToken.ThrowIfCancellationRequested();
+            logger.LogInformation("核心启动完成：{ElapsedMs} ms", startup.ElapsedMilliseconds);
+        }
+
+        /// <summary>等待 IPC 连接与缓存库（播放状态来源）后推送首曲；后台线程运行，VM 更新回 UI 线程。</summary>
+        private async Task InitializePlaybackEngineAsync(
+            Task ipcInitialization, Task libraryInitialization,
+            CancellationToken cancellationToken)
+        {
+            var ipcService = App.Services.GetRequiredService<IpcService>();
+            try
+            {
+                await Task.WhenAll(ipcInitialization, libraryInitialization).WaitAsync(cancellationToken);
+                // 一次性外部文件已解析完成时（固定盘文件已入库为库内行），首推直接加载它，
+                // 省去先加载恢复曲再切换的一次开销；解析未完成则照常推恢复曲，
+                // 外部文件在引擎就绪后接替播放（OneShotPlaybackService 事件驱动派发）。
+                var initialMusic = AppViewModel.CurrentPlayingMusic;
+                if (App.Services.GetRequiredService<OneShotPlaybackService>().TryGetResolvedMusic() is { } oneShotMusic)
+                    initialMusic = oneShotMusic;
+                await ipcService.InitializeMusic(initialMusic);
+                _engineInitialized = true;
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { return; }
+            catch (Exception ex)
+            {
+                // 连接失败时 InitializingAsync 已触发退出；此处仅记录，播放入口保持置灰。
+                App.GetLogger<StartupCoordinator>().LogError(ex, "播放引擎初始化失败，播放入口保持不可用");
+            }
+            if (cancellationToken.IsCancellationRequested) return;
+            await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+            {
+                // 连接阶段结束即移除进度层任务条目；入口可用性由 UpdatePlaybackEngineReady 汇总判定。
+                AppViewModel.Progress.Complete(ProgressCenter.Keys.IpcConnecting);
+                UpdatePlaybackEngineReady();
+            });
+            // 校正同步在首推中失败时才需要重试；此时 IPC 已连接，重试可达。
+            if (_engineInitialized && ipcService.CorrectionSyncFailed)
+                _ = ipcService.RetryStartupCorrectionsAsync();
+        }
+
+        /// <summary>播放引擎就绪 = 生命周期 Ready 且 IPC 已连接且首曲推送完成；主界面启用与引擎轨完成两处刷新。</summary>
+        private void UpdatePlaybackEngineReady()
+        {
+            AppViewModel.IsPlaybackEngineReady =
+                _engineInitialized && App.Services.GetRequiredService<IpcService>().IsConnected &&
+                App.Services.GetRequiredService<AppLifecycle>().IsReady;
+        }
+
+        internal async Task ConfirmUpdateStartupAsync()
+        {
+            CancellationToken token = App.Services.GetRequiredService<AppLifecycle>().StoppingToken;
+            if (_engineInitialization is { } engine)
+                await engine.WaitAsync(token);
+            if (!_engineInitialized || !App.Services.GetRequiredService<IpcService>().IsConnected)
+                throw new InvalidOperationException("The update could not initialize the audio engine.");
+            await PortableUpdateTrial.WaitForCommitAsync(token);
+        }
+
+        // 由 App.OnLaunched 在 Host.StartAsync 完成后同步调用，无 await 的交互启用阶段。
+        internal void EnableInteraction(bool wasUpdateTrial)
+        {
+            if (wasUpdateTrial)
+            {
+                ((FrameworkElement)App.MainWindow.Content).IsHitTestVisible = true;
+                App.MainWindow.InitializeTray();
+                App.MainWindow.Activate();
+                App.Services.GetRequiredService<ShellService>().CompleteWindowCreation();
+            }
+            var appViewModel = App.Services.GetRequiredService<AppViewModel>();
+            // 主界面已在启动早期注入（StartAsync 内），此处只迁移生命周期状态。
+            App.Services.GetRequiredService<AppLifecycle>().TransitionTo(AppPhase.Ready);
+            // Ready 不再隐含 IPC 已连接：引擎初始化未完成时播放入口保持置灰，完成时由引擎轨再次刷新。
+            UpdatePlaybackEngineReady();
+            App.Services.GetRequiredService<DesktopLyricsViewModel>().IsMainWindowShown =
+                App.MainWindow.Visible;
+            App.MainWindow.InitializeTaskbarHelper();
+            var usb = App.Services.GetRequiredService<UsbDeviceService>();
+            usb.StartWatching();
+            App.Services.GetRequiredService<SystemMediaControlsService>().EnableControls();
+            App.Services.GetRequiredService<ShutdownCoordinator>().RegisterCleanup(DesktopLyricsManager.Shutdown);
+            DesktopLyricsManager.RestoreFromSettings();
+            appViewModel.InitHotKeys();
+            StartLibraryScan();
+            App.Services.GetRequiredService<AppUpdateService>().StartBackgroundChecks();
+            App.GetLogger<StartupCoordinator>().LogInformation("启动完成，主界面与系统交互已启用");
+        }
+
+        private static Task WaitForContentLoadedAsync(FrameworkElement content)
+        {
+            if (content.IsLoaded) return Task.CompletedTask;
+            var completion = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+            void Loaded(object sender, RoutedEventArgs args)
+            {
+                content.Loaded -= Loaded;
+                completion.SetResult();
+            }
+            content.Loaded += Loaded;
+            return completion.Task;
+        }
+
+        private void StartLibraryScan()
+        {
+            if (_libraryScan is not null) return;
+            var token = App.Services.GetRequiredService<AppLifecycle>().StoppingToken;
+            // 退出先取消生命周期 token，再等待真实扫描结束，之后才释放视图和音频依赖。
+            App.Services.GetRequiredService<ShutdownCoordinator>().RegisterCleanup(
+                () => _libraryScan ?? Task.CompletedTask);
+            AppViewModel.Progress.Begin(ProgressCenter.Keys.LibraryScanning, ToolUtils.GetString("ProgressScanning"));
+            var progress = new Progress<int>(percent =>
+            {
+                if (!token.IsCancellationRequested)
+                    AppViewModel.Progress.Report(ProgressCenter.Keys.LibraryScanning, percent);
+            });
+            _libraryScan = Task.Run(() => ScanLibraryAsync(token, progress));
+        }
+
+        private async Task ScanLibraryAsync(CancellationToken token, IProgress<int> progress)
+        {
+            var logger = App.GetLogger<StartupCoordinator>();
+            try
+            {
+                using var lease = await LibraryOperationGate.EnterAsync(token);
+                bool changed = false;
+                try
+                {
+                    changed = await InitialFileScan.InitialScan(token, progress);
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException)
+                {
+                    // 中途失败无法排除已提交的批次，按有变更处理保守刷新。
+                    changed = true;
+                    throw;
+                }
+                finally
+                {
+                    // 无变更不刷新：避免启动时列表在数据未变的情况下被 Reset 二次重置（闪两次）。
+                    // 失败也可能已提交部分批次；只刷新库，不重放启动状态或重建用户的播放队列。
+                    if (!token.IsCancellationRequested && changed)
+                        await AppViewModel.RefreshSongsSourceAsync(token);
+                }
+                logger.LogInformation("启动后台音乐扫描完成，{Result}", changed ? "数据库有变更" : "数据库无变更");
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                logger.LogError(ex, "启动后台音乐扫描失败，保留已加载的音乐库");
+            }
+            finally
+            {
+                // ProgressCenter 自带 UI 线程转派，后台线程可直接收尾。
+                AppViewModel.Progress.Complete(ProgressCenter.Keys.LibraryScanning);
+            }
+        }
+
+        private static async Task LoadCachedLibraryAsync(MusicDatabaseService db, CancellationToken ct)
+        {
+            using var lease = await LibraryOperationGate.EnterAsync(ct);
+            await db.LoadMusicList();
+            ct.ThrowIfCancellationRequested();
+            await db.GetPlayStateAsync();
+        }
+    }
+}

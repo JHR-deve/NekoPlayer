@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIMusicPlayer.View.SubView.Settings.DesktopLyricsPreview"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    Loaded="Preview_Loaded"
+    Unloaded="Preview_Unloaded">
+    <StackPanel x:Name="PreviewLayout" Spacing="8">
+        <Border
+            x:Name="Stage"
+            Background="Transparent"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            SizeChanged="Stage_SizeChanged">
+            <Grid
+                x:Name="StageGrid"
+                Background="Transparent"
+                ColumnDefinitions="Auto,*">
+                <StackPanel
+                    x:Name="TaskbarPreviewMedia"
+                    Margin="10,0,8,0"
+                    VerticalAlignment="Center"
+                    Orientation="Horizontal"
+                    Spacing="8"
+                    Visibility="Collapsed">
+                    <Border
+                        Width="32"
+                        Height="32"
+                        Background="Transparent"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                        BorderThickness="1"
+                        CornerRadius="4">
+                        <FontIcon
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            FontSize="14"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Glyph="&#xE93C;" />
+                    </Border>
+                    <StackPanel VerticalAlignment="Center" Spacing="1">
+                        <TextBlock
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Text="NekoPlayer" />
+                        <TextBlock
+                            FontSize="10"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Text="{x:Bind tools:ToolUtils.GetString('DesktopLyricsModeTaskbar')}" />
+                    </StackPanel>
+                </StackPanel>
+                <ContentPresenter
+                    x:Name="RenderHost"
+                    Grid.Column="1"
+                    HorizontalContentAlignment="Stretch"
+                    VerticalContentAlignment="Stretch"
+                    IsHitTestVisible="False" />
+            </Grid>
+        </Border>
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+            <Button
+                x:Name="PreviewPlayButton"
+                Width="30"
+                Height="30"
+                Padding="0"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('DesktopLyricsPreviewToggle')}"
+                ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('DesktopLyricsPreviewToggle')}"
+                Click="PreviewPlayButton_Click">
+                <FontIcon x:Name="PreviewPlayIcon" FontSize="12" Glyph="&#xE768;" />
+            </Button>
+            <Slider
+                x:Name="PreviewProgress"
+                Grid.Column="1"
+                VerticalAlignment="Center"
+                AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('DesktopLyricsPreviewProgress')}"
+                Maximum="6000"
+                SmallChange="100"
+                StepFrequency="50"
+                Value="1800"
+                ValueChanged="PreviewProgress_ValueChanged" />
+        </Grid>
+    </StackPanel>
+</UserControl>

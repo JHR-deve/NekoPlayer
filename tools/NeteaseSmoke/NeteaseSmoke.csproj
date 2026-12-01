@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NekoPlayer.Tools.NeteaseSmoke</RootNamespace>
+    <AssemblyName>NeteaseSmoke</AssemblyName>
+    <!-- 联调工具：验证私有接口加密与登录链路，不参与主程序交付。 -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <ProjectReference Include="..\..\src\NekoPlayer.Sources.Netease\NekoPlayer.Sources.Netease.csproj" />
+  </ItemGroup>
+
+</Project>

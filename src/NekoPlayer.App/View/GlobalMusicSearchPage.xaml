@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="WinUIMusicPlayer.View.GlobalMusicSearchPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    xmlns:vm="using:WinUIMusicPlayer.ViewModel">
+    <Grid Padding="24" RowDefinitions="Auto,Auto,*" RowSpacing="14">
+        <StackPanel Spacing="4">
+            <TextBlock Style="{ThemeResource TitleTextBlockStyle}"
+                Text="{x:Bind tools:ToolUtils.GetString('GlobalSearchTitle')}" />
+            <TextBlock FontSize="14" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="{x:Bind ViewModel.Query, Mode=OneWay}" TextTrimming="CharacterEllipsis" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8"
+            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.HasStatus), Mode=OneWay}">
+            <ProgressRing Width="16" Height="16" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}"
+                Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.IsBusy), Mode=OneWay}" />
+            <TextBlock VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="{x:Bind ViewModel.Status, Mode=OneWay}" />
+        </StackPanel>
+
+        <ListView Grid.Row="2" ItemsSource="{x:Bind ViewModel.Results}" SelectionMode="None">
+            <ListView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,6" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:GlobalMusicSearchResult">
+                    <Grid MinHeight="54" Padding="12,6"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="8"
+                        ColumnDefinitions="3*,2*,2*,Auto,Auto" ColumnSpacing="12">
+                        <StackPanel VerticalAlignment="Center" Spacing="2">
+                            <TextBlock FontWeight="SemiBold" Text="{x:Bind Title}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind Author}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                            <TextBlock Text="{x:Bind Album}" TextTrimming="CharacterEllipsis"
+                                Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <TextBlock FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                Text="{x:Bind PlaybackLabel, Mode=OneWay}" TextTrimming="CharacterEllipsis"
+                                ToolTipService.ToolTip="{x:Bind PlaybackLabel, Mode=OneWay}"
+                                Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}" />
+                        </StackPanel>
+                        <Grid Grid.Column="2" ColumnDefinitions="Auto,*" ColumnSpacing="7" VerticalAlignment="Center">
+                            <Image Width="15" Height="15" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}"
+                                Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}" />
+                            <FontIcon FontSize="15" Glyph="{x:Bind SourceGlyph}"
+                                Visibility="{x:Bind tools:BindUtils.BoolToVisibilityReConverter(IsNetease)}" />
+                            <TextBlock Grid.Column="1" VerticalAlignment="Center" FontSize="13" Text="{x:Bind SourceName}"
+                                TextTrimming="CharacterEllipsis" ToolTipService.ToolTip="{x:Bind SourceName}" />
+                        </Grid>
+                        <Button Grid.Column="3" Width="34" Height="34" Padding="0" VerticalAlignment="Center"
+                            Click="Collect_Click" Tag="{x:Bind}"
+                            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}"
+                            AutomationProperties.Name="{x:Bind PlaylistTooltip, Mode=OneWay}"
+                            ToolTipService.ToolTip="{x:Bind PlaylistTooltip, Mode=OneWay}">
+                            <Grid Width="22" Height="20">
+                                <FontIcon FontSize="15" Glyph="&#xE8B7;" HorizontalAlignment="Left" />
+                                <Border Width="12" Height="11" CornerRadius="4" HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+                                    <FontIcon FontSize="8" Glyph="{x:Bind PlaylistGlyph, Mode=OneWay}" />
+                                </Border>
+                            </Grid>
+                        </Button>
+                        <Button Grid.Column="4" Width="34" Height="34" Padding="0" VerticalAlignment="Center"
+                            Command="{x:Bind PlayCommand}" CommandParameter="{x:Bind}"
+                            IsEnabled="{x:Bind CanPlay, Mode=OneWay}"
+                            AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('FlyoutPlayItem')}"
+                            ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('FlyoutPlayItem')}">
+                            <FontIcon FontSize="14" Glyph="&#xE768;" />
+                        </Button>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Footer>
+                <Button Margin="0,8" HorizontalAlignment="Center"
+                    Command="{x:Bind ViewModel.LoadMoreCommand}"
+                    Content="{x:Bind tools:ToolUtils.GetString('GlobalSearchLoadMore')}"
+                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.HasMore), Mode=OneWay}" />
+            </ListView.Footer>
+        </ListView>
+
+        <TextBlock Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            Text="{x:Bind tools:ToolUtils.GetString('GlobalSearchEmpty')}"
+            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.HasNoResults), Mode=OneWay}" />
+    </Grid>
+</Page>

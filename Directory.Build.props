@@ -1,0 +1,12 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- 仅交付 x64：原生 FFmpeg/WavPack 与音频引擎互操作均为 x64。 -->
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <!-- legacy/ 是上游归档，不参与新解决方案构建，也不得成为任何工程的隐式源。 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);**\artifacts\**;legacy\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+</Project>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl x:Class="WinUIMusicPlayer.View.SubView.Settings.DownloadCacheSettingsControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:CommunityToolkit.WinUI.Controls"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    xmlns:settings="using:WinUIMusicPlayer.View.SubView.Settings">
+    <ScrollViewer Style="{StaticResource SettingsScrollViewerStyle}">
+        <Grid Style="{StaticResource SettingsGridStyle}">
+            <StackPanel Spacing="{StaticResource SettingsCardSpacing}">
+                <TextBlock Text="{x:Bind tools:ToolUtils.GetString('NeteaseCacheFolder')}"
+                    Style="{StaticResource SettingsSectionHeaderTextBlockStyle}" />
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('NeteaseCacheFormat')}"
+                    Description="{x:Bind tools:ToolUtils.GetString('NeteaseCacheFormatDescription')}">
+                    <ComboBox x:Name="NeteaseCacheFormatComboBox" MinWidth="160"
+                        AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('NeteaseCacheFormat')}"
+                        ItemsSource="{x:Bind ViewModel.NeteaseCacheFormatOptions}"
+                        SelectedIndex="{x:Bind ViewModel.NeteaseCacheFormatIndex, Mode=TwoWay}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQuality')}"
+                    Description="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQualityDescription')}">
+                    <ComboBox x:Name="NeteaseCacheQualityComboBox" MinWidth="160"
+                        AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQuality')}"
+                        SelectedIndex="{x:Bind ViewModel.NeteaseCacheQualityIndex, Mode=TwoWay}">
+                        <ComboBoxItem Content="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQualityHighest')}" />
+                        <ComboBoxItem Content="Hi-Res" />
+                        <ComboBoxItem Content="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQualityLossless')}" />
+                        <ComboBoxItem Content="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQualityHigh')}" />
+                        <ComboBoxItem Content="{x:Bind tools:ToolUtils.GetString('NeteaseCacheQualityStandard')}" />
+                    </ComboBox>
+                </controls:SettingsCard>
+
+
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('DownloadDirectoryLabel')}"
+                    Description="{x:Bind tools:ToolUtils.GetString('DownloadDirectoryDescription')}">
+                    <StackPanel Spacing="8" MaxWidth="420">
+                        <TextBlock Text="{x:Bind ViewModel.DownloadDirectory, Mode=OneWay}" TextWrapping="Wrap" IsTextSelectionEnabled="True" />
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="{x:Bind tools:ToolUtils.GetString('CacheChangeFolder')}" Command="{x:Bind ViewModel.ChangeDownloadDirectoryCommand}" />
+                            <Button Content="{x:Bind tools:ToolUtils.GetString('CacheOpenFolder')}" Command="{x:Bind ViewModel.OpenDownloadDirectoryCommand}" />
+                            <Button Content="{x:Bind tools:ToolUtils.GetString('CacheShowLibrary')}" Command="{x:Bind ViewModel.ShowDownloadsInLibraryCommand}" />
+                        </StackPanel>
+                    </StackPanel>
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('DownloadedStorageLabel')}">
+                    <TextBlock Text="{x:Bind ViewModel.DownloadUsage, Mode=OneWay}" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('ProcessMemoryLabel')}">
+                    <TextBlock Text="{x:Bind ViewModel.MemoryUsage, Mode=OneWay}" TextWrapping="Wrap" />
+                </controls:SettingsCard>
+                <controls:SettingsCard Header="{x:Bind tools:ToolUtils.GetString('DownloadDiskLabel')}">
+                    <StackPanel MinWidth="240" Spacing="8">
+                        <TextBlock Text="{x:Bind ViewModel.DiskUsage, Mode=OneWay}" TextWrapping="Wrap" />
+                        <ProgressBar Minimum="0" Maximum="100" Value="{x:Bind ViewModel.DiskUsedPercent, Mode=OneWay}" />
+                    </StackPanel>
+                </controls:SettingsCard>
+                <settings:CacheMaintenanceSettingsControl />
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Content="{x:Bind tools:ToolUtils.GetString('CacheRefreshUsage')}" Command="{x:Bind ViewModel.RefreshCacheStatsCommand}" />
+                    <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.RefreshCacheStatsCommand.IsRunning, Mode=OneWay}" />
+                    <TextBlock Text="{x:Bind ViewModel.CacheStatus, Mode=OneWay}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</UserControl>

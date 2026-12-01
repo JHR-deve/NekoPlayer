@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<UserControl
+    x:Class="WinUIMusicPlayer.View.Controls.SongGridCardControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:behaviors="using:WinUIMusicPlayer.Behaviors"
+    xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    x:Name="Root">
+    <Grid
+        Width="168"
+        Height="226"
+        Margin="5,8,5,8"
+        Padding="8"
+        HorizontalAlignment="Center"
+        VerticalAlignment="Center"
+        Background="{ThemeResource FrostedSurfaceCardBrush}"
+        BorderBrush="{ThemeResource FrostedSurfaceCardBorderBrush}"
+        BorderThickness="1"
+        CornerRadius="14"
+        Opacity="{x:Bind tools:BindUtils.MusicRowOpacity(Music.IsPlayable), Mode=OneWay}"
+        PointerEntered="CardRoot_PointerEntered"
+        PointerExited="CardRoot_PointerExited"
+        RowDefinitions="Auto,Auto,*,Auto">
+        <Grid
+            Grid.Row="0"
+            Width="150"
+            Height="150"
+            Margin="0,0,0,6">
+            <Border
+                Width="150"
+                Height="150"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="11">
+                <Grid>
+                    <Image
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Canvas.ZIndex="1"
+                        Stretch="UniformToFill">
+                        <interactivity:Interaction.Behaviors>
+                            <behaviors:AlbumCoverBehavior Music="{x:Bind Music, Mode=OneWay}" />
+                        </interactivity:Interaction.Behaviors>
+                    </Image>
+                    <Grid
+                        Width="150"
+                        Height="150"
+                        Background="{ThemeResource SolidBackgroundFillColorSecondaryBrush}"
+                        Canvas.ZIndex="0">
+                        <FontIcon
+                            Canvas.ZIndex="0"
+                            FontSize="46"
+                            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                            Glyph="&#xE93C;" />
+                    </Grid>
+                </Grid>
+            </Border>
+            <Button
+                x:Name="PlayOverlayButton"
+                Width="34"
+                Height="34"
+                Margin="0,0,8,8"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                Click="PlayOverlayButton_Click"
+                Opacity="0"
+                Style="{StaticResource FloatingPrimaryPlayButtonStyle}">
+                <Button.OpacityTransition>
+                    <ScalarTransition Duration="0:0:0.16" />
+                </Button.OpacityTransition>
+                <FontIcon FontSize="14" Glyph="&#xE768;" />
+            </Button>
+        </Grid>
+        <Button
+            x:Name="CacheNeteaseButton"
+            Grid.Row="0"
+            Width="30"
+            Height="30"
+            MinWidth="0"
+            MinHeight="0"
+            Margin="0,6,6,0"
+            Padding="6,0"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Top"
+            Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+            Command="{x:Bind Music.CacheNeteaseCommand, Mode=OneWay}"
+            CommandParameter="{x:Bind Music, Mode=OneWay}"
+            AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('NeteaseCacheAction')}"
+            ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('NeteaseCacheAction')}"
+            Visibility="{x:Bind tools:BindUtils.NeteaseCacheVisibility(Music), Mode=OneWay}">
+            <FontIcon FontSize="14" Glyph="&#xE896;" />
+        </Button>
+        <Border Grid.Row="0" Width="18" Height="18" Margin="6,6,0,0" CornerRadius="9"
+            HorizontalAlignment="Left" VerticalAlignment="Top" BorderThickness="1"
+            Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+            BorderBrush="{ThemeResource AccentTextFillColorPrimaryBrush}"
+            AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('CacheStatusAvailable')}"
+            ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('CacheStatusAvailable')}"
+            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(Music.HasLocalCache), Mode=OneWay}">
+            <FontIcon FontSize="10" Glyph="&#xE73E;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+        </Border>
+        <TextBlock
+            Grid.Row="1"
+            Width="150"
+            MaxHeight="36"
+            FontSize="13"
+            FontWeight="SemiBold"
+            Text="{x:Bind Music.Title, Mode=OneWay}"
+            TextTrimming="CharacterEllipsis"
+            TextWrapping="Wrap" />
+        <Grid
+            Grid.Row="3"
+            Width="150"
+            ColumnDefinitions="*,Auto"
+            ColumnSpacing="6">
+            <TextBlock
+                Grid.Column="0"
+                FontSize="11.5"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                Text="{x:Bind Music.Author, Mode=OneWay}"
+                TextTrimming="CharacterEllipsis"
+                TextWrapping="NoWrap" />
+            <TextBlock
+                Grid.Column="1"
+                FontSize="11"
+                Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                Text="{x:Bind tools:BindUtils.TimeSpanToTextConverter(Music.Duration), Mode=OneWay}" />
+        </Grid>
+    </Grid>
+</UserControl>

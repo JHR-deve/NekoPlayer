@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="WinUIMusicPlayer.View.SongListPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:WinUIMusicPlayer.View.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:extensions="using:WinUIMusicPlayer.Extensions"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:model="using:WinUIMusicPlayer.Model"
+    IsTabStop="True"
+    TabIndex="0"
+    mc:Ignorable="d">
+    <Page.Resources>
+        <Style
+            x:Key="ListViewItemStyle"
+            BasedOn="{StaticResource DefaultListViewItemStyle}"
+            TargetType="ListViewItem">
+            <Setter Property="ContextFlyout">
+                <Setter.Value>
+                    <MenuFlyout extensions:MenuFlyoutExtensions.PrepareCommand="{x:Bind ViewModel.PrepareMenuCommand}" extensions:MenuFlyoutExtensions.ItemsSource="{x:Bind ViewModel.MenuOptions, Mode=OneWay}" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style
+            x:Key="GridViewItemStyle"
+            BasedOn="{StaticResource DefaultGridViewItemStyle}"
+            TargetType="GridViewItem">
+            <Setter Property="ContextFlyout">
+                <Setter.Value>
+                    <MenuFlyout extensions:MenuFlyoutExtensions.PrepareCommand="{x:Bind ViewModel.PrepareMenuCommand}" extensions:MenuFlyoutExtensions.ItemsSource="{x:Bind ViewModel.MenuOptions, Mode=OneWay}" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Page.Resources>
+    <Grid>
+        <ListView
+            x:Name="MusicListView"
+            DoubleTapped="MusicListView_DoubleTapped"
+            ItemContainerStyle="{StaticResource ListViewItemStyle}"
+            ItemsSource="{x:Bind ViewModel.AppViewModel.ListSongs, Mode=OneWay}"
+            RightTapped="MusicListView_RightTapped"
+            SelectedItem="{x:Bind ViewModel.SelectedMusic, Mode=TwoWay}"
+            SelectionMode="Extended"
+            Visibility="{x:Bind ViewModel.ListViewVisibility, Mode=OneWay}">
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="model:Music">
+                    <controls:MusicListRowControl Music="{x:Bind Mode=OneWay}" SongInvoked="MusicRow_SongInvoked" ArtistInvoked="MusicRow_ArtistInvoked" AlbumInvoked="MusicRow_AlbumInvoked" />
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <GridView
+            x:Name="MusicGridView"
+            Margin="10,0,0,0"
+            DoubleTapped="MusicGridView_DoubleTapped"
+            ItemContainerStyle="{StaticResource GridViewItemStyle}"
+            ItemsSource="{x:Bind ViewModel.AppViewModel.ListSongs, Mode=OneWay}"
+            RightTapped="MusicGridView_RightTapped"
+            SelectedItem="{x:Bind ViewModel.SelectedMusic, Mode=TwoWay}"
+            SelectionMode="Extended"
+            Visibility="{x:Bind ViewModel.GridViewVisibility, Mode=OneWay}">
+            <GridView.ItemTemplate>
+                <DataTemplate x:DataType="model:Music">
+                    <controls:SongGridCardControl Music="{x:Bind Mode=OneWay}" PlayRequested="MusicGridCard_PlayRequested" />
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+        <Border Style="{StaticResource FloatingLocateSurfaceStyle}">
+            <Button Margin="0"
+                x:Name="LocateCurrentTrackButton"
+                x:Uid="LocateCurrentTrackButton"
+                Style="{StaticResource FloatingLocateButtonStyle}"
+                Click="LocateCurrentTrackButton_Click"
+                IsEnabled="{x:Bind ViewModel.AppViewModel.HasSelectedPlaybackMusic, Mode=OneWay}">
+                <FontIcon FontSize="16" Glyph="&#xE81D;" />
+            </Button>
+        </Border>
+    </Grid>
+</Page>

@@ -1,0 +1,3148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>HQ-плеер Original Sound</value>
+  </data>
+  <data name="ProgressConnecting" xml:space="preserve">
+    <value>Подключение аудиодвижка</value>
+  </data>
+  <data name="ProgressLoadingLibrary" xml:space="preserve">
+    <value>Загрузка музыкальной библиотеки</value>
+  </data>
+  <data name="ProgressScanning" xml:space="preserve">
+    <value>Сканирование библиотеки</value>
+  </data>
+  <data name="ProgressRescanning" xml:space="preserve">
+    <value>Повторное сканирование библиотеки</value>
+  </data>
+  <data name="ProgressTransmitting" xml:space="preserve">
+    <value>Передача на USB-устройство</value>
+  </data>
+  <data name="SongTab.Text" xml:space="preserve">
+    <value>Песни</value>
+  </data>
+  <data name="AlbumTab.Text" xml:space="preserve">
+    <value>Альбомы</value>
+  </data>
+  <data name="AddFolder.Text" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="MusicBrowse.Text" xml:space="preserve">
+    <value>Музыкальная библиотека</value>
+  </data>
+  <data name="PlayLists.Text" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="Stats.Text" xml:space="preserve">
+    <value>Статистика</value>
+  </data>
+  <data name="StatsPageTimeRange.Text" xml:space="preserve">
+    <value>Временной диапазон</value>
+  </data>
+  <data name="StatsRangePastWeek.Content" xml:space="preserve">
+    <value>Прошлая неделя</value>
+  </data>
+  <data name="StatsRangePastMonth.Content" xml:space="preserve">
+    <value>Прошлый месяц</value>
+  </data>
+  <data name="StatsRangePastQuarter.Content" xml:space="preserve">
+    <value>Прошлый квартал</value>
+  </data>
+  <data name="StatsRangePastYear.Content" xml:space="preserve">
+    <value>Прошлый год</value>
+  </data>
+  <data name="StatsRangeAllTime.Content" xml:space="preserve">
+    <value>За всё время</value>
+  </data>
+  <data name="StatsRangeCustom.Content" xml:space="preserve">
+    <value>Свой диапазон</value>
+  </data>
+  <data name="StatsCustomStart.Header" xml:space="preserve">
+    <value>Начало</value>
+  </data>
+  <data name="StatsCustomEnd.Header" xml:space="preserve">
+    <value>Конец</value>
+  </data>
+  <data name="StatsTotalDuration.Text" xml:space="preserve">
+    <value>Общее время прослушивания</value>
+  </data>
+  <data name="StatsTracksPlayed.Text" xml:space="preserve">
+    <value>Прослушано треков</value>
+  </data>
+  <data name="StatsTopAlbums.Text" xml:space="preserve">
+    <value>Топ-5 альбомов</value>
+  </data>
+  <data name="StatsActiveDays.Text" xml:space="preserve">
+    <value>Активных дней</value>
+  </data>
+  <data name="StatsHeatmap.Text" xml:space="preserve">
+    <value>Тепловая карта</value>
+  </data>
+  <data name="StatsActivityByHour.Text" xml:space="preserve">
+    <value>Активность по часам</value>
+  </data>
+  <data name="StatsMostActive.Text" xml:space="preserve">
+    <value>Наиболее активный час</value>
+  </data>
+  <data name="StatsLeastActive.Text" xml:space="preserve">
+    <value>Наименее активный час</value>
+  </data>
+  <data name="StatsTopArtists.Text" xml:space="preserve">
+    <value>Топ-5 исполнителей</value>
+  </data>
+  <data name="StatsTopSongs.Text" xml:space="preserve">
+    <value>Топ-10 песен</value>
+  </data>
+  <data name="StatsTopSongsNext.Text" xml:space="preserve">
+    <value>Топ 6-10</value>
+  </data>
+  <data name="StatsTimes.Text" xml:space="preserve">
+    <value>раз</value>
+  </data>
+  <data name="AppMainTitle" xml:space="preserve">
+    <value>HQ-плеер Original Sound</value>
+  </data>
+  <data name="ArtistTab.Text" xml:space="preserve">
+    <value>Артисты</value>
+  </data>
+  <data name="FolderTab.Text" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="FavouriteTab.Text" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="FavouritePlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>В избранном пока пусто</value>
+  </data>
+  <data name="FavouritePlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>Нажмите на значок сердца рядом с песней во время прослушивания или просмотра — и она появится здесь.</value>
+  </data>
+  <data name="PlaylistTab.Text" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="PlaylistTitle.Text" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="PlayListPageCountSuffix.Text" xml:space="preserve">
+    <value>плейлистов</value>
+  </data>
+  <data name="PlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>Плейлистов пока нет</value>
+  </data>
+  <data name="PlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>Создайте свой первый плейлист и организуйте музыку по своему вкусу.</value>
+  </data>
+  <data name="AddPlayList.Text" xml:space="preserve">
+    <value>Новый плейлист</value>
+  </data>
+  <data name="USBDevice.PlaceholderText" xml:space="preserve">
+    <value>USB-устройство</value>
+  </data>
+  <data name="SortOrder.Text" xml:space="preserve">
+    <value>Сортировка</value>
+  </data>
+  <data name="SortOrderDefault" xml:space="preserve">
+    <value>По умолчанию</value>
+  </data>
+  <data name="SortOrderA_Z" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SearchMusic.PlaceholderText" xml:space="preserve">
+    <value>Поиск по всей музыке</value>
+  </data>
+  <data name="Settings.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="SettingAudio.Text" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="SettingOutput.Text" xml:space="preserve">
+    <value>Настройки вывода</value>
+  </data>
+  <data name="SettingOutputMode.Header" xml:space="preserve">
+    <value>Режим вывода</value>
+  </data>
+  <data name="WasapiExclusivePush.Content" xml:space="preserve">
+    <value>Wasapi Эксклюзивный (Пуш)</value>
+  </data>
+  <data name="WasapiExclusiveEvent.Content" xml:space="preserve">
+    <value>Wasapi Эксклюзивный (Событие)</value>
+  </data>
+  <data name="WasapiShared.Content" xml:space="preserve">
+    <value>Wasapi Общий</value>
+  </data>
+  <data name="WaveOut.Content" xml:space="preserve">
+    <value>WaveOut</value>
+  </data>
+  <data name="DirectSound.Content" xml:space="preserve">
+    <value>DirectSound</value>
+  </data>
+  <data name="SettingOutputDevice.Text" xml:space="preserve">
+    <value>Устройство вывода</value>
+  </data>
+  <data name="SettingFunction.Text" xml:space="preserve">
+    <value>Функции</value>
+  </data>
+  <data name="DefaultEntryInterface.Text" xml:space="preserve">
+    <value>Стартвая страница</value>
+  </data>
+  <data name="AddFolderCombox.Content" xml:space="preserve">
+    <value>Добавить папку</value>
+  </data>
+  <data name="MusicBrowseCombox.Content" xml:space="preserve">
+    <value>Музыкальная библиотека</value>
+  </data>
+  <data name="MusicBrowsePageTitle.Text" xml:space="preserve">
+    <value>Музыка</value>
+  </data>
+  <data name="MusicBrowseEmptyTitle.Text" xml:space="preserve">
+    <value>Ваша библиотека пуста</value>
+  </data>
+  <data name="MusicBrowseEmptySubtitle.Text" xml:space="preserve">
+    <value>Добавьте локальную папку с музыкой, чтобы начать создавать свою библиотеку.</value>
+  </data>
+  <data name="PlayListsCombox.Content" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="AlbumCombox.Content" xml:space="preserve">
+    <value>Альбомы</value>
+  </data>
+  <data name="FavouriteCombox.Content" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="FolderCombox.Content" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="PlaylistCombox.Content" xml:space="preserve">
+    <value>Плейлисты</value>
+  </data>
+  <data name="SongCombox.Content" xml:space="preserve">
+    <value>Песни</value>
+  </data>
+  <data name="ArtistCombox.Content" xml:space="preserve">
+    <value>Артисты</value>
+  </data>
+  <data name="DefaultMusicEntryInterface.Text" xml:space="preserve">
+    <value>Стартвая страница музыки</value>
+  </data>
+  <data name="SettingInterface.Text" xml:space="preserve">
+    <value>Настройки интерфейса</value>
+  </data>
+  <data name="SettingCover.Text" xml:space="preserve">
+    <value>Настройки обложки</value>
+  </data>
+  <data name="SettingCoverLyrics.Header" xml:space="preserve">
+    <value>Настройки обложки иrics</value>
+  </data>
+  <data name="SettingLyrics.Text" xml:space="preserve">
+    <value>Настройки текстов песен</value>
+  </data>
+  <data name="CoverServiceLrcAPISource.Header" xml:space="preserve">
+    <value>Источник CoverServiceLrcAPI</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceDoc" xml:space="preserve">
+    <value>Документация: https://docs.lrc.cx/docs/QuickStart/</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceAuthCode.Header" xml:space="preserve">
+    <value>Код авторизации CoverServiceLrcAPI</value>
+  </data>
+
+  <data name="MaximumNumberOfPreLoadedCovers.Text" xml:space="preserve">
+    <value>Макс. количество 미리 загруженных обложек</value>
+  </data>
+  <data name="AutoCoverMatching.Text" xml:space="preserve">
+    <value>Автоматическое сопоставление обложек</value>
+  </data>
+  <data name="AutoLyricMatching.Text" xml:space="preserve">
+    <value>Автоподбор текстов песен</value>
+  </data>
+  <data name="NeedConfigureLrcAPIService" xml:space="preserve">
+    <value>Необходимо настроить службуLrcAPI</value>
+  </data>
+  <data name="CloseButtonFunction.Text" xml:space="preserve">
+    <value>Функция кнопки Закрыть</value>
+  </data>
+  <data name="CloseApp.Content" xml:space="preserve">
+    <value>Закрыть приложение</value>
+  </data>
+  <data name="Backgrounder.Content" xml:space="preserve">
+    <value>Работа в фоне</value>
+  </data>
+  <data name="Appearance.Text" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="AppStyle.Text" xml:space="preserve">
+    <value>Стиль приложения</value>
+  </data>
+  <data name="MicaStyle.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AcrylicStyle.Content" xml:space="preserve">
+    <value>Акриловый</value>
+  </data>
+  <data name="TransparentAcrylicStyle.Content" xml:space="preserve">
+    <value>Прозрачный акриловый</value>
+  </data>
+  <data name="ThemeStyle.Text" xml:space="preserve">
+    <value>Тема приложения</value>
+  </data>
+  <data name="SystemDefaultTheme.Content" xml:space="preserve">
+    <value>По умолчанию системы</value>
+  </data>
+  <data name="Dark.Content" xml:space="preserve">
+    <value>Темная</value>
+  </data>
+  <data name="Light.Content" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="FlyoutPlayItem" xml:space="preserve">
+    <value>Воспроизвести</value>
+  </data>
+  <data name="FlyoutFavoriteItem" xml:space="preserve">
+    <value>Добавить/удалить из избранного</value>
+  </data>
+  <data name="FlyoutAddToPlaylistItem" xml:space="preserve">
+    <value>Добавить в плейлист</value>
+  </data>
+  <data name="FlyoutConvertItem" xml:space="preserve">
+    <value>Преобразовать в</value>
+  </data>
+  <data name="FlyoutConvertWavItem.Text" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3Item.Text" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlacItem.Text" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutOpenLocationItem" xml:space="preserve">
+    <value>Открыть расположение файла</value>
+  </data>
+  <data name="FlyoutPropertiesItem" xml:space="preserve">
+    <value>Свойства</value>
+  </data>
+  <data name="FlyoutDeleteItem" xml:space="preserve">
+    <value>Удалить с диска</value>
+  </data>
+  <data name="PlayListDeleteMenu.Text" xml:space="preserve">
+    <value>Удалить плейлист</value>
+  </data>
+  <data name="FlyoutRemoveFromPlaylistItem" xml:space="preserve">
+    <value>Удалить из плейлиста</value>
+  </data>
+  <data name="CancelFavoriteMenuItem.Text" xml:space="preserve">
+    <value>Удалить из избранного</value>
+  </data>
+  <data name="SendToUsbDevice" xml:space="preserve">
+    <value>Отправить на USB-устройство</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="FreeSpace" xml:space="preserve">
+    <value>Доступно места</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Пересканировать</value>
+  </data>
+  <data name="FlyoutProperties" xml:space="preserve">
+    <value>Свойства</value>
+  </data>
+  <data name="FlyoutAddToPlaylist" xml:space="preserve">
+    <value>Добавить в плейлист</value>
+  </data>
+  <data name="FlyoutPlay" xml:space="preserve">
+    <value>Воспроизвести</value>
+  </data>
+  <data name="FlyoutFavorite" xml:space="preserve">
+    <value>Добавить в избранное</value>
+  </data>
+  <data name="AddToFavourite" xml:space="preserve">
+    <value>Добавить в избранное</value>
+  </data>
+  <data name="EnterPlaylistName" xml:space="preserve">
+    <value>Введите имя плейлиста</value>
+  </data>
+  <data name="PrimaryButton" xml:space="preserve">
+    <value>Потвердить</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="DialogClose" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="ModifyPlaylist" xml:space="preserve">
+    <value>Изменить плейлист</value>
+  </data>
+  <data name="Converting" xml:space="preserve">
+    <value>Преобразование...</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Обработка...</value>
+  </data>
+  <data name="AlbumDetailTitleBar.Text" xml:space="preserve">
+    <value>Сведения об альбоме</value>
+  </data>
+  <data name="ConfirmFlyout.Text" xml:space="preserve">
+    <value>Сохранить метаданные во всех треках альбома?</value>
+  </data>
+  <data name="ConfirmButton.Content" xml:space="preserve">
+    <value>Потвердить</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Отменить</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>Запись в файл</value>
+  </data>
+  <data name="MusicDetailTitleBar.Text" xml:space="preserve">
+    <value>Сведения о треке</value>
+  </data>
+  <data name="LoadingGrid.Text" xml:space="preserve">
+    <value>Сохранение данных, пожалуйста подождите...</value>
+  </data>
+  <data name="TitleTextBlock.Text" xml:space="preserve">
+    <value>Название</value>
+  </data>
+  <data name="AuthorTextBlock.Text" xml:space="preserve">
+    <value>Артист</value>
+  </data>
+  <data name="AlbumTextBlock.Text" xml:space="preserve">
+    <value>Альбом</value>
+  </data>
+  <data name="YearTextBlock.Text" xml:space="preserve">
+    <value>Год</value>
+  </data>
+  <data name="TrackNumberBox.Text" xml:space="preserve">
+    <value>№ трека</value>
+  </data>
+  <data name="LyricsTextBox.Content" xml:space="preserve">
+    <value>Автоматическое сопоставлениеrics онлайн</value>
+  </data>
+  <data name="DurationTextBlock.Text" xml:space="preserve">
+    <value>Продолжительность</value>
+  </data>
+  <data name="BitDepthTextBlock.Text" xml:space="preserve">
+    <value>Глубина бита</value>
+  </data>
+  <data name="BitRateTextBlock.Text" xml:space="preserve">
+    <value>Битрейт</value>
+  </data>
+  <data name="SampleRateTextBlock.Text" xml:space="preserve">
+    <value>Частота дискретизации</value>
+  </data>
+  <data name="LastFolderNameTextBlock.Text" xml:space="preserve">
+    <value>Последняя папка</value>
+  </data>
+  <data name="PathTextBlock.Text" xml:space="preserve">
+    <value>Путь</value>
+  </data>
+  <data name="Lyrics.Text" xml:space="preserve">
+    <value>Слова песни:</value>
+  </data>
+  <data name="MusicDetailTitle" xml:space="preserve">
+    <value>Сведения о треке</value>
+  </data>
+  <data name="AlbumDetailTitle" xml:space="preserve">
+    <value>Сведения об альбоме</value>
+  </data>
+  <data name="LyricsGetFailed" xml:space="preserve">
+    <value>Текст не найден, наслаждайтесь музыкой</value>
+  </data>
+  <data name="NoRecognizableLyrics" xml:space="preserve">
+    <value>Текст не распознан</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="LastSong" xml:space="preserve">
+    <value>Предыдущая</value>
+  </data>
+  <data name="NextSong" xml:space="preserve">
+    <value>Следующая</value>
+  </data>
+  <data name="PlayNPause" xml:space="preserve">
+    <value>Воспроизвести/Пауза</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="TrayIconInitialized" xml:space="preserve">
+    <value>Иконка в трее инициализирована</value>
+  </data>
+  <data name="UnknownAlbum" xml:space="preserve">
+    <value>Неизвестный альбом</value>
+  </data>
+  <data name="UnknownArtist" xml:space="preserve">
+    <value>Неизвестный артист</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Ошибка</value>
+  </data>
+  <data name="DSDPlaybackFailed" xml:space="preserve">
+    <value>Ошибка воспроизведения DSD</value>
+  </data>
+  <data name="SwitchingToSharedMode" xml:space="preserve">
+    <value>Попробуйте переключить режим вывода</value>
+  </data>
+  <data name="FileDoNotExist" xml:space="preserve">
+    <value>Файл не существует</value>
+  </data>
+  <data name="UpdatingLyricsFailed" xml:space="preserve">
+    <value>Ошибка обновления текста</value>
+  </data>
+  <data name="NoMusicInUSBDevice" xml:space="preserve">
+    <value>В USB-устройстве нет музыкальных файлов</value>
+  </data>
+  <data name="FailedObtainCover" xml:space="preserve">
+    <value>Не удалось получить обложку</value>
+  </data>
+  <data name="FailedObtainLyrics" xml:space="preserve">
+    <value>Не удалось получить текст</value>
+  </data>
+  <data name="LyricsSaveToDataBase.Content" xml:space="preserve">
+    <value>Сохранить текст в базу данных</value>
+  </data>
+  <data name="AppMainTitleIcon.ToolTipText" xml:space="preserve">
+    <value>HQ-плеер Original Sound</value>
+  </data>
+  <data name="IconDisplay.Text" xml:space="preserve">
+    <value>Показать</value>
+  </data>
+  <data name="IconLastSong.Text" xml:space="preserve">
+    <value>Предыдущая</value>
+  </data>
+  <data name="IconNextSong.Text" xml:space="preserve">
+    <value>Следующая</value>
+  </data>
+  <data name="IconPlayNPause.Text" xml:space="preserve">
+    <value>Трансляция</value>
+  </data>
+  <data name="IconExit.Text" xml:space="preserve">
+    <value>Выход</value>
+  </data>
+  <data name="PleaseDragFolder" xml:space="preserve">
+    <value>Перетащите папку, а не файл</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>предупреждение</value>
+  </data>
+  <data name="IconListLoop" xml:space="preserve">
+    <value>Цикл списка</value>
+  </data>
+  <data name="IconRandomLoop" xml:space="preserve">
+    <value>Случайный цикл</value>
+  </data>
+  <data name="IconSinglePlayback" xml:space="preserve">
+    <value>Синглы</value>
+  </data>
+  <data name="IconSingleTuneCirculation" xml:space="preserve">
+    <value>Сингл - цикл</value>
+  </data>
+  <data name="IconSinglePlaybackValue.Text" xml:space="preserve">
+    <value>Синглы</value>
+  </data>
+  <data name="IconRandomLoopValue.Text" xml:space="preserve">
+    <value>Случайный цикл</value>
+  </data>
+  <data name="IconListLoopValue.Text" xml:space="preserve">
+    <value>Цикл списка</value>
+  </data>
+  <data name="IconSingleTuneCirculationValue.Text" xml:space="preserve">
+    <value>Сингл - цикл</value>
+  </data>
+  <data name="IconSettings.Text" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="IconPlay" xml:space="preserve">
+    <value>Трансляция</value>
+  </data>
+  <data name="IconPause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="SettingDSDGain.Text" xml:space="preserve">
+    <value>Усиление DSD (+db)</value>
+  </data>
+  <data name="EqualizerDialogTitle.Text" xml:space="preserve">
+    <value>Равновесие (db)</value>
+  </data>
+  <data name="EqCustom.Content" xml:space="preserve">
+    <value>Пользовательский</value>
+  </data>
+  <data name="EqFlat.Content" xml:space="preserve">
+    <value>Плоский</value>
+  </data>
+  <data name="EqRock.Content" xml:space="preserve">
+    <value>Рок</value>
+  </data>
+  <data name="EqPop.Content" xml:space="preserve">
+    <value>Поп</value>
+  </data>
+  <data name="EqJazz.Content" xml:space="preserve">
+    <value>Джаз</value>
+  </data>
+  <data name="EqClassical.Content" xml:space="preserve">
+    <value>Классика</value>
+  </data>
+  <data name="EqElectronic.Content" xml:space="preserve">
+    <value>Электроника</value>
+  </data>
+  <data name="EqVocal.Content" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
+  <data name="EqSavePresetToolTip" xml:space="preserve">
+    <value>Сохранить изменения в выбранный пользовательский пресет</value>
+  </data>
+  <data name="EqDeletePresetToolTip" xml:space="preserve">
+    <value>Удалить выбранный пользовательский пресет</value>
+  </data>
+  <data name="EqMoreOptionsToolTip" xml:space="preserve">
+    <value>Импорт / Экспорт</value>
+  </data>
+  <data name="EqImportItem.Text" xml:space="preserve">
+    <value>Импортировать пресет</value>
+  </data>
+  <data name="EqExportItem.Text" xml:space="preserve">
+    <value>Экспортировать пресет</value>
+  </data>
+  <data name="EqPresetNameTitle" xml:space="preserve">
+    <value>Введите имя пресета</value>
+  </data>
+  <data name="EqDeletePresetConfirm" xml:space="preserve">
+    <value>Удалить выбранный пользовательский пресет?</value>
+  </data>
+  <data name="EqImportFailed" xml:space="preserve">
+    <value>Не удалось импортировать: файл не является допустимым пресетом эквалайзера</value>
+  </data>
+  <data name="EqExportFailed" xml:space="preserve">
+    <value>Не удалось экспортировать</value>
+  </data>
+  <data name="EqAddPresetToolTip" xml:space="preserve">
+    <value>Добавить пресет: сохранить текущий эквалайзер как новый пользовательский пресет</value>
+  </data>
+  <data name="EqOverwritePreset" xml:space="preserve">
+    <value>Пресет с таким именем уже существует. Перезаписать?</value>
+  </data>
+  <data name="EqPresetCustom" xml:space="preserve">
+    <value>Пользовательский</value>
+  </data>
+  <data name="EqPresetFlat" xml:space="preserve">
+    <value>Плоский</value>
+  </data>
+  <data name="EqPresetRock" xml:space="preserve">
+    <value>Рок</value>
+  </data>
+  <data name="EqPresetPop" xml:space="preserve">
+    <value>Поп</value>
+  </data>
+  <data name="EqPresetJazz" xml:space="preserve">
+    <value>Джаз</value>
+  </data>
+  <data name="EqPresetClassical" xml:space="preserve">
+    <value>Классика</value>
+  </data>
+  <data name="EqPresetElectronic" xml:space="preserve">
+    <value>Электроника</value>
+  </data>
+  <data name="EqPresetVocal" xml:space="preserve">
+    <value>Вокал</value>
+  </data>
+  <data name="EqDeleteAction" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="CoverSize.Text" xml:space="preserve">
+    <value>Размер миниатюры обложки</value>
+  </data>
+  <data name="CoverSizeToolTip" xml:space="preserve">
+    <value>0 Первоначальный размер.,Рекомендации 150 - 200</value>
+  </data>
+  <data name="IconVolume.Text" xml:space="preserve">
+    <value>Громкость</value>
+  </data>
+  <data name="AnimationSettings.Header" xml:space="preserve">
+    <value>Настройки анимации</value>
+  </data>
+  <data name="EntranceAnimationTime.Header" xml:space="preserve">
+    <value>Входное время анимации(ms)</value>
+  </data>
+  <data name="SlideAnimationTime.Header" xml:space="preserve">
+    <value>Время анимации слайда(ms)</value>
+  </data>
+  <data name="DrillInAnimationTime.Header" xml:space="preserve">
+    <value>Сверление во время анимации(ms)</value>
+  </data>
+  <data name="ProcessPriorityFunction.Header" xml:space="preserve">
+    <value>Приоритет процесса</value>
+  </data>
+  <data name="ProcessPriorityNormal.Content" xml:space="preserve">
+    <value>Нормально.</value>
+  </data>
+  <data name="ProcessPriorityAboveNormal.Content" xml:space="preserve">
+    <value>Высокий</value>
+  </data>
+  <data name="InfoBarTitleConverter" xml:space="preserve">
+    <value>Звуковое преобразование</value>
+  </data>
+  <data name="InfoBarMessageConverter" xml:space="preserve">
+    <value>Формат цели идентичен первоначальному формату.</value>
+  </data>
+  <data name="InfoBarMessageConverterFailed" xml:space="preserve">
+    <value>Не удалось преобразовать аудио. Подробности в журнале</value>
+  </data>
+  <data name="InfoBarMessageConverterFailedWithFile" xml:space="preserve">
+    <value>Ошибка преобразования: {0}</value>
+  </data>
+  <data name="FlyoutConvertWav" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlac" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutConvertOgg" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpus" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="FlyoutConvertAac" xml:space="preserve">
+    <value>M4A (AAC)</value>
+  </data>
+  <data name="FlyoutConvertAlac" xml:space="preserve">
+    <value>M4A (ALAC)</value>
+  </data>
+  <data name="SendOriginalFormat" xml:space="preserve">
+    <value>Отправить в исходном формате</value>
+  </data>
+  <data name="NumberOfSongs" xml:space="preserve">
+    <value>песен</value>
+  </data>
+  <data name="PlayAll.Text" xml:space="preserve">
+    <value>Показать все</value>
+  </data>
+  <data name="AddTo.Text" xml:space="preserve">
+    <value>Добавить в</value>
+  </data>
+  <data name="Edit.Text" xml:space="preserve">
+    <value>Редактирование</value>
+  </data>
+  <data name="NumberOfAlbums" xml:space="preserve">
+    <value>альбома</value>
+  </data>
+  <data name="NumberOfArtists" xml:space="preserve">
+    <value>Артисты</value>
+  </data>
+  <data name="Artist" xml:space="preserve">
+    <value>Артисты</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Папки</value>
+  </data>
+  <data name="Playlist" xml:space="preserve">
+    <value>Плейлист</value>
+  </data>
+  <data name="SaveLyricsTextBox.Content" xml:space="preserve">
+    <value>Сохранить текст песни lrc на локальное устройство</value>
+  </data>
+  <data name="RemoveFolderTitle" xml:space="preserve">
+    <value>Удалить папку?</value>
+  </data>
+  <data name="ShaderBackground.Text" xml:space="preserve">
+    <value>Фон шейдера</value>
+  </data>
+  <data name="BackgroundShader.Text" xml:space="preserve">
+    <value>Шейдер фона</value>
+  </data>
+  <data name="BackgroundShader_Fluid.Content" xml:space="preserve">
+    <value>Жидкость</value>
+  </data>
+  <data name="BackgroundShader_PS3XMB.Content" xml:space="preserve">
+    <value>PS3 XMB</value>
+  </data>
+  <data name="BackgroundShader_GradientFlow.Content" xml:space="preserve">
+    <value>Поток градиента</value>
+  </data>
+  <data name="BackgroundShader_WavyBackground.Content" xml:space="preserve">
+    <value>Волновой фон</value>
+  </data>
+  <data name="BackgroundShader_ChromaticResonance.Content" xml:space="preserve">
+    <value>Цветные полосы</value>
+  </data>
+  <data name="BackgroundShader_LiquidFlow.Content" xml:space="preserve">
+    <value>Жидкий поток</value>
+  </data>
+  <data name="BackgroundShader_RotatingMesh.Content" xml:space="preserve">
+    <value>Вращающаяся сетка</value>
+  </data>
+  <data name="ReGetLyrics" xml:space="preserve">
+    <value>Повторно получить текст песни</value>
+  </data>
+  <data name="SettingsAbout.Text" xml:space="preserve">
+    <value>О нас</value>
+  </data>
+  <data name="ThirdPartyComponents.Content" xml:space="preserve">
+    <value>Компонент третьей стороны</value>
+  </data>
+  <data name="ThirdPartyComponentsText" xml:space="preserve">
+    <value>Компонент третьей стороны</value>
+  </data>
+  <data name="FlyoutAddToCurrentPlayList" xml:space="preserve">
+    <value>Добавить в текущий список воспроизведения</value>
+  </data>
+  <data name="CoverCacheDescription" xml:space="preserve">
+    <value>Кэш обложки страницы альбома</value>
+  </data>
+  <data name="AppTitleHeader.Header" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="CoverLoadThreadCount.Header" xml:space="preserve">
+    <value>Количество потоков, загруженных на обложку</value>
+  </data>
+  <data name="CoverLoadThreadCountDescription" xml:space="preserve">
+    <value>Количество потоков на странице альбома для загрузки обложки.Перезапустить приложение</value>
+  </data>
+  <data name="FolderWatchEnabled.Text" xml:space="preserve">
+    <value>Прослушивание папок библиотеки</value>
+  </data>
+  <data name="DiskNumberBox.Text" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="ReadLyricsFromFile.Content" xml:space="preserve">
+    <value>Получение метаинформации из файла</value>
+  </data>
+  <data name="saveConfirm.Text" xml:space="preserve">
+    <value>Are you sure to write metadata to the music file</value>
+  </data>
+  <data name="IsCustomAppSize.Text" xml:space="preserve">
+    <value>Включить &amp; размер окна</value>
+  </data>
+  <data name="AppHeight.Text" xml:space="preserve">
+    <value>Высота окна</value>
+  </data>
+  <data name="AppWidth.Text" xml:space="preserve">
+    <value>Ширина окна</value>
+  </data>
+  <data name="CustomAppSizeDescription" xml:space="preserve">
+    <value>Ширина адаптируется к DPI экрана.</value>
+  </data>
+  <data name="CreateTime.Text" xml:space="preserve">
+    <value>Время создания</value>
+  </data>
+  <data name="SortOrderCreateTimeASC" xml:space="preserve">
+    <value>Создать временную последовательность</value>
+  </data>
+  <data name="SortOrderCreateTimeDESC" xml:space="preserve">
+    <value>Создать временную последовательность</value>
+  </data>
+  <data name="SortOrderUpdateTimeASC" xml:space="preserve">
+    <value>сортировка по дате изменения по возрастанию</value>
+  </data>
+  <data name="SortOrderUpdateTimeDESC" xml:space="preserve">
+    <value>сортировка по дате изменения по убыванию</value>
+  </data>
+  <data name="UpdateTime.Text" xml:space="preserve">
+    <value>Время обновления:</value>
+  </data>
+  <data name="SaveToDataBase.Content" xml:space="preserve">
+    <value>Сохранить в базу данных</value>
+  </data>
+  <data name="ImportM3u8" xml:space="preserve">
+    <value>Импорт списка воспроизведения из m3u8</value>
+  </data>
+  <data name="ExportM3u8.Content" xml:space="preserve">
+    <value>Экспорт в M3U8</value>
+  </data>
+  <data name="LogPath.Content" xml:space="preserve">
+    <value>Открыть каталог журнала</value>
+  </data>
+  <data name="LyricsFontFamily.Text" xml:space="preserve">
+    <value>Шрифт текста</value>
+  </data>
+  <data name="SettingIsGlobalFFmpegEnabled.Header" xml:space="preserve">
+    <value>Глобальное декодирование FFmpeg</value>
+  </data>
+  <data name="TransparentTintStyle.Content" xml:space="preserve">
+    <value>Прозрачный</value>
+  </data>
+  <data name="CustomAcrylicStyle.Content" xml:space="preserve">
+    <value>Акрил на заказ</value>
+  </data>
+  <data name="CustomOpacity.Text" xml:space="preserve">
+    <value>Непрозрачность</value>
+  </data>
+  <data name="IsUpdateBackDrop.Text" xml:space="preserve">
+    <value>Остановка фоновых обновлений, когда окна находятся не в фокусе</value>
+  </data>
+  <data name="LyricsAlignment.Text" xml:space="preserve">
+    <value>Выравнивание текстов песен</value>
+  </data>
+  <data name="PlayingDetailAlignment.Text" xml:space="preserve">
+    <value>Выравнивание информации о треке</value>
+  </data>
+  <data name="UseAlignmentInPortrait.Text" xml:space="preserve">
+    <value>Применять выравнивание в портретном режиме</value>
+  </data>
+  <data name="ForceLeftWhenOff" xml:space="preserve">
+    <value>В портретном режиме принудительно применяется левое выравнивание</value>
+  </data>
+  <data name="MusicInfoVisible.Text" xml:space="preserve">
+    <value>Показывать информацию об аудио</value>
+  </data>
+  <data name="Left.Content" xml:space="preserve">
+    <value>Налево</value>
+  </data>
+  <data name="Center.Content" xml:space="preserve">
+    <value>Центр</value>
+  </data>
+  <data name="Right.Content" xml:space="preserve">
+    <value>право</value>
+  </data>
+  <data name="LyricsMargin.Text" xml:space="preserve">
+    <value>Лирика Margin</value>
+  </data>
+  <data name="SpectrumVisualization.Header" xml:space="preserve">
+    <value>SpectrumVisualization</value>
+  </data>
+  <data name="LyricsFontSize.Text" xml:space="preserve">
+    <value>Размер шрифта для текстов песен</value>
+  </data>
+  <data name="AreUSureDeleteFromDisk" xml:space="preserve">
+    <value>Удалить музыку с диска?</value>
+  </data>
+  <data name="AreUSureDeletePlayList" xml:space="preserve">
+    <value>Вы уверены, что хотите удалить этот плейлист?</value>
+  </data>
+  <data name="SongListCoverEnable.Header" xml:space="preserve">
+    <value>Обложка списка песен</value>
+  </data>
+  <data name="ListCoverEnable.Header" xml:space="preserve">
+    <value>Обложка списка</value>
+  </data>
+  <data name="ListCoverEnableTooltip" xml:space="preserve">
+    <value>Включить отображение на обложке списка, если возникают проблемы с производительностью</value>
+  </data>
+  <data name="SongCollectionListCoverEnable.Header" xml:space="preserve">
+    <value>Песня на обложке</value>
+  </data>
+  <data name="FavouriteListCoverEnabled.Header" xml:space="preserve">
+    <value>Список любимых обложек</value>
+  </data>
+  <data name="PlayListCoverEnabled.Header" xml:space="preserve">
+    <value>Обложка списка воспроизведения</value>
+  </data>
+  <data name="ChangeMusicCoverCache.Content" xml:space="preserve">
+    <value>Изменить расположение</value>
+  </data>
+  <data name="FolderNumberOfSongs.Text" xml:space="preserve">
+    <value>песен</value>
+  </data>
+  <data name="AddFolderPageTitle.Text" xml:space="preserve">
+    <value>Папки музыки</value>
+  </data>
+  <data name="AddFolderPageWelcomeTitle.Text" xml:space="preserve">
+    <value>Добро пожаловать в HQ-плеер Original Sound</value>
+  </data>
+  <data name="AddFolderPageWelcomeSubtitle.Text" xml:space="preserve">
+    <value>Добавьте локальные папки с музыкой, чтобы начать создавать свою библиотеку. Поддерживаются распространённые аудиоформаты с автоматическим поиском текстов и обложек.</value>
+  </data>
+  <data name="AddFolderPageDragHint.Text" xml:space="preserve">
+    <value>или перетащите папки или аудиофайлы сюда</value>
+  </data>
+  <data name="AddFolderPageDropOverlayText.Text" xml:space="preserve">
+    <value>Отпустите, чтобы добавить папки или аудиофайлы</value>
+  </data>
+  <data name="AddFolderPageFolderCountSuffix.Text" xml:space="preserve">
+    <value>папок</value>
+  </data>
+  <data name="OpenFolderToolTip.Content" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="RescanFolderToolTip.Content" xml:space="preserve">
+    <value>Повторное сканирование</value>
+  </data>
+  <data name="RemoveFolderToolTip.Content" xml:space="preserve">
+    <value>Удалить папку</value>
+  </data>
+  <data name="CoverDiskCache.Text" xml:space="preserve">
+    <value>Расположение кэша</value>
+  </data>
+  <data name="OfficialWebSite.Content" xml:space="preserve">
+    <value>Официальный сайт</value>
+  </data>
+  <data name="AlbumSongs.Text" xml:space="preserve">
+    <value>песен</value>
+  </data>
+  <data name="ExportM3u8List.Text" xml:space="preserve">
+    <value>Экспорт в M3U8</value>
+  </data>
+  <data name="DSD2PCMFreq.Text" xml:space="preserve">
+    <value>DSDtoPCM SampleRate</value>
+  </data>
+  <data name="DsdDopDescription" xml:space="preserve">
+    <value>В этом режиме эквалайзер отключён; DoP требует эксклюзивный Wasapi, Native — ASIO. Поддерживается только аппаратная громкость.</value>
+  </data>
+  <data name="DefaultDevice" xml:space="preserve">
+    <value>Устройства по умолчанию</value>
+  </data>
+  <data name="FlyoutConvertOggItem.Text" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpusItem.Text" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="WasapiExclusivePushText" xml:space="preserve">
+    <value>Wasapi Эксклюзивный (Пуш)</value>
+  </data>
+  <data name="WasapiExclusiveEventText" xml:space="preserve">
+    <value>Wasapi Эксклюзивный (Событие)</value>
+  </data>
+  <data name="WasapiSharedText" xml:space="preserve">
+    <value>Wasapi Общий</value>
+  </data>
+  <data name="MainGitHub.Content" xml:space="preserve">
+    <value>Main Program GitHub</value>
+  </data>
+  <data name="PlayerGitHub.Content" xml:space="preserve">
+    <value>Audio program GitHub</value>
+  </data>
+  <data name="FadeInOutDescription" xml:space="preserve">
+    <value>Действует только под DirectSound.</value>
+  </data>
+  <data name="FadeInOut.Text" xml:space="preserve">
+    <value>Уйти</value>
+  </data>
+  <data name="WFWLyricsEnabled.Header" xml:space="preserve">
+    <value>Эффект дословного текста</value>
+  </data>
+  <data name="LyricsBlurAmount.Text" xml:space="preserve">
+    <value>Степень размытия текста</value>
+  </data>
+  <data name="CharFloatAmount.Text" xml:space="preserve">
+    <value>Смещение символов</value>
+  </data>
+  <data name="CharScaleAmount.Text" xml:space="preserve">
+    <value>Масштаб символов</value>
+  </data>
+  <data name="GlowAmount.Text" xml:space="preserve">
+    <value>Интенсивность свечения</value>
+  </data>
+  <data name="LongSyllableThreshold.Text" xml:space="preserve">
+    <value>Порог длинного слога (мс)</value>
+  </data>
+  <data name="UnplayedOpacity.Text" xml:space="preserve">
+    <value>Прозрачность непроигранного текста</value>
+  </data>
+  <data name="TranslatedOpacity.Text" xml:space="preserve">
+    <value>Прозрачность перевода</value>
+  </data>
+  <data name="PlayingLineTopOffset.Text" xml:space="preserve">
+    <value>Смещение активной строки</value>
+  </data>
+  <data name="TargetFrameRate.Text" xml:space="preserve">
+    <value>Частота обновления текстов</value>
+  </data>
+  <data name="WFWLyricsDescription" xml:space="preserve">
+    <value>Предварительный просмотр эффектов, а не буквальный текст</value>
+  </data>
+  <data name="LrcTranslation.Text" xml:space="preserve">
+    <value>Перевод LRC</value>
+  </data>
+  <data name="UseImageDominantTheme.Text" xml:space="preserve">
+    <value>Использовать тему обложки альбома</value>
+  </data>
+  <data name="EnableLightWave.Text" xml:space="preserve">
+    <value>Включить фоновую световую волну</value>
+  </data>
+  <data name="PaletteAlgorithm.Text" xml:space="preserve">
+    <value>Алгоритм палитры</value>
+  </data>
+  <data name="RebootToApply" xml:space="preserve">
+    <value>Перезапустите приложение, чтобы изменения вступили в силу.</value>
+  </data>
+  <data name="Win2dAnimatedTitle.Text" xml:space="preserve">
+    <value>Анимированный текстовый блок Win2D</value>
+  </data>
+  <data name="TextDefaultEffect" xml:space="preserve">
+    <value>По умолчанию(Низкая нагрузка на GPU)</value>
+  </data>
+  <data name="TextFadeEffect" xml:space="preserve">
+    <value>Затухание (Низкая нагрузка на GPU)</value>
+  </data>
+  <data name="TextWipeEffect" xml:space="preserve">
+    <value>Протирание (Низкая нагрузка на GPU)</value>
+  </data>
+  <data name="TextBlurEffect" xml:space="preserve">
+    <value>Размытие(Высокая нагрузка на GPU)</value>
+  </data>
+  <data name="TextElasticEffect" xml:space="preserve">
+    <value>Упругость(Низкая нагрузка на GPU)</value>
+  </data>
+  <data name="TextMotionBlurEffect" xml:space="preserve">
+    <value>Размытие в движении(Высокая нагрузка на GPU)</value>
+  </data>
+  <data name="TextPivotEffect" xml:space="preserve">
+    <value>Поворот(Высокая нагрузка на GPU)</value>
+  </data>
+  <data name="TextZoomEffect" xml:space="preserve">
+    <value>Масштабирование(Низкая нагрузка на GPU)</value>
+  </data>
+  <data name="KrcTranslation.Text" xml:space="preserve">
+    <value>Перевод Krc</value>
+  </data>
+  <data name="LyricsTimeOffset.Content" xml:space="preserve">
+    <value>Смещение времени текста песни</value>
+  </data>
+  <data name="LyricsTimeOffsetTag.Text" xml:space="preserve">
+    <value>Смещение времени текста песни</value>
+  </data>
+  <data name="EnableAdvancedLyricsEffect.Text" xml:space="preserve">
+    <value>���ܧݧ��ڧ�� ��ѧ��ڧ�֧ߧߧ��� ����֧ܧ�� ��� ��ݧ�ӧ֧�ߧ�ާ� ��֧ܧ��� ��֧�ߧ�</value>
+  </data>
+  <data name="EnableCustomLyricsColor.Text" xml:space="preserve">
+    <value>Custom Lyrics Color</value>
+  </data>
+  <data name="EnableCustomLyricsColorHint.Text" xml:space="preserve">
+    <value>For Advanced Lyrics only</value>
+  </data>
+  <data name="SettingsContent.Content" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="FogEffect.Text" xml:space="preserve">
+    <value>Эффект тумана</value>
+  </data>
+  <data name="SnowEffect.Text" xml:space="preserve">
+    <value>Эффект снега</value>
+  </data>
+  <data name="RaindropEffect.Text" xml:space="preserve">
+    <value>Эффект дождя</value>
+  </data>
+  <data name="ShaderBackgroundExpander.Text" xml:space="preserve">
+    <value>Фон шейдера</value>
+  </data>
+  <data name="ShortcutTextBoxPlaceholder" xml:space="preserve">
+    <value>Нажмите для записи комбинации</value>
+  </data>
+  <data name="ShortcutTextBoxClearToolTip.Content" xml:space="preserve">
+    <value>Очистить комбинацию</value>
+  </data>
+  <data name="ShortcutTextBoxCheckToolTip.Content" xml:space="preserve">
+    <value>Проверить регистрацию</value>
+  </data>
+  <data name="SettingsPageShortcuts.Text" xml:space="preserve">
+    <value>Комбинации клавиш</value>
+  </data>
+  <data name="SettingsPagePlayPauseShortcut.Text" xml:space="preserve">
+    <value>Воспроизведение / Пауза</value>
+  </data>
+  <data name="SettingsPageNextSongShortcut.Text" xml:space="preserve">
+    <value>Следующий трек</value>
+  </data>
+  <data name="SettingsPagePreviousSongShortcut.Text" xml:space="preserve">
+    <value>Предыдущий трек</value>
+  </data>
+  <data name="ShortcutCheckTitle" xml:space="preserve">
+    <value>Проверка</value>
+  </data>
+  <data name="ShortcutCheckNoKey" xml:space="preserve">
+    <value>Комбинация не задана.</value>
+  </data>
+  <data name="ShortcutCheckRegistered" xml:space="preserve">
+    <value>Комбинация зарегистрирована.</value>
+  </data>
+  <data name="ShortcutCheckConflict" xml:space="preserve">
+    <value>Регистрация может конфликтовать с другим приложением.</value>
+  </data>
+  <data name="SettingsPageVolumeUpShortcut.Text" xml:space="preserve">
+    <value>Громче</value>
+  </data>
+  <data name="SettingsPageVolumeDownShortcut.Text" xml:space="preserve">
+    <value>Тише</value>
+  </data>
+  <data name="SettingsPageTogglePlayingDetailShortcut.Text" xml:space="preserve">
+    <value>Детали воспроизведения</value>
+  </data>
+  <data name="SettingsPageBackShortcut.Text" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="SettingsPageShowWindowShortcut.Text" xml:space="preserve">
+    <value>Скрыть / Показать</value>
+  </data>
+  <data name="SettingsPageToggleFullScreenShortcut.Text" xml:space="preserve">
+    <value>Переключить полноэкранный режим</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>Показать / скрыть текст песни на рабочем столе</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsLockShortcut.Text" xml:space="preserve">
+    <value>Заблокировать / разблокировать текст песни на рабочем столе</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsKaraokeShortcut.Text" xml:space="preserve">
+    <value>Включить / отключить караоке-текст песни на рабочем столе</value>
+  </data>
+  <data name="SettingsPageResetDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>Сбросить окно текста песни на рабочем столе</value>
+  </data>
+<data name="SettingsPageEnableGlobalHotKey.Text" xml:space="preserve">
+    <value>\u0413\u043B\u043E\u0431\u0430\u043B\u044C\u043D\u044B\u0435 \u0433\u043E\u0440\u044F\u0447\u0438\u0435 \u043A\u043B\u0430\u0432\u0438\u0448\u0438</value>
+  </data>
+<data name="SettingsPageEnableGlobalHotKeyDescription.Text" xml:space="preserve">
+    <value>Зарегистрированные глобальные горячие клавиши могут конфликтовать с другими программами.</value>
+  </data>
+  <data name="GlobalHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Глобальная горячая клавиша занята: {0}</value>
+  </data>
+  <data name="GlobalHotKeyConflictPlayPause" xml:space="preserve">
+    <value>Воспроизведение / Пауза</value>
+  </data>
+  <data name="GlobalHotKeyConflictNextSong" xml:space="preserve">
+    <value>Следующий трек</value>
+  </data>
+  <data name="GlobalHotKeyConflictPreviousSong" xml:space="preserve">
+    <value>Предыдущий трек</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeUp" xml:space="preserve">
+    <value>Громче</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeDown" xml:space="preserve">
+    <value>Тише</value>
+  </data>
+  <data name="GlobalHotKeyConflictTogglePlayingDetail" xml:space="preserve">
+    <value>Детали воспроизведения</value>
+  </data>
+  <data name="GlobalHotKeyConflictBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="GlobalHotKeyConflictShowWindow" xml:space="preserve">
+    <value>Скрыть / Показать</value>
+  </data>
+<data name="GlobalHotKeyConflictToggleFullScreen" xml:space="preserve">
+    <value>Переключить полноэкранный режим</value>
+  </data>
+<data name="GlobalHotKeyConflictToggleDesktopLyrics" xml:space="preserve">
+  <value>Показать / скрыть текст песни на рабочем столе</value>
+</data>
+<data name="GlobalHotKeyConflictToggleDesktopLyricsLock" xml:space="preserve">
+  <value>Заблокировать / разблокировать текст песни на рабочем столе</value>
+</data>
+<data name="GlobalHotKeyConflictToggleDesktopLyricsKaraoke" xml:space="preserve">
+  <value>Включить / отключить караоке-текст песни на рабочем столе</value>
+</data>
+<data name="GlobalHotKeyConflictResetDesktopLyrics" xml:space="preserve">
+  <value>Сбросить окно текста песни на рабочем столе</value>
+</data>
+  <data name="Advanced.Text" xml:space="preserve">
+    <value>Дополнительно</value>
+  </data>
+  <data name="ArtistSplitSymbols.Text" xml:space="preserve">
+    <value>Разделители артистов</value>
+  </data>
+  <data name="ArtistSplitSymbolsDescription.Text" xml:space="preserve">
+    <value>Символы для разделения нескольких артистов в поле «Исполнитель» (через запятую). Например: ", ; / 、 &amp; feat. :". Действует сразу.</value>
+  </data>
+  <data name="SelectArtist" xml:space="preserve">
+    <value>Выбрать артиста</value>
+  </data>
+  <data name="WindowBoundsDescription.Text" xml:space="preserve">
+    <value>Положение главного окна</value>
+  </data>
+  <data name="WindowBoundsHint.Text" xml:space="preserve">
+    <value>Положение и размер окна сохраняются автоматически при выходе из приложения и восстанавливаются при следующем запуске. Нажмите «Сброс», если окно оказалось за пределами экрана.</value>
+  </data>
+  <data name="ResetWindowBounds.Content" xml:space="preserve">
+    <value>Сбросить положение окна</value>
+  </data>
+  <data name="UpdateGuide.Text" xml:space="preserve">
+    <value>Руководство пользователя</value>
+  </data>
+  <data name="GuideLink.Content" xml:space="preserve">
+    <value>Посмотреть руководство</value>
+  </data>
+  <data name="UpdateFaq.Text" xml:space="preserve">
+    <value>Часто задаваемые вопросы</value>
+  </data>
+  <data name="FaqLink.Content" xml:space="preserve">
+    <value>Посмотреть FAQ</value>
+  </data>
+  <data name="ScrollEasingType.Text" xml:space="preserve">
+    <value>Кривая скролла</value>
+  </data>
+  <data name="EasingTypeDescription" xml:space="preserve">
+    <value>Форма кривой анимации скролла между строками текста</value>
+  </data>
+  <data name="ScrollEasingMode.Text" xml:space="preserve">
+    <value>Направление скролла</value>
+  </data>
+  <data name="EaseModeDescription" xml:space="preserve">
+    <value>Применяется ли ускорение в начале, в конце или с обеих сторон</value>
+  </data>
+  <data name="EasingTypeLinear.Content" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="EasingTypeSmoothStep.Content" xml:space="preserve">
+    <value>SmoothStep</value>
+  </data>
+  <data name="EasingTypeSine.Content" xml:space="preserve">
+    <value>Sine</value>
+  </data>
+  <data name="EasingTypeQuad.Content" xml:space="preserve">
+    <value>Quad</value>
+  </data>
+  <data name="EasingTypeCubic.Content" xml:space="preserve">
+    <value>Cubic</value>
+  </data>
+  <data name="EasingTypeQuart.Content" xml:space="preserve">
+    <value>Quart</value>
+  </data>
+  <data name="EasingTypeQuint.Content" xml:space="preserve">
+    <value>Quint</value>
+  </data>
+  <data name="EasingTypeExpo.Content" xml:space="preserve">
+    <value>Expo</value>
+  </data>
+  <data name="EasingTypeCircle.Content" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="EasingTypeBack.Content" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="EasingTypeElastic.Content" xml:space="preserve">
+    <value>Elastic</value>
+  </data>
+  <data name="EasingTypeBounce.Content" xml:space="preserve">
+    <value>Bounce</value>
+  </data>
+  <data name="EaseModeIn.Content" xml:space="preserve">
+    <value>In</value>
+  </data>
+  <data name="EaseModeOut.Content" xml:space="preserve">
+    <value>Out</value>
+  </data>
+  <data name="EaseModeInOut.Content" xml:space="preserve">
+    <value>InOut</value>
+  </data>
+  <data name="EaseModeContinuous.Content" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="DesktopLyricsPreview" xml:space="preserve">
+    <value>Предпросмотр</value>
+  </data>
+  <data name="DesktopLyricsPreviewProgress" xml:space="preserve">
+    <value>Позиция предпросмотра</value>
+  </data>
+  <data name="DesktopLyricsEnabled" xml:space="preserve">
+    <value>Показывать текст песни</value>
+  </data>
+  <data name="DesktopLyricsTopmost" xml:space="preserve">
+    <value>Плавающий текст поверх окон</value>
+  </data>
+  <data name="DesktopLyricsDirection" xml:space="preserve">
+    <value>Направление текста</value>
+  </data>
+  <data name="DesktopLyricsHorizontal" xml:space="preserve">
+    <value>Горизонтальное</value>
+  </data>
+  <data name="DesktopLyricsVertical" xml:space="preserve">
+    <value>Вертикальное</value>
+  </data>
+  <data name="DesktopLyricsLineLayout" xml:space="preserve">
+    <value>Строки текста</value>
+  </data>
+  <data name="DesktopLyricsSingleLine" xml:space="preserve">
+    <value>Одна строка</value>
+  </data>
+  <data name="DesktopLyricsTwoLines" xml:space="preserve">
+    <value>Две строки</value>
+  </data>
+  <data name="DesktopLyricsAlignment" xml:space="preserve">
+    <value>Выравнивание текста</value>
+  </data>
+  <data name="DesktopLyricsLeft" xml:space="preserve">
+    <value>Слева</value>
+  </data>
+  <data name="DesktopLyricsCenter" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="DesktopLyricsRight" xml:space="preserve">
+    <value>Справа</value>
+  </data>
+  <data name="DesktopLyricsOutline" xml:space="preserve">
+    <value>Контур текста</value>
+  </data>
+  <data name="DesktopLyricsPlayedColor" xml:space="preserve">
+    <value>Цвет спетой части</value>
+  </data>
+  <data name="DesktopLyricsUnplayedColor" xml:space="preserve">
+    <value>Цвет неспетой части</value>
+  </data>
+  <data name="DesktopLyricsAutoColorHint" xml:space="preserve">
+    <value>Используется автоматический цвет экрана воспроизведения. После выключения вернутся оба выбранных вручную цвета.</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine1" xml:space="preserve">
+    <value>Слышишь |эту |мелодию</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine2" xml:space="preserve">
+    <value>Пусть |играет |музыка</value>
+  </data>
+  <data name="DesktopLyricsPreviewTranslation" xml:space="preserve">
+    <value>Listen to the melody</value>
+  </data>
+  <data name="IconDesktopLyrics.Text" xml:space="preserve">
+    <value>Текст песни на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsModeMenu.Text" xml:space="preserve">
+    <value>Режим текста песни</value>
+  </data>
+  <data name="DesktopLyricsModeFloating" xml:space="preserve">
+    <value>Плавающее окно</value>
+  </data>
+  <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
+    <value>Панель задач</value>
+  </data>
+  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
+    <value>Предыдущий трек</value>
+  </data>
+  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
+    <value>Воспроизвести или приостановить</value>
+  </data>
+  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
+    <value>Следующий трек</value>
+  </data>
+  <data name="IconLockDesktopLyrics" xml:space="preserve">
+    <value>Заблокировать текст песни</value>
+  </data>
+  <data name="IconUnlockDesktopLyrics" xml:space="preserve">
+    <value>Разблокировать текст песни</value>
+  </data>
+  <data name="IconShowDesktopLyrics" xml:space="preserve">
+    <value>Показать текст песни на рабочем столе</value>
+  </data>
+  <data name="IconHideDesktopLyrics" xml:space="preserve">
+    <value>Скрыть текст песни на рабочем столе</value>
+  </data>
+  <data name="IconEnableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>Включить караоке текста на рабочем столе</value>
+  </data>
+  <data name="IconDisableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>Отключить караоке текста на рабочем столе</value>
+  </data>
+  <data name="IconResetDesktopLyrics.Text" xml:space="preserve">
+    <value>Сбросить окно текста песни</value>
+  </data>
+  <data name="DesktopLyricsFontSize.Text" xml:space="preserve">
+    <value>Размер шрифта текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Header" xml:space="preserve">
+    <value>Ширина текста на панели задач</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Description" xml:space="preserve">
+    <value>Ширина области текста рядом с элементами управления мультимедиа (пиксели).</value>
+  </data>
+  <data name="DesktopLyricsFontFamily.Text" xml:space="preserve">
+    <value>Шрифт текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsColor.Text" xml:space="preserve">
+    <value>Цвет текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsTranslation.Text" xml:space="preserve">
+    <value>Перевод текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsPronunciation.Text" xml:space="preserve">
+    <value>Показывать произношение в тексте рабочего стола</value>
+  </data>
+  <data name="DesktopLyricsKaraoke.Text" xml:space="preserve">
+    <value>Караоке-эффект текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsGlow.Text" xml:space="preserve">
+    <value>Свечение текста на рабочем столе</value>
+  </data>
+  <data name="DesktopLyricsCharFloat.Text" xml:space="preserve">
+    <value>Парение символов (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsCharScale.Text" xml:space="preserve">
+    <value>Масштаб символов (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsLongSyllableThreshold.Text" xml:space="preserve">
+    <value>Порог долгих слогов (текст на рабочем столе, мс)</value>
+  </data>
+  <data name="DesktopLyricsGlowAmount.Text" xml:space="preserve">
+    <value>Интенсивность свечения (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsCharFloatAmount.Text" xml:space="preserve">
+    <value>Интенсивность парения символов (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsCharScaleAmount.Text" xml:space="preserve">
+    <value>Интенсивность масштаба символов (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsShadowAmount.Text" xml:space="preserve">
+    <value>Интенсивность тени (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsFontWeight.Text" xml:space="preserve">
+    <value>Насыщенность шрифта (текст на рабочем столе)</value>
+  </data>
+  <data name="DesktopLyricsWeightNormal.Content" xml:space="preserve">
+    <value>Обычный</value>
+  </data>
+  <data name="DesktopLyricsWeightMedium.Content" xml:space="preserve">
+    <value>Средний</value>
+  </data>
+  <data name="DesktopLyricsWeightSemiBold.Content" xml:space="preserve">
+    <value>Полужирный</value>
+  </data>
+  <data name="DesktopLyricsWeightBold.Content" xml:space="preserve">
+    <value>Жирный</value>
+  </data>
+  <data name="LyricsFontWeight.Text" xml:space="preserve">
+    <value>Насыщенность шрифта (текст)</value>
+  </data>
+  <data name="RtssWarningTitle" xml:space="preserve">
+    <value>Несовместимо с программами внедрения (мониторинг FPS / кастомизация системы)</value>
+  </data>
+  <data name="RtssWarningBody" xml:space="preserve">
+    <value>При одновременном включении «Текста на рабочем столе» и фона с шейдером DXGI-перехватчики программ мониторинга FPS, таких как RTSS / MSI Afterburner, могут приводить к сбою; программы кастомизации системы с внедрением кода, такие как Windhawk / StartAllBack, тоже могут вызывать сбои. Закройте эти программы или добавьте этот проигрыватель в их списки исключений.</value>
+  </data>
+  <data name="SettingsSectionAudio.Text" xml:space="preserve">
+    <value>Аудио</value>
+  </data>
+  <data name="SettingsSectionGeneral.Text" xml:space="preserve">
+    <value>Общие</value>
+  </data>
+  <data name="SettingsSectionShortcuts.Text" xml:space="preserve">
+    <value>Горячие клавиши</value>
+  </data>
+  <data name="SettingsSectionCoverBackground.Text" xml:space="preserve">
+    <value>Обложка и фон</value>
+  </data>
+  <data name="SettingsSectionLyrics.Text" xml:space="preserve">
+    <value>Тексты песен</value>
+  </data>
+  <data name="SettingsSectionAppearance.Text" xml:space="preserve">
+    <value>Внешний вид</value>
+  </data>
+  <data name="SettingsSectionAbout.Text" xml:space="preserve">
+    <value>О программе</value>
+  </data>
+  <data name="AboutAppTitle.Text" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="AboutSlogan.Text" xml:space="preserve">
+    <value>Музыкальный плеер для Windows с поддержкой локального lossless и NetEase Cloud Music</value>
+  </data>
+  <data name="AboutSloganSub.Text" xml:space="preserve">
+    <value>Иммерсивный интерфейс · Точный аудиотракт · Настольные тексты песен</value>
+  </data>
+  <data name="OpenCacheFolderButton.Content" xml:space="preserve">
+    <value>Открыть папку кэша</value>
+  </data>
+  <data name="AboutLogCard.Header" xml:space="preserve">
+    <value>Журналы</value>
+  </data>
+  <data name="AboutLogCard.Description" xml:space="preserve">
+    <value>Расположение журналов приложения, для диагностики проблем</value>
+  </data>
+  <data name="OpenLogFolderButton.Content" xml:space="preserve">
+    <value>Открыть папку журналов</value>
+  </data>
+  <data name="AboutSettingsCard.Header" xml:space="preserve">
+    <value>Файлы настроек</value>
+  </data>
+  <data name="AboutSettingsCard.Description" xml:space="preserve">
+    <value>Папка с файлами конфигурации и состояния приложения (Settings.json и др.)</value>
+  </data>
+  <data name="OpenSettingsFolderButton.Content" xml:space="preserve">
+    <value>Открыть папку настроек</value>
+  </data>
+  <data name="AboutDisclaimerHeader.Text" xml:space="preserve">
+    <value>Отказ от ответственности</value>
+  </data>
+  <data name="ClearCoverCacheButton.Content" xml:space="preserve">
+    <value>Очистить кэш обложек</value>
+  </data>
+  <data name="AreUSureClearCoverCache" xml:space="preserve">
+    <value>Очистить кэш обложек?</value>
+  </data>
+  <data name="EqQDescription" xml:space="preserve">
+    <value>Чем выше Q, тем уже полоса; чем ниже — тем шире. Диапазон: 0,1–20. По умолчанию: 1.</value>
+  </data>
+  <data name="SettingsSectionDsp.Text" xml:space="preserve">
+    <value>Звуковые эффекты</value>
+  </data>
+  <data name="DspEqualizer" xml:space="preserve">
+    <value>Эквалайзер</value>
+  </data>
+  <data name="DspEqualizerDescription" xml:space="preserve">
+    <value>Настройка 10-полосного эквалайзера и пресетов.</value>
+  </data>
+  <data name="DspOpenEqualizer.Content" xml:space="preserve">
+    <value>Открыть эквалайзер</value>
+  </data>
+  <data name="DspNormalize" xml:space="preserve">
+    <value>Нормализация громкости</value>
+  </data>
+  <data name="DspNormalizeDescription" xml:space="preserve">
+    <value>Анализ текущего трека в фоне с плавным применением постоянного усиления и кэшированием.</value>
+  </data>
+  <data name="DspTarget" xml:space="preserve">
+    <value>Целевая громкость (LUFS)</value>
+  </data>
+  <data name="DspTargetDescription" xml:space="preserve">
+    <value>По умолчанию −12. При недостаточном запасе пиков усиление ограничивается для сохранения динамики.</value>
+  </data>
+  <data name="DspHeadroom" xml:space="preserve">
+    <value>Preamp gain (dB)</value>
+  </data>
+  <data name="DspHeadroomDescription" xml:space="preserve">
+    <value>Shared by EQ and convolution. Auto targets a −1 dB response peak, with up to +24 dB boost; this is not loudness normalization or a limiter.</value>
+  </data>
+  <data name="DspChannels.Text" xml:space="preserve">
+    <value>Каналы и наушники</value>
+  </data>
+  <data name="DspBalance" xml:space="preserve">
+    <value>Баланс каналов</value>
+  </data>
+  <data name="DspBalanceDescription" xml:space="preserve">
+    <value>−100: влево; 0: центр; 100: вправо.</value>
+  </data>
+  <data name="DspSwap" xml:space="preserve">
+    <value>Поменять каналы местами</value>
+  </data>
+  <data name="DspMono" xml:space="preserve">
+    <value>Сведение в моно</value>
+  </data>
+  <data name="DspCrossfeed" xml:space="preserve">
+    <value>Crossfeed для наушников</value>
+  </data>
+  <data name="DspCrossfeedDescription" xml:space="preserve">
+    <value>Небольшое смешивание низких частот между каналами смягчает чрезмерное стереоразделение.</value>
+  </data>
+  <data name="DspCrossfeedOff.Content" xml:space="preserve">
+    <value>Выкл.</value>
+  </data>
+  <data name="DspCrossfeedLight.Content" xml:space="preserve">
+    <value>Слабый</value>
+  </data>
+  <data name="DspCrossfeedMedium.Content" xml:space="preserve">
+    <value>Умеренный</value>
+  </data>
+  <data name="DspWidth" xml:space="preserve">
+    <value>Ширина стерео (%)</value>
+  </data>
+  <data name="DspWidthDescription" xml:space="preserve">
+    <value>100 — исходная ширина, 0 — моно. При расширении добавляется ослабление для запаса пиков.</value>
+  </data>
+  <data name="DspReset.Content" xml:space="preserve">
+    <value>Сбросить эффекты этой страницы</value>
+  </data>
+  <data name="DspBitstreamBypass" xml:space="preserve">
+    <value>Воспроизводится DoP / Native DSD: весь DSP обойдён. Настройки сохраняются и восстанавливаются для PCM.</value>
+  </data>
+  <data name="DspStateUnavailable" xml:space="preserve">
+    <value>Ожидание состояния проигрывателя. Управление эффектами временно недоступно.</value>
+  </data>
+  <data name="DspStereoOnly" xml:space="preserve">
+    <value>Для этой схемы стереоэффекты обходятся. Поддерживаемая многоканальная свёртка и анализ громкости остаются доступны.</value>
+  </data>
+  <data name="DspAnalyzing" xml:space="preserve">
+    <value>Трек анализируется; пока действует осторожное ослабление. Измеренное усиление будет плавно применено и сохранено.</value>
+  </data>
+  <data name="DspApplied" xml:space="preserve">
+    <value>Интегральная громкость {0:F1} LUFS · Постоянное усиление {1:+0.0;-0.0;0.0} дБ</value>
+  </data>
+  <data name="DspPeakLimited" xml:space="preserve">
+    <value>Громкость {0:F1} LUFS · Усиление {1:+0.0;-0.0;0.0} дБ; ограничено запасом пиков или пределом усиления для сохранения динамики.</value>
+  </data>
+  <data name="DspAnalysisUnavailable" xml:space="preserve">
+    <value>Анализ недоступен (например, многоканальный звук, тишина или короткий фрагмент); осторожное ослабление сохраняется.</value>
+  </data>
+  <data name="DspAnalysisFailed" xml:space="preserve">
+    <value>Анализ не удался; осторожное ослабление сохраняется. Выключите и включите нормализацию для повтора.</value>
+  </data>
+  <data name="DspAnalysisOff" xml:space="preserve">
+    <value>Нормализация выключена или PCM-трек не открыт.</value>
+  </data>
+  <data name="DspMaster" xml:space="preserve">
+    <value>Включить DSP</value>
+  </data>
+  <data name="DspMasterDescription" xml:space="preserve">
+    <value>Отключает изменение скорости, динамику и другие эффекты PCM, сохраняя настройки. Воспроизведение без пауз управляется отдельно.</value>
+  </data>
+  <data name="DspMasterBypass" xml:space="preserve">
+    <value>DSP выключен: эффекты обойдены, настройки сохранены. Включите его в «Настройки → Звуковые эффекты».</value>
+  </data>
+  <data name="DspConvolutionSection.Text" xml:space="preserve"><value>Convolution correction</value></data>
+  <data name="DspConvolution" xml:space="preserve"><value>Enable convolution correction</value></data>
+  <data name="DspConvolutionToggle.AutomationProperties.Name" xml:space="preserve"><value>Enable convolution correction</value></data>
+  <data name="DspIrDescription.Text" xml:space="preserve"><value>WAV IR: 1–8 каналов. Моно применяется ко всем выходам, иначе число каналов должно совпадать. С учётом ресемплинга: не более 2 с, 262144 отсчётов на канал и 1048576 на все выходы. DSD обходит DSP.</value></data>
+  <data name="DspIrFile" xml:space="preserve"><value>Impulse response file</value></data>
+  <data name="DspIrImport.Content" xml:space="preserve"><value>Import WAV…</value></data>
+  <data name="DspIrClear.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="DspIrEmpty" xml:space="preserve"><value>No IR imported</value></data>
+  <data name="DspIrTrim" xml:space="preserve"><value>Correction gain (dB)</value></data>
+  <data name="DspIrTrimInput.AutomationProperties.Name" xml:space="preserve"><value>Convolution correction gain in decibels</value></data>
+  <data name="DspIrTrimDescription" xml:space="preserve"><value>Defaults to −6 dB to reserve peak headroom. Reduce the gain further if distortion occurs.</value></data>
+  <data name="DspIrBypass" xml:space="preserve"><value>Convolution is bypassed. The imported file and settings are retained.</value></data>
+  <data name="DspIrLoading" xml:space="preserve"><value>Loading and preparing the impulse response…</value></data>
+  <data name="DspIrActive" xml:space="preserve"><value>Convolution correction is active.</value></data>
+  <data name="DspIrFailed" xml:space="preserve"><value>IR недоступен: файл отсутствует, неверен, каналы не совпадают или превышен предел длины/отсчётов.</value></data>
+  <data name="DspIrUnsupported" xml:space="preserve"><value>Свёртка поддерживает 1–8 каналов PCM. IR должен быть моно или совпадать с выходом.</value></data>
+  <data name="DspIrOff" xml:space="preserve"><value>Convolution is inactive. Import an IR and enable correction to apply it during PCM playback.</value></data>
+  <data name="DspIrImportError" xml:space="preserve"><value>Выберите корректный WAV IR в пределах числа каналов, длительности и отсчётов.</value></data>
+  <data name="ResponseTitle.Text" xml:space="preserve"><value>Combined frequency response</value></data>
+  <data name="ResponsePlotName" xml:space="preserve"><value>EQ and convolution frequency response. Frequency in Hz, gain in dB.</value></data>
+  <data name="ResponseLeft.Content" xml:space="preserve"><value>Left</value></data>
+  <data name="ResponseRight.Content" xml:space="preserve"><value>Right</value></data>
+  <data name="ResponseCombinedLegend.Text" xml:space="preserve"><value>━ Combined</value></data>
+  <data name="ResponseEqLegend.Text" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirLegend.Text" xml:space="preserve"><value>┈ Convolution</value></data>
+  <data name="ResponsePreparing" xml:space="preserve"><value>Calculating the filter response…</value></data>
+  <data name="ResponseReady" xml:space="preserve"><value>Output {0:0.##} kHz · Gain compensation {1:+0.0;-0.0;0.0} dB · Steady-state response</value></data>
+  <data name="ResponseBypass" xml:space="preserve"><value>Bypassed or inactive; preview at {0:0.##} kHz. Gain compensation {1:+0.0;-0.0;0.0} dB.</value></data>
+  <data name="ResponseScope.Text" xml:space="preserve"><value>Combined = EQ + convolution + shared preamp. Auto compensation uses their combined peak. Excludes loudness normalization, channel mixing and master volume. The gain axis scales with the response.</value></data>
+  <data name="ResponseFailed" xml:space="preserve"><value>Cannot calculate this IR response. The file may be unavailable or exceed the length limit after resampling. No stale response is shown.</value></data>
+  <data name="CurveEditorTitle" xml:space="preserve"><value>Draw correction curve</value></data>
+  <data name="CurveIntro.Text" xml:space="preserve"><value>Изменения применяются автоматически. Глобальные изменения сохраняются автоматически; в режиме устройства используйте привязку или её обновление для сохранения коррекции. При смене выхода восстанавливается сохранённая привязка. Усиление частот задаёт минимально-фазовый FIR без WAV; измерение наушников или комнаты не выполняется.</value></data>
+  <data name="CurveNodeHint.Text" xml:space="preserve"><value>The dotted line with nodes is the requested curve; Convolution shows the realized FIR including gain. Drag nodes or use the numeric fields below.</value></data>
+  <data name="CurveNodePicker.Header" xml:space="preserve"><value>Control point</value></data>
+  <data name="CurveFrequency.Header" xml:space="preserve"><value>Frequency (Hz)</value></data>
+  <data name="CurveGain.Header" xml:space="preserve"><value>Gain (dB)</value></data>
+  <data name="CurveAdd.Content" xml:space="preserve"><value>Add point</value></data>
+  <data name="CurveRemove.Content" xml:space="preserve"><value>Remove point</value></data>
+  <data name="CurveFlat.Content" xml:space="preserve"><value>Flatten</value></data>
+  <data name="CurveAutoHeadroom.Content" xml:space="preserve"><value>Automatic gain/attenuation (EQ + convolution, 1 dB margin)</value></data>
+  <data name="CurveTrim.Header" xml:space="preserve"><value>Shared preamp gain (dB)</value></data>
+  <data name="CurvePresetHeading.Text" xml:space="preserve"><value>Curve presets</value></data>
+  <data name="CurvePresets.AutomationProperties.Name" xml:space="preserve"><value>Curve presets</value></data>
+  <data name="CurveSavePreset.Content" xml:space="preserve"><value>Save preset…</value></data>
+  <data name="CurvePresetName.Header" xml:space="preserve"><value>Preset name</value></data>
+  <data name="CurveSaveNewPreset.Content" xml:space="preserve"><value>Save new preset</value></data>
+  <data name="CurvePresetError" xml:space="preserve"><value>Could not read or save curve presets. Check the file and write access.</value></data>
+  <data name="CurvePresetNameError" xml:space="preserve"><value>Use a nonempty, unique name. Up to 100 presets can be saved.</value></data>
+  <data name="CurveSource" xml:space="preserve"><value>Correction source</value></data>
+  <data name="CurveSourceDraw.Content" xml:space="preserve"><value>Draw curve</value></data>
+  <data name="CurveSourceWave.Content" xml:space="preserve"><value>Import WAV</value></data>
+  <data name="CurveEditorDescription" xml:space="preserve"><value>No IR file needed. Edit frequency and gain, and preview the response combined with EQ.</value></data>
+  <data name="CurveEdit.Content" xml:space="preserve"><value>Edit curve…</value></data>
+  <data name="ResponseCombinedToggle.Content" xml:space="preserve"><value>━ Combined</value></data>
+  <data name="ResponseEqToggle.Content" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirToggle.Content" xml:space="preserve"><value>┈ FIR</value></data>
+  <data name="CurveCustom" xml:space="preserve"><value>Custom curve</value></data>
+  <data name="CurvePresetEmpty" xml:space="preserve"><value>No saved curves</value></data>
+  <data name="DspAutoPreamp" xml:space="preserve"><value>Automatic gain/attenuation</value></data>
+  <data name="EasingTypeFlowWave.Content" xml:space="preserve">
+    <value>Плавная волна (пружина)</value>
+  </data>
+  <data name="EaseModeFlowWave.Content" xml:space="preserve">
+    <value>Плавная волна (каскад строк)</value>
+  </data>
+  <data name="CurveUpdatePreset.Content" xml:space="preserve">
+    <value>Обновить пресет</value>
+  </data>
+  <data name="CurveDeletePreset.Content" xml:space="preserve">
+    <value>Удалить пресет</value>
+  </data>
+  <data name="CurveDeletePresetConfirmation" xml:space="preserve">
+    <value>Удалить пресет «{0}»? Текущая кривая сохранится.</value>
+  </data>
+  <data name="ExperimentalSurround51Title" xml:space="preserve">
+    <value>Вывод 5.1</value>
+  </data>
+  <data name="ExperimentalSurround51Description" xml:space="preserve">
+    <value>Совместимые треки PCM 5.1 автоматически переходят на WASAPI Exclusive; остальные сохраняют настройки. ASIO без изменений; выходы 1–6: L, R, C, LFE, Ls, Rs. При сбое — стерео. Без рендеринга объектов Atmos.</value>
+  </data>
+  <data name="ExperimentalAtmosTitle" xml:space="preserve">
+    <value>Предпочитать Atmos по HDMI</value>
+  </data>
+  <data name="ExperimentalAtmosDescription" xml:space="preserve">
+    <value>Совместимые треки автоматически используют WASAPI Exclusive; остальные сохраняют вывод. E-AC-3 / Atmos: 48 кГц, 6 каналов; без TrueHD. Прямой вывод обходит громкость и эффекты приложения; громкость — на ресивере.</value>
+  </data>
+  <data name="DspAtmosBitstreamBypass" xml:space="preserve">
+    <value>Экспериментальный битстрим E-AC-3 / Atmos HDMI: громкость и эффекты приложения обходятся. Регулируйте громкость на ресивере. При возврате к PCM настройки возобновляются.</value>
+  </data>
+  <data name="ProcessingDataHint.Text" xml:space="preserve">
+    <value>Обработка данных, пожалуйста подождите...</value>
+  </data>
+  <data name="StarOnGitHub.Text" xml:space="preserve">
+    <value>Если вам нравится этот проект, поставьте нам звезду на GitHub!</value>
+  </data>
+  <data name="MetadataWriteQueued" xml:space="preserve"><value>Изменения сохранены. Теги будут записаны, когда файл станет доступен для записи. Незавершённые операции продолжатся при следующем запуске.</value></data>
+  <data name="DspDeviceMode" xml:space="preserve"><value>Коррекция для каждого устройства</value></data>
+  <data name="DspDeviceDescription" xml:space="preserve"><value>В режиме устройства редактирование и выбор пресета меняют только текущую обработку звука. Сохраните коррекцию через привязку или её обновление; загрузка сохранённой коррекции восстанавливает снимок устройства. Без привязки свёртка по умолчанию отключена. Включение свёртки и предусиление остаются глобальными.</value></data>
+  <data name="DspDeviceTarget" xml:space="preserve"><value>Привязать к устройству вывода</value></data>
+  <data name="DspDeviceCurrent" xml:space="preserve"><value>Текущий фактический выход (автоматически)</value></data>
+  <data name="DspDeviceActual" xml:space="preserve"><value>Фактический выход: {0}</value></data>
+  <data name="DspDeviceNoOutput" xml:space="preserve"><value>Нет активного выхода. Начните воспроизведение или выберите устройство.</value></data>
+  <data name="DspDeviceUnbound" xml:space="preserve"><value>Нет привязки; свёртка отключена в режиме устройств.</value></data>
+  <data name="DspDeviceBound" xml:space="preserve"><value>Привязано: {0} (обновите после редактирования)</value></data>
+  <data name="DspDeviceBind" xml:space="preserve"><value>Привязать текущую коррекцию</value></data>
+  <data name="DspDeviceUpdate" xml:space="preserve"><value>Обновить привязку</value></data>
+  <data name="DspDeviceLoad" xml:space="preserve"><value>Загрузить сохранённую коррекцию</value></data>
+  <data name="DspDeviceRemove" xml:space="preserve"><value>Удалить привязку</value></data>
+  <data name="DspDeviceRefresh" xml:space="preserve"><value>Обновить</value></data>
+  <data name="DspDeviceError" xml:space="preserve"><value>Не удалось сохранить или прочитать коррекции. Повторите попытку.</value></data>
+  <data name="DspDeviceRetry" xml:space="preserve"><value>Повторить сохранение / синхронизацию</value></data>
+  <data name="DspDeviceApplyError" xml:space="preserve"><value>Синхронизация коррекции не подтверждена. Повторите попытку.</value></data>
+  <data name="DspDeviceSaveError" xml:space="preserve"><value>Не удалось сохранить коррекцию. Существующие привязки не изменены.</value></data>
+  <data name="CurveLiveSaveError" xml:space="preserve"><value>Не удалось сохранить коррекцию. Проверьте хранилище, затем закройте окно ещё раз для повторной попытки.</value></data>
+  <data name="CurveApplyPreset.Content" xml:space="preserve"><value>Применить пресет</value></data>
+  <data name="LicenseRestrictedDsp" xml:space="preserve">
+    <value>Для некоторых звуковых эффектов нужна полная лицензия. Купите её для разблокировки; сохранённые настройки будут сохранены.</value>
+  </data>
+  <data name="LicenseTrialRemaining" xml:space="preserve">
+    <value>До конца пробной версии осталось дней: {0}</value>
+  </data>
+  <data name="LicenseDsdLocked" xml:space="preserve">
+    <value>Нет действующей лицензии: DSD DoP / Native заблокирован. Купите полную версию для разблокировки</value>
+  </data>
+  <data name="LicensePurchase" xml:space="preserve">
+    <value>Купить полную версию</value>
+  </data>
+  <data name="LicenseSurround51Locked" xml:space="preserve"><value>Нет действующей лицензии: вывод 5.1 заблокирован. Купите полную версию в разделе Настройки → О программе</value></data>
+  <data name="LicenseAtmosLocked" xml:space="preserve"><value>Нет действующей лицензии: сквозная передача Atmos по HDMI заблокирована. Купите полную версию в разделе Настройки → О программе</value></data>
+  <data name="LicenseRestrictedOutput" xml:space="preserve"><value>Для некоторых расширенных функций вывода нужна полная лицензия. Купите её для разблокировки; сохранённые настройки будут сохранены.</value></data>
+  <data name="DesktopLyricsAutoHide.Header" xml:space="preserve">
+    <value>Скрывать текст на рабочем столе на странице воспроизведения</value>
+  </data>
+  <data name="DesktopLyricsAutoHide.Description" xml:space="preserve">
+    <value>Действует, если текст на рабочем столе включён. Он появится снова при выходе со страницы воспроизведения или при сворачивании плеера в трей.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Header" xml:space="preserve">
+    <value>Скрывать текст в деталях воспроизведения (плавающий)</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Description" xml:space="preserve">
+    <value>Управляет только плавающим окном текста.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Header" xml:space="preserve">
+    <value>Скрывать текст в деталях воспроизведения (панель задач)</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Description" xml:space="preserve">
+    <value>Управляет только окном текста на панели задач.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloatingMode.Text" xml:space="preserve">
+    <value>Плавающее окно</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbarMode.Text" xml:space="preserve">
+    <value>Окно на панели задач</value>
+  </data>
+  <data name="DesktopLyricsIconLabel.Text" xml:space="preserve">
+    <value>Ly</value>
+  </data>
+  <data name="LicenseRestrictedFeatures" xml:space="preserve"><value>Для некоторых функций нужна полная лицензия. Купите её для разблокировки; сохранённые настройки будут сохранены.</value></data>
+  <data name="LicenseConvolutionLocked" xml:space="preserve"><value>Для коррекции свёрткой нужна полная лицензия. Купите её для разблокировки.</value></data>
+  <data name="LicenseStatusHeader" xml:space="preserve"><value>Состояние лицензии</value></data>
+  <data name="LicenseFull" xml:space="preserve"><value>Полная лицензия активна — доступны все функции.</value></data>
+  <data name="LicenseUnavailable" xml:space="preserve"><value>Не удалось проверить лицензию через Microsoft Store; функции полной версии заблокированы.</value></data>
+  <data name="AgreementTitle" xml:space="preserve"><value>Перед началом</value></data>
+  <data name="AgreementAccept" xml:space="preserve"><value>Принять и продолжить</value></data>
+  <data name="AgreementDecline" xml:space="preserve"><value>Отклонить и выйти</value></data>
+  <data name="AgreementIntroduction" xml:space="preserve"><value>Прочитайте документы. Продолжая, вы принимаете пользовательское соглашение и подтверждаете ознакомление с политикой конфиденциальности и ограничением ответственности. Полный текст доступен офлайн на китайском и английском языках.</value></data>
+  <data name="AgreementDocument" xml:space="preserve"><value>Документ</value></data>
+  <data name="AgreementLanguage" xml:space="preserve"><value>Язык документа</value></data>
+  <data name="AgreementSaveFailed" xml:space="preserve"><value>Не удалось сохранить согласие. Проверьте права на запись и повторите попытку или выйдите.</value></data>
+  <data name="AgreementImportant" xml:space="preserve"><value>Важные условия</value></data>
+  <data name="LegalTerms" xml:space="preserve"><value>Пользовательское соглашение</value></data>
+  <data name="LegalPrivacy" xml:space="preserve"><value>Политика конфиденциальности</value></data>
+  <data name="AgreementOnline" xml:space="preserve"><value>Читать онлайн</value></data>
+  <data name="CurveOfflineEditing" xml:space="preserve">
+    <value>Аудиовыход пока отсутствует. Черновик кривой будет применён при запуске воспроизведения и последует за сменой выхода. Выберите или повторно примените пресет, чтобы восстановить автоматические привязки устройств. Несохранённые черновики теряются при выходе.</value>
+  </data>
+  <data name="OneShotOpenFailedTitle" xml:space="preserve"><value>Не удалось воспроизвести файл</value></data>
+  <data name="OneShotOpenFailedContent" xml:space="preserve"><value>Не удалось обработать или открыть выбранный музыкальный файл: {0}</value></data>
+  <data name="AnimatedTextHoverScroll" xml:space="preserve">
+    <value>Прокручивать анимированный текст Win2D при наведении</value>
+  </data>
+  <data name="AnimatedTextHoverScrollDescription" xml:space="preserve">
+    <value>При наведении показывать полные названия трека, альбома и исполнителя после завершения анимации смены текста.</value>
+  </data>
+  <data name="AtmosNotificationTitle" xml:space="preserve">
+    <value>Atmos по HDMI</value>
+  </data>
+  <data name="AtmosWaiting" xml:space="preserve">
+    <value>Ожидание совместимого трека; остальные используют обычный вывод.</value>
+  </data>
+  <data name="AtmosReady" xml:space="preserve">
+    <value>Готово к попытке прямого вывода; устройство проверится при возобновлении.</value>
+  </data>
+  <data name="AtmosActive" xml:space="preserve">
+    <value>Поток E-AC-3 / Atmos установлен · WASAPI Exclusive. Регулируйте громкость и проверяйте декодирование Atmos на ресивере.</value>
+  </data>
+  <data name="AtmosFallback" xml:space="preserve">
+    <value>Прямой вывод Atmos недоступен; воспроизводится обычный PCM.</value>
+  </data>
+  <data name="AtmosStopped" xml:space="preserve">
+    <value>Ошибка прямого вывода Atmos; воспроизведение остановлено. Проверьте или выберите устройство вывода.</value>
+  </data>
+  <data name="AtmosOff" xml:space="preserve">
+    <value>Автоматический прямой вывод Atmos выключен.</value>
+  </data>
+  <data name="AtmosUnsupported" xml:space="preserve">
+    <value>Устройство не принимает этот формат E-AC-3 / Atmos.</value>
+  </data>
+  <data name="AtmosDeviceUnavailable" xml:space="preserve">
+    <value>Устройство вывода отключено, изменено или недоступно.</value>
+  </data>
+  <data name="AtmosDeviceBusy" xml:space="preserve">
+    <value>Устройство вывода занято другим приложением.</value>
+  </data>
+  <data name="AtmosExclusiveDenied" xml:space="preserve">
+    <value>Windows или драйвер запрещает эксклюзивный режим для этого устройства.</value>
+  </data>
+  <data name="AtmosOutputFailed" xml:space="preserve">
+    <value>Устройство не смогло начать или продолжить вывод битового потока.</value>
+  </data>
+  <data name="AtmosDecodeFailed" xml:space="preserve">
+    <value>Не удалось прочитать исходный поток, либо он содержит неподдерживаемые данные.</value>
+  </data>
+  <data name="AtmosSelectDevice" xml:space="preserve">
+    <value>Для ASIO явно выберите ниже устройство вывода Atmos HDMI.</value>
+  </data>
+  <data name="AtmosCurrentDevice" xml:space="preserve">
+    <value>Текущее устройство вывода (кроме ASIO)</value>
+  </data>
+  <data name="AtmosSavedDeviceUnavailable" xml:space="preserve">
+    <value>Сохранённое устройство (не подключено)</value>
+  </data>
+  <data name="AtmosDeviceTitle" xml:space="preserve">
+    <value>Устройство вывода Atmos</value>
+  </data>
+  <data name="AtmosDeviceDescription" xml:space="preserve">
+    <value>Только для совместимых треков и их резервного вывода PCM. Список не подтверждает поддержку Atmos; проверка выполняется при воспроизведении. Другие устройства автоматически не выбираются.</value>
+  </data>
+  <data name="SurroundNotificationTitle" xml:space="preserve">
+    <value>Вывод 5.1</value>
+  </data>
+  <data name="SurroundWaiting" xml:space="preserve">
+    <value>Ожидание совместимого трека PCM 5.1; остальные используют обычный вывод.</value>
+  </data>
+  <data name="SurroundReady" xml:space="preserve">
+    <value>Трек 5.1 готов; эксклюзивный вывод или ASIO проверяется при возобновлении.</value>
+  </data>
+  <data name="SurroundActive" xml:space="preserve">
+    <value>Вывод PCM 5.1 установлен; громкость и совместимые эффекты доступны.</value>
+  </data>
+  <data name="SurroundFallback" xml:space="preserve">
+    <value>Ошибка вывода 5.1; используется обычный PCM на том же устройстве.</value>
+  </data>
+  <data name="SurroundStopped" xml:space="preserve">
+    <value>Ошибка вывода 5.1 или изменение устройства. Воспроизведение остановлено; проверьте устройство.</value>
+  </data>
+  <data name="SurroundOff" xml:space="preserve">
+    <value>Автоматический вывод 5.1 выключен.</value>
+  </data>
+  <data name="ExternalImportsFolderName" xml:space="preserve">
+    <value>Внешние импорты</value>
+  </data>
+  <data name="RemoveExternalImportsTitle" xml:space="preserve">
+    <value>Удалить все внешние импортированные композиции?</value>
+  </data>
+  <data name="MusicSourceAll" xml:space="preserve">
+    <value>Все источники</value>
+  </data>
+  <data name="MusicSourceLocal" xml:space="preserve">
+    <value>Локальные</value>
+  </data>
+  <data name="WebDavOpening" xml:space="preserve">
+    <value>Открытие удалённого трека…</value>
+  </data>
+  <data name="WebDavBuffering" xml:space="preserve">
+    <value>Буферизация…</value>
+  </data>
+  <data name="WebDavReady" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="WebDavPlaying" xml:space="preserve">
+    <value>Потоковое воспроизведение</value>
+  </data>
+  <data name="WebDavPaused" xml:space="preserve">
+    <value>Приостановлено</value>
+  </data>
+  <data name="WebDavEnded" xml:space="preserve">
+    <value>Воспроизведение завершено</value>
+  </data>
+  <data name="WebDavStopped" xml:space="preserve">
+    <value>Остановлено</value>
+  </data>
+  <data name="WebDavFailed" xml:space="preserve">
+    <value>Ошибка подключения; можно повторить</value>
+  </data>
+  <data name="WebDavCancelled" xml:space="preserve">
+    <value>Сканирование приостановлено</value>
+  </data>
+  <data name="WebDavReadOnly" xml:space="preserve">
+    <value>Удалённые файлы доступны только для чтения. Запись тегов и локальные операции недоступны.</value>
+  </data>
+  <data name="WebDavErrorConnectionFailed" xml:space="preserve">
+    <value>Не удалось прочитать удалённый ресурс. Проверьте подключение.</value>
+  </data>
+  <data name="OpenLocationFileMissing" xml:space="preserve">
+    <value>Файл не существует или был перемещён.</value>
+  </data>
+  <data name="WebDavAuthenticationError" xml:space="preserve">
+    <value>Неверные учётные данные или права. Измените источник.</value>
+  </data>
+  <data name="WebDavAddressError" xml:space="preserve">
+    <value>Введите действительный HTTP(S)-адрес WebDAV. Перенаправления должны быть разрешены.</value>
+  </data>
+  <data name="WebDavNameError" xml:space="preserve">
+    <value>Введите уникальное имя источника.</value>
+  </data>
+  <data name="WebDavMissingError" xml:space="preserve">
+    <value>Источник отключён или трек удалён. Обновите источник.</value>
+  </data>
+  <data name="WebDavChangedError" xml:space="preserve">
+    <value>Удалённый файл изменён. Обновите источник и повторите воспроизведение.</value>
+  </data>
+  <data name="WebDavRangeError" xml:space="preserve">
+    <value>Ресурс не поддерживает диапазоны; перемотка и чтение тегов могут быть недоступны.</value>
+  </data>
+  <data name="MusicSources.Text" xml:space="preserve"><value>Источники музыки</value></data>
+  <data name="MusicSourcesSubtitle.Text" xml:space="preserve">
+    <value>Управляйте локальными папками и сетевой музыкой в одной медиатеке.</value>
+  </data>
+  <data name="MusicSourcesAdd" xml:space="preserve">
+    <value>Добавить локальную папку</value>
+  </data>
+  <data name="MusicSourcesLocal" xml:space="preserve">
+    <value>Локальные папки</value>
+  </data>
+  <data name="MusicSourcesLocalEmpty.Text" xml:space="preserve">
+    <value>Добавьте локальную папку или перетащите её сюда.</value>
+  </data>
+  <data name="CacheRootDescription" xml:space="preserve"><value>После смены папки кэш создаётся по мере необходимости. Существующие файлы остаются в прежней папке.</value></data>
+  <data name="WebDavTlsError" xml:space="preserve">
+    <value>Не удалось установить защищённое HTTPS-соединение. Проверьте сертификат NAS и настройки TLS.</value>
+  </data>
+  <data name="WebDavCertificateUntrusted" xml:space="preserve">
+    <value>Не удалось проверить сертификат сервера. Откройте настройки подключения и подтвердите доверие только для этого источника.</value>
+  </data>
+  <data name="WebDavCertificateChanged" xml:space="preserve">
+    <value>Сертификат сервера отличается от сохранённого. Откройте настройки подключения и проверьте его снова.</value>
+  </data>
+  <data name="WebDavCachedAudio" xml:space="preserve">
+    <value>WebDAV · Аудио кэшировано</value>
+  </data>
+  <data name="GaplessPlayback" xml:space="preserve">
+    <value>Воспроизведение без пауз</value>
+  </data>
+  <data name="GaplessPlaybackDescription" xml:space="preserve">
+    <value>Предзагрузка совместимых локальных PCM-треков без пауз и перекрёстного затухания. Для битовых потоков, сетевых источников и смены формата — обычные переходы.</value>
+  </data>
+  <data name="DspPlaybackRate" xml:space="preserve">
+    <value>Скорость воспроизведения</value>
+  </data>
+  <data name="DspPlaybackRateDescription" xml:space="preserve">
+    <value>0,25–5× с сохранением высоты тона. Изменения требуют буферизации с текущей позиции; 1× сохраняет исходные отсчёты. Сетевые потоки без перемотки воспроизводятся на скорости 1×.</value>
+  </data>
+  <data name="DspCompressor" xml:space="preserve">
+    <value>Компрессор / лимитер</value>
+  </data>
+  <data name="DspCompressorDescription" xml:space="preserve">
+    <value>Приглушает громкие фрагменты и усиливает тихие компенсирующим усилением. Каналы связаны; пики отсчётов используют общий потолок ниже.</value>
+  </data>
+  <data name="DspCompressorThreshold" xml:space="preserve">
+    <value>Порог (dBFS)</value>
+  </data>
+  <data name="DspCompressorRatio" xml:space="preserve">
+    <value>Степень сжатия (:1)</value>
+  </data>
+  <data name="DspCompressorMakeup" xml:space="preserve">
+    <value>Компенсирующее усиление (дБ)</value>
+  </data>
+  <data name="WindowBackgroundTitle" xml:space="preserve"><value>Фоновое изображение главного окна</value></data>
+  <data name="WindowBackgroundImage" xml:space="preserve"><value>Фоновое изображение</value></data>
+  <data name="WindowBackgroundDescription" xml:space="preserve"><value>Выберите локальное изображение для главного окна. Удалите его, чтобы восстановить материал окна. При отключённом фоне шейдера и включённых расширенных караоке-эффектах изображение рисуется на холсте текста.</value></data>
+  <data name="WindowBackgroundChoose" xml:space="preserve"><value>Выбрать изображение</value></data>
+  <data name="WindowBackgroundClear" xml:space="preserve"><value>Убрать изображение</value></data>
+  <data name="WindowBackgroundBlur" xml:space="preserve"><value>Размытие</value></data>
+  <data name="WindowBackgroundLoadError" xml:space="preserve"><value>Не удалось загрузить фоновое изображение. Выберите доступный файл JPG, PNG, BMP или WebP.</value></data>
+  <data name="LyricsFilePriority.Header" xml:space="preserve">
+    <value>Приоритет файлов текстов</value>
+  </data>
+  <data name="LyricsFilePriority.Description" xml:space="preserve">
+    <value>Использовать первый подходящий корректный файл. Для перевода приоритет имеет _Translated.lrc.</value>
+  </data>
+  <data name="LyricsOriginalTab.Text" xml:space="preserve">
+    <value>Текст песни</value>
+  </data>
+  <data name="LyricsTranslationTab.Text" xml:space="preserve">
+    <value>Перевод</value>
+  </data>
+  <data name="LyricsRestoreLegacyLrc.Content" xml:space="preserve">
+    <value>Восстановить старый LRC</value>
+  </data>
+  <data name="LyricsRestoreLegacyKrc.Content" xml:space="preserve">
+    <value>Восстановить старый KRC</value>
+  </data>
+  <data name="LyricsEditConflict" xml:space="preserve">
+    <value>Текст изменён другой операцией. Сохраните черновик и откройте окно заново перед сохранением.</value>
+  </data>
+  <data name="LyricsInvalid" xml:space="preserve">
+    <value>Некорректный текст, время или файловая операция.</value>
+  </data>
+  <data name="LyricsMigrationDiagnostic" xml:space="preserve">
+    <value>Некоторые старые тексты не удалось преобразовать. Оригиналы сохранены и доступны через кнопки восстановления.</value>
+  </data>
+  <data name="LyricsFilePriorityLabel" xml:space="preserve">
+    <value>Приоритет файлов текстов</value>
+  </data>
+  <data name="LyricsFilesSaved" xml:space="preserve">
+    <value>Файлы текста песни сохранены:</value>
+  </data>
+  <data name="LyricsSourcePriority.Header" xml:space="preserve"><value>Приоритет источников текста</value></data>
+  <data name="LyricsSourcePriority.Description" xml:space="preserve"><value>Использовать корректный текст из первого источника; если его нет, проверить следующий.</value></data>
+  <data name="LyricsSourceFile" xml:space="preserve"><value>Файлы текста</value></data>
+  <data name="LyricsSourceDatabase" xml:space="preserve"><value>База данных</value></data>
+  <data name="LyricsPriorityFirst" xml:space="preserve"><value>Приоритет 1</value></data>
+  <data name="LyricsPrioritySecond" xml:space="preserve"><value>Приоритет 2</value></data>
+  <data name="LyricsPriorityThird" xml:space="preserve"><value>Приоритет 3</value></data>
+  <data name="LyricsPriorityFourth" xml:space="preserve"><value>Приоритет 4</value></data>
+  <data name="PlayListEdit" xml:space="preserve">
+    <value>Изменить</value>
+  </data>
+  <data name="PlayListEditDone" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="PlayListSelectAll.Text" xml:space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="PlayListBatchDelete.Text" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="AreUSureDeletePlayLists" xml:space="preserve">
+    <value>Удалить выбранные плейлисты?</value>
+  </data>
+
+  <data name="LlmTranslation.Header" xml:space="preserve"><value>Перевод текста ИИ</value></data>
+  <data name="LlmTranslation.Description" xml:space="preserve"><value>При начале воспроизведения переводит тексты без перевода через совместимый с OpenAI или Anthropic сервис.</value></data>
+  <data name="LlmBaseUrl.Header" xml:space="preserve"><value>Базовый URL API</value></data>
+  <data name="LlmModel.Header" xml:space="preserve"><value>Модель</value></data>
+  <data name="LlmTargetLanguage.Header" xml:space="preserve"><value>Язык перевода</value></data>
+  <data name="LlmThinkingLevel.Header" xml:space="preserve"><value>Уровень рассуждений</value></data>
+  <data name="LlmApiKey.Header" xml:space="preserve"><value>Ключ API (хранится в диспетчере учетных данных Windows)</value></data>
+  <data name="LlmSave.Content" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="LlmClearApiKey.Content" xml:space="preserve"><value>Удалить сохраненный ключ</value></data>
+  <data name="LlmSaved" xml:space="preserve"><value>Настройки перевода сохранены.</value></data>
+  <data name="LlmApiKeyCleared" xml:space="preserve"><value>Сохраненный ключ API удален.</value></data>
+
+  <data name="LlmApiKeyConfigured" xml:space="preserve"><value>Ключ API сохранен.</value></data>
+  <data name="LlmApiKeyNotConfigured" xml:space="preserve"><value>Ключ API не сохранен.</value></data>
+
+  <data name="LlmConfigure.Content" xml:space="preserve"><value>Настроить перевод ИИ</value></data>
+  <data name="LlmClose.Content" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="LlmEnabled.Header" xml:space="preserve"><value>Переводить непереведённые тексты при воспроизведении</value></data>
+  <data name="LlmWorking" xml:space="preserve"><value>Выполняется…</value></data>
+  <data name="LlmTranslationInProgress" xml:space="preserve"><value>Перевод с ИИ выполняется и может занять некоторое время. Подождите…</value></data>
+  <data name="LlmDialogSaveButton" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="LlmDialogCloseButton" xml:space="preserve"><value>Закрыть</value></data>
+  <data name="LlmBaseUrl.Description" xml:space="preserve"><value>Протокол определяется по адресу: /anthropic использует Anthropic, остальные совместимые адреса /v1 — OpenAI.</value></data>
+
+  <data name="LlmTranslateButton.Content" xml:space="preserve"><value>Перевести текст с ИИ</value></data>
+  <data name="LlmManualTranslationFailed" xml:space="preserve"><value>Перевод текста с ИИ не выполнен. Проверьте настройки и журнал.</value></data>
+  <data name="LlmManualTranslationCompleted" xml:space="preserve"><value>Перевод с ИИ создан. Сохраните текст, чтобы записать его в файл или базу данных.</value></data>
+  <data name="LyricsPronunciationTab.Text" xml:space="preserve"><value>Произношение</value></data>
+  <data name="LyricsShowTranslation.Header" xml:space="preserve"><value>Показывать перевод текста</value></data>
+  <data name="LyricsShowTranslation.Description" xml:space="preserve"><value>Показывать перевод, если он доступен.</value></data>
+  <data name="LyricsShowPronunciation.Header" xml:space="preserve"><value>Показывать произношение</value></data>
+  <data name="LyricsShowPronunciation.Description" xml:space="preserve"><value>Показывать произношение, если оно доступно.</value></data>
+  <data name="LyricsPronunciationLanguages.Header" xml:space="preserve"><value>Языки произношения</value></data>
+  <data name="LyricsPronunciationLanguages.Description" xml:space="preserve"><value>Выбирать произношение по тегам или письменности; для кантонского нужен явный тег.</value></data>
+  <data name="LyricsPronunciationMandarin.Header" xml:space="preserve"><value>Мандаринский</value></data>
+  <data name="LyricsPronunciationMandarin.Description" xml:space="preserve"><value>Показывать мандаринское произношение.</value></data>
+  <data name="LyricsPronunciationCantonese.Header" xml:space="preserve"><value>Кантонский</value></data>
+  <data name="LyricsPronunciationCantonese.Description" xml:space="preserve"><value>Показывать кантонское произношение.</value></data>
+  <data name="LyricsPronunciationJapanese.Header" xml:space="preserve"><value>Японский</value></data>
+  <data name="LyricsPronunciationJapanese.Description" xml:space="preserve"><value>Показывать японское произношение.</value></data>
+  <data name="LyricsPronunciationKorean.Header" xml:space="preserve"><value>Корейский</value></data>
+  <data name="LyricsPronunciationKorean.Description" xml:space="preserve"><value>Показывать корейское произношение.</value></data>
+  <data name="LyricsTranslationToggle" xml:space="preserve"><value>Переключить перевод текста</value></data>
+  <data name="LyricsPronunciationToggle" xml:space="preserve"><value>Переключить произношение текста</value></data>
+  <data name="LyricsTranslationIcon.Text" xml:space="preserve"><value>T</value></data>
+  <data name="LyricsPronunciationIcon.Text" xml:space="preserve"><value>A</value></data>
+  <data name="SpectralEnhancementTitle" xml:space="preserve"><value>Апсемплинг</value></data>
+  <data name="SpectralEnhancementDescription" xml:space="preserve"><value>Восстанавливает высокие частоты и повышает частоту моно/стерео PCM до 48 кГц.</value></data>
+  <data name="SpectralEnhancementOff" xml:space="preserve"><value>Выключено</value></data>
+  <data name="SpectralEnhancementLossy" xml:space="preserve"><value>Только сжатие с потерями</value></data>
+  <data name="SpectralEnhancementAll" xml:space="preserve"><value>С потерями и без потерь до 48 кГц</value></data>
+  <data name="LastFmEnable" xml:space="preserve"><value>Отправлять в Last.fm</value></data>
+  <data name="LastFmEnableDescription" xml:space="preserve"><value>Отправлять текущий трек, прослушивания и изменения избранного; сохранять локальную статистику.</value></data>
+  <data name="LastFmCredentials" xml:space="preserve"><value>Данные приложения</value></data>
+  <data name="LastFmCredentialsHelp" xml:space="preserve"><value>Получите собственные API Key и Shared Secret и сохраните их перед подключением аккаунта. Изменение отключает аккаунт и очищает очередь.</value></data>
+  <data name="LastFmSecretSaved" xml:space="preserve"><value>Надёжно сохранено; оставьте поле пустым, чтобы использовать сохранённый Secret.</value></data>
+  <data name="LastFmSecretRequired" xml:space="preserve"><value>Введите Shared Secret вашего приложения.</value></data>
+  <data name="LastFmSaveCredentials" xml:space="preserve"><value>Сохранить данные</value></data>
+  <data name="LastFmApplyCredentials" xml:space="preserve"><value>Получить данные</value></data>
+  <data name="LastFmAuthorize" xml:space="preserve"><value>Подключить аккаунт</value></data>
+  <data name="LastFmCompleteAuthorization" xml:space="preserve"><value>Завершить авторизацию</value></data>
+  <data name="LastFmDisconnect" xml:space="preserve"><value>Отключить</value></data>
+  <data name="LastFmDisconnectHelp" xml:space="preserve"><value>Отключение прекращает отправку и очищает очередь. Для отзыва доступа также удалите приложение в настройках Last.fm.</value></data>
+  <data name="LastFmManageApplications" xml:space="preserve"><value>Приложения Last.fm</value></data>
+  <data name="LastFmWorking" xml:space="preserve"><value>Обработка…</value></data>
+  <data name="LastFmAuthorizationHelp" xml:space="preserve"><value>Разрешите доступ в браузере, затем вернитесь и завершите авторизацию.</value></data>
+  <data name="LastFmUsageHelp" xml:space="preserve"><value>Учитывается только реальное прослушивание: трек длиннее 30 секунд, прослушанный наполовину или 4 минуты. Треки без исполнителя пропускаются.</value></data>
+  <data name="LastFmPendingCount" xml:space="preserve"><value>Ожидают отправки: {0}</value></data>
+  <data name="LastFmQueueHelp" xml:space="preserve"><value>При подключении записи отправляются по порядку. Выключение приостанавливает очередь, включение возобновляет её. Хранится до 10 000 записей.</value></data>
+  <data name="LastFmRetry" xml:space="preserve"><value>Повторить сейчас</value></data>
+  <data name="LastFmBrowserError" xml:space="preserve"><value>Не удалось открыть браузер. Подключите аккаунт повторно.</value></data>
+  <data name="LastFmConnected" xml:space="preserve"><value>Подключён: {0}</value></data>
+  <data name="LastFmNotConnected" xml:space="preserve"><value>Аккаунт Last.fm не подключён</value></data>
+  <data name="LastFmErrorNetwork" xml:space="preserve"><value>Last.fm временно недоступен. Записи сохраняются локально и будут отправлены автоматически.</value></data>
+  <data name="LastFmErrorCredentials" xml:space="preserve"><value>Проверьте API Key и Shared Secret и сохраните их повторно.</value></data>
+  <data name="LastFmErrorAuthorizationPending" xml:space="preserve"><value>Доступ ещё не разрешён. Подтвердите его в браузере и завершите авторизацию.</value></data>
+  <data name="LastFmErrorAuthorizationExpired" xml:space="preserve"><value>Запрос авторизации истёк. Подключите аккаунт повторно.</value></data>
+  <data name="LastFmErrorSessionExpired" xml:space="preserve"><value>Авторизация недействительна. Подключите аккаунт снова; очередь сохраняется.</value></data>
+  <data name="LastFmErrorRejected" xml:space="preserve"><value>Last.fm отклонил запись из-за неверных метаданных или старой даты. Запись пропущена.</value></data>
+  <data name="LastFmErrorStorage" xml:space="preserve"><value>Не удалось прочитать или сохранить настройки либо очередь. Проверьте доступ к файлам и повторите. Существующие файлы сохранены.</value></data>
+  <data name="LastFmErrorQueueFull" xml:space="preserve"><value>Очередь заполнена. Подключитесь к интернету для отправки. Существующие записи сохраняются.</value></data>
+  <data name="LastFmAccountActions" xml:space="preserve"><value>Авторизация аккаунта</value></data>
+  <data name="LastFmHistoryTitle" xml:space="preserve"><value>Локальная история прослушиваний</value></data>
+  <data name="LastFmHistoryHelp" xml:space="preserve"><value>По умолчанию отправляются записи за последние 14 дней с исходным временем. Включите настройку выше для более старых записей. Перед отправкой выполняется онлайн-проверка существующих записей.</value></data>
+  <data name="LastFmImportHistory" xml:space="preserve"><value>Отправить локальную историю</value></data>
+  <data name="LastFmCancelHistory" xml:space="preserve"><value>Отменить импорт</value></data>
+  <data name="LastFmHistoryResult" xml:space="preserve"><value>В очереди: {0}; с датой импорта: {5}; уже есть: {1}; старше 14 дней и исключены: {2}; не подходят или неполные: {3}; отложены: {4} (из них {6} с неоднозначными связями старой версии требуют проверки).</value></data>
+  <data name="LastFmIncludeOlderHistory" xml:space="preserve"><value>Отправлять старую историю с датой импорта</value></data>
+  <data name="LastFmIncludeOlderHistoryHelp" xml:space="preserve"><value>По умолчанию выключено. Старые прослушивания учитываются в Last.fm за день импорта; исходное локальное время сохраняется. Применяется только к ручному импорту истории.</value></data>
+  <data name="ApplicationFont" xml:space="preserve">
+    <value>Шрифт приложения</value>
+  </data>
+  <data name="UseIndependentLyricsFont" xml:space="preserve">
+    <value>Использовать отдельный шрифт текста песен</value>
+  </data>
+  <data name="IndependentLyricsFontDescription" xml:space="preserve">
+    <value>Когда выключено, используется шрифт приложения. Выбранный отдельный шрифт сохраняется.</value>
+  </data>
+  <data name="UseIndependentDesktopLyricsFont" xml:space="preserve">
+    <value>Использовать отдельный шрифт текста песен на рабочем столе</value>
+  </data>
+  <data name="IndependentDesktopLyricsFontDescription" xml:space="preserve">
+    <value>Когда выключено, текст песен на рабочем столе использует шрифт приложения. Выбранный отдельный шрифт сохраняется.</value>
+  </data>
+  <data name="LastFmFavoritesTitle" xml:space="preserve"><value>Отправка избранного</value></data>
+  <data name="LastFmFavoritesHelp" xml:space="preserve"><value>Добавление и удаление избранного передаётся только в Last.fm. Удалённое избранное не загружается; местные списки и порядок сохраняются. Без сети или при отключённой отправке сохраняется последнее изменение. Отключение или смена аккаунта очищает очередь. Существующее избранное отправляется вручную.</value></data>
+  <data name="LastFmFavoritePendingCount" xml:space="preserve"><value>Ожидающие изменения избранного: {0}</value></data>
+  <data name="LastFmImportFavorites" xml:space="preserve"><value>Отправить существующее избранное</value></data>
+  <data name="LastFmFavoriteResult" xml:space="preserve"><value>В очереди: {0}; без названия или исполнителя: {1}.</value></data>
+  <data name="LastFmCancelFavoriteImport" xml:space="preserve"><value>Отменить импорт</value></data>
+  <data name="LastFmFavoriteImportCanceled" xml:space="preserve"><value>Импорт отменён; избранное, уже добавленное в очередь, будет отправлено.</value></data>
+  <data name="DspPcmResample" xml:space="preserve"><value>Ресемплинг PCM</value></data>
+  <data name="DspPcmResampleHelp" xml:space="preserve"><value>Повторная буферизация с текущей позиции. Поток DSD обходит обработку; сохраняется прежняя схема устройства.</value></data>
+  <data name="DspPcmSourceRate" xml:space="preserve"><value>Исходная частота</value></data>
+  <data name="DspPcmFixedRate" xml:space="preserve"><value>Заданная частота</value></data>
+  <data name="DspPcmIntegerRate" xml:space="preserve"><value>Целое кратное исходной</value></data>
+  <data name="DspPcmTargetRate" xml:space="preserve"><value>Целевая частота дискретизации</value></data>
+  <data name="DspTruePeakLimiter" xml:space="preserve"><value>Защита True Peak</value></data>
+  <data name="DspTruePeakHelp" xml:space="preserve"><value>Интерполяция 4× и упреждение 5 мс для итогового PCM; микшер ОС и обработка устройства не учитываются.</value></data>
+  <data name="DspTruePeakCeiling" xml:space="preserve"><value>Общий потолок пика (dB)</value></data>
+  <data name="DspPcmDither" xml:space="preserve"><value>TPDF-дизеринг целого PCM</value></data>
+  <data name="DspPcmDitherHelp" xml:space="preserve"><value>По умолчанию выключен. Для уменьшения разрядности после DSP; выключите для побитовой передачи.</value></data>
+  <data name="DspCrossfeedCutoff" xml:space="preserve"><value>Частота Crossfeed (Гц)</value></data>
+  <data name="DspCrossfeedAmount" xml:space="preserve"><value>Интенсивность Crossfeed (%)</value></data>
+  <data name="MusicTagAlbumArtist.Text" xml:space="preserve">
+    <value>Исполнитель альбома</value>
+  </data>
+  <data name="MusicTagAlbumArtistInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="MusicTagGenre.Text" xml:space="preserve">
+    <value>Жанр</value>
+  </data>
+  <data name="MusicTagGenreInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="MusicTagComposer.Text" xml:space="preserve">
+    <value>Композитор</value>
+  </data>
+  <data name="MusicTagComposerInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="MusicTagLyricist.Text" xml:space="preserve">
+    <value>Автор текста</value>
+  </data>
+  <data name="MusicTagLyricistInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="MusicTagConductor.Text" xml:space="preserve">
+    <value>Дирижёр</value>
+  </data>
+  <data name="MusicTagConductorInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="MusicTagCatalogNumber.Text" xml:space="preserve">
+    <value>Каталожный номер</value>
+  </data>
+  <data name="MusicTagCatalogNumberInput.PlaceholderText" xml:space="preserve">
+    <value>Не указано (необязательно)</value>
+  </data>
+  <data name="DspPcmIntegerLimit" xml:space="preserve"><value>Предел целого кратного частоты</value></data>
+  <data name="DspPeakCeilingHelp" xml:space="preserve"><value>Общий потолок используется нормализацией для оценки пиков источника, компрессором для пиков отсчётов до регулировки громкости и True Peak для оценки истинных пиков конечного PCM.</value></data>
+  <data name="DspCrossfeedCustom" xml:space="preserve"><value>Пользовательский</value></data>
+  <data name="HomeNav.Text" xml:space="preserve"><value>Главная</value></data>
+  <data name="HomeTitle.Text" xml:space="preserve"><value>Главная</value></data>
+  <data name="HomeCombox.Content" xml:space="preserve"><value>Главная</value></data>
+  <data name="HomeRefresh.Content" xml:space="preserve"><value>Обновить подборку</value></data>
+  <data name="HomeFeatured.Text" xml:space="preserve"><value>ИЗ ВАШЕЙ МУЗЫКИ</value></data>
+  <data name="HomePlay.Text" xml:space="preserve"><value>Начать прослушивание</value></data>
+  <data name="HomePlayTheme.AutomationProperties.Name" xml:space="preserve"><value>Воспроизвести подборку</value></data>
+  <data name="HomePlaySong.AutomationProperties.Name" xml:space="preserve"><value>Воспроизвести эту песню</value></data>
+  <data name="HomeFavorite.AutomationProperties.Name" xml:space="preserve"><value>Изменить избранное</value></data>
+  <data name="HomeAddToQueue.AutomationProperties.Name" xml:space="preserve"><value>Добавить в текущую очередь воспроизведения</value></data>
+  <data name="HomePrevious.AutomationProperties.Name" xml:space="preserve"><value>Предыдущая подборка</value></data>
+  <data name="HomeNext.AutomationProperties.Name" xml:space="preserve"><value>Следующая подборка</value></data>
+  <data name="HomeFamiliarTitle.Text" xml:space="preserve"><value>Часто слушаете</value></data>
+  <data name="HomeSoundalikesTitle.Text" xml:space="preserve"><value>Похожее звучание</value></data>
+  <data name="HomeRediscoverTitle.Text" xml:space="preserve"><value>Давно не слушали</value></data>
+  <data name="HomeReasonRediscover" xml:space="preserve"><value>Ранее воспроизводилось, но за последние 30 дней нет засчитанных прослушиваний</value></data>
+  <data name="HomeDiscoveryTitle.Text" xml:space="preserve"><value>Откройте другие жанры</value></data>
+  <data name="HomeLoading.Text" xml:space="preserve"><value>Подготовка вашей музыки</value></data>
+  <data name="HomeEmptyTitle.Text" xml:space="preserve"><value>Начните со своей музыки</value></data>
+  <data name="HomeEmptySubtitle.Text" xml:space="preserve"><value>Добавьте папку с музыкой. Прослушивания и избранное помогут подобрать музыку для вас.</value></data>
+  <data name="HomeAddFolder.Content" xml:space="preserve"><value>Добавить папку с музыкой</value></data>
+  <data name="HomeUnavailable" xml:space="preserve"><value>Источники музыки недоступны. Проверьте подключение или настройки источников.</value></data>
+  <data name="HomeRetry.Content" xml:space="preserve"><value>Повторить</value></data>
+  <data name="HomeExplore" xml:space="preserve"><value>Исследуйте медиатеку</value></data>
+  <data name="HomeForYou" xml:space="preserve"><value>Для вас</value></data>
+  <data name="HomeFamiliar" xml:space="preserve"><value>Часто слушаете</value></data>
+  <data name="HomeDiscovery" xml:space="preserve"><value>Откройте другие жанры</value></data>
+  <data name="HomeFeaturedDescription" xml:space="preserve"><value>Знакомые мелодии и новые открытия из вашей медиатеки.</value></data>
+  <data name="HomeFamiliarDescription" xml:space="preserve"><value>Вернитесь к музыке, которую недавно слушали.</value></data>
+  <data name="HomeDiscoveryDescription" xml:space="preserve"><value>Добавьте разнообразия с другими жанрами.</value></data>
+  <data name="HomeReasonArtist" xml:space="preserve"><value>Вы часто слушаете {0}</value></data>
+  <data name="HomeReasonGenre" xml:space="preserve"><value>Из любимого жанра: {0}</value></data>
+  <data name="HomeReasonFavorite" xml:space="preserve"><value>Из вашего избранного</value></data>
+  <data name="HomeReasonFamiliar" xml:space="preserve"><value>Недавно слушали</value></data>
+  <data name="HomeReasonExplore" xml:space="preserve"><value>Откройте другую сторону медиатеки</value></data>
+  <data name="HomeError" xml:space="preserve"><value>Не удалось обновить рекомендации. Повторите попытку.</value></data>
+  <data name="HomePlaybackError" xml:space="preserve"><value>Не удалось воспроизвести музыку. Повторите попытку.</value></data>
+  <data name="HomeFollowing.AutomationProperties.Name" xml:space="preserve"><value>Перейти к другой подборке</value></data>
+  <data name="HomeFavorite.ToolTipService.ToolTip" xml:space="preserve"><value>Изменить избранное</value></data>
+  <data name="HomePlaySong.ToolTipService.ToolTip" xml:space="preserve"><value>Воспроизвести эту песню</value></data>
+  <data name="HomePrevious.ToolTipService.ToolTip" xml:space="preserve"><value>Предыдущая подборка</value></data>
+  <data name="HomeNext.ToolTipService.ToolTip" xml:space="preserve"><value>Следующая подборка</value></data>
+  <data name="HomeAddToQueue.ToolTipService.ToolTip" xml:space="preserve"><value>Добавить в текущую очередь воспроизведения</value></data>
+  <data name="HomeShelfPrevious.AutomationProperties.Name" xml:space="preserve"><value>Предыдущие композиции</value></data>
+  <data name="HomeShelfPrevious.ToolTipService.ToolTip" xml:space="preserve"><value>Предыдущие композиции</value></data>
+  <data name="HomeShelfNext.AutomationProperties.Name" xml:space="preserve"><value>Следующие композиции</value></data>
+  <data name="HomeShelfNext.ToolTipService.ToolTip" xml:space="preserve"><value>Следующие композиции</value></data>
+  <data name="HomeNoPlaylists" xml:space="preserve"><value>Плейлистов пока нет</value></data>
+  <data name="HomePlaylistAddFailed" xml:space="preserve"><value>Не удалось добавить композицию в плейлист. Повторите попытку.</value></data>
+  <data name="HomeSongTags.Text" xml:space="preserve"><value>Информация о композиции</value></data>
+  <data name="HomeSongAudio.Text" xml:space="preserve"><value>Свойства аудио</value></data>
+  <data name="HomeSongChannels.Text" xml:space="preserve"><value>Каналы</value></data>
+  <data name="HomeSongFormat.Text" xml:space="preserve"><value>Формат</value></data>
+  <data name="HomeSongOpen.AutomationProperties.HelpText" xml:space="preserve"><value>Открыть свойства композиции</value></data>
+  <data name="HomeDetailsOpenLocation.AutomationProperties.Name" xml:space="preserve"><value>Открыть расположение файла</value></data>
+  <data name="HomeDetailsOpenLocation.ToolTipService.ToolTip" xml:space="preserve"><value>Открыть расположение файла</value></data>
+  <data name="HomeDetailsReadEmbedded.AutomationProperties.Name" xml:space="preserve"><value>Получение метаинформации из файла</value></data>
+  <data name="HomeDetailsReadEmbedded.ToolTipService.ToolTip" xml:space="preserve"><value>Получение метаинформации из файла</value></data>
+  <data name="HomeDetailsExportLyrics.AutomationProperties.Name" xml:space="preserve"><value>Сохранить текст песни lrc на локальное устройство</value></data>
+  <data name="HomeDetailsExportLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>Сохранить текст песни lrc на локальное устройство</value></data>
+  <data name="HomeDetailsRefreshLyrics.AutomationProperties.Name" xml:space="preserve"><value>Автоматическое сопоставлениеrics онлайн</value></data>
+  <data name="HomeDetailsRefreshLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>Автоматическое сопоставлениеrics онлайн</value></data>
+  <data name="HomeDetailsFindCover.AutomationProperties.Name" xml:space="preserve"><value>Искать обложку онлайн</value></data>
+  <data name="HomeDetailsFindCover.ToolTipService.ToolTip" xml:space="preserve"><value>Искать обложку онлайн</value></data>
+  <data name="HomeDetailsExportCover.AutomationProperties.Name" xml:space="preserve"><value>Сохранить локально</value></data>
+  <data name="HomeDetailsExportCover.ToolTipService.ToolTip" xml:space="preserve"><value>Сохранить локально</value></data>
+  <data name="HomeDetailsChooseCover.AutomationProperties.Name" xml:space="preserve"><value>Редактировать обложку</value></data>
+  <data name="HomeDetailsChooseCover.ToolTipService.ToolTip" xml:space="preserve"><value>Редактировать обложку</value></data>
+  <data name="HomeDetailsFiles.Text" xml:space="preserve"><value>Информация о файле</value></data>
+  <data name="HomeDetailsCredits.Header" xml:space="preserve"><value>Авторы и выпуск</value></data>
+  <data name="HomeDetailsArtworkMenu.AutomationProperties.Name" xml:space="preserve"><value>Действия с обложкой</value></data>
+  <data name="HomeDetailsArtworkMenu.ToolTipService.ToolTip" xml:space="preserve"><value>Действия с обложкой</value></data>
+  <data name="HomeDetailsLyricsTools.AutomationProperties.Name" xml:space="preserve"><value>Действия с текстом</value></data>
+  <data name="HomeDetailsLyricsTools.ToolTipService.ToolTip" xml:space="preserve"><value>Действия с текстом</value></data>
+  <data name="HomeDetailsLyricsTab.Text" xml:space="preserve"><value>Текст</value></data>
+  <data name="HomeDetailsRestoreLrc.Text" xml:space="preserve"><value>Восстановить старый LRC</value></data>
+  <data name="HomeDetailsRestoreKrc.Text" xml:space="preserve"><value>Восстановить старый KRC</value></data>
+  <data name="HomeDetailsOpenLocation.Content" xml:space="preserve"><value>Открыть расположение файла</value></data>
+  <data name="HomeDetailsFindCover.Text" xml:space="preserve"><value>Искать обложку онлайн</value></data>
+  <data name="HomeDetailsChooseCover.Text" xml:space="preserve"><value>Редактировать обложку</value></data>
+  <data name="HomeDetailsExportCover.Text" xml:space="preserve"><value>Сохранить локально</value></data>
+  <data name="HomeDetailsReadEmbedded.Text" xml:space="preserve"><value>Получение метаинформации из файла</value></data>
+  <data name="HomeDetailsRefreshLyrics.Text" xml:space="preserve"><value>Автоматическое сопоставлениеrics онлайн</value></data>
+  <data name="HomeDetailsExportLyrics.Text" xml:space="preserve"><value>Сохранить текст песни lrc на локальное устройство</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Найти текущую композицию</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Найти текущую композицию</value></data>
+  <data name="AnalysisTitle" xml:space="preserve"><value>Фоновый анализ музыки</value></data>
+  <data name="AnalysisDescription" xml:space="preserve"><value>Извлекает характеристики тембра и ритма из локально доступного аудио.</value></data>
+  <data name="AnalysisProgress" xml:space="preserve"><value>Готово {0} / найдено {1} · в очереди {2} · ошибок {3}</value></data>
+  <data name="AnalysisIdle" xml:space="preserve"><value>Ожидание новых композиций</value></data>
+  <data name="AnalysisDisabled" xml:space="preserve"><value>Анализ отключён</value></data>
+  <data name="AnalysisScanning" xml:space="preserve"><value>Проверка доступных файлов</value></data>
+  <data name="AnalysisRunning" xml:space="preserve"><value>Анализ</value></data>
+  <data name="AnalysisError" xml:space="preserve"><value>Анализ прерван; повтор позже</value></data>
+  <data name="HomeReasonAudio" xml:space="preserve"><value>Похожий музыкальный стиль</value></data>
+  <data name="HomeReasonCommunity" xml:space="preserve"><value>Похожие на Last.fm</value></data>
+  <data name="AnalysisScope" xml:space="preserve"><value>Анализирует доступное локально аудио с низкой фоновой нагрузкой на процессор.</value></data>
+  <data name="AlbumDetailsInfoTab.Text" xml:space="preserve"><value>Информация об альбоме</value></data>
+  <data name="AlbumDetailsTracksTab.Text" xml:space="preserve"><value>Треки</value></data>
+  <data name="AlbumDetailsWriteFailed" xml:space="preserve"><value>Не удалось записать файлы ({0}): {1}</value></data>
+  <data name="SpectrumTab.Text" xml:space="preserve"><value>Спектр</value></data>
+  <data name="SpectrumReset.ToolTipService.ToolTip" xml:space="preserve"><value>Сбросить вид</value></data>
+  <data name="SpectrumOptions.ToolTipService.ToolTip" xml:space="preserve"><value>Настройки спектра</value></data>
+  <data name="SpectrumChannel.Header" xml:space="preserve"><value>Канал</value></data>
+  <data name="SpectrumCombined.Content" xml:space="preserve"><value>Объединённый</value></data>
+  <data name="SpectrumLeft.Content" xml:space="preserve"><value>Левый</value></data>
+  <data name="SpectrumRight.Content" xml:space="preserve"><value>Правый</value></data>
+  <data name="SpectrumResolution.Header" xml:space="preserve"><value>Частотное разрешение (FFT)</value></data>
+  <data name="SpectrumMinimum.Header" xml:space="preserve"><value>Минимальный уровень (dBFS)</value></data>
+  <data name="SpectrumMaximum.Header" xml:space="preserve"><value>Максимальный уровень (dBFS)</value></data>
+  <data name="SpectrumAnalyzing" xml:space="preserve"><value>Анализ аудио…</value></data>
+  <data name="SpectrumNeedsCache" xml:space="preserve"><value>Для просмотра спектра нужен полностью кэшированный файл.</value></data>
+  <data name="SpectrumFailed" xml:space="preserve"><value>Не удалось проанализировать трек. Повторите попытку.</value></data>
+  <data name="SpectrumDownmix" xml:space="preserve"><value>Сведение в стерео</value></data>
+  <data name="SpectrumChart.AutomationProperties.Name" xml:space="preserve"><value>Спектрограмма аудио</value></data>
+  <data name="SpectrumChart.AutomationProperties.HelpText" xml:space="preserve"><value>Колесо масштабирует время, Shift+колесо — частоту. Перетаскивание сдвигает вид; влево/вправо — сдвиг времени, вверх/вниз — масштаб частоты, Home — сброс. Двойной щелчок — переход в текущем треке.</value></data>
+  <data name="SpectrumReset.AutomationProperties.Name" xml:space="preserve"><value>Сбросить вид</value></data>
+  <data name="SpectrumOptions.AutomationProperties.Name" xml:space="preserve"><value>Настройки спектра</value></data>
+  <data name="SpectrumTransparency.ToolTipService.ToolTip" xml:space="preserve"><value>Непрозрачный режим (без отметки тихие сигналы прозрачны)</value></data>
+  <data name="SpectrumTransparency.AutomationProperties.Name" xml:space="preserve"><value>Непрозрачный режим</value></data>
+  <data name="SpectrumInteractionHint.Text" xml:space="preserve"><value>Колесо: масштаб времени · Shift+колесо: масштаб частоты · Перетаскивание: сдвиг</value></data>
+  <data name="HomeNoNewRecommendations" xml:space="preserve"><value>Новых рекомендаций пока нет. Треки с названиями из избранного или плейлистов исключены. Добавьте музыку и попробуйте снова.</value></data>
+  <data name="FolderBrowserTitle" xml:space="preserve">
+    <value>Библиотека плейлистов</value>
+  </data>
+  <data name="FolderBrowserEmpty" xml:space="preserve">
+    <value>В этой папке нет композиций</value>
+  </data>
+  <data name="FolderBrowserEmptyHint" xml:space="preserve">
+    <value>Выберите папку в дереве слева или добавьте папку с музыкой.</value>
+  </data>
+  <data name="FolderBrowserLoadError" xml:space="preserve">
+    <value>Не удалось загрузить папки. Повторите попытку.</value>
+  </data>
+  <data name="FolderBrowserSummary" xml:space="preserve">
+    <value>{0} композиций</value>
+  </data>
+  <data name="FolderBrowserRetry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="FolderBrowserResizePanes" xml:space="preserve">
+    <value>Изменить ширину областей папок и композиций</value>
+  </data>
+  <data name="SongVersions" xml:space="preserve"><value>Версии</value></data>
+  <data name="SongVersionsAuto" xml:space="preserve"><value>При автоматическом выборе сначала используются доступные локальные файлы, затем полностью кэшированные и онлайн-версии. Из сопоставимых версий выбирается вариант с более высоким качеством звука.</value></data>
+  <data name="SongVersionsRemoveMissing" xml:space="preserve"><value>Убрать отсутствующую версию</value></data>
+  <data name="SongVersionsManual" xml:space="preserve"><value>Предпочтительная версия закреплена; при недоступности возможна замена.</value></data>
+  <data name="SongVersionsPreferred" xml:space="preserve"><value>Предпочтительная</value></data>
+  <data name="SongVersionsPlaying" xml:space="preserve"><value>Воспроизводится</value></data>
+  <data name="SongVersionsOwnLyrics" xml:space="preserve"><value>Свои тексты</value></data>
+  <data name="SongVersionsMissing" xml:space="preserve"><value>Файл отсутствует</value></data>
+  <data name="SongVersionsOffline" xml:space="preserve"><value>Нет связи</value></data>
+  <data name="SongVersionsAvailable" xml:space="preserve"><value>Доступна</value></data>
+  <data name="SongVersionsPlay" xml:space="preserve"><value>Воспроизвести эту версию</value></data>
+  <data name="SongVersionsSetPreferred" xml:space="preserve"><value>Сделать предпочтительной</value></data>
+  <data name="SongVersionsUseAuto" xml:space="preserve"><value>Выбирать автоматически</value></data>
+  <data name="SongVersionsLink" xml:space="preserve"><value>Связать существующую версию</value></data>
+  <data name="SongVersionsSplit" xml:space="preserve"><value>Выделить в отдельную песню</value></data>
+  <data name="SongVersionsUndo" xml:space="preserve"><value>Отменить последнее объединение</value></data>
+  <data name="SongVersionsUseSharedLyrics" xml:space="preserve"><value>Использовать общий текст</value></data>
+  <data name="SongVersionsNoCandidates" xml:space="preserve"><value>Других песен с совпадающими названием, исполнителем и альбомом нет.</value></data>
+  <data name="SongVersionsLinkDescription" xml:space="preserve"><value>Выберите совпадающий файл. Теги и обложки сохраняются отдельно. Ремастеры и другие исполнения не объединяйте.</value></data>
+  <data name="SongVersionsMergeTitle" xml:space="preserve"><value>Подтвердить объединение</value></data>
+  <data name="SongVersionsMergeDescription" xml:space="preserve"><value>Файлы не меняются. Избранное объединяется. Позиции плейлиста сохраняются и используют выбор версии. Выберите общий текст; отличающиеся тексты сохранятся отдельно и для восстановления. Воспроизведение продолжится.</value></data>
+  <data name="SongVersionsSharedLyricsChoice" xml:space="preserve"><value>Общий текст по умолчанию</value></data>
+  <data name="SongVersionsLyricsTarget" xml:space="preserve"><value>Использовать текст текущей песни</value></data>
+  <data name="SongVersionsLyricsOther" xml:space="preserve"><value>Использовать текст связанной песни</value></data>
+  <data name="SongVersionsCollapseDuplicates" xml:space="preserve"><value>Свернуть повторы в плейлистах (по умолчанию сохраняются)</value></data>
+  <data name="SongVersionsConfirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="SongVersionsCancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="SongVersionsConflict" xml:space="preserve"><value>Данные изменились или версии не совпадают. Обновите и проверьте снова.</value></data>
+  <data name="SongVersionsRecoveryConflict" xml:space="preserve"><value>Поздние изменения не позволяют безопасно отменить. Сохраните данные и при необходимости разделите версии.</value></data>
+  <data name="SongVersionsNoOperation" xml:space="preserve"><value>Нет операций для отмены.</value></data>
+  <data name="SongVersionsSaved" xml:space="preserve"><value>Сохранено.</value></data>
+  <data name="SongVersionsUnavailable" xml:space="preserve"><value>Эта версия или все версии в выбранном диапазоне недоступны.</value></data>
+  <data name="SongVersionsFileChanged" xml:space="preserve"><value>Файл изменился. Задание записи сохранено; проверьте цель.</value></data>
+  <data name="MusicMetadataConflict" xml:space="preserve"><value>Теги изменены другой операцией. Сохраните черновик и проверьте.</value></data>
+  <data name="SongVersionsDraftHint" xml:space="preserve"><value>Сохраните черновики версий перед объединением, отделением или отменой.</value></data>
+  <data name="SongVersionsMergeStats" xml:space="preserve"><value>Версий: {0}; избранных групп: {1}; записей в плейлистах: {2}, из них {3} повторов можно свернуть.</value></data>
+  <data name="MusicDetailsDatabaseSaveFailed" xml:space="preserve"><value>Не удалось сохранить изменения песни. Снова откройте сведения о песне и повторите попытку.</value></data>
+  <data name="UsbExportFailed" xml:space="preserve"><value>Ошибка передачи на {0}: {1}. Уже скопированные файлы сохранены. Подробности см. в журнале.</value></data>
+  <data name="UsbExportIncomplete" xml:space="preserve"><value>Передача завершена не полностью</value></data>
+  <data name="UsbExportSummary" xml:space="preserve"><value>{0}: аудио отправлено {1}/{2}, не отправлено {3}, тексты не завершены {4}.</value></data>
+  <data name="UsbExportFailureExamples" xml:space="preserve"><value>Примеры ошибок:
+{0}
+Подробности доступны в журнале.</value></data>
+  <data name="UsbExportStatusFailed" xml:space="preserve"><value>Скопированные файлы сохранены, но записи об их передаче обновлены не полностью.</value></data>
+  <data name="UsbExportPathConflict" xml:space="preserve"><value>Конфликт пути назначения или не удалось подтвердить принадлежность файла. Перезапись пропущена: {0}</value></data>
+
+  <data name="NeteaseSignIn" xml:space="preserve">
+    <value>Войти по QR</value>
+  </data>
+  <data name="NeteaseRefresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="NeteaseSignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="NeteaseSignedIn" xml:space="preserve">
+    <value>Вход выполнен</value>
+  </data>
+  <data name="NeteaseSignedOut" xml:space="preserve">
+    <value>Вход не выполнен. Отсканируйте, чтобы синхронизировать плейлисты и роуминг.</value>
+  </data>
+  <data name="NeteaseSessionExpired" xml:space="preserve">
+    <value>Сессия истекла, отсканируйте снова</value>
+  </data>
+  <data name="NeteaseRiskControl" xml:space="preserve">
+    <value>Заблокировано системой риска, попробуйте позже</value>
+  </data>
+  <data name="NeteaseRateLimited" xml:space="preserve">
+    <value>Слишком много запросов, временно приостановлено</value>
+  </data>
+  <data name="NeteaseLoadFailed" xml:space="preserve">
+    <value>Ошибка запроса к NetEase</value>
+  </data>
+  <data name="NeteasePlaylistCount" xml:space="preserve">
+    <value>Синхронизировано плейлистов: {0}</value>
+  </data>
+  <data name="NeteaseLoginClose" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="NeteaseLoginHint" xml:space="preserve">
+    <value>Отсканируйте QR-код в приложении NetEase Cloud Music и подтвердите на телефоне.</value>
+  </data>
+  <data name="NeteaseQrPreparing" xml:space="preserve">
+    <value>Создание QR-кода…</value>
+  </data>
+  <data name="NeteaseQrWaiting" xml:space="preserve">
+    <value>Ожидание сканирования</value>
+  </data>
+  <data name="NeteaseQrScanned" xml:space="preserve">
+    <value>Отсканировано, подтвердите на телефоне</value>
+  </data>
+  <data name="NeteaseQrExpired" xml:space="preserve">
+    <value>Срок действия QR-кода истёк</value>
+  </data>
+  <data name="NeteaseQrAuthorized" xml:space="preserve">
+    <value>Авторизовано</value>
+  </data>
+  <data name="NeteaseQrRefresh" xml:space="preserve">
+    <value>Создать заново</value>
+  </data>
+  <data name="NeteaseUnofficialNotice" xml:space="preserve">
+    <value>Неофициальный API, только для личного обучения; аномальные запросы могут привести к ограничению аккаунта.</value>
+  </data>
+
+  <data name="NeteaseImport" xml:space="preserve">
+    <value>Синхронизировать плейлисты</value>
+  </data>
+  <data name="NeteaseImporting" xml:space="preserve">
+    <value>Синхронизация плейлистов: {0}/{1}</value>
+  </data>
+  <data name="NeteaseImportDone" xml:space="preserve">
+    <value>Плейлисты синхронизированы. Добавлено новых треков: {0}.</value>
+  </data>
+  <data name="DesktopMiniPlayerToggle" xml:space="preserve"><value>Мини-плеер на рабочем столе</value></data>
+  <data name="DesktopMiniPlayerDescription" xml:space="preserve"><value>Показывать на рабочем столе плавающую карточку мини-плеера для быстрого управления воспроизведением, громкостью и перемоткой.</value></data>
+  <data name="DesktopMiniPlayerShow" xml:space="preserve"><value>Показать мини-плеер</value></data>
+  <data name="DesktopMiniPlayerHide" xml:space="preserve"><value>Скрыть мини-плеер</value></data>
+  <data name="DesktopMiniPlayerExpand" xml:space="preserve"><value>Развернуть главное окно</value></data>
+  <data name="DesktopMiniPlayerPin" xml:space="preserve"><value>Поверх всех окон</value></data>
+  <data name="DesktopMiniPlayerUnpin" xml:space="preserve"><value>Открепить</value></data>
+  <data name="DesktopMiniPlayerClose" xml:space="preserve"><value>Закрыть мини-плеер</value></data>
+  <data name="DesktopMiniPlayerResetPosition" xml:space="preserve"><value>Сбросить позицию</value></data>
+  <data name="DesktopMiniPlayerNoTrack" xml:space="preserve"><value>Нет воспроизведения</value></data>
+  <data name="GreetingMorning" xml:space="preserve"><value>Доброе утро</value></data>
+  <data name="GreetingNoon" xml:space="preserve"><value>Добрый день</value></data>
+  <data name="GreetingAfternoon" xml:space="preserve"><value>Добрый день</value></data>
+  <data name="GreetingEvening" xml:space="preserve"><value>Добрый вечер</value></data>
+  <data name="SongViewList" xml:space="preserve"><value>Список</value></data>
+  <data name="SongViewGrid" xml:space="preserve"><value>Сетка</value></data>
+  <data name="NeteasePlaylistFolder" xml:space="preserve">
+    <value>Плейлисты NetEase</value>
+  </data>
+  <data name="NeteaseCacheFolder" xml:space="preserve">
+    <value>Кэш NetEase</value>
+  </data>
+  <data name="NeteaseCacheOpenFolder" xml:space="preserve">
+    <value>Открыть папку кэша</value>
+  </data>
+  <data name="NeteaseCacheOpenFailed" xml:space="preserve">
+    <value>Не удалось открыть папку кэша.</value>
+  </data>
+  <data name="NeteaseCacheAction" xml:space="preserve">
+    <value>Преобразовать и сохранить локально</value>
+  </data>
+  <data name="NeteaseCacheUnavailable" xml:space="preserve">
+    <value>Полная версия трека недоступна для этой учётной записи.</value>
+  </data>
+  <data name="NeteaseCacheFailed" xml:space="preserve">
+    <value>Не удалось сохранить. Проверьте подключение и свободное место на диске.</value>
+  </data>
+  <data name="NeteaseCacheFormat" xml:space="preserve">
+    <value>Формат файла кэша</value>
+  </data>
+  <data name="NeteaseCacheFormatDescription" xml:space="preserve">
+    <value>MP4 использует AAC. Источник без потерь сохраняется в FLAC, а источник с потерями — в MP3.</value>
+  </data>
+  <data name="NeteaseCacheQuality" xml:space="preserve">
+    <value>Качество источника для кэша</value>
+  </data>
+  <data name="NeteaseCacheQualityDescription" xml:space="preserve">
+    <value>Если полный трек недоступен в выбранном качестве, используется доступное более низкое качество.</value>
+  </data>
+  <data name="NeteaseCacheQualityHighest" xml:space="preserve">
+    <value>Максимально доступное</value>
+  </data>
+  <data name="NeteaseCacheQualityLossless" xml:space="preserve">
+    <value>Без потерь</value>
+  </data>
+  <data name="NeteaseCacheQualityHigh" xml:space="preserve">
+    <value>Высокое</value>
+  </data>
+  <data name="NeteaseCacheQualityStandard" xml:space="preserve">
+    <value>Стандартное</value>
+  </data>
+  <data name="CacheQueueTitle" xml:space="preserve">
+    <value>Очередь кэширования</value>
+  </data>
+  <data name="CacheQueueAdded" xml:space="preserve">
+    <value>Добавлено в очередь кэширования</value>
+  </data>
+  <data name="CacheQueueOpenLibrary" xml:space="preserve">
+    <value>Открыть кэш NetEase</value>
+  </data>
+  <data name="CacheQueueEmpty" xml:space="preserve">
+    <value>Нет задач кэширования</value>
+  </data>
+  <data name="CacheJobWaiting" xml:space="preserve">
+    <value>Ожидание</value>
+  </data>
+  <data name="CacheJobDownloading" xml:space="preserve">
+    <value>Загрузка</value>
+  </data>
+  <data name="CacheJobEncoding" xml:space="preserve">
+    <value>Преобразование</value>
+  </data>
+  <data name="CacheJobRegistering" xml:space="preserve">
+    <value>Добавление в библиотеку</value>
+  </data>
+  <data name="CacheJobResolving" xml:space="preserve">
+    <value>Поиск источника аудио</value>
+  </data>
+  <data name="CacheJobRetry" xml:space="preserve">
+    <value>Повторить</value>
+  </data>
+  <data name="CacheJobDismiss" xml:space="preserve">
+    <value>Убрать</value>
+  </data>
+  <data name="CacheBatchConfirm" xml:space="preserve">
+    <value>Сохранить выбранные ({0})</value>
+  </data>
+  <data name="CacheBatchTitle" xml:space="preserve">
+    <value>Пакетное кэширование</value>
+  </data>
+  <data name="CacheBatchCancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="CacheStatusAvailable" xml:space="preserve">
+    <value>В кэше</value>
+  </data>
+  <data name="OnlineMusicSources" xml:space="preserve">
+    <value>Онлайн-источники</value>
+  </data>
+  <data name="CacheQueueActive" xml:space="preserve">
+    <value>В процессе</value>
+  </data>
+  <data name="CacheQueueCompleted" xml:space="preserve">
+    <value>Завершено</value>
+  </data>
+  <data name="CacheQueueNoCompleted" xml:space="preserve">
+    <value>Нет завершённых загрузок</value>
+  </data>
+  <data name="CacheSelectAll" xml:space="preserve">
+    <value>Выбрать все</value>
+  </data>
+  <data name="CacheClearSelection" xml:space="preserve">
+    <value>Снять выбор</value>
+  </data>
+  <data name="GlobalSearchTitle" xml:space="preserve">
+    <value>Поиск по всей музыке</value>
+  </data>
+  <data name="GlobalSearchLoading" xml:space="preserve">
+    <value>Поиск…</value>
+  </data>
+  <data name="GlobalSearchEmpty" xml:space="preserve">
+    <value>Подходящих композиций нет</value>
+  </data>
+  <data name="GlobalSearchLoadMore" xml:space="preserve">
+    <value>Загрузить ещё онлайн-результаты</value>
+  </data>
+  <data name="GlobalSearchFailed" xml:space="preserve">
+    <value>Поиск недоступен. Попробуйте ещё раз.</value>
+  </data>
+  <data name="GlobalSearchOnlineFailed" xml:space="preserve">
+    <value>Онлайн-поиск NetEase недоступен. Результаты из библиотеки по-прежнему отображаются.</value>
+  </data>
+  <data name="NeteaseSourceTitle" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="NeteaseSongCollect" xml:space="preserve">
+    <value>Добавить в плейлист NetEase</value>
+  </data>
+  <data name="NeteaseSongCollected" xml:space="preserve">
+    <value>В плейлисте NetEase</value>
+  </data>
+  <data name="NeteaseSongCollectFailed" xml:space="preserve">
+    <value>Не удалось добавить в плейлист NetEase. Повторите попытку.</value>
+  </data>
+  <data name="NeteaseSongCollectedIn" xml:space="preserve">
+    <value>Добавлено в «{0}» и синхронизировано с NetEase.</value>
+  </data>
+  <data name="NeteaseSongCollectedCloudOnly" xml:space="preserve">
+    <value>Добавлено в «{0}» в облаке. Библиотека обновится при следующей синхронизации.</value>
+  </data>
+  <data name="NeteaseSongCollectionsUnavailable" xml:space="preserve">
+    <value>Плейлисты NetEase недоступны</value>
+  </data>
+  <data name="NeteaseSongNoOwnedPlaylists" xml:space="preserve">
+    <value>У этого аккаунта нет созданных плейлистов</value>
+  </data>
+  <data name="NeteaseAccessNoRights" xml:space="preserve">
+    <value>Нет прав на воспроизведение</value>
+  </data>
+  <data name="NeteaseAccessFull" xml:space="preserve">
+    <value>Доступна полная композиция</value>
+  </data>
+  <data name="NeteaseAccessTrialSeconds" xml:space="preserve">
+    <value>Только отрывок ({0} с)</value>
+  </data>
+  <data name="NeteaseAccessTrial" xml:space="preserve">
+    <value>Только отрывок</value>
+  </data>
+  <data name="NeteaseAccessMember" xml:space="preserve">
+    <value>Требуется подписка</value>
+  </data>
+  <data name="NeteaseAccessPaid" xml:space="preserve">
+    <value>Требуется покупка</value>
+  </data>
+  <data name="NeteaseAccessUnavailable" xml:space="preserve">
+    <value>Сейчас недоступно</value>
+  </data>
+  <data name="NeteaseAccessUnknown" xml:space="preserve">
+    <value>Доступ к воспроизведению не подтверждён</value>
+  </data>
+  <data name="NeteaseAccessHigher" xml:space="preserve">
+    <value>Повышенное качество</value>
+  </data>
+  <data name="NeteaseRemoveFromPlaylist" xml:space="preserve">
+    <value>Удалить из плейлиста</value>
+  </data>
+  <data name="NeteaseMoveToPlaylist" xml:space="preserve">
+    <value>Переместить в плейлист</value>
+  </data>
+  <data name="NeteasePlaylistEditFailed" xml:space="preserve">
+    <value>Не удалось изменить плейлист NetEase. Повторите попытку.</value>
+  </data>
+  <data name="NeteaseMoveNoDestination" xml:space="preserve">
+    <value>У этого аккаунта нет другого собственного плейлиста.</value>
+  </data>
+  <data name="NeteaseMoveOriginUnconfirmed" xml:space="preserve">
+    <value>Добавлено в «{0}». Удаление из исходного плейлиста не подтверждено.</value>
+  </data>
+  <data name="NeteasePlaylistEditCloudOnly" xml:space="preserve">
+    <value>Облачный плейлист обновлён. Библиотека обновится при следующей синхронизации.</value>
+  </data>
+  <data name="NeteaseMoveDone" xml:space="preserve">
+    <value>Перемещено в «{0}».</value>
+  </data>
+  <data name="NeteaseRemoveDone" xml:space="preserve">
+    <value>Удалено из «{0}».</value>
+  </data>
+  <data name="NeteaseMenuQueue" xml:space="preserve"><value>Добавить в очередь</value></data>
+  <data name="NeteaseMenuCache" xml:space="preserve"><value>Сохранить в локальный кэш</value></data>
+  <data name="NeteaseMenuLocalPlaylist" xml:space="preserve"><value>Добавить в локальный плейлист</value></data>
+  <data name="NeteaseMenuMore" xml:space="preserve"><value>Ещё</value></data>
+  <data name="LocateTrackOutsideLibrary" xml:space="preserve"><value>Текущая композиция не найдена в медиатеке.</value></data>
+
+  <data name="CloudSourceRemoveTitle" xml:space="preserve">
+    <value>Удалить этот источник</value>
+  </data>
+  <data name="CloudSourceRemoveConfirm" xml:space="preserve">
+    <value>Источник «{0}» и его треки ({1}) будут удалены из библиотеки. Облачные плейлисты не удаляются; войдите снова и синхронизируйте для восстановления.</value>
+  </data>
+  <data name="CloudSourceRemoveAction" xml:space="preserve">
+    <value>Удалить источник</value>
+  </data>
+  <data name="NeteaseSourceBadge" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+
+  <data name="NeteaseAddAccount" xml:space="preserve">
+    <value>Добавить аккаунт</value>
+  </data>
+  <data name="NeteasePrimaryBadge" xml:space="preserve">
+    <value>Основной</value>
+  </data>
+  <data name="NeteasePrimaryHint" xml:space="preserve">
+    <value>Получение ссылок и облачные изменения используют этот аккаунт</value>
+  </data>
+  <data name="NeteaseSetPrimary" xml:space="preserve">
+    <value>Сделать основным</value>
+  </data>
+  <data name="NeteasePrimarySwitched" xml:space="preserve">
+    <value>Основной аккаунт переключён: {0}</value>
+  </data>
+  <data name="NeteaseNoAccountHint" xml:space="preserve">
+    <value>Аккаунт NetEase не добавлен. Нажмите «Добавить аккаунт» для входа по QR.</value>
+  </data>
+  <data name="NeteasePrimaryRequired" xml:space="preserve">
+    <value>Облачные изменения может выполнять только основной аккаунт «{0}». Сначала сделайте его основным.</value>
+  </data>
+  <data name="StatsNeteaseSync.Text" xml:space="preserve"><value>После входа фактическое время прослушивания треков NetEase передаётся в NetEase. Статистика может обновляться с задержкой.</value></data>
+  <data name="LyricsAutoColor" xml:space="preserve">
+    <value>Автоподбор цвета</value>
+  </data>
+  <data name="LyricsAutoColorHint" xml:space="preserve">
+    <value>Подбирает цвет текста песни под фон воспроизведения. При выключении восстанавливается последний выбранный вручную цвет.</value>
+  </data>
+  <data name="OutputFollowSystemDefault" xml:space="preserve">
+    <value>Следовать системному устройству</value>
+  </data>
+  <data name="OutputDevicesRefreshing" xml:space="preserve">
+    <value>Обновление устройств…</value>
+  </data>
+  <data name="OutputDevicesRefreshFailed" xml:space="preserve">
+    <value>Не удалось обновить. Откройте меню заново.</value>
+  </data>
+  <data name="OutputModeLabel" xml:space="preserve"><value>Режим вывода</value></data>
+  <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>Загрузки и кэш</value></data>
+  <data name="DownloadDirectoryLabel" xml:space="preserve"><value>Папка загрузок</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Новые загрузки сохраняются в NeteaseCache. Старые файлы остаются на месте и в библиотеке.</value></data>
+  <data name="CacheChangeFolder" xml:space="preserve"><value>Изменить папку</value></data>
+  <data name="CacheOpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
+  <data name="CacheShowLibrary" xml:space="preserve"><value>Показать в библиотеке</value></data>
+  <data name="DownloadedStorageLabel" xml:space="preserve"><value>Загруженная музыка (включая старые папки)</value></data>
+  <data name="CoverStorageLabel" xml:space="preserve"><value>Размер кэша обложек</value></data>
+  <data name="ProcessMemoryLabel" xml:space="preserve"><value>Память приложения (текущий снимок)</value></data>
+  <data name="DecodedCoverMemory" xml:space="preserve"><value>Кэш пикселей обложек</value></data>
+  <data name="DownloadDiskLabel" xml:space="preserve"><value>Диск загрузок</value></data>
+  <data name="CacheDiskUsage" xml:space="preserve"><value>Всего {0} · Доступно {1}</value></data>
+  <data name="CacheRefreshUsage" xml:space="preserve"><value>Обновить статистику</value></data>
+  <data name="CacheActionFailed" xml:space="preserve"><value>Ошибка. Проверьте права на папку и подключение диска.</value></data>
+  <data name="LyricsColorLikeFeedback" xml:space="preserve"><value>Нравится цвет текста; правый щелчок отменяет оценку</value></data>
+  <data name="LyricsColorDislikeFeedback" xml:space="preserve"><value>Не нравится: сменить цвет текста; правый щелчок отменяет оценку</value></data>
+  <data name="HomeTitleLabel" xml:space="preserve"><value>Главная</value></data>
+  <data name="HomeMorning" xml:space="preserve"><value>Доброе утро</value></data>
+  <data name="HomeAfternoon" xml:space="preserve"><value>Добрый день</value></data>
+  <data name="HomeEvening" xml:space="preserve"><value>Добрый вечер</value></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Музыка для вашего дня</value></data>
+  <data name="HomeLogin" xml:space="preserve"><value>Войти в NetEase</value></data>
+  <data name="HomeDaily" xml:space="preserve"><value>Выбор дня</value></data>
+  <data name="HomeDailyHint" xml:space="preserve"><value>Подобрано для вас</value></data>
+  <data name="HomeRadio" xml:space="preserve"><value>Личное радио</value></data>
+  <data name="HomeRadioHint" xml:space="preserve"><value>Слушать рекомендации</value></data>
+  <data name="HomeFavorites" xml:space="preserve"><value>Любимые песни</value></data>
+  <data name="HomeFavoritesHint" xml:space="preserve"><value>Ваши любимые мелодии</value></data>
+  <data name="HomeRecent" xml:space="preserve"><value>Недавние</value></data>
+  <data name="HomeRecentHint" xml:space="preserve"><value>Вернуться к знакомому</value></data>
+  <data name="HomeRecommended" xml:space="preserve"><value>Рекомендуемые плейлисты</value></data>
+  <data name="HomePlaylistSearch" xml:space="preserve"><value>Поиск плейлистов</value></data>
+  <data name="HomeSearchHint" xml:space="preserve"><value>Найдите плейлист или выберите тег</value></data>
+  <data name="HomeRefreshLabel" xml:space="preserve"><value>Обновить</value></data>
+  <data name="HomePlayAll" xml:space="preserve"><value>Воспроизвести всё</value></data>
+  <data name="HomeLoadMore" xml:space="preserve"><value>Загрузить ещё</value></data>
+  <data name="HomeBannerEmpty" xml:space="preserve"><value>Нет доступных рекомендуемых песен</value></data>
+  <data name="HomeRequestFailed" xml:space="preserve"><value>Часть данных недоступна. Обновите страницу.</value></data>
+  <data name="HomeNoNewPlaylistRecommendations" xml:space="preserve"><value>Пока нет новых рекомендованных плейлистов. Попробуйте обновить позже.</value></data>
+  <data name="HomeNoResults" xml:space="preserve"><value>Плейлисты не найдены</value></data>
+  <data name="HomeAdding" xml:space="preserve"><value>Добавление в локальную библиотеку…</value></data>
+  <data name="HomeAdded" xml:space="preserve"><value>Добавлено в локальную библиотеку</value></data>
+  <data name="HomeJump" xml:space="preserve"><value>Открыть плейлист</value></data>
+  <data name="HomeCollectFailed" xml:space="preserve"><value>Не удалось сохранить локально. Повторите попытку.</value></data>
+  <data name="HomeNoPlayable" xml:space="preserve"><value>Нет доступных песен</value></data>
+  <data name="HomeCountLarge" xml:space="preserve"><value>{0:0.#}×100M</value></data>
+  <data name="HomeCountMedium" xml:space="preserve"><value>{0:0.#}×10k</value></data>
+  <data name="LocalPlaylistRemoveAction" xml:space="preserve"><value>Убрать из локальной библиотеки</value></data>
+  <data name="LocalPlaylistRemoveTitle" xml:space="preserve"><value>Удалить плейлист</value></data>
+  <data name="LocalPlaylistRemoveConfirm" xml:space="preserve"><value>Убрать «{0}» из локальной библиотеки? Другие плейлисты, песни и облачные избранные сохранятся.</value></data>
+  <data name="LocalPlaylistRemoveFailed" xml:space="preserve"><value>Не удалось удалить локальный плейлист.</value></data>
+  <data name="HomeSavePlaylist" xml:space="preserve"><value>Сохранить локально</value></data>
+  <data name="RadioNoFreshTracks" xml:space="preserve"><value>Пока нет новых рекомендаций радио. Нажмите «Далее» для повтора.</value></data>
+  <data name="SettingsAdvancedOptions" xml:space="preserve"><value>Дополнительные параметры</value></data>
+  <data name="SettingsAdvancedOutput" xml:space="preserve"><value>Дополнительные параметры вывода</value></data>
+  <data name="StartupMusicLibrary" xml:space="preserve"><value>Музыкальная библиотека</value></data>
+  <data name="StartupStatistics" xml:space="preserve"><value>Статистика</value></data>
+  <data name="StartupSources" xml:space="preserve"><value>Источники музыки</value></data>
+  <data name="DesktopLyricsModeLabel" xml:space="preserve"><value>Режим текста на рабочем столе</value></data>
+  <data name="DesktopLyricsFontShort" xml:space="preserve"><value>Шрифт</value></data>
+  <data name="DesktopLyricsFontSizeShort" xml:space="preserve"><value>Размер</value></data>
+  <data name="DesktopLyricsFontSizeTaskbarLimit" xml:space="preserve"><value>Размер (≤{0})</value></data>
+  <data name="DesktopLyricsWeightShort" xml:space="preserve"><value>Насыщенность</value></data>
+  <data name="DesktopLyricsOutlineShort" xml:space="preserve"><value>Обводка</value></data>
+  <data name="DesktopLyricsOutlineNone" xml:space="preserve"><value>Без обводки</value></data>
+  <data name="DesktopLyricsOutlineOn" xml:space="preserve"><value>С обводкой</value></data>
+  <data name="DesktopLyricsTaskbarWidthShort" xml:space="preserve"><value>Ширина текста</value></data>
+  <data name="DesktopLyricsLayoutStyle" xml:space="preserve"><value>Стиль макета</value></data>
+  <data name="DesktopLyricsColorScheme" xml:space="preserve"><value>Цветовая схема</value></data>
+  <data name="DesktopLyricsColorFollowBackground" xml:space="preserve"><value>По фону</value></data>
+  <data name="DesktopLyricsColorAutoMatch" xml:space="preserve"><value>Автоподбор</value></data>
+  <data name="DesktopLyricsColorCustom" xml:space="preserve"><value>Свой</value></data>
+  <data name="DesktopLyricsPlayedShort" xml:space="preserve"><value>Проиграно</value></data>
+  <data name="DesktopLyricsUnplayedShort" xml:space="preserve"><value>Ожидает</value></data>
+  <data name="DesktopLyricsPreviewToggle" xml:space="preserve"><value>Воспроизвести или приостановить предпросмотр</value></data>
+  <data name="DesktopLyricsAutoHideShort" xml:space="preserve"><value>Скрывать на экране плеера</value></data>
+  <data name="DesktopLyricsShowTranslationShort" xml:space="preserve"><value>Перевод</value></data>
+  <data name="DesktopLyricsShowPronunciationShort" xml:space="preserve"><value>Произношение</value></data>
+  <data name="DesktopLyricsReuseMainEffects" xml:space="preserve"><value>Использовать эффекты основного текста</value></data>
+  <data name="DesktopLyricsReuseMainEffectsHint" xml:space="preserve"><value>Повторяет пословные эффекты и параметры основного текста выше. Отключите для отдельной настройки.</value></data>
+  <data name="FontEnglishLabel" xml:space="preserve"><value>Английский</value></data>
+  <data name="FontChineseLabel" xml:space="preserve"><value>Китайский</value></data>
+  <data name="FontDualLanguageHint" xml:space="preserve"><value>Отдельный выбор шрифта для английского (включая цифры и некитайский текст) и китайского.</value></data>
+  <data name="DesktopLyricsEnglishFontShort" xml:space="preserve"><value>Англ. шрифт</value></data>
+  <data name="DesktopLyricsChineseFontShort" xml:space="preserve"><value>Кит. шрифт</value></data>
+  <data name="DesktopLyricsResetBoundsTooltip" xml:space="preserve"><value>Сбросить положение и размер окна</value></data>
+  <data name="DesktopLyricsTaskbarAutoSize" xml:space="preserve"><value>Размер (Авто)</value></data>
+  <data name="DesktopLyricsTaskbarAutoSizeHint" xml:space="preserve"><value>Автоматически подбирается по высоте панели задач и числу видимых строк. Отключите для ручной настройки размера.</value></data>
+  <data name="AboutSectionUpdate" xml:space="preserve">
+    <value>Обновление</value>
+  </data>
+  <data name="AboutSectionProject" xml:space="preserve">
+    <value>Открытый код и лицензия</value>
+  </data>
+  <data name="AboutSectionData" xml:space="preserve">
+    <value>Журналы и настройки</value>
+  </data>
+  <data name="AboutGitHubHeader" xml:space="preserve">
+    <value>Репозиторий GitHub</value>
+  </data>
+  <data name="AboutGitHubDescription" xml:space="preserve">
+    <value>https://github.com/JHR-deve/NekoPlayer</value>
+  </data>
+  <data name="AboutLicenseHeader" xml:space="preserve">
+    <value>Отказ от ответственности и лицензия</value>
+  </data>
+  <data name="AboutLicenseDescription" xml:space="preserve">
+    <value>Просмотр условий использования, благодарностей и лицензии AGPL-3.0</value>
+  </data>
+  <data name="AboutLicenseDialogTitle" xml:space="preserve">
+    <value>Отказ от ответственности и лицензия</value>
+  </data>
+  <data name="AboutLicenseDialogBody" xml:space="preserve">
+    <value>NekoPlayer — свободное ПО с открытым исходным кодом под лицензией AGPL-3.0 (https://github.com/JHR-deve/NekoPlayer).
+
+1. Предназначен для личного воспроизведения локальных аудиофайлов; не хранит защищённый контент и не собирает телеметрию.
+2. Основан на проекте Johnwikix/original-sound-hq-player (AGPL-3.0).
+3. Полные тексты лицензий находятся в каталоге Licenses\ рядом с программой.</value>
+  </data>
+  <data name="AboutThirdPartyDescription" xml:space="preserve">
+    <value>Лицензии аудиокодеков, WinUI 3 и библиотек текстов песен</value>
+  </data>
+  <data name="UpdateCurrentVersionFormat" xml:space="preserve">
+    <value>Текущая версия {0}</value>
+  </data>
+  <data name="UpdateIdleSubtitle" xml:space="preserve">
+    <value>Нажмите «Проверить обновления» для проверки GitHub Releases</value>
+  </data>
+  <data name="UpdateCheckButton" xml:space="preserve">
+    <value>Проверить обновления</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Проверка обновлений...</value>
+  </data>
+  <data name="UpdateCheckingSubtitle" xml:space="preserve">
+    <value>Запрос последней версии с GitHub Releases</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Установлена актуальная версия</value>
+  </data>
+  <data name="UpdateUpToDateSubtitle" xml:space="preserve">
+    <value>Новых версий нет</value>
+  </data>
+  <data name="UpdateLastCheckedFormat" xml:space="preserve">
+    <value>Последняя проверка в {0}</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Доступна версия {0}</value>
+  </data>
+  <data name="UpdateAvailableBannerTitle" xml:space="preserve">
+    <value>Доступно обновление</value>
+  </data>
+  <data name="UpdateDialogTitle" xml:space="preserve">
+    <value>Обновление программы</value>
+  </data>
+  <data name="UpdateViewNotesButton" xml:space="preserve">
+    <value>Список изменений</value>
+  </data>
+  <data name="UpdateDownloadAndInstall" xml:space="preserve">
+    <value>Скачать и обновить</value>
+  </data>
+  <data name="UpdateOpenGitHubRelease" xml:space="preserve">
+    <value>Скачать на GitHub</value>
+  </data>
+  <data name="UpdateOpenReleasePage" xml:space="preserve">
+    <value>Открыть на GitHub</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Загрузка обновления...</value>
+  </data>
+  <data name="UpdatePreparingInstall" xml:space="preserve">
+    <value>Распаковка и перезапуск...</value>
+  </data>
+  <data name="UpdateCancelButton" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="UpdateSkipVersion" xml:space="preserve">
+    <value>Пропустить версию</value>
+  </data>
+  <data name="UpdateRemindLater" xml:space="preserve">
+    <value>Позже</value>
+  </data>
+  <data name="UpdateAutoCheckHeader" xml:space="preserve">
+    <value>Автоматическая проверка обновлений</value>
+  </data>
+  <data name="UpdateAutoCheckDescription" xml:space="preserve">
+    <value>Проверять новые релизы на GitHub в фоне и показывать список изменений</value>
+  </data>
+  <data name="UpdatePublishedFormat" xml:space="preserve">
+    <value>Опубликовано {0}</value>
+  </data>
+  <data name="UpdateEmptyNotes" xml:space="preserve">
+    <value>Подробное описание изменений для этого релиза отсутствует.</value>
+  </data>
+  <data name="UpdateErrorTitle" xml:space="preserve">
+    <value>Не удалось проверить обновления</value>
+  </data>
+  <data name="UpdateErrorNetwork" xml:space="preserve">
+    <value>Не удалось подключиться к GitHub Releases. Проверьте сеть.</value>
+  </data>
+  <data name="UpdateErrorNotFound" xml:space="preserve">
+    <value>Публичные релизы в GitHub Releases не найдены.</value>
+  </data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve">
+    <value>Превышен лимит запросов GitHub API. Попробуйте позже.</value>
+  </data>
+  <data name="UpdateErrorHttpStatus" xml:space="preserve">
+    <value>GitHub Releases вернул код HTTP {0}.</value>
+  </data>
+  <data name="UpdateErrorDownloadFailed" xml:space="preserve">
+    <value>Ошибка загрузки пакета обновления.</value>
+  </data>
+  <data name="UpdateErrorExtractFailed" xml:space="preserve">
+    <value>Файл NekoPlayer.exe не найден в архиве обновления.</value>
+  </data>
+  <data name="UpdateNotificationTitle" xml:space="preserve">
+    <value>Вышел NekoPlayer {0}</value>
+  </data>
+  <data name="UpdateNotificationBody" xml:space="preserve">
+    <value>{0} — Откройте плеер для просмотра изменений и обновления.</value>
+  </data>
+</root>

@@ -1,0 +1,3148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AppTitle.Text" xml:space="preserve">
+    <value>Reproductor HQ Sonido Original</value>
+  </data>
+  <data name="ProgressConnecting" xml:space="preserve">
+    <value>Conectando el motor de audio</value>
+  </data>
+  <data name="ProgressLoadingLibrary" xml:space="preserve">
+    <value>Cargando la biblioteca</value>
+  </data>
+  <data name="ProgressScanning" xml:space="preserve">
+    <value>Escaneando la biblioteca</value>
+  </data>
+  <data name="ProgressRescanning" xml:space="preserve">
+    <value>Reescaneando la biblioteca</value>
+  </data>
+  <data name="ProgressTransmitting" xml:space="preserve">
+    <value>Transmitiendo al dispositivo USB</value>
+  </data>
+  <data name="SongTab.Text" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="AlbumTab.Text" xml:space="preserve">
+    <value>Álbumes</value>
+  </data>
+  <data name="AddFolder.Text" xml:space="preserve">
+    <value>Agregar carpeta</value>
+  </data>
+  <data name="MusicBrowse.Text" xml:space="preserve">
+    <value>Biblioteca de música</value>
+  </data>
+  <data name="PlayLists.Text" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="Stats.Text" xml:space="preserve">
+    <value>Estadísticas</value>
+  </data>
+  <data name="StatsPageTimeRange.Text" xml:space="preserve">
+    <value>Rango de tiempo</value>
+  </data>
+  <data name="StatsRangePastWeek.Content" xml:space="preserve">
+    <value>Última semana</value>
+  </data>
+  <data name="StatsRangePastMonth.Content" xml:space="preserve">
+    <value>Último mes</value>
+  </data>
+  <data name="StatsRangePastQuarter.Content" xml:space="preserve">
+    <value>Último trimestre</value>
+  </data>
+  <data name="StatsRangePastYear.Content" xml:space="preserve">
+    <value>Último año</value>
+  </data>
+  <data name="StatsRangeAllTime.Content" xml:space="preserve">
+    <value>Todo el tiempo</value>
+  </data>
+  <data name="StatsRangeCustom.Content" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="StatsCustomStart.Header" xml:space="preserve">
+    <value>Inicio</value>
+  </data>
+  <data name="StatsCustomEnd.Header" xml:space="preserve">
+    <value>Fin</value>
+  </data>
+  <data name="StatsTotalDuration.Text" xml:space="preserve">
+    <value>Tiempo total de escucha</value>
+  </data>
+  <data name="StatsTracksPlayed.Text" xml:space="preserve">
+    <value>Canciones reproducidas</value>
+  </data>
+  <data name="StatsTopAlbums.Text" xml:space="preserve">
+    <value>Top 5 álbumes</value>
+  </data>
+  <data name="StatsActiveDays.Text" xml:space="preserve">
+    <value>Días activos</value>
+  </data>
+  <data name="StatsHeatmap.Text" xml:space="preserve">
+    <value>Mapa de calor</value>
+  </data>
+  <data name="StatsActivityByHour.Text" xml:space="preserve">
+    <value>Actividad por hora</value>
+  </data>
+  <data name="StatsMostActive.Text" xml:space="preserve">
+    <value>Más activo</value>
+  </data>
+  <data name="StatsLeastActive.Text" xml:space="preserve">
+    <value>Menos activo</value>
+  </data>
+  <data name="StatsTopArtists.Text" xml:space="preserve">
+    <value>Top 5 artistas</value>
+  </data>
+  <data name="StatsTopSongs.Text" xml:space="preserve">
+    <value>Top 10 canciones</value>
+  </data>
+  <data name="StatsTopSongsNext.Text" xml:space="preserve">
+    <value>Top 6-10</value>
+  </data>
+  <data name="StatsTimes.Text" xml:space="preserve">
+    <value>veces</value>
+  </data>
+  <data name="AppMainTitle" xml:space="preserve">
+    <value>Reproductor HQ Sonido Original</value>
+  </data>
+  <data name="ArtistTab.Text" xml:space="preserve">
+    <value>Artistas</value>
+  </data>
+  <data name="FolderTab.Text" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="FavouriteTab.Text" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="FavouritePlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>Aún no hay favoritas</value>
+  </data>
+  <data name="FavouritePlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>Toca el icono de corazón junto a una canción mientras escuchas o exploras, y aparecerá aquí.</value>
+  </data>
+  <data name="PlaylistTab.Text" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="PlaylistTitle.Text" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="PlayListPageCountSuffix.Text" xml:space="preserve">
+    <value>playlists</value>
+  </data>
+  <data name="PlayListPageEmptyTitle.Text" xml:space="preserve">
+    <value>Aún no hay playlists</value>
+  </data>
+  <data name="PlayListPageEmptySubtitle.Text" xml:space="preserve">
+    <value>Crea tu primera playlist y organiza tu música a tu manera.</value>
+  </data>
+  <data name="AddPlayList.Text" xml:space="preserve">
+    <value>Nueva lista de reproducción</value>
+  </data>
+  <data name="USBDevice.PlaceholderText" xml:space="preserve">
+    <value>Dispositivo USB</value>
+  </data>
+  <data name="SortOrder.Text" xml:space="preserve">
+    <value>Orden de clasificación</value>
+  </data>
+  <data name="SortOrderDefault" xml:space="preserve">
+    <value>Orden predeterminado</value>
+  </data>
+  <data name="SortOrderA_Z" xml:space="preserve">
+    <value>A-Z</value>
+  </data>
+  <data name="SearchMusic.PlaceholderText" xml:space="preserve">
+    <value>Buscar toda la música</value>
+  </data>
+  <data name="Settings.Text" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="SettingAudio.Text" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="SettingOutput.Text" xml:space="preserve">
+    <value>Configuración de salida</value>
+  </data>
+  <data name="SettingOutputMode.Header" xml:space="preserve">
+    <value>Modo de salida</value>
+  </data>
+  <data name="WasapiExclusivePush.Content" xml:space="preserve">
+    <value>Wasapi exclusivo (push)</value>
+  </data>
+  <data name="WasapiExclusiveEvent.Content" xml:space="preserve">
+    <value>Wasapi exclusivo (evento)</value>
+  </data>
+  <data name="WasapiShared.Content" xml:space="preserve">
+    <value>Wasapi compartido</value>
+  </data>
+  <data name="WaveOut.Content" xml:space="preserve">
+    <value>WaveOut</value>
+  </data>
+  <data name="DirectSound.Content" xml:space="preserve">
+    <value>DirectSound</value>
+  </data>
+  <data name="SettingOutputDevice.Text" xml:space="preserve">
+    <value>Dispositivo de salida</value>
+  </data>
+  <data name="SettingFunction.Text" xml:space="preserve">
+    <value>Función</value>
+  </data>
+  <data name="DefaultEntryInterface.Text" xml:space="preserve">
+    <value>Interfaz de entrada predeterminada</value>
+  </data>
+  <data name="AddFolderCombox.Content" xml:space="preserve">
+    <value>Agregar carpeta</value>
+  </data>
+  <data name="MusicBrowseCombox.Content" xml:space="preserve">
+    <value>Biblioteca de música</value>
+  </data>
+  <data name="MusicBrowsePageTitle.Text" xml:space="preserve">
+    <value>Música</value>
+  </data>
+  <data name="MusicBrowseEmptyTitle.Text" xml:space="preserve">
+    <value>Tu biblioteca está vacía</value>
+  </data>
+  <data name="MusicBrowseEmptySubtitle.Text" xml:space="preserve">
+    <value>Agrega una carpeta de música local para comenzar a construir tu biblioteca.</value>
+  </data>
+  <data name="PlayListsCombox.Content" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="AlbumCombox.Content" xml:space="preserve">
+    <value>Álbumes</value>
+  </data>
+  <data name="FavouriteCombox.Content" xml:space="preserve">
+    <value>Favoritos</value>
+  </data>
+  <data name="FolderCombox.Content" xml:space="preserve">
+    <value>Carpetas</value>
+  </data>
+  <data name="PlaylistCombox.Content" xml:space="preserve">
+    <value>Playlist</value>
+  </data>
+  <data name="SongCombox.Content" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="ArtistCombox.Content" xml:space="preserve">
+    <value>Artistas</value>
+  </data>
+  <data name="DefaultMusicEntryInterface.Text" xml:space="preserve">
+    <value>Interfaz de entrada predeterminada de música</value>
+  </data>
+  <data name="SettingInterface.Text" xml:space="preserve">
+    <value>Configuración de interfaz</value>
+  </data>
+  <data name="SettingCover.Text" xml:space="preserve">
+    <value>Configuración de portada</value>
+  </data>
+  <data name="SettingCoverLyrics.Header" xml:space="preserve">
+    <value>Configuración de portada y letras</value>
+  </data>
+  <data name="SettingLyrics.Text" xml:space="preserve">
+    <value>Configuración de letras</value>
+  </data>
+  <data name="CoverServiceLrcAPISource.Header" xml:space="preserve">
+    <value>Origen de API Lrc para el servicio de portadas</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceDoc" xml:space="preserve">
+    <value>Instrucciones de la documentación: https://docs.lrc.cx/docs/QuickStart/</value>
+  </data>
+  <data name="CoverServiceLrcAPISourceAuthCode.Header" xml:space="preserve">
+    <value>Código de autenticación de la API Lrc para el servicio de portadas</value>
+  </data>
+
+  <data name="MaximumNumberOfPreLoadedCovers.Text" xml:space="preserve">
+    <value>Número máximo de portadas pre cargadas</value>
+  </data>
+  <data name="AutoCoverMatching.Text" xml:space="preserve">
+    <value>Coincidencia automática de portada</value>
+  </data>
+  <data name="AutoLyricMatching.Text" xml:space="preserve">
+    <value>Automatic Lyrics Matching</value>
+  </data>
+  <data name="NeedConfigureLrcAPIService" xml:space="preserve">
+    <value>Se necesita configurar el servicio de API Lrc</value>
+  </data>
+  <data name="CloseButtonFunction.Text" xml:space="preserve">
+    <value>Función del botón Cerrar</value>
+  </data>
+  <data name="CloseApp.Content" xml:space="preserve">
+    <value>Cerrar aplicación</value>
+  </data>
+  <data name="Backgrounder.Content" xml:space="preserve">
+    <value>Ejecutar en segundo plano</value>
+  </data>
+  <data name="Appearance.Text" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="AppStyle.Text" xml:space="preserve">
+    <value>Estilo de la aplicación</value>
+  </data>
+  <data name="MicaStyle.Content" xml:space="preserve">
+    <value>Mica</value>
+  </data>
+  <data name="AcrylicStyle.Content" xml:space="preserve">
+    <value>Acrílico</value>
+  </data>
+  <data name="TransparentAcrylicStyle.Content" xml:space="preserve">
+    <value>Acrílico transparente</value>
+  </data>
+  <data name="ThemeStyle.Text" xml:space="preserve">
+    <value>Tema de la aplicación</value>
+  </data>
+  <data name="SystemDefaultTheme.Content" xml:space="preserve">
+    <value>Predeterminado del sistema</value>
+  </data>
+  <data name="Dark.Content" xml:space="preserve">
+    <value>Oscuro</value>
+  </data>
+  <data name="Light.Content" xml:space="preserve">
+    <value>Claro</value>
+  </data>
+  <data name="FlyoutPlayItem" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="FlyoutFavoriteItem" xml:space="preserve">
+    <value>Agregar/quitar de favoritos</value>
+  </data>
+  <data name="FlyoutAddToPlaylistItem" xml:space="preserve">
+    <value>Agregar a Playlist</value>
+  </data>
+  <data name="FlyoutConvertItem" xml:space="preserve">
+    <value>Convertir a</value>
+  </data>
+  <data name="FlyoutConvertWavItem.Text" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3Item.Text" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlacItem.Text" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutOpenLocationItem" xml:space="preserve">
+    <value>Abrir ubicación del archivo</value>
+  </data>
+  <data name="FlyoutPropertiesItem" xml:space="preserve">
+    <value>Propiedades</value>
+  </data>
+  <data name="FlyoutDeleteItem" xml:space="preserve">
+    <value>Eliminar del disco</value>
+  </data>
+  <data name="PlayListDeleteMenu.Text" xml:space="preserve">
+    <value>Eliminar lista de reproducción</value>
+  </data>
+  <data name="FlyoutRemoveFromPlaylistItem" xml:space="preserve">
+    <value>Quitar de la lista de reproducción</value>
+  </data>
+  <data name="CancelFavoriteMenuItem.Text" xml:space="preserve">
+    <value>Quitar de favoritos</value>
+  </data>
+  <data name="SendToUsbDevice" xml:space="preserve">
+    <value>Enviar a dispositivo USB</value>
+  </data>
+  <data name="Path" xml:space="preserve">
+    <value>Ruta</value>
+  </data>
+  <data name="FreeSpace" xml:space="preserve">
+    <value>Espacio libre</value>
+  </data>
+  <data name="Rescan" xml:space="preserve">
+    <value>Reescanear</value>
+  </data>
+  <data name="FlyoutProperties" xml:space="preserve">
+    <value>Propiedades</value>
+  </data>
+  <data name="FlyoutAddToPlaylist" xml:space="preserve">
+    <value>Agregar a Playlist</value>
+  </data>
+  <data name="FlyoutPlay" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="FlyoutFavorite" xml:space="preserve">
+    <value>Agregar a favoritos</value>
+  </data>
+  <data name="AddToFavourite" xml:space="preserve">
+    <value>Agregar a favoritos</value>
+  </data>
+  <data name="EnterPlaylistName" xml:space="preserve">
+    <value>Ingrese el nombre de la Playlist</value>
+  </data>
+  <data name="PrimaryButton" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="DialogClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="ModifyPlaylist" xml:space="preserve">
+    <value>Modificar Playlist</value>
+  </data>
+  <data name="Converting" xml:space="preserve">
+    <value> convirtiendo</value>
+  </data>
+  <data name="Processing" xml:space="preserve">
+    <value>Procesando...</value>
+  </data>
+  <data name="AlbumDetailTitleBar.Text" xml:space="preserve">
+    <value>Detalles del álbum</value>
+  </data>
+  <data name="ConfirmFlyout.Text" xml:space="preserve">
+    <value>¿Está seguro de guardar la metainformación en todas las músicas del álbum?</value>
+  </data>
+  <data name="ConfirmButton.Content" xml:space="preserve">
+    <value>Confirmar</value>
+  </data>
+  <data name="CancelButton.Content" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="SaveButton.Content" xml:space="preserve">
+    <value>Escribe en el archivo</value>
+  </data>
+  <data name="MusicDetailTitleBar.Text" xml:space="preserve">
+    <value>Detalles de la música</value>
+  </data>
+  <data name="LoadingGrid.Text" xml:space="preserve">
+    <value>Procesando guardado, por favor espere...</value>
+  </data>
+  <data name="TitleTextBlock.Text" xml:space="preserve">
+    <value>Título</value>
+  </data>
+  <data name="AuthorTextBlock.Text" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="AlbumTextBlock.Text" xml:space="preserve">
+    <value>Álbum</value>
+  </data>
+  <data name="YearTextBlock.Text" xml:space="preserve">
+    <value>Año</value>
+  </data>
+  <data name="TrackNumberBox.Text" xml:space="preserve">
+    <value>Número de pista</value>
+  </data>
+  <data name="LyricsTextBox.Content" xml:space="preserve">
+    <value>Emparejar letras en línea</value>
+  </data>
+  <data name="DurationTextBlock.Text" xml:space="preserve">
+    <value>Duración</value>
+  </data>
+  <data name="BitDepthTextBlock.Text" xml:space="preserve">
+    <value>Profundidad de bits</value>
+  </data>
+  <data name="BitRateTextBlock.Text" xml:space="preserve">
+    <value>Tasa de bits</value>
+  </data>
+  <data name="SampleRateTextBlock.Text" xml:space="preserve">
+    <value>Tasa de muestreo</value>
+  </data>
+  <data name="LastFolderNameTextBlock.Text" xml:space="preserve">
+    <value>Directorio último</value>
+  </data>
+  <data name="PathTextBlock.Text" xml:space="preserve">
+    <value>Ruta</value>
+  </data>
+  <data name="Lyrics.Text" xml:space="preserve">
+    <value>Letras:</value>
+  </data>
+  <data name="MusicDetailTitle" xml:space="preserve">
+    <value>Detalles de la música</value>
+  </data>
+  <data name="AlbumDetailTitle" xml:space="preserve">
+    <value>Detalles del álbum</value>
+  </data>
+  <data name="LyricsGetFailed" xml:space="preserve">
+    <value>Letra no disponible, disfruta de la música</value>
+  </data>
+  <data name="NoRecognizableLyrics" xml:space="preserve">
+    <value>No hay letras reconocibles</value>
+  </data>
+  <data name="Display" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="LastSong" xml:space="preserve">
+    <value>Canción anterior</value>
+  </data>
+  <data name="NextSong" xml:space="preserve">
+    <value>Siguiente canción</value>
+  </data>
+  <data name="PlayNPause" xml:space="preserve">
+    <value>Reproducir/Pausa</value>
+  </data>
+  <data name="Exit" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="TrayIconInitialized" xml:space="preserve">
+    <value>Icono de bandeja inicializado</value>
+  </data>
+  <data name="UnknownAlbum" xml:space="preserve">
+    <value>Álbum desconocido</value>
+  </data>
+  <data name="UnknownArtist" xml:space="preserve">
+    <value>Artista desconocido</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Error</value>
+  </data>
+  <data name="DSDPlaybackFailed" xml:space="preserve">
+    <value>Reproducción DSD fallida</value>
+  </data>
+  <data name="SwitchingToSharedMode" xml:space="preserve">
+    <value>Por favor, intente cambiar el modo de salida</value>
+  </data>
+  <data name="FileDoNotExist" xml:space="preserve">
+    <value>El archivo no existe</value>
+  </data>
+  <data name="UpdatingLyricsFailed" xml:space="preserve">
+    <value>Error al actualizar las letras</value>
+  </data>
+  <data name="NoMusicInUSBDevice" xml:space="preserve">
+    <value>No hay archivos de música en el dispositivo USB</value>
+  </data>
+  <data name="FailedObtainCover" xml:space="preserve">
+    <value>Fallo al obtener la portada</value>
+  </data>
+  <data name="FailedObtainLyrics" xml:space="preserve">
+    <value>Fallo al obtener las letras</value>
+  </data>
+  <data name="LyricsSaveToDataBase.Content" xml:space="preserve">
+    <value>Guardar letras en la base de datos</value>
+  </data>
+  <data name="AppMainTitleIcon.ToolTipText" xml:space="preserve">
+    <value>Reproductor HQ Sonido Original</value>
+  </data>
+  <data name="IconDisplay.Text" xml:space="preserve">
+    <value>Mostrar</value>
+  </data>
+  <data name="IconLastSong.Text" xml:space="preserve">
+    <value>Canción anterior</value>
+  </data>
+  <data name="IconNextSong.Text" xml:space="preserve">
+    <value>Siguiente canción</value>
+  </data>
+  <data name="IconPlayNPause.Text" xml:space="preserve">
+    <value>Reproducir</value>
+  </data>
+  <data name="IconExit.Text" xml:space="preserve">
+    <value>Salir</value>
+  </data>
+  <data name="PleaseDragFolder" xml:space="preserve">
+    <value>Por favor, arrastre la carpeta, no el archivo</value>
+  </data>
+  <data name="Warning" xml:space="preserve">
+    <value>Advertencia</value>
+  </data>
+  <data name="IconListLoop" xml:space="preserve">
+    <value>Ciclo de lista</value>
+  </data>
+  <data name="IconRandomLoop" xml:space="preserve">
+    <value>Ciclo aleatorio</value>
+  </data>
+  <data name="IconSinglePlayback" xml:space="preserve">
+    <value>Reproducción de sencillos</value>
+  </data>
+  <data name="IconSingleTuneCirculation" xml:space="preserve">
+    <value>Ciclo de sencillos</value>
+  </data>
+  <data name="IconSinglePlaybackValue.Text" xml:space="preserve">
+    <value>Reproducción de sencillos</value>
+  </data>
+  <data name="IconRandomLoopValue.Text" xml:space="preserve">
+    <value>Ciclo aleatorio</value>
+  </data>
+  <data name="IconListLoopValue.Text" xml:space="preserve">
+    <value>Ciclo de lista</value>
+  </data>
+  <data name="IconSingleTuneCirculationValue.Text" xml:space="preserve">
+    <value>Ciclo de sencillos</value>
+  </data>
+  <data name="IconSettings.Text" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="IconPlay" xml:space="preserve">
+    <value>Reproducción</value>
+  </data>
+  <data name="IconPause" xml:space="preserve">
+    <value>Pausa</value>
+  </data>
+  <data name="SettingDSDGain.Text" xml:space="preserve">
+    <value>Ganancia DSD (+db)</value>
+  </data>
+  <data name="EqualizerDialogTitle.Text" xml:space="preserve">
+    <value>Igualador (db)</value>
+  </data>
+  <data name="EqCustom.Content" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="EqFlat.Content" xml:space="preserve">
+    <value>Plano</value>
+  </data>
+  <data name="EqRock.Content" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="EqPop.Content" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="EqJazz.Content" xml:space="preserve">
+    <value>Jazz</value>
+  </data>
+  <data name="EqClassical.Content" xml:space="preserve">
+    <value>Clásica</value>
+  </data>
+  <data name="EqElectronic.Content" xml:space="preserve">
+    <value>Electrónica</value>
+  </data>
+  <data name="EqVocal.Content" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
+  <data name="EqSavePresetToolTip" xml:space="preserve">
+    <value>Guardar los cambios en el preajuste personalizado seleccionado</value>
+  </data>
+  <data name="EqDeletePresetToolTip" xml:space="preserve">
+    <value>Eliminar el preajuste personalizado seleccionado</value>
+  </data>
+  <data name="EqMoreOptionsToolTip" xml:space="preserve">
+    <value>Importar / Exportar</value>
+  </data>
+  <data name="EqImportItem.Text" xml:space="preserve">
+    <value>Importar preajuste</value>
+  </data>
+  <data name="EqExportItem.Text" xml:space="preserve">
+    <value>Exportar preajuste</value>
+  </data>
+  <data name="EqPresetNameTitle" xml:space="preserve">
+    <value>Escriba el nombre del preajuste</value>
+  </data>
+  <data name="EqDeletePresetConfirm" xml:space="preserve">
+    <value>¿Eliminar el preajuste personalizado seleccionado?</value>
+  </data>
+  <data name="EqImportFailed" xml:space="preserve">
+    <value>Error al importar: no es un archivo de preajuste de ecualizador válido</value>
+  </data>
+  <data name="EqExportFailed" xml:space="preserve">
+    <value>Error al exportar</value>
+  </data>
+  <data name="EqAddPresetToolTip" xml:space="preserve">
+    <value>Añadir preajuste: guarda el ecualizador actual como un nuevo preajuste personalizado</value>
+  </data>
+  <data name="EqOverwritePreset" xml:space="preserve">
+    <value>Ya existe un preajuste con este nombre. ¿Sobrescribirlo?</value>
+  </data>
+  <data name="EqPresetCustom" xml:space="preserve">
+    <value>Personalizado</value>
+  </data>
+  <data name="EqPresetFlat" xml:space="preserve">
+    <value>Plano</value>
+  </data>
+  <data name="EqPresetRock" xml:space="preserve">
+    <value>Rock</value>
+  </data>
+  <data name="EqPresetPop" xml:space="preserve">
+    <value>Pop</value>
+  </data>
+  <data name="EqPresetJazz" xml:space="preserve">
+    <value>Jazz</value>
+  </data>
+  <data name="EqPresetClassical" xml:space="preserve">
+    <value>Clásica</value>
+  </data>
+  <data name="EqPresetElectronic" xml:space="preserve">
+    <value>Electrónica</value>
+  </data>
+  <data name="EqPresetVocal" xml:space="preserve">
+    <value>Vocal</value>
+  </data>
+  <data name="EqDeleteAction" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="CoverSize.Text" xml:space="preserve">
+    <value>Tamaño de la miniatura de la portada</value>
+  </data>
+  <data name="CoverSizeToolTip" xml:space="preserve">
+    <value>0 es el tamaño original,Recomendaciones 150 - 200</value>
+  </data>
+  <data name="IconVolume.Text" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
+  <data name="AnimationSettings.Header" xml:space="preserve">
+    <value>Configuración de animación</value>
+  </data>
+  <data name="EntranceAnimationTime.Header" xml:space="preserve">
+    <value>Hora de animación de entrada(ms)</value>
+  </data>
+  <data name="SlideAnimationTime.Header" xml:space="preserve">
+    <value>Tiempo de animación de diapositivas(ms)</value>
+  </data>
+  <data name="DrillInAnimationTime.Header" xml:space="preserve">
+    <value>Taladro en tiempo de animación(ms)</value>
+  </data>
+  <data name="ProcessPriorityFunction.Header" xml:space="preserve">
+    <value>Prioridad del proceso</value>
+  </data>
+  <data name="ProcessPriorityNormal.Content" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="ProcessPriorityAboveNormal.Content" xml:space="preserve">
+    <value>Alto</value>
+  </data>
+  <data name="InfoBarTitleConverter" xml:space="preserve">
+    <value>Conversión de audio</value>
+  </data>
+  <data name="InfoBarMessageConverter" xml:space="preserve">
+    <value>El formato objetivo es el mismo que el original</value>
+  </data>
+  <data name="InfoBarMessageConverterFailed" xml:space="preserve">
+    <value>La conversión de audio falló. Consulte el registro para más detalles</value>
+  </data>
+  <data name="InfoBarMessageConverterFailedWithFile" xml:space="preserve">
+    <value>Conversión fallida: {0}</value>
+  </data>
+  <data name="FlyoutConvertWav" xml:space="preserve">
+    <value>WAV</value>
+  </data>
+  <data name="FlyoutConvertMp3" xml:space="preserve">
+    <value>MP3</value>
+  </data>
+  <data name="FlyoutConvertFlac" xml:space="preserve">
+    <value>Flac</value>
+  </data>
+  <data name="FlyoutConvertOgg" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpus" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="FlyoutConvertAac" xml:space="preserve">
+    <value>M4A (AAC)</value>
+  </data>
+  <data name="FlyoutConvertAlac" xml:space="preserve">
+    <value>M4A (ALAC)</value>
+  </data>
+  <data name="SendOriginalFormat" xml:space="preserve">
+    <value>Enviar formato original</value>
+  </data>
+  <data name="NumberOfSongs" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="PlayAll.Text" xml:space="preserve">
+    <value>Reproducir todo</value>
+  </data>
+  <data name="AddTo.Text" xml:space="preserve">
+    <value>Añadir a</value>
+  </data>
+  <data name="Edit.Text" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="NumberOfAlbums" xml:space="preserve">
+    <value>álbumes</value>
+  </data>
+  <data name="NumberOfArtists" xml:space="preserve">
+    <value>Artistas</value>
+  </data>
+  <data name="Artist" xml:space="preserve">
+    <value>Artista</value>
+  </data>
+  <data name="Folder" xml:space="preserve">
+    <value>Carpeta</value>
+  </data>
+  <data name="Playlist" xml:space="preserve">
+    <value>Lista de reproducción</value>
+  </data>
+  <data name="SaveLyricsTextBox.Content" xml:space="preserve">
+    <value>Guardar la letra lrc en el dispositivo local</value>
+  </data>
+  <data name="RemoveFolderTitle" xml:space="preserve">
+    <value>¿Eliminar la carpeta?</value>
+  </data>
+  <data name="ShaderBackground.Text" xml:space="preserve">
+    <value>Fondo de Sombreado</value>
+  </data>
+  <data name="BackgroundShader.Text" xml:space="preserve">
+    <value>Sombreador de Fondo</value>
+  </data>
+  <data name="BackgroundShader_Fluid.Content" xml:space="preserve">
+    <value>Fluido</value>
+  </data>
+  <data name="BackgroundShader_PS3XMB.Content" xml:space="preserve">
+    <value>PS3 XMB</value>
+  </data>
+  <data name="BackgroundShader_GradientFlow.Content" xml:space="preserve">
+    <value>Flujo de Gradiente</value>
+  </data>
+  <data name="BackgroundShader_WavyBackground.Content" xml:space="preserve">
+    <value>Fondo Ondulado</value>
+  </data>
+  <data name="BackgroundShader_ChromaticResonance.Content" xml:space="preserve">
+    <value>Bandas de Color</value>
+  </data>
+  <data name="BackgroundShader_LiquidFlow.Content" xml:space="preserve">
+    <value>Flujo Líquido</value>
+  </data>
+  <data name="BackgroundShader_RotatingMesh.Content" xml:space="preserve">
+    <value>Malla Rotatoria</value>
+  </data>
+  <data name="ReGetLyrics" xml:space="preserve">
+    <value>Obtener nuevamente la letra de la canción</value>
+  </data>
+  <data name="SettingsAbout.Text" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="ThirdPartyComponents.Content" xml:space="preserve">
+    <value>Componentes de terceros</value>
+  </data>
+  <data name="ThirdPartyComponentsText" xml:space="preserve">
+    <value>Componentes de terceros</value>
+  </data>
+  <data name="FlyoutAddToCurrentPlayList" xml:space="preserve">
+    <value>Añadir a la lista de reproducción actual</value>
+  </data>
+  <data name="CoverCacheDescription" xml:space="preserve">
+    <value>Caché de imagen original de la portada del álbum</value>
+  </data>
+  <data name="AppTitleHeader.Header" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="CoverLoadThreadCount.Header" xml:space="preserve">
+    <value>Número de hilos cargados en la portada</value>
+  </data>
+  <data name="CoverLoadThreadCountDescription" xml:space="preserve">
+    <value>Número de hilos en los que la página del álbum carga la portada.Reinicio de la aplicación en vigor</value>
+  </data>
+  <data name="FolderWatchEnabled.Text" xml:space="preserve">
+    <value>Escucha de carpetas de la Biblioteca de música</value>
+  </data>
+  <data name="DiskNumberBox.Text" xml:space="preserve">
+    <value>Número de disco</value>
+  </data>
+  <data name="ReadLyricsFromFile.Content" xml:space="preserve">
+    <value>Recuperar la metainformación del archivo</value>
+  </data>
+  <data name="saveConfirm.Text" xml:space="preserve">
+    <value>Si está seguro de escribir metainformación en el archivo musical</value>
+  </data>
+  <data name="IsCustomAppSize.Text" xml:space="preserve">
+    <value>¿ habilitar el tamaño de la ventana personalizada</value>
+  </data>
+  <data name="AppHeight.Text" xml:space="preserve">
+    <value>Altura de la ventana</value>
+  </data>
+  <data name="AppWidth.Text" xml:space="preserve">
+    <value>Ancho de la ventana</value>
+  </data>
+  <data name="CustomAppSizeDescription" xml:space="preserve">
+    <value>El ancho y la altura se adaptarán en función del DPI de la pantalla</value>
+  </data>
+  <data name="CreateTime.Text" xml:space="preserve">
+    <value>Tiempo de creación</value>
+  </data>
+  <data name="SortOrderCreateTimeASC" xml:space="preserve">
+    <value>Tiempo de creación ASC</value>
+  </data>
+  <data name="SortOrderCreateTimeDESC" xml:space="preserve">
+    <value>Tiempo de creación DESC</value>
+  </data>
+  <data name="SortOrderUpdateTimeASC" xml:space="preserve">
+    <value>Modificar el orden ascendente de la fecha</value>
+  </data>
+  <data name="SortOrderUpdateTimeDESC" xml:space="preserve">
+    <value>Modificar el orden descendente de la fecha</value>
+  </data>
+  <data name="UpdateTime.Text" xml:space="preserve">
+    <value>Tiempo de actualización</value>
+  </data>
+  <data name="SaveToDataBase.Content" xml:space="preserve">
+    <value>Guardar en la base de datos</value>
+  </data>
+  <data name="ImportM3u8" xml:space="preserve">
+    <value>Importar lista de reproducción de m3u8</value>
+  </data>
+  <data name="ExportM3u8.Content" xml:space="preserve">
+    <value>Exportar a m3u8</value>
+  </data>
+  <data name="LogPath.Content" xml:space="preserve">
+    <value>Abrir el catálogo de registros</value>
+  </data>
+  <data name="LyricsFontFamily.Text" xml:space="preserve">
+    <value>Fuente de la letra</value>
+  </data>
+  <data name="SettingIsGlobalFFmpegEnabled.Header" xml:space="preserve">
+    <value>Decodificación global ffmega</value>
+  </data>
+  <data name="TransparentTintStyle.Content" xml:space="preserve">
+    <value>Transparente</value>
+  </data>
+  <data name="CustomAcrylicStyle.Content" xml:space="preserve">
+    <value>Acrílico personalizado</value>
+  </data>
+  <data name="CustomOpacity.Text" xml:space="preserve">
+    <value>Opacidad</value>
+  </data>
+  <data name="IsUpdateBackDrop.Text" xml:space="preserve">
+    <value>Detener las actualizaciones en segundo plano cuando las ventanas están desenfocadas</value>
+  </data>
+  <data name="LyricsAlignment.Text" xml:space="preserve">
+    <value>Alineación de letras</value>
+  </data>
+  <data name="PlayingDetailAlignment.Text" xml:space="preserve">
+    <value>Alineación de la información de la pista</value>
+  </data>
+  <data name="UseAlignmentInPortrait.Text" xml:space="preserve">
+    <value>Aplicar alineación en vertical</value>
+  </data>
+  <data name="ForceLeftWhenOff" xml:space="preserve">
+    <value>Cuando está apagado, el modo vertical fuerza la alineación izquierda</value>
+  </data>
+  <data name="MusicInfoVisible.Text" xml:space="preserve">
+    <value>Mostrar información de audio</value>
+  </data>
+  <data name="Left.Content" xml:space="preserve">
+    <value>Left</value>
+  </data>
+  <data name="Center.Content" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="Right.Content" xml:space="preserve">
+    <value>Right</value>
+  </data>
+  <data name="LyricsMargin.Text" xml:space="preserve">
+    <value>Letras Margin</value>
+  </data>
+  <data name="SpectrumVisualization.Header" xml:space="preserve">
+    <value>SpectrumVisualization</value>
+  </data>
+  <data name="LyricsFontSize.Text" xml:space="preserve">
+    <value>Tamaño de fuente de letras</value>
+  </data>
+  <data name="AreUSureDeleteFromDisk" xml:space="preserve">
+    <value>¿¿ estás seguro de eliminar la música del disco?</value>
+  </data>
+  <data name="AreUSureDeletePlayList" xml:space="preserve">
+    <value>¿Estás seguro de eliminar esta lista de reproducción?</value>
+  </data>
+  <data name="SongListCoverEnable.Header" xml:space="preserve">
+    <value>Portada de la lista de canciones</value>
+  </data>
+  <data name="ListCoverEnable.Header" xml:space="preserve">
+    <value>Portada de la lista</value>
+  </data>
+  <data name="ListCoverEnableTooltip" xml:space="preserve">
+    <value>Activa la visualización de la portada en la lista y cierra esta opción según corresponda si tienes problemas de rendimiento</value>
+  </data>
+  <data name="SongCollectionListCoverEnable.Header" xml:space="preserve">
+    <value>Portada de la colección de canciones</value>
+  </data>
+  <data name="FavouriteListCoverEnabled.Header" xml:space="preserve">
+    <value>Portada de la lista de favoritos</value>
+  </data>
+  <data name="PlayListCoverEnabled.Header" xml:space="preserve">
+    <value>Portada de la lista de reproducción</value>
+  </data>
+  <data name="ChangeMusicCoverCache.Content" xml:space="preserve">
+    <value>Cambiar ubicación</value>
+  </data>
+  <data name="FolderNumberOfSongs.Text" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="AddFolderPageTitle.Text" xml:space="preserve">
+    <value>Carpetas de música</value>
+  </data>
+  <data name="AddFolderPageWelcomeTitle.Text" xml:space="preserve">
+    <value>Bienvenido a Reproductor HQ Sonido Original</value>
+  </data>
+  <data name="AddFolderPageWelcomeSubtitle.Text" xml:space="preserve">
+    <value>Agrega carpetas de música locales para comenzar a construir tu biblioteca. Admite formatos de audio comunes con sincronización automática de letras y carátulas.</value>
+  </data>
+  <data name="AddFolderPageDragHint.Text" xml:space="preserve">
+    <value>o arrastra carpetas o archivos de audio aquí</value>
+  </data>
+  <data name="AddFolderPageDropOverlayText.Text" xml:space="preserve">
+    <value>Suelta para agregar carpetas o archivos de audio</value>
+  </data>
+  <data name="AddFolderPageFolderCountSuffix.Text" xml:space="preserve">
+    <value>carpetas</value>
+  </data>
+  <data name="OpenFolderToolTip.Content" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="RescanFolderToolTip.Content" xml:space="preserve">
+    <value>Volver a escanear</value>
+  </data>
+  <data name="RemoveFolderToolTip.Content" xml:space="preserve">
+    <value>Quitar carpeta</value>
+  </data>
+  <data name="CoverDiskCache.Text" xml:space="preserve">
+    <value>Ubicación de la caché</value>
+  </data>
+  <data name="OfficialWebSite.Content" xml:space="preserve">
+    <value>OfficialWebSite</value>
+  </data>
+  <data name="AlbumSongs.Text" xml:space="preserve">
+    <value>Canciones</value>
+  </data>
+  <data name="ExportM3u8List.Text" xml:space="preserve">
+    <value>Exportar a m3u8</value>
+  </data>
+  <data name="DSD2PCMFreq.Text" xml:space="preserve">
+    <value>DSDtoPCM SampleRate</value>
+  </data>
+  <data name="DsdDopDescription" xml:space="preserve">
+    <value>El ecualizador no funciona en este modo; DoP requiere Wasapi exclusivo y Native requiere ASIO. Solo se admite el volumen de hardware.</value>
+  </data>
+  <data name="DefaultDevice" xml:space="preserve">
+    <value>Dispositivos predeterminados</value>
+  </data>
+  <data name="FlyoutConvertOggItem.Text" xml:space="preserve">
+    <value>Ogg</value>
+  </data>
+  <data name="FlyoutConvertOpusItem.Text" xml:space="preserve">
+    <value>Opus</value>
+  </data>
+  <data name="WasapiExclusivePushText" xml:space="preserve">
+    <value>Wasapi exclusivo (push)</value>
+  </data>
+  <data name="WasapiExclusiveEventText" xml:space="preserve">
+    <value>Wasapi exclusivo (evento)</value>
+  </data>
+  <data name="WasapiSharedText" xml:space="preserve">
+    <value>Wasapi compartido</value>
+  </data>
+  <data name="MainGitHub.Content" xml:space="preserve">
+    <value>Main Program GitHub</value>
+  </data>
+  <data name="PlayerGitHub.Content" xml:space="preserve">
+    <value>Audio program GitHub</value>
+  </data>
+  <data name="FadeInOutDescription" xml:space="preserve">
+    <value>Solo en vigor bajo DirectSound</value>
+  </data>
+  <data name="FadeInOut.Text" xml:space="preserve">
+    <value>Desvanecerse</value>
+  </data>
+  <data name="WFWLyricsEnabled.Header" xml:space="preserve">
+    <value>Efecto letra literal</value>
+  </data>
+  <data name="LyricsBlurAmount.Text" xml:space="preserve">
+    <value>Cantidad de borrosidad de la letra</value>
+  </data>
+  <data name="CharFloatAmount.Text" xml:space="preserve">
+    <value>Desplazamiento de caracteres</value>
+  </data>
+  <data name="CharScaleAmount.Text" xml:space="preserve">
+    <value>Escala de caracteres</value>
+  </data>
+  <data name="GlowAmount.Text" xml:space="preserve">
+    <value>Intensidad de brillo</value>
+  </data>
+  <data name="LongSyllableThreshold.Text" xml:space="preserve">
+    <value>Umbral de sílaba larga (ms)</value>
+  </data>
+  <data name="UnplayedOpacity.Text" xml:space="preserve">
+    <value>Opacidad de letra no reproducida</value>
+  </data>
+  <data name="TranslatedOpacity.Text" xml:space="preserve">
+    <value>Opacidad de letra traducida</value>
+  </data>
+  <data name="PlayingLineTopOffset.Text" xml:space="preserve">
+    <value>Desplazamiento de línea activa</value>
+  </data>
+  <data name="TargetFrameRate.Text" xml:space="preserve">
+    <value>Frecuencia de letras</value>
+  </data>
+  <data name="WFWLyricsDescription" xml:space="preserve">
+    <value>Vista previa del efecto, no es una traducción literal de la letra de la canción.</value>
+  </data>
+  <data name="LrcTranslation.Text" xml:space="preserve">
+    <value>Traducción LRC</value>
+  </data>
+  <data name="UseImageDominantTheme.Text" xml:space="preserve">
+    <value>Usar tema de portada de álbum</value>
+  </data>
+  <data name="EnableLightWave.Text" xml:space="preserve">
+    <value>Activar onda de luz de fondo</value>
+  </data>
+  <data name="PaletteAlgorithm.Text" xml:space="preserve">
+    <value>Algoritmo de paleta</value>
+  </data>
+  <data name="RebootToApply" xml:space="preserve">
+    <value>Reinicia la aplicación para que los cambios surtan efecto.</value>
+  </data>
+  <data name="Win2dAnimatedTitle.Text" xml:space="preserve">
+    <value>Bloque de texto animado Win2D</value>
+  </data>
+  <data name="TextDefaultEffect" xml:space="preserve">
+    <value>Predeterminado(Bajo consumo de GPU)</value>
+  </data>
+  <data name="TextFadeEffect" xml:space="preserve">
+    <value>Fundido (Bajo consumo de GPU)</value>
+  </data>
+  <data name="TextWipeEffect" xml:space="preserve">
+    <value>Barrido (Bajo consumo de GPU)</value>
+  </data>
+  <data name="TextBlurEffect" xml:space="preserve">
+    <value>Desenfoque(Alto consumo de GPU)</value>
+  </data>
+  <data name="TextElasticEffect" xml:space="preserve">
+    <value>Elástico(Bajo consumo de GPU)</value>
+  </data>
+  <data name="TextMotionBlurEffect" xml:space="preserve">
+    <value>Desenfoque de movimiento(Alto consumo de GPU)</value>
+  </data>
+  <data name="TextPivotEffect" xml:space="preserve">
+    <value>Pivote(Alto consumo de GPU)</value>
+  </data>
+  <data name="TextZoomEffect" xml:space="preserve">
+    <value>Zoom(Bajo consumo de GPU)</value>
+  </data>
+  <data name="KrcTranslation.Text" xml:space="preserve">
+    <value>Traducción Krc</value>
+  </data>
+  <data name="LyricsTimeOffset.Content" xml:space="preserve">
+    <value>Desfase de tiempo de la letra</value>
+  </data>
+  <data name="LyricsTimeOffsetTag.Text" xml:space="preserve">
+    <value>Desfase de tiempo de la letra</value>
+  </data>
+  <data name="EnableAdvancedLyricsEffect.Text" xml:space="preserve">
+    <value>Habilitar efectos avanzados de letra palabra por palabra</value>
+  </data>
+  <data name="EnableCustomLyricsColor.Text" xml:space="preserve">
+    <value>Custom Lyrics Color</value>
+  </data>
+  <data name="EnableCustomLyricsColorHint.Text" xml:space="preserve">
+    <value>For Advanced Lyrics only</value>
+  </data>
+  <data name="SettingsContent.Content" xml:space="preserve">
+    <value>Configuración</value>
+  </data>
+  <data name="FogEffect.Text" xml:space="preserve">
+    <value>Efecto de niebla</value>
+  </data>
+  <data name="SnowEffect.Text" xml:space="preserve">
+    <value>Efecto de nieve</value>
+  </data>
+  <data name="RaindropEffect.Text" xml:space="preserve">
+    <value>Efecto de lluvia</value>
+  </data>
+  <data name="ShaderBackgroundExpander.Text" xml:space="preserve">
+    <value>Fondo de Sombreado</value>
+  </data>
+  <data name="ShortcutTextBoxPlaceholder" xml:space="preserve">
+    <value>Haga clic para grabar atajo</value>
+  </data>
+  <data name="ShortcutTextBoxClearToolTip.Content" xml:space="preserve">
+    <value>Borrar atajo</value>
+  </data>
+  <data name="ShortcutTextBoxCheckToolTip.Content" xml:space="preserve">
+    <value>Verificar registro del atajo</value>
+  </data>
+  <data name="SettingsPageShortcuts.Text" xml:space="preserve">
+    <value>Atajos</value>
+  </data>
+  <data name="SettingsPagePlayPauseShortcut.Text" xml:space="preserve">
+    <value>Reproducir / Pausa</value>
+  </data>
+  <data name="SettingsPageNextSongShortcut.Text" xml:space="preserve">
+    <value>Siguiente canción</value>
+  </data>
+  <data name="SettingsPagePreviousSongShortcut.Text" xml:space="preserve">
+    <value>Canción anterior</value>
+  </data>
+  <data name="ShortcutCheckTitle" xml:space="preserve">
+    <value>Verificar</value>
+  </data>
+  <data name="ShortcutCheckNoKey" xml:space="preserve">
+    <value>No se ha configurado atajo.</value>
+  </data>
+  <data name="ShortcutCheckRegistered" xml:space="preserve">
+    <value>El atajo está registrado.</value>
+  </data>
+  <data name="ShortcutCheckConflict" xml:space="preserve">
+    <value>El registro del atajo podría entrar en conflicto con otra aplicación.</value>
+  </data>
+  <data name="SettingsPageVolumeUpShortcut.Text" xml:space="preserve">
+    <value>Subir volumen</value>
+  </data>
+  <data name="SettingsPageVolumeDownShortcut.Text" xml:space="preserve">
+    <value>Bajar volumen</value>
+  </data>
+  <data name="SettingsPageTogglePlayingDetailShortcut.Text" xml:space="preserve">
+    <value>Alternar detalle de reproducción</value>
+  </data>
+  <data name="SettingsPageBackShortcut.Text" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="SettingsPageShowWindowShortcut.Text" xml:space="preserve">
+    <value>Mostrar / Ocultar</value>
+  </data>
+  <data name="SettingsPageToggleFullScreenShortcut.Text" xml:space="preserve">
+    <value>Alternar pantalla completa</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>Mostrar / ocultar letra del escritorio</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsLockShortcut.Text" xml:space="preserve">
+    <value>Bloquear / desbloquear letra del escritorio</value>
+  </data>
+  <data name="SettingsPageToggleDesktopLyricsKaraokeShortcut.Text" xml:space="preserve">
+    <value>Activar / desactivar letra karaoka del escritorio</value>
+  </data>
+  <data name="SettingsPageResetDesktopLyricsShortcut.Text" xml:space="preserve">
+    <value>Restablecer ventana de la letra del escritorio</value>
+  </data>
+<data name="SettingsPageEnableGlobalHotKey.Text" xml:space="preserve">
+    <value>Atajos globales</value>
+  </data>
+<data name="SettingsPageEnableGlobalHotKeyDescription.Text" xml:space="preserve">
+    <value>Los atajos globales registrados pueden entrar en conflicto con otros programas.</value>
+  </data>
+  <data name="GlobalHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Atajo global ocupado: {0}</value>
+  </data>
+  <data name="GlobalHotKeyConflictPlayPause" xml:space="preserve">
+    <value>Reproducir / Pausa</value>
+  </data>
+  <data name="GlobalHotKeyConflictNextSong" xml:space="preserve">
+    <value>Siguiente canción</value>
+  </data>
+  <data name="GlobalHotKeyConflictPreviousSong" xml:space="preserve">
+    <value>Canción anterior</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeUp" xml:space="preserve">
+    <value>Subir volumen</value>
+  </data>
+  <data name="GlobalHotKeyConflictVolumeDown" xml:space="preserve">
+    <value>Bajar volumen</value>
+  </data>
+  <data name="GlobalHotKeyConflictTogglePlayingDetail" xml:space="preserve">
+    <value>Alternar detalle de reproducción</value>
+  </data>
+  <data name="GlobalHotKeyConflictBack" xml:space="preserve">
+    <value>Atrás</value>
+  </data>
+  <data name="GlobalHotKeyConflictShowWindow" xml:space="preserve">
+    <value>Mostrar / Ocultar</value>
+  </data>
+<data name="GlobalHotKeyConflictToggleFullScreen" xml:space="preserve">
+    <value>Alternar pantalla completa</value>
+  </data>
+<data name="GlobalHotKeyConflictToggleDesktopLyrics" xml:space="preserve">
+  <value>Mostrar / ocultar letra del escritorio</value>
+</data>
+<data name="GlobalHotKeyConflictToggleDesktopLyricsLock" xml:space="preserve">
+  <value>Bloquear / desbloquear letra del escritorio</value>
+</data>
+<data name="GlobalHotKeyConflictToggleDesktopLyricsKaraoke" xml:space="preserve">
+  <value>Activar / desactivar letra karaoka del escritorio</value>
+</data>
+<data name="GlobalHotKeyConflictResetDesktopLyrics" xml:space="preserve">
+  <value>Restablecer ventana de la letra del escritorio</value>
+</data>
+  <data name="Advanced.Text" xml:space="preserve">
+    <value>Avanzado</value>
+  </data>
+  <data name="ArtistSplitSymbols.Text" xml:space="preserve">
+    <value>Separadores de artistas</value>
+  </data>
+  <data name="ArtistSplitSymbolsDescription.Text" xml:space="preserve">
+    <value>Símbolos para dividir varios artistas en el campo de artista (separados por comas). Ej.: ", ; / 、 &amp; feat. :". Tiene efecto inmediato.</value>
+  </data>
+  <data name="SelectArtist" xml:space="preserve">
+    <value>Elegir artista</value>
+  </data>
+  <data name="WindowBoundsDescription.Text" xml:space="preserve">
+    <value>Posición de la ventana principal</value>
+  </data>
+  <data name="WindowBoundsHint.Text" xml:space="preserve">
+    <value>La posición y el tamaño de la ventana se guardan automáticamente al salir y se restauran al iniciar de nuevo. Pulsa Restablecer si la ventana queda fuera de la pantalla.</value>
+  </data>
+  <data name="ResetWindowBounds.Content" xml:space="preserve">
+    <value>Restablecer posición de la ventana</value>
+  </data>
+  <data name="UpdateGuide.Text" xml:space="preserve">
+    <value>Guía de usuario</value>
+  </data>
+  <data name="GuideLink.Content" xml:space="preserve">
+    <value>Ver guía de usuario</value>
+  </data>
+  <data name="UpdateFaq.Text" xml:space="preserve">
+    <value>Preguntas frecuentes</value>
+  </data>
+  <data name="FaqLink.Content" xml:space="preserve">
+    <value>Ver preguntas frecuentes</value>
+  </data>
+  <data name="ScrollEasingType.Text" xml:space="preserve">
+    <value>Curva de desplazamiento</value>
+  </data>
+  <data name="EasingTypeDescription" xml:space="preserve">
+    <value>Forma de la curva de animación entre líneas de letras</value>
+  </data>
+  <data name="ScrollEasingMode.Text" xml:space="preserve">
+    <value>Dirección de desplazamiento</value>
+  </data>
+  <data name="EaseModeDescription" xml:space="preserve">
+    <value>Si la aceleración se aplica al inicio, al final o en ambos lados</value>
+  </data>
+  <data name="EasingTypeLinear.Content" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="EasingTypeSmoothStep.Content" xml:space="preserve">
+    <value>SmoothStep</value>
+  </data>
+  <data name="EasingTypeSine.Content" xml:space="preserve">
+    <value>Sine</value>
+  </data>
+  <data name="EasingTypeQuad.Content" xml:space="preserve">
+    <value>Quad</value>
+  </data>
+  <data name="EasingTypeCubic.Content" xml:space="preserve">
+    <value>Cubic</value>
+  </data>
+  <data name="EasingTypeQuart.Content" xml:space="preserve">
+    <value>Quart</value>
+  </data>
+  <data name="EasingTypeQuint.Content" xml:space="preserve">
+    <value>Quint</value>
+  </data>
+  <data name="EasingTypeExpo.Content" xml:space="preserve">
+    <value>Expo</value>
+  </data>
+  <data name="EasingTypeCircle.Content" xml:space="preserve">
+    <value>Circle</value>
+  </data>
+  <data name="EasingTypeBack.Content" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="EasingTypeElastic.Content" xml:space="preserve">
+    <value>Elastic</value>
+  </data>
+  <data name="EasingTypeBounce.Content" xml:space="preserve">
+    <value>Bounce</value>
+  </data>
+  <data name="EaseModeIn.Content" xml:space="preserve">
+    <value>In</value>
+  </data>
+  <data name="EaseModeOut.Content" xml:space="preserve">
+    <value>Out</value>
+  </data>
+  <data name="EaseModeInOut.Content" xml:space="preserve">
+    <value>InOut</value>
+  </data>
+  <data name="EaseModeContinuous.Content" xml:space="preserve">
+    <value>Continuous</value>
+  </data>
+  <data name="DesktopLyricsPreview" xml:space="preserve">
+    <value>Vista previa</value>
+  </data>
+  <data name="DesktopLyricsPreviewProgress" xml:space="preserve">
+    <value>Progreso de la vista previa</value>
+  </data>
+  <data name="DesktopLyricsEnabled" xml:space="preserve">
+    <value>Mostrar letras</value>
+  </data>
+  <data name="DesktopLyricsTopmost" xml:space="preserve">
+    <value>Mantener las letras flotantes encima</value>
+  </data>
+  <data name="DesktopLyricsDirection" xml:space="preserve">
+    <value>Dirección del texto</value>
+  </data>
+  <data name="DesktopLyricsHorizontal" xml:space="preserve">
+    <value>Horizontal</value>
+  </data>
+  <data name="DesktopLyricsVertical" xml:space="preserve">
+    <value>Vertical</value>
+  </data>
+  <data name="DesktopLyricsLineLayout" xml:space="preserve">
+    <value>Líneas de la letra</value>
+  </data>
+  <data name="DesktopLyricsSingleLine" xml:space="preserve">
+    <value>Una línea</value>
+  </data>
+  <data name="DesktopLyricsTwoLines" xml:space="preserve">
+    <value>Dos líneas</value>
+  </data>
+  <data name="DesktopLyricsAlignment" xml:space="preserve">
+    <value>Alineación de la letra</value>
+  </data>
+  <data name="DesktopLyricsLeft" xml:space="preserve">
+    <value>Izquierda</value>
+  </data>
+  <data name="DesktopLyricsCenter" xml:space="preserve">
+    <value>Centro</value>
+  </data>
+  <data name="DesktopLyricsRight" xml:space="preserve">
+    <value>Derecha</value>
+  </data>
+  <data name="DesktopLyricsOutline" xml:space="preserve">
+    <value>Contorno del texto</value>
+  </data>
+  <data name="DesktopLyricsPlayedColor" xml:space="preserve">
+    <value>Color de la parte cantada</value>
+  </data>
+  <data name="DesktopLyricsUnplayedColor" xml:space="preserve">
+    <value>Color de la parte por cantar</value>
+  </data>
+  <data name="DesktopLyricsAutoColorHint" xml:space="preserve">
+    <value>Usa el color automático de la pantalla de reproducción. Al desactivarlo se recuperan los dos colores manuales.</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine1" xml:space="preserve">
+    <value>Escucha |la |melodía</value>
+  </data>
+  <data name="DesktopLyricsPreviewLine2" xml:space="preserve">
+    <value>Que |siga |la música</value>
+  </data>
+  <data name="DesktopLyricsPreviewTranslation" xml:space="preserve">
+    <value>Listen to the melody</value>
+  </data>
+  <data name="IconDesktopLyrics.Text" xml:space="preserve">
+    <value>Letra en el escritorio</value>
+  </data>
+  <data name="DesktopLyricsModeMenu.Text" xml:space="preserve">
+    <value>Modo de letra de escritorio</value>
+  </data>
+  <data name="DesktopLyricsModeFloating" xml:space="preserve">
+    <value>Ventana flotante</value>
+  </data>
+  <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
+    <value>Barra de tareas</value>
+  </data>
+  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
+    <value>Pista anterior</value>
+  </data>
+  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
+    <value>Reproducir o pausar</value>
+  </data>
+  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
+    <value>Pista siguiente</value>
+  </data>
+  <data name="IconLockDesktopLyrics" xml:space="preserve">
+    <value>Bloquear letra en el escritorio</value>
+  </data>
+  <data name="IconUnlockDesktopLyrics" xml:space="preserve">
+    <value>Desbloquear letra en el escritorio</value>
+  </data>
+  <data name="IconShowDesktopLyrics" xml:space="preserve">
+    <value>Mostrar letra en el escritorio</value>
+  </data>
+  <data name="IconHideDesktopLyrics" xml:space="preserve">
+    <value>Ocultar letra en el escritorio</value>
+  </data>
+  <data name="IconEnableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>Activar karaoke de la letra en el escritorio</value>
+  </data>
+  <data name="IconDisableDesktopLyricsKaraoke" xml:space="preserve">
+    <value>Desactivar karaoke de la letra en el escritorio</value>
+  </data>
+  <data name="IconResetDesktopLyrics.Text" xml:space="preserve">
+    <value>Restablecer ventana de letra en el escritorio</value>
+  </data>
+  <data name="DesktopLyricsFontSize.Text" xml:space="preserve">
+    <value>Tamaño de fuente (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Header" xml:space="preserve">
+    <value>Ancho de letras en la barra de tareas</value>
+  </data>
+  <data name="DesktopLyricsTaskbarLyricsWidth.Description" xml:space="preserve">
+    <value>Ancho reservado para las letras junto a los controles multimedia (píxeles).</value>
+  </data>
+  <data name="DesktopLyricsFontFamily.Text" xml:space="preserve">
+    <value>Fuente (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsColor.Text" xml:space="preserve">
+    <value>Color (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsTranslation.Text" xml:space="preserve">
+    <value>Traducción (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsPronunciation.Text" xml:space="preserve">
+    <value>Mostrar pronunciación en letras de escritorio</value>
+  </data>
+  <data name="DesktopLyricsKaraoke.Text" xml:space="preserve">
+    <value>Efecto karaoke (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsGlow.Text" xml:space="preserve">
+    <value>Resplandor (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsCharFloat.Text" xml:space="preserve">
+    <value>Flotación de caracteres (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsCharScale.Text" xml:space="preserve">
+    <value>Escala de caracteres (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsLongSyllableThreshold.Text" xml:space="preserve">
+    <value>Umbral de sílaba larga (letra en el escritorio, ms)</value>
+  </data>
+  <data name="DesktopLyricsGlowAmount.Text" xml:space="preserve">
+    <value>Intensidad de resplandor (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsCharFloatAmount.Text" xml:space="preserve">
+    <value>Intensidad de flotación de caracteres (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsCharScaleAmount.Text" xml:space="preserve">
+    <value>Intensidad de escala de caracteres (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsShadowAmount.Text" xml:space="preserve">
+    <value>Intensidad de sombra (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsFontWeight.Text" xml:space="preserve">
+    <value>Grosor de fuente (letra en el escritorio)</value>
+  </data>
+  <data name="DesktopLyricsWeightNormal.Content" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="DesktopLyricsWeightMedium.Content" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="DesktopLyricsWeightSemiBold.Content" xml:space="preserve">
+    <value>Seminegrita</value>
+  </data>
+  <data name="DesktopLyricsWeightBold.Content" xml:space="preserve">
+    <value>Negrita</value>
+  </data>
+  <data name="LyricsFontWeight.Text" xml:space="preserve">
+    <value>Grosor de fuente (letra)</value>
+  </data>
+  <data name="RtssWarningTitle" xml:space="preserve">
+    <value>Incompatible con software que inyecta código (overlays de FPS / personalización del sistema)</value>
+  </data>
+  <data name="RtssWarningBody" xml:space="preserve">
+    <value>Con «Letras en escritorio» y el fondo con shader activados a la vez, los hooks DXGI de overlays de FPS como RTSS / MSI Afterburner pueden cerrar la aplicación; herramientas de personalización del sistema que inyectan código, como Windhawk / StartAllBack, también pueden provocar cierres. Cierra estos programas o añade este reproductor a sus listas de exclusión.</value>
+  </data>
+  <data name="SettingsSectionAudio.Text" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="SettingsSectionGeneral.Text" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="SettingsSectionShortcuts.Text" xml:space="preserve">
+    <value>Atajos de teclado</value>
+  </data>
+  <data name="SettingsSectionCoverBackground.Text" xml:space="preserve">
+    <value>Portada y fondo</value>
+  </data>
+  <data name="SettingsSectionLyrics.Text" xml:space="preserve">
+    <value>Letras</value>
+  </data>
+  <data name="SettingsSectionAppearance.Text" xml:space="preserve">
+    <value>Apariencia</value>
+  </data>
+  <data name="SettingsSectionAbout.Text" xml:space="preserve">
+    <value>Acerca de</value>
+  </data>
+  <data name="AboutAppTitle.Text" xml:space="preserve">
+    <value>NekoPlayer</value>
+  </data>
+  <data name="AboutSlogan.Text" xml:space="preserve">
+    <value>Reproductor para Windows compatible con audio sin pérdida local y NetEase Cloud Music</value>
+  </data>
+  <data name="AboutSloganSub.Text" xml:space="preserve">
+    <value>Interfaz inmersiva · Audio de alta precisión · Letras en escritorio</value>
+  </data>
+  <data name="OpenCacheFolderButton.Content" xml:space="preserve">
+    <value>Abrir carpeta de caché</value>
+  </data>
+  <data name="AboutLogCard.Header" xml:space="preserve">
+    <value>Registros</value>
+  </data>
+  <data name="AboutLogCard.Description" xml:space="preserve">
+    <value>Ubicación de los registros de la aplicación, para solución de problemas</value>
+  </data>
+  <data name="OpenLogFolderButton.Content" xml:space="preserve">
+    <value>Abrir carpeta de registros</value>
+  </data>
+  <data name="AboutSettingsCard.Header" xml:space="preserve">
+    <value>Archivos de configuración</value>
+  </data>
+  <data name="AboutSettingsCard.Description" xml:space="preserve">
+    <value>Carpeta que contiene la configuración y los datos de estado de la aplicación (Settings.json, etc.)</value>
+  </data>
+  <data name="OpenSettingsFolderButton.Content" xml:space="preserve">
+    <value>Abrir carpeta de configuración</value>
+  </data>
+  <data name="AboutDisclaimerHeader.Text" xml:space="preserve">
+    <value>Aviso legal</value>
+  </data>
+  <data name="ClearCoverCacheButton.Content" xml:space="preserve">
+    <value>Borrar caché de portadas</value>
+  </data>
+  <data name="AreUSureClearCoverCache" xml:space="preserve">
+    <value>¿Vaciar la caché de portadas?</value>
+  </data>
+  <data name="EqQDescription" xml:space="preserve">
+    <value>Un Q mayor estrecha la banda; uno menor la amplía. Rango: 0,1–20. Predeterminado: 1.</value>
+  </data>
+  <data name="SettingsSectionDsp.Text" xml:space="preserve">
+    <value>Efectos de audio</value>
+  </data>
+  <data name="DspEqualizer" xml:space="preserve">
+    <value>Ecualizador</value>
+  </data>
+  <data name="DspEqualizerDescription" xml:space="preserve">
+    <value>Ajusta el ecualizador de 10 bandas y los preajustes.</value>
+  </data>
+  <data name="DspOpenEqualizer.Content" xml:space="preserve">
+    <value>Abrir ecualizador</value>
+  </data>
+  <data name="DspNormalize" xml:space="preserve">
+    <value>Normalización de sonoridad</value>
+  </data>
+  <data name="DspNormalizeDescription" xml:space="preserve">
+    <value>Analiza la pista actual en segundo plano, aplica suavemente una ganancia fija y guarda el resultado.</value>
+  </data>
+  <data name="DspTarget" xml:space="preserve">
+    <value>Sonoridad objetivo (LUFS)</value>
+  </data>
+  <data name="DspTargetDescription" xml:space="preserve">
+    <value>Predeterminado: −12. Reduce el aumento si falta margen de picos para conservar la dinámica.</value>
+  </data>
+  <data name="DspHeadroom" xml:space="preserve">
+    <value>Preamp gain (dB)</value>
+  </data>
+  <data name="DspHeadroomDescription" xml:space="preserve">
+    <value>Shared by EQ and convolution. Auto targets a −1 dB response peak, with up to +24 dB boost; this is not loudness normalization or a limiter.</value>
+  </data>
+  <data name="DspChannels.Text" xml:space="preserve">
+    <value>Canales y auriculares</value>
+  </data>
+  <data name="DspBalance" xml:space="preserve">
+    <value>Balance izquierda/derecha</value>
+  </data>
+  <data name="DspBalanceDescription" xml:space="preserve">
+    <value>−100: izquierda; 0: centro; 100: derecha.</value>
+  </data>
+  <data name="DspSwap" xml:space="preserve">
+    <value>Intercambiar canales</value>
+  </data>
+  <data name="DspMono" xml:space="preserve">
+    <value>Mezclar a mono</value>
+  </data>
+  <data name="DspCrossfeed" xml:space="preserve">
+    <value>Crossfeed para auriculares</value>
+  </data>
+  <data name="DspCrossfeedDescription" xml:space="preserve">
+    <value>Mezcla un poco de audio de baja frecuencia en el canal opuesto para suavizar la separación extrema.</value>
+  </data>
+  <data name="DspCrossfeedOff.Content" xml:space="preserve">
+    <value>Desactivado</value>
+  </data>
+  <data name="DspCrossfeedLight.Content" xml:space="preserve">
+    <value>Suave</value>
+  </data>
+  <data name="DspCrossfeedMedium.Content" xml:space="preserve">
+    <value>Moderado</value>
+  </data>
+  <data name="DspWidth" xml:space="preserve">
+    <value>Amplitud estéreo (%)</value>
+  </data>
+  <data name="DspWidthDescription" xml:space="preserve">
+    <value>100 es la amplitud original; 0 es mono. Al ampliar se atenúa para dejar margen de picos.</value>
+  </data>
+  <data name="DspReset.Content" xml:space="preserve">
+    <value>Restablecer efectos de esta página</value>
+  </data>
+  <data name="DspBitstreamBypass" xml:space="preserve">
+    <value>Reproduciendo DoP / Native DSD: todo el DSP está omitido. Los ajustes se conservan y se restauran con PCM.</value>
+  </data>
+  <data name="DspStateUnavailable" xml:space="preserve">
+    <value>Esperando el estado de reproducción. Los controles están temporalmente deshabilitados.</value>
+  </data>
+  <data name="DspStereoOnly" xml:space="preserve">
+    <value>Los efectos estéreo se omiten en esta disposición. La convolución y el análisis de sonoridad multicanal compatibles siguen disponibles.</value>
+  </data>
+  <data name="DspAnalyzing" xml:space="preserve">
+    <value>Analizando la pista; se reproduce con una atenuación conservadora hasta aplicar suavemente y guardar la ganancia medida.</value>
+  </data>
+  <data name="DspApplied" xml:space="preserve">
+    <value>Sonoridad integrada {0:F1} LUFS · Ganancia fija {1:+0.0;-0.0;0.0} dB</value>
+  </data>
+  <data name="DspPeakLimited" xml:space="preserve">
+    <value>Integrada {0:F1} LUFS · Ganancia {1:+0.0;-0.0;0.0} dB; limitada por margen de picos o ganancia máxima para conservar la dinámica.</value>
+  </data>
+  <data name="DspAnalysisUnavailable" xml:space="preserve">
+    <value>Análisis no disponible (p. ej., multicanal, silencio o fragmento muy corto); se mantiene la atenuación conservadora.</value>
+  </data>
+  <data name="DspAnalysisFailed" xml:space="preserve">
+    <value>Error al analizar; se mantiene la atenuación conservadora. Desactiva y activa la normalización para reintentar.</value>
+  </data>
+  <data name="DspAnalysisOff" xml:space="preserve">
+    <value>Normalización desactivada o ninguna pista PCM abierta.</value>
+  </data>
+  <data name="DspMaster" xml:space="preserve">
+    <value>Activar DSP</value>
+  </data>
+  <data name="DspMasterDescription" xml:space="preserve">
+    <value>Omite la velocidad, la dinámica y otros efectos PCM conservando los ajustes. La reproducción sin pausas se controla por separado.</value>
+  </data>
+  <data name="DspMasterBypass" xml:space="preserve">
+    <value>DSP desactivado: se omiten los efectos y se conservan sus ajustes. Actívalo en Ajustes → Efectos de audio.</value>
+  </data>
+  <data name="DspConvolutionSection.Text" xml:space="preserve"><value>Convolution correction</value></data>
+  <data name="DspConvolution" xml:space="preserve"><value>Enable convolution correction</value></data>
+  <data name="DspConvolutionToggle.AutomationProperties.Name" xml:space="preserve"><value>Enable convolution correction</value></data>
+  <data name="DspIrDescription.Text" xml:space="preserve"><value>IR WAV de 1–8 canales. Mono se aplica a todas las salidas; los demás deben coincidir con la salida. Tras remuestreo: máximo 2 s, 262144 coeficientes por canal y 1048576 en total. DSD se omite.</value></data>
+  <data name="DspIrFile" xml:space="preserve"><value>Impulse response file</value></data>
+  <data name="DspIrImport.Content" xml:space="preserve"><value>Import WAV…</value></data>
+  <data name="DspIrClear.Content" xml:space="preserve"><value>Remove</value></data>
+  <data name="DspIrEmpty" xml:space="preserve"><value>No IR imported</value></data>
+  <data name="DspIrTrim" xml:space="preserve"><value>Correction gain (dB)</value></data>
+  <data name="DspIrTrimInput.AutomationProperties.Name" xml:space="preserve"><value>Convolution correction gain in decibels</value></data>
+  <data name="DspIrTrimDescription" xml:space="preserve"><value>Defaults to −6 dB to reserve peak headroom. Reduce the gain further if distortion occurs.</value></data>
+  <data name="DspIrBypass" xml:space="preserve"><value>Convolution is bypassed. The imported file and settings are retained.</value></data>
+  <data name="DspIrLoading" xml:space="preserve"><value>Loading and preparing the impulse response…</value></data>
+  <data name="DspIrActive" xml:space="preserve"><value>Convolution correction is active.</value></data>
+  <data name="DspIrFailed" xml:space="preserve"><value>IR no disponible: archivo inválido, canales incompatibles o límite de duración/taps superado.</value></data>
+  <data name="DspIrUnsupported" xml:space="preserve"><value>La convolución admite 1–8 canales PCM. La IR debe ser mono o coincidir con la salida.</value></data>
+  <data name="DspIrOff" xml:space="preserve"><value>Convolution is inactive. Import an IR and enable correction to apply it during PCM playback.</value></data>
+  <data name="DspIrImportError" xml:space="preserve"><value>Seleccione una IR WAV válida dentro de los límites de canales, duración y coeficientes.</value></data>
+  <data name="ResponseTitle.Text" xml:space="preserve"><value>Combined frequency response</value></data>
+  <data name="ResponsePlotName" xml:space="preserve"><value>EQ and convolution frequency response. Frequency in Hz, gain in dB.</value></data>
+  <data name="ResponseLeft.Content" xml:space="preserve"><value>Left</value></data>
+  <data name="ResponseRight.Content" xml:space="preserve"><value>Right</value></data>
+  <data name="ResponseCombinedLegend.Text" xml:space="preserve"><value>━ Combined</value></data>
+  <data name="ResponseEqLegend.Text" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirLegend.Text" xml:space="preserve"><value>┈ Convolution</value></data>
+  <data name="ResponsePreparing" xml:space="preserve"><value>Calculating the filter response…</value></data>
+  <data name="ResponseReady" xml:space="preserve"><value>Output {0:0.##} kHz · Gain compensation {1:+0.0;-0.0;0.0} dB · Steady-state response</value></data>
+  <data name="ResponseBypass" xml:space="preserve"><value>Bypassed or inactive; preview at {0:0.##} kHz. Gain compensation {1:+0.0;-0.0;0.0} dB.</value></data>
+  <data name="ResponseScope.Text" xml:space="preserve"><value>Combined = EQ + convolution + shared preamp. Auto compensation uses their combined peak. Excludes loudness normalization, channel mixing and master volume. The gain axis scales with the response.</value></data>
+  <data name="ResponseFailed" xml:space="preserve"><value>Cannot calculate this IR response. The file may be unavailable or exceed the length limit after resampling. No stale response is shown.</value></data>
+  <data name="CurveEditorTitle" xml:space="preserve"><value>Draw correction curve</value></data>
+  <data name="CurveIntro.Text" xml:space="preserve"><value>Los cambios se aplican automáticamente. Las ediciones globales se guardan automáticamente; en modo de dispositivo, usa Vincular / Actualizar vínculo para guardar la corrección. Al cambiar de salida se restaura el vínculo guardado. Ajusta las ganancias para generar un FIR de fase mínima sin WAV; no se miden auriculares ni salas.</value></data>
+  <data name="CurveNodeHint.Text" xml:space="preserve"><value>The dotted line with nodes is the requested curve; Convolution shows the realized FIR including gain. Drag nodes or use the numeric fields below.</value></data>
+  <data name="CurveNodePicker.Header" xml:space="preserve"><value>Control point</value></data>
+  <data name="CurveFrequency.Header" xml:space="preserve"><value>Frequency (Hz)</value></data>
+  <data name="CurveGain.Header" xml:space="preserve"><value>Gain (dB)</value></data>
+  <data name="CurveAdd.Content" xml:space="preserve"><value>Add point</value></data>
+  <data name="CurveRemove.Content" xml:space="preserve"><value>Remove point</value></data>
+  <data name="CurveFlat.Content" xml:space="preserve"><value>Flatten</value></data>
+  <data name="CurveAutoHeadroom.Content" xml:space="preserve"><value>Automatic gain/attenuation (EQ + convolution, 1 dB margin)</value></data>
+  <data name="CurveTrim.Header" xml:space="preserve"><value>Shared preamp gain (dB)</value></data>
+  <data name="CurvePresetHeading.Text" xml:space="preserve"><value>Curve presets</value></data>
+  <data name="CurvePresets.AutomationProperties.Name" xml:space="preserve"><value>Curve presets</value></data>
+  <data name="CurveSavePreset.Content" xml:space="preserve"><value>Save preset…</value></data>
+  <data name="CurvePresetName.Header" xml:space="preserve"><value>Preset name</value></data>
+  <data name="CurveSaveNewPreset.Content" xml:space="preserve"><value>Save new preset</value></data>
+  <data name="CurvePresetError" xml:space="preserve"><value>Could not read or save curve presets. Check the file and write access.</value></data>
+  <data name="CurvePresetNameError" xml:space="preserve"><value>Use a nonempty, unique name. Up to 100 presets can be saved.</value></data>
+  <data name="CurveSource" xml:space="preserve"><value>Correction source</value></data>
+  <data name="CurveSourceDraw.Content" xml:space="preserve"><value>Draw curve</value></data>
+  <data name="CurveSourceWave.Content" xml:space="preserve"><value>Import WAV</value></data>
+  <data name="CurveEditorDescription" xml:space="preserve"><value>No IR file needed. Edit frequency and gain, and preview the response combined with EQ.</value></data>
+  <data name="CurveEdit.Content" xml:space="preserve"><value>Edit curve…</value></data>
+  <data name="ResponseCombinedToggle.Content" xml:space="preserve"><value>━ Combined</value></data>
+  <data name="ResponseEqToggle.Content" xml:space="preserve"><value>┄ EQ</value></data>
+  <data name="ResponseFirToggle.Content" xml:space="preserve"><value>┈ FIR</value></data>
+  <data name="CurveCustom" xml:space="preserve"><value>Custom curve</value></data>
+  <data name="CurvePresetEmpty" xml:space="preserve"><value>No saved curves</value></data>
+  <data name="DspAutoPreamp" xml:space="preserve"><value>Automatic gain/attenuation</value></data>
+  <data name="EasingTypeFlowWave.Content" xml:space="preserve">
+    <value>Onda fluida (resorte)</value>
+  </data>
+  <data name="EaseModeFlowWave.Content" xml:space="preserve">
+    <value>Onda fluida (líneas escalonadas)</value>
+  </data>
+  <data name="CurveUpdatePreset.Content" xml:space="preserve">
+    <value>Actualizar preajuste</value>
+  </data>
+  <data name="CurveDeletePreset.Content" xml:space="preserve">
+    <value>Eliminar preajuste</value>
+  </data>
+  <data name="CurveDeletePresetConfirmation" xml:space="preserve">
+    <value>¿Eliminar el preajuste «{0}»? Se conservará la curva actual.</value>
+  </data>
+  <data name="ExperimentalSurround51Title" xml:space="preserve">
+    <value>Salida 5.1</value>
+  </data>
+  <data name="ExperimentalSurround51Description" xml:space="preserve">
+    <value>Las pistas PCM 5.1 compatibles cambian automáticamente a WASAPI exclusivo; las demás conservan su salida. ASIO no cambia; salidas 1–6: L, R, C, LFE, Ls, Rs. Si falla, se usa estéreo; sin objetos Atmos.</value>
+  </data>
+  <data name="ExperimentalAtmosTitle" xml:space="preserve">
+    <value>Preferir paso directo Atmos por HDMI</value>
+  </data>
+  <data name="ExperimentalAtmosDescription" xml:space="preserve">
+    <value>Pistas compatibles: WASAPI exclusivo automático; otras conservan su salida. Admite E-AC-3 / Atmos (48 kHz, 6 canales), no TrueHD. El paso directo omite volumen/efectos de la app; ajuste el volumen en el receptor.</value>
+  </data>
+  <data name="DspAtmosBitstreamBypass" xml:space="preserve">
+    <value>Modo bitstream HDMI E-AC-3 / Atmos experimental: se omiten el volumen y los efectos de la app. Ajuste el volumen en el receptor. Los ajustes se restauran al volver a PCM.</value>
+  </data>
+  <data name="ProcessingDataHint.Text" xml:space="preserve">
+    <value>Procesando datos, por favor espere...</value>
+  </data>
+  <data name="StarOnGitHub.Text" xml:space="preserve">
+    <value>Si te gusta este proyecto, ¡danos una estrella en GitHub!</value>
+  </data>
+  <data name="MetadataWriteQueued" xml:space="preserve"><value>Cambios guardados. Las etiquetas se escribirán cuando el archivo esté disponible. Las escrituras pendientes continuarán al reiniciar.</value></data>
+  <data name="DspDeviceMode" xml:space="preserve"><value>Aplicar corrección por dispositivo</value></data>
+  <data name="DspDeviceDescription" xml:space="preserve"><value>En modo de dispositivo, las ediciones y los preajustes solo afectan a la reproducción actual. Usa Vincular / Actualizar vínculo para guardar o Cargar corrección guardada para restaurar la configuración del dispositivo. Las salidas sin vínculo omiten la convolución por defecto. El interruptor y la preamplificación siguen siendo globales.</value></data>
+  <data name="DspDeviceTarget" xml:space="preserve"><value>Asociar a dispositivo de salida</value></data>
+  <data name="DspDeviceCurrent" xml:space="preserve"><value>Salida real actual (automática)</value></data>
+  <data name="DspDeviceActual" xml:space="preserve"><value>Salida real: {0}</value></data>
+  <data name="DspDeviceNoOutput" xml:space="preserve"><value>No hay salida activa. Inicia la reproducción o selecciona un dispositivo.</value></data>
+  <data name="DspDeviceUnbound" xml:space="preserve"><value>Sin asociación; convolución omitida en modo por dispositivo.</value></data>
+  <data name="DspDeviceBound" xml:space="preserve"><value>Asociado: {0} (actualiza tras editar)</value></data>
+  <data name="DspDeviceBind" xml:space="preserve"><value>Asociar corrección actual</value></data>
+  <data name="DspDeviceUpdate" xml:space="preserve"><value>Actualizar asociación</value></data>
+  <data name="DspDeviceLoad" xml:space="preserve"><value>Cargar corrección guardada</value></data>
+  <data name="DspDeviceRemove" xml:space="preserve"><value>Eliminar asociación</value></data>
+  <data name="DspDeviceRefresh" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="DspDeviceError" xml:space="preserve"><value>No se pudieron guardar o leer las correcciones. Inténtalo de nuevo.</value></data>
+  <data name="DspDeviceRetry" xml:space="preserve"><value>Reintentar guardado / sincronización</value></data>
+  <data name="DspDeviceApplyError" xml:space="preserve"><value>No se ha confirmado la sincronización de la corrección. Reinténtalo.</value></data>
+  <data name="DspDeviceSaveError" xml:space="preserve"><value>No se pudo guardar la corrección. Las asignaciones existentes no han cambiado.</value></data>
+  <data name="CurveLiveSaveError" xml:space="preserve"><value>No se pudo guardar la corrección. Comprueba el almacenamiento y vuelve a cerrar para reintentar.</value></data>
+  <data name="CurveApplyPreset.Content" xml:space="preserve"><value>Aplicar preajuste</value></data>
+  <data name="LicenseRestrictedDsp" xml:space="preserve">
+    <value>Algunos efectos de audio requieren la licencia completa. Compra para desbloquearlos; se conservarán tus ajustes guardados.</value>
+  </data>
+  <data name="LicenseTrialRemaining" xml:space="preserve">
+    <value>Quedan {0} días de prueba</value>
+  </data>
+  <data name="LicenseDsdLocked" xml:space="preserve">
+    <value>Sin licencia activa: DSD DoP / Native está bloqueado. Compra la versión completa para desbloquearlo</value>
+  </data>
+  <data name="LicensePurchase" xml:space="preserve">
+    <value>Comprar versión completa</value>
+  </data>
+  <data name="LicenseSurround51Locked" xml:space="preserve"><value>Sin licencia activa: la salida 5.1 está bloqueada. Compra la versión completa en Configuración → Acerca de</value></data>
+  <data name="LicenseAtmosLocked" xml:space="preserve"><value>Sin licencia activa: el paso directo Atmos por HDMI está bloqueado. Compra la versión completa en Configuración → Acerca de</value></data>
+  <data name="LicenseRestrictedOutput" xml:space="preserve"><value>Algunas funciones avanzadas de salida requieren la licencia completa. Compra para desbloquearlas; se conservarán tus ajustes guardados.</value></data>
+  <data name="DesktopLyricsAutoHide.Header" xml:space="preserve">
+    <value>Ocultar letras de escritorio en la página de detalles de reproducción</value>
+  </data>
+  <data name="DesktopLyricsAutoHide.Description" xml:space="preserve">
+    <value>Se aplica si las letras de escritorio están activadas. Se muestran de nuevo al salir de los detalles o al enviar el reproductor a la bandeja.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Header" xml:space="preserve">
+    <value>Ocultar letras de escritorio en detalles (flotante)</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloating.Description" xml:space="preserve">
+    <value>Solo controla la ventana flotante de letras.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Header" xml:space="preserve">
+    <value>Ocultar letras de escritorio en detalles (barra de tareas)</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbar.Description" xml:space="preserve">
+    <value>Solo controla la ventana de letras de la barra de tareas.</value>
+  </data>
+  <data name="DesktopLyricsAutoHideFloatingMode.Text" xml:space="preserve">
+    <value>Ventana flotante</value>
+  </data>
+  <data name="DesktopLyricsAutoHideTaskbarMode.Text" xml:space="preserve">
+    <value>Ventana de la barra de tareas</value>
+  </data>
+  <data name="DesktopLyricsIconLabel.Text" xml:space="preserve">
+    <value>Ly</value>
+  </data>
+  <data name="LicenseRestrictedFeatures" xml:space="preserve"><value>Algunas funciones requieren la licencia completa. Compra para desbloquearlas; se conservarán tus ajustes guardados.</value></data>
+  <data name="LicenseConvolutionLocked" xml:space="preserve"><value>La corrección por convolución requiere la licencia completa. Compra para desbloquearla.</value></data>
+  <data name="LicenseStatusHeader" xml:space="preserve"><value>Estado de la licencia</value></data>
+  <data name="LicenseFull" xml:space="preserve"><value>Licencia completa activada; todas las funciones están disponibles.</value></data>
+  <data name="LicenseUnavailable" xml:space="preserve"><value>No se pudo verificar la licencia a través de Microsoft Store; las funciones de la versión completa están bloqueadas.</value></data>
+  <data name="AgreementTitle" xml:space="preserve"><value>Antes de comenzar</value></data>
+  <data name="AgreementAccept" xml:space="preserve"><value>Aceptar y continuar</value></data>
+  <data name="AgreementDecline" xml:space="preserve"><value>Rechazar y salir</value></data>
+  <data name="AgreementIntroduction" xml:space="preserve"><value>Lea estos documentos. Al continuar, acepta el Acuerdo de usuario y confirma que ha leído la Política de privacidad y el Aviso de responsabilidad. El texto completo está disponible sin conexión en chino e inglés.</value></data>
+  <data name="AgreementDocument" xml:space="preserve"><value>Documento</value></data>
+  <data name="AgreementLanguage" xml:space="preserve"><value>Idioma del documento</value></data>
+  <data name="AgreementSaveFailed" xml:space="preserve"><value>No se pudo guardar su aceptación. Compruebe los permisos de almacenamiento e inténtelo de nuevo, o salga.</value></data>
+  <data name="AgreementImportant" xml:space="preserve"><value>Condiciones importantes</value></data>
+  <data name="LegalTerms" xml:space="preserve"><value>Acuerdo de usuario</value></data>
+  <data name="LegalPrivacy" xml:space="preserve"><value>Política de privacidad</value></data>
+  <data name="AgreementOnline" xml:space="preserve"><value>Leer en línea</value></data>
+  <data name="CurveOfflineEditing" xml:space="preserve">
+    <value>Aún no hay salida de audio. El borrador se aplicará al iniciar la reproducción y seguirá los cambios de salida. Selecciona o vuelve a aplicar un preajuste para recuperar las asignaciones automáticas por dispositivo. Los borradores sin guardar se pierden al salir.</value>
+  </data>
+  <data name="OneShotOpenFailedTitle" xml:space="preserve"><value>No se puede reproducir el archivo</value></data>
+  <data name="OneShotOpenFailedContent" xml:space="preserve"><value>No se pudo analizar o abrir el archivo de música seleccionado: {0}</value></data>
+  <data name="AnimatedTextHoverScroll" xml:space="preserve">
+    <value>Desplazar el texto animado Win2D al pasar el cursor</value>
+  </data>
+  <data name="AnimatedTextHoverScrollDescription" xml:space="preserve">
+    <value>Muestra el título, álbum y artista completos al pasar el cursor, después de la transición de texto.</value>
+  </data>
+  <data name="AtmosNotificationTitle" xml:space="preserve">
+    <value>Paso directo Atmos por HDMI</value>
+  </data>
+  <data name="AtmosWaiting" xml:space="preserve">
+    <value>Esperando una pista compatible; las demás usan la salida habitual.</value>
+  </data>
+  <data name="AtmosReady" xml:space="preserve">
+    <value>Listo para intentar paso directo; se comprobará el dispositivo al reanudar.</value>
+  </data>
+  <data name="AtmosActive" xml:space="preserve">
+    <value>Salida de flujo E-AC-3 / Atmos establecida · WASAPI exclusivo. Ajuste el volumen y compruebe la decodificación Atmos en el receptor.</value>
+  </data>
+  <data name="AtmosFallback" xml:space="preserve">
+    <value>Paso directo Atmos no disponible; reproduciendo PCM normal.</value>
+  </data>
+  <data name="AtmosStopped" xml:space="preserve">
+    <value>Falló el paso directo Atmos y se detuvo la reproducción. Compruebe o vuelva a seleccionar la salida.</value>
+  </data>
+  <data name="AtmosOff" xml:space="preserve">
+    <value>Paso directo Atmos automático desactivado.</value>
+  </data>
+  <data name="AtmosUnsupported" xml:space="preserve">
+    <value>El dispositivo no admite este formato de flujo E-AC-3 / Atmos.</value>
+  </data>
+  <data name="AtmosDeviceUnavailable" xml:space="preserve">
+    <value>La salida se desconectó, cambió o no está disponible.</value>
+  </data>
+  <data name="AtmosDeviceBusy" xml:space="preserve">
+    <value>Otra aplicación está utilizando la salida.</value>
+  </data>
+  <data name="AtmosExclusiveDenied" xml:space="preserve">
+    <value>Windows o el controlador no permite el modo exclusivo en este dispositivo.</value>
+  </data>
+  <data name="AtmosOutputFailed" xml:space="preserve">
+    <value>El dispositivo no pudo iniciar o mantener la salida de flujo.</value>
+  </data>
+  <data name="AtmosDecodeFailed" xml:space="preserve">
+    <value>No se pudo leer el flujo de origen o contiene datos no compatibles.</value>
+  </data>
+  <data name="AtmosSelectDevice" xml:space="preserve">
+    <value>Con ASIO, seleccione un dispositivo de salida Atmos HDMI abajo.</value>
+  </data>
+  <data name="AtmosCurrentDevice" xml:space="preserve">
+    <value>Usar salida actual (excepto ASIO)</value>
+  </data>
+  <data name="AtmosSavedDeviceUnavailable" xml:space="preserve">
+    <value>Dispositivo guardado (desconectado)</value>
+  </data>
+  <data name="AtmosDeviceTitle" xml:space="preserve">
+    <value>Dispositivo de salida Atmos</value>
+  </data>
+  <data name="AtmosDeviceDescription" xml:space="preserve">
+    <value>Solo para pistas compatibles y su alternativa PCM. La lista no certifica Atmos; se comprueba al reproducir. No se cambia de dispositivo automáticamente.</value>
+  </data>
+  <data name="SurroundNotificationTitle" xml:space="preserve">
+    <value>Salida 5.1</value>
+  </data>
+  <data name="SurroundWaiting" xml:space="preserve">
+    <value>Esperando una pista PCM 5.1 compatible; las demás usan la salida habitual.</value>
+  </data>
+  <data name="SurroundReady" xml:space="preserve">
+    <value>Pista 5.1 lista; se negociará salida exclusiva o ASIO al reanudar.</value>
+  </data>
+  <data name="SurroundActive" xml:space="preserve">
+    <value>Salida PCM 5.1 establecida; el volumen y los efectos compatibles siguen disponibles.</value>
+  </data>
+  <data name="SurroundFallback" xml:space="preserve">
+    <value>Falló la salida 5.1; se usa PCM normal en el mismo dispositivo.</value>
+  </data>
+  <data name="SurroundStopped" xml:space="preserve">
+    <value>Falló la salida 5.1 o cambió el dispositivo. Reproducción detenida; compruebe la salida.</value>
+  </data>
+  <data name="SurroundOff" xml:space="preserve">
+    <value>Salida 5.1 automática desactivada.</value>
+  </data>
+  <data name="ExternalImportsFolderName" xml:space="preserve">
+    <value>Importaciones externas</value>
+  </data>
+  <data name="RemoveExternalImportsTitle" xml:space="preserve">
+    <value>¿Eliminar todas las canciones importadas externamente?</value>
+  </data>
+  <data name="MusicSourceAll" xml:space="preserve">
+    <value>Todas las fuentes</value>
+  </data>
+  <data name="MusicSourceLocal" xml:space="preserve">
+    <value>Local</value>
+  </data>
+  <data name="WebDavOpening" xml:space="preserve">
+    <value>Abriendo pista remota…</value>
+  </data>
+  <data name="WebDavBuffering" xml:space="preserve">
+    <value>Almacenando en búfer…</value>
+  </data>
+  <data name="WebDavReady" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="WebDavPlaying" xml:space="preserve">
+    <value>Reproducción en línea</value>
+  </data>
+  <data name="WebDavPaused" xml:space="preserve">
+    <value>En pausa</value>
+  </data>
+  <data name="WebDavEnded" xml:space="preserve">
+    <value>Reproducción finalizada</value>
+  </data>
+  <data name="WebDavStopped" xml:space="preserve">
+    <value>Detenido</value>
+  </data>
+  <data name="WebDavFailed" xml:space="preserve">
+    <value>Error de conexión; puedes reintentar</value>
+  </data>
+  <data name="WebDavCancelled" xml:space="preserve">
+    <value>Exploración en pausa</value>
+  </data>
+  <data name="WebDavReadOnly" xml:space="preserve">
+    <value>Los archivos remotos son de solo lectura. No se pueden escribir etiquetas ni realizar operaciones locales.</value>
+  </data>
+  <data name="WebDavErrorConnectionFailed" xml:space="preserve">
+    <value>No se puede leer el recurso remoto. Comprueba la conexión y reintenta.</value>
+  </data>
+  <data name="OpenLocationFileMissing" xml:space="preserve">
+    <value>El archivo no existe o se ha movido.</value>
+  </data>
+  <data name="WebDavAuthenticationError" xml:space="preserve">
+    <value>Credenciales o permisos no válidos. Edita la fuente.</value>
+  </data>
+  <data name="WebDavAddressError" xml:space="preserve">
+    <value>Introduce una dirección WebDAV HTTP(S) válida. Las redirecciones deben estar permitidas.</value>
+  </data>
+  <data name="WebDavNameError" xml:space="preserve">
+    <value>Introduce un nombre de fuente único.</value>
+  </data>
+  <data name="WebDavMissingError" xml:space="preserve">
+    <value>Fuente desactivada o pista eliminada. Actualiza la fuente.</value>
+  </data>
+  <data name="WebDavChangedError" xml:space="preserve">
+    <value>El archivo remoto cambió. Actualiza la fuente y vuelve a reproducir.</value>
+  </data>
+  <data name="WebDavRangeError" xml:space="preserve">
+    <value>Este recurso no admite rangos; puede que no permita buscar ni leer etiquetas.</value>
+  </data>
+  <data name="MusicSources.Text" xml:space="preserve"><value>Fuentes de música</value></data>
+  <data name="MusicSourcesSubtitle.Text" xml:space="preserve">
+    <value>Gestiona carpetas locales y música de red en una biblioteca.</value>
+  </data>
+  <data name="MusicSourcesAdd" xml:space="preserve">
+    <value>Añadir carpeta local</value>
+  </data>
+  <data name="MusicSourcesLocal" xml:space="preserve">
+    <value>Carpetas locales</value>
+  </data>
+  <data name="MusicSourcesLocalEmpty.Text" xml:space="preserve">
+    <value>Añade una carpeta local o arrástrala aquí.</value>
+  </data>
+  <data name="CacheRootDescription" xml:space="preserve"><value>Al cambiar de ubicación, los archivos de caché se generan según sea necesario. Los archivos existentes permanecen en la carpeta anterior.</value></data>
+  <data name="WebDavTlsError" xml:space="preserve">
+    <value>No se puede establecer una conexión HTTPS segura. Comprueba el certificado del NAS y la configuración TLS.</value>
+  </data>
+  <data name="WebDavCertificateUntrusted" xml:space="preserve">
+    <value>No se pudo verificar el certificado. Edita la conexión para revisarlo y confiar en él solo para este origen.</value>
+  </data>
+  <data name="WebDavCertificateChanged" xml:space="preserve">
+    <value>El certificado del servidor difiere del guardado. Edita la conexión para revisarlo de nuevo.</value>
+  </data>
+  <data name="WebDavCachedAudio" xml:space="preserve">
+    <value>WebDAV · Audio en caché</value>
+  </data>
+  <data name="GaplessPlayback" xml:space="preserve">
+    <value>Reproducción sin pausas</value>
+  </data>
+  <data name="GaplessPlaybackDescription" xml:space="preserve">
+    <value>Precarga pistas PCM locales compatibles para enlazarlas sin pausas ni fundido cruzado. Los flujos de bits, fuentes de red y cambios de formato usan transiciones normales.</value>
+  </data>
+  <data name="DspPlaybackRate" xml:space="preserve">
+    <value>Velocidad de reproducción</value>
+  </data>
+  <data name="DspPlaybackRateDescription" xml:space="preserve">
+    <value>0,25–5× conservando el tono. Los cambios recargan desde la posición actual; 1× conserva las muestras originales. Los flujos de red sin búsqueda permanecen a 1×.</value>
+  </data>
+  <data name="DspCompressor" xml:space="preserve">
+    <value>Compresor / limitador</value>
+  </data>
+  <data name="DspCompressorDescription" xml:space="preserve">
+    <value>Reduce los pasajes fuertes y eleva los suaves con ganancia de compensación. Los canales están enlazados; los picos de muestras usan el techo compartido de abajo.</value>
+  </data>
+  <data name="DspCompressorThreshold" xml:space="preserve">
+    <value>Umbral (dBFS)</value>
+  </data>
+  <data name="DspCompressorRatio" xml:space="preserve">
+    <value>Relación (:1)</value>
+  </data>
+  <data name="DspCompressorMakeup" xml:space="preserve">
+    <value>Ganancia de compensación (dB)</value>
+  </data>
+  <data name="WindowBackgroundTitle" xml:space="preserve"><value>Imagen de fondo de la ventana principal</value></data>
+  <data name="WindowBackgroundImage" xml:space="preserve"><value>Imagen de fondo</value></data>
+  <data name="WindowBackgroundDescription" xml:space="preserve"><value>Elige una imagen local para la ventana principal. Bórrala para restaurar el material de la ventana. Con el fondo de shader desactivado y el karaoke avanzado activado, la imagen se dibuja en el lienzo de letras.</value></data>
+  <data name="WindowBackgroundChoose" xml:space="preserve"><value>Elegir imagen</value></data>
+  <data name="WindowBackgroundClear" xml:space="preserve"><value>Borrar imagen</value></data>
+  <data name="WindowBackgroundBlur" xml:space="preserve"><value>Desenfoque</value></data>
+  <data name="WindowBackgroundLoadError" xml:space="preserve"><value>No se puede cargar la imagen de fondo. Elige una imagen JPG, PNG, BMP o WebP accesible.</value></data>
+  <data name="LyricsFilePriority.Header" xml:space="preserve">
+    <value>Prioridad de archivos de letras</value>
+  </data>
+  <data name="LyricsFilePriority.Description" xml:space="preserve">
+    <value>Usar el primer archivo coincidente válido. La traducción prefiere _Translated.lrc.</value>
+  </data>
+  <data name="LyricsOriginalTab.Text" xml:space="preserve">
+    <value>Letra</value>
+  </data>
+  <data name="LyricsTranslationTab.Text" xml:space="preserve">
+    <value>Traducción</value>
+  </data>
+  <data name="LyricsRestoreLegacyLrc.Content" xml:space="preserve">
+    <value>Restaurar LRC anterior</value>
+  </data>
+  <data name="LyricsRestoreLegacyKrc.Content" xml:space="preserve">
+    <value>Restaurar KRC anterior</value>
+  </data>
+  <data name="LyricsEditConflict" xml:space="preserve">
+    <value>Otra operación modificó la letra. Conserva el borrador y vuelve a abrir antes de guardar.</value>
+  </data>
+  <data name="LyricsInvalid" xml:space="preserve">
+    <value>Letra, marcas de tiempo u operación de archivo no válidas.</value>
+  </data>
+  <data name="LyricsMigrationDiagnostic" xml:space="preserve">
+    <value>No se pudieron convertir algunas letras anteriores. Los originales siguen disponibles mediante los botones de restauración.</value>
+  </data>
+  <data name="LyricsFilePriorityLabel" xml:space="preserve">
+    <value>Prioridad de archivos de letras</value>
+  </data>
+  <data name="LyricsFilesSaved" xml:space="preserve">
+    <value>Archivos de letras guardados:</value>
+  </data>
+  <data name="LyricsSourcePriority.Header" xml:space="preserve"><value>Prioridad de fuentes de letras</value></data>
+  <data name="LyricsSourcePriority.Description" xml:space="preserve"><value>Usar letras válidas de la primera fuente; si no están disponibles, probar la siguiente.</value></data>
+  <data name="LyricsSourceFile" xml:space="preserve"><value>Archivos de letras</value></data>
+  <data name="LyricsSourceDatabase" xml:space="preserve"><value>Base de datos</value></data>
+  <data name="LyricsPriorityFirst" xml:space="preserve"><value>1.ª prioridad</value></data>
+  <data name="LyricsPrioritySecond" xml:space="preserve"><value>2.ª prioridad</value></data>
+  <data name="LyricsPriorityThird" xml:space="preserve"><value>3.ª prioridad</value></data>
+  <data name="LyricsPriorityFourth" xml:space="preserve"><value>4.ª prioridad</value></data>
+  <data name="PlayListEdit" xml:space="preserve">
+    <value>Editar</value>
+  </data>
+  <data name="PlayListEditDone" xml:space="preserve">
+    <value>Listo</value>
+  </data>
+  <data name="PlayListSelectAll.Text" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="PlayListBatchDelete.Text" xml:space="preserve">
+    <value>Eliminar</value>
+  </data>
+  <data name="AreUSureDeletePlayLists" xml:space="preserve">
+    <value>¿Seguro que quieres eliminar las listas de reproducción seleccionadas?</value>
+  </data>
+
+  <data name="LlmTranslation.Header" xml:space="preserve"><value>Traducción de letras con IA</value></data>
+  <data name="LlmTranslation.Description" xml:space="preserve"><value>Traduce letras sin traducción al iniciar la reproducción mediante un servicio compatible con OpenAI o Anthropic.</value></data>
+  <data name="LlmBaseUrl.Header" xml:space="preserve"><value>URL base de API</value></data>
+  <data name="LlmModel.Header" xml:space="preserve"><value>Modelo</value></data>
+  <data name="LlmTargetLanguage.Header" xml:space="preserve"><value>Idioma de destino</value></data>
+  <data name="LlmThinkingLevel.Header" xml:space="preserve"><value>Nivel de razonamiento</value></data>
+  <data name="LlmApiKey.Header" xml:space="preserve"><value>Clave API (guardada en el Administrador de credenciales de Windows)</value></data>
+  <data name="LlmSave.Content" xml:space="preserve"><value>Guardar</value></data>
+  <data name="LlmClearApiKey.Content" xml:space="preserve"><value>Borrar clave guardada</value></data>
+  <data name="LlmSaved" xml:space="preserve"><value>Configuración de traducción guardada.</value></data>
+  <data name="LlmApiKeyCleared" xml:space="preserve"><value>Clave API guardada borrada.</value></data>
+
+  <data name="LlmApiKeyConfigured" xml:space="preserve"><value>Hay una clave API guardada.</value></data>
+  <data name="LlmApiKeyNotConfigured" xml:space="preserve"><value>No hay ninguna clave API guardada.</value></data>
+
+  <data name="LlmConfigure.Content" xml:space="preserve"><value>Configurar traducción IA</value></data>
+  <data name="LlmClose.Content" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="LlmEnabled.Header" xml:space="preserve"><value>Traducir letras sin traducción al reproducir</value></data>
+  <data name="LlmWorking" xml:space="preserve"><value>Procesando…</value></data>
+  <data name="LlmTranslationInProgress" xml:space="preserve"><value>La traducción con IA está en curso y puede tardar. Espera…</value></data>
+  <data name="LlmDialogSaveButton" xml:space="preserve"><value>Guardar</value></data>
+  <data name="LlmDialogCloseButton" xml:space="preserve"><value>Cerrar</value></data>
+  <data name="LlmBaseUrl.Description" xml:space="preserve"><value>El protocolo se detecta automáticamente: /anthropic usa Anthropic y otras direcciones compatibles /v1 usan OpenAI.</value></data>
+
+  <data name="LlmTranslateButton.Content" xml:space="preserve"><value>Traducir letra con IA</value></data>
+  <data name="LlmManualTranslationFailed" xml:space="preserve"><value>La traducción de la letra con IA falló. Comprueba la configuración y los registros.</value></data>
+  <data name="LlmManualTranslationCompleted" xml:space="preserve"><value>Traducción de la letra generada. Guarda la letra para escribirla en el archivo o la base de datos.</value></data>
+  <data name="LyricsPronunciationTab.Text" xml:space="preserve"><value>Pronunciación</value></data>
+  <data name="LyricsShowTranslation.Header" xml:space="preserve"><value>Mostrar traducciones</value></data>
+  <data name="LyricsShowTranslation.Description" xml:space="preserve"><value>Muestra la traducción cuando esté disponible.</value></data>
+  <data name="LyricsShowPronunciation.Header" xml:space="preserve"><value>Mostrar pronunciación</value></data>
+  <data name="LyricsShowPronunciation.Description" xml:space="preserve"><value>Muestra la pronunciación cuando esté disponible.</value></data>
+  <data name="LyricsPronunciationLanguages.Header" xml:space="preserve"><value>Idiomas de pronunciación</value></data>
+  <data name="LyricsPronunciationLanguages.Description" xml:space="preserve"><value>Elige la pronunciación por etiquetas o escritura; el cantonés requiere una etiqueta explícita.</value></data>
+  <data name="LyricsPronunciationMandarin.Header" xml:space="preserve"><value>Mandarín</value></data>
+  <data name="LyricsPronunciationMandarin.Description" xml:space="preserve"><value>Mostrar pronunciación en mandarín.</value></data>
+  <data name="LyricsPronunciationCantonese.Header" xml:space="preserve"><value>Cantonés</value></data>
+  <data name="LyricsPronunciationCantonese.Description" xml:space="preserve"><value>Mostrar pronunciación en cantonés.</value></data>
+  <data name="LyricsPronunciationJapanese.Header" xml:space="preserve"><value>Japonés</value></data>
+  <data name="LyricsPronunciationJapanese.Description" xml:space="preserve"><value>Mostrar pronunciación japonesa.</value></data>
+  <data name="LyricsPronunciationKorean.Header" xml:space="preserve"><value>Coreano</value></data>
+  <data name="LyricsPronunciationKorean.Description" xml:space="preserve"><value>Mostrar pronunciación coreana.</value></data>
+  <data name="LyricsTranslationToggle" xml:space="preserve"><value>Alternar traducción de la letra</value></data>
+  <data name="LyricsPronunciationToggle" xml:space="preserve"><value>Alternar pronunciación de la letra</value></data>
+  <data name="LyricsTranslationIcon.Text" xml:space="preserve"><value>T</value></data>
+  <data name="LyricsPronunciationIcon.Text" xml:space="preserve"><value>A</value></data>
+  <data name="SpectralEnhancementTitle" xml:space="preserve"><value>Sobremuestreo</value></data>
+  <data name="SpectralEnhancementDescription" xml:space="preserve"><value>Restaura agudos y remuestrea PCM mono/estéreo de hasta 48 kHz.</value></data>
+  <data name="SpectralEnhancementOff" xml:space="preserve"><value>Desactivada</value></data>
+  <data name="SpectralEnhancementLossy" xml:space="preserve"><value>Solo canciones con pérdida</value></data>
+  <data name="SpectralEnhancementAll" xml:space="preserve"><value>Con pérdida + sin pérdida hasta 48 kHz</value></data>
+  <data name="LastFmEnable" xml:space="preserve"><value>Enviar a Last.fm</value></data>
+  <data name="LastFmEnableDescription" xml:space="preserve"><value>Enviar la reproducción actual, escuchas válidas y cambios de favoritos; conservar estadísticas locales.</value></data>
+  <data name="LastFmCredentials" xml:space="preserve"><value>Credenciales de la aplicación</value></data>
+  <data name="LastFmCredentialsHelp" xml:space="preserve"><value>Solicita tu propia API Key y Shared Secret y guárdalas antes de conectar una cuenta. Cambiarlas desconecta la cuenta y elimina los envíos pendientes.</value></data>
+  <data name="LastFmSecretSaved" xml:space="preserve"><value>Guardado de forma segura; deja el campo vacío para conservar el Secret.</value></data>
+  <data name="LastFmSecretRequired" xml:space="preserve"><value>Introduce el Shared Secret de tu aplicación.</value></data>
+  <data name="LastFmSaveCredentials" xml:space="preserve"><value>Guardar credenciales</value></data>
+  <data name="LastFmApplyCredentials" xml:space="preserve"><value>Obtener credenciales</value></data>
+  <data name="LastFmAuthorize" xml:space="preserve"><value>Conectar cuenta</value></data>
+  <data name="LastFmCompleteAuthorization" xml:space="preserve"><value>Completar autorización</value></data>
+  <data name="LastFmDisconnect" xml:space="preserve"><value>Desconectar</value></data>
+  <data name="LastFmDisconnectHelp" xml:space="preserve"><value>Al desconectar se detienen los envíos y se borran los pendientes. Para revocar el acceso, elimina también la aplicación en los ajustes de Last.fm.</value></data>
+  <data name="LastFmManageApplications" xml:space="preserve"><value>Gestionar aplicaciones de Last.fm</value></data>
+  <data name="LastFmWorking" xml:space="preserve"><value>Procesando…</value></data>
+  <data name="LastFmAuthorizationHelp" xml:space="preserve"><value>Permite el acceso en el navegador, vuelve aquí y completa la autorización.</value></data>
+  <data name="LastFmUsageHelp" xml:space="preserve"><value>Solo cuenta el tiempo escuchado: canciones de más de 30 segundos, tras escuchar la mitad o 4 minutos. Se omiten canciones sin artista.</value></data>
+  <data name="LastFmPendingCount" xml:space="preserve"><value>Envíos pendientes: {0}</value></data>
+  <data name="LastFmQueueHelp" xml:space="preserve"><value>Los registros se envían por orden al recuperar la conexión. Desactivar pausa la cola; activar la reanuda. Se conservan hasta 10.000 registros.</value></data>
+  <data name="LastFmRetry" xml:space="preserve"><value>Reintentar ahora</value></data>
+  <data name="LastFmBrowserError" xml:space="preserve"><value>No se pudo abrir el navegador. Vuelve a conectar la cuenta.</value></data>
+  <data name="LastFmConnected" xml:space="preserve"><value>Conectado: {0}</value></data>
+  <data name="LastFmNotConnected" xml:space="preserve"><value>Sin conexión con Last.fm</value></data>
+  <data name="LastFmErrorNetwork" xml:space="preserve"><value>Last.fm no está disponible temporalmente. Los registros se guardan y se reintentan automáticamente.</value></data>
+  <data name="LastFmErrorCredentials" xml:space="preserve"><value>Revisa la API Key y el Shared Secret y vuelve a guardarlos.</value></data>
+  <data name="LastFmErrorAuthorizationPending" xml:space="preserve"><value>Aún no se ha autorizado el acceso. Permítelo en el navegador y completa la autorización.</value></data>
+  <data name="LastFmErrorAuthorizationExpired" xml:space="preserve"><value>La solicitud ha caducado. Vuelve a conectar la cuenta.</value></data>
+  <data name="LastFmErrorSessionExpired" xml:space="preserve"><value>La autorización ha caducado. Reconecta la cuenta; los registros pendientes se conservan.</value></data>
+  <data name="LastFmErrorRejected" xml:space="preserve"><value>Last.fm rechazó un registro, por metadatos no válidos o una fecha antigua. Se ha omitido.</value></data>
+  <data name="LastFmErrorStorage" xml:space="preserve"><value>No se pudieron leer o guardar los ajustes o la cola. Revisa los permisos y reintenta. Los archivos existentes se conservan.</value></data>
+  <data name="LastFmErrorQueueFull" xml:space="preserve"><value>La cola está llena. Conéctate a internet para enviar los registros guardados; se conservan los existentes.</value></data>
+  <data name="LastFmAccountActions" xml:space="preserve"><value>Autorización de cuenta</value></data>
+  <data name="LastFmHistoryTitle" xml:space="preserve"><value>Historial de reproducción local</value></data>
+  <data name="LastFmHistoryHelp" xml:space="preserve"><value>De forma predeterminada, envía los registros de los últimos 14 días con su hora original. Activa la opción superior para incluir los más antiguos. Se comprueban los registros existentes en línea antes de enviarlos.</value></data>
+  <data name="LastFmImportHistory" xml:space="preserve"><value>Enviar historial local</value></data>
+  <data name="LastFmCancelHistory" xml:space="preserve"><value>Cancelar importación</value></data>
+  <data name="LastFmHistoryResult" xml:space="preserve"><value>En cola: {0}; con fecha de importación: {5}; ya existentes: {1}; más de 14 días y excluidos: {2}; no aptos o incompletos: {3}; aplazados: {4} (incluidos {6} con correspondencias antiguas ambiguas que requieren revisión).</value></data>
+  <data name="LastFmIncludeOlderHistory" xml:space="preserve"><value>Enviar historial antiguo con la fecha de importación</value></data>
+  <data name="LastFmIncludeOlderHistoryHelp" xml:space="preserve"><value>Desactivado de forma predeterminada. Las reproducciones antiguas cuentan para el día de importación en Last.fm; las horas locales originales se conservan. Solo se aplica a la importación manual.</value></data>
+  <data name="ApplicationFont" xml:space="preserve">
+    <value>Fuente de la aplicación</value>
+  </data>
+  <data name="UseIndependentLyricsFont" xml:space="preserve">
+    <value>Usar una fuente independiente para las letras</value>
+  </data>
+  <data name="IndependentLyricsFontDescription" xml:space="preserve">
+    <value>Al desactivarlo, las letras usan la fuente de la aplicación. Se conserva la selección independiente.</value>
+  </data>
+  <data name="UseIndependentDesktopLyricsFont" xml:space="preserve">
+    <value>Usar una fuente independiente para las letras del escritorio</value>
+  </data>
+  <data name="IndependentDesktopLyricsFontDescription" xml:space="preserve">
+    <value>Al desactivarlo, las letras del escritorio usan la fuente de la aplicación. Se conserva la selección independiente.</value>
+  </data>
+  <data name="LastFmFavoritesTitle" xml:space="preserve"><value>Enviar favoritos</value></data>
+  <data name="LastFmFavoritesHelp" xml:space="preserve"><value>Los favoritos locales y sus eliminaciones solo se envían a Last.fm; no se descargan favoritos remotos ni se cambia el orden local. Sin conexión o con los envíos pausados se conserva el último cambio. Al desvincular o cambiar de cuenta se borran los cambios pendientes. Los favoritos existentes se envían manualmente.</value></data>
+  <data name="LastFmFavoritePendingCount" xml:space="preserve"><value>Cambios de favoritos pendientes: {0}</value></data>
+  <data name="LastFmImportFavorites" xml:space="preserve"><value>Enviar favoritos existentes</value></data>
+  <data name="LastFmFavoriteResult" xml:space="preserve"><value>{0} pistas en cola; {1} sin título o artista.</value></data>
+  <data name="LastFmCancelFavoriteImport" xml:space="preserve"><value>Cancelar importación</value></data>
+  <data name="LastFmFavoriteImportCanceled" xml:space="preserve"><value>Importación cancelada; los favoritos ya en cola se seguirán enviando.</value></data>
+  <data name="DspPcmResample" xml:space="preserve"><value>Remuestreo PCM</value></data>
+  <data name="DspPcmResampleHelp" xml:space="preserve"><value>Vuelve a cargar desde la posición actual. Los flujos DSD se omiten y se mantiene la alternativa del dispositivo.</value></data>
+  <data name="DspPcmSourceRate" xml:space="preserve"><value>Frecuencia original</value></data>
+  <data name="DspPcmFixedRate" xml:space="preserve"><value>Frecuencia fija</value></data>
+  <data name="DspPcmIntegerRate" xml:space="preserve"><value>Múltiplo entero del origen</value></data>
+  <data name="DspPcmTargetRate" xml:space="preserve"><value>Frecuencia de muestreo objetivo</value></data>
+  <data name="DspTruePeakLimiter" xml:space="preserve"><value>Protección True Peak</value></data>
+  <data name="DspTruePeakHelp" xml:space="preserve"><value>Interpolación 4× y anticipación de 5 ms para PCM final; no cubre la mezcla del sistema ni el dispositivo.</value></data>
+  <data name="DspTruePeakCeiling" xml:space="preserve"><value>Techo de pico compartido (dB)</value></data>
+  <data name="DspPcmDither" xml:space="preserve"><value>Dither TPDF en salida entera</value></data>
+  <data name="DspPcmDitherHelp" xml:space="preserve"><value>Desactivado inicialmente. Para reducir profundidad tras DSP; desactívelo para reproducción transparente.</value></data>
+  <data name="DspCrossfeedCutoff" xml:space="preserve"><value>Corte Crossfeed (Hz)</value></data>
+  <data name="DspCrossfeedAmount" xml:space="preserve"><value>Intensidad Crossfeed (%)</value></data>
+  <data name="MusicTagAlbumArtist.Text" xml:space="preserve">
+    <value>Artista del álbum</value>
+  </data>
+  <data name="MusicTagAlbumArtistInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="MusicTagGenre.Text" xml:space="preserve">
+    <value>Género</value>
+  </data>
+  <data name="MusicTagGenreInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="MusicTagComposer.Text" xml:space="preserve">
+    <value>Compositor</value>
+  </data>
+  <data name="MusicTagComposerInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="MusicTagLyricist.Text" xml:space="preserve">
+    <value>Letrista</value>
+  </data>
+  <data name="MusicTagLyricistInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="MusicTagConductor.Text" xml:space="preserve">
+    <value>Director</value>
+  </data>
+  <data name="MusicTagConductorInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="MusicTagCatalogNumber.Text" xml:space="preserve">
+    <value>Número de catálogo</value>
+  </data>
+  <data name="MusicTagCatalogNumberInput.PlaceholderText" xml:space="preserve">
+    <value>Sin especificar (opcional)</value>
+  </data>
+  <data name="DspPcmIntegerLimit" xml:space="preserve"><value>Límite de múltiplos enteros</value></data>
+  <data name="DspPeakCeilingHelp" xml:space="preserve"><value>El mismo techo limita los picos estimados de la fuente al normalizar, los picos de muestras del compresor antes del volumen y los picos verdaderos estimados del PCM final con True Peak.</value></data>
+  <data name="DspCrossfeedCustom" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="HomeNav.Text" xml:space="preserve"><value>Inicio</value></data>
+  <data name="HomeTitle.Text" xml:space="preserve"><value>Inicio</value></data>
+  <data name="HomeCombox.Content" xml:space="preserve"><value>Inicio</value></data>
+  <data name="HomeRefresh.Content" xml:space="preserve"><value>Cambiar selección</value></data>
+  <data name="HomeFeatured.Text" xml:space="preserve"><value>DE TU MÚSICA</value></data>
+  <data name="HomePlay.Text" xml:space="preserve"><value>Empezar a escuchar</value></data>
+  <data name="HomePlayTheme.AutomationProperties.Name" xml:space="preserve"><value>Reproducir selección</value></data>
+  <data name="HomePlaySong.AutomationProperties.Name" xml:space="preserve"><value>Reproducir esta canción</value></data>
+  <data name="HomeFavorite.AutomationProperties.Name" xml:space="preserve"><value>Cambiar favorito</value></data>
+  <data name="HomeAddToQueue.AutomationProperties.Name" xml:space="preserve"><value>Añadir a la cola de reproducción actual</value></data>
+  <data name="HomePrevious.AutomationProperties.Name" xml:space="preserve"><value>Selección anterior</value></data>
+  <data name="HomeNext.AutomationProperties.Name" xml:space="preserve"><value>Siguiente selección</value></data>
+  <data name="HomeFamiliarTitle.Text" xml:space="preserve"><value>Lo que más escuchas</value></data>
+  <data name="HomeSoundalikesTitle.Text" xml:space="preserve"><value>Sonidos similares</value></data>
+  <data name="HomeRediscoverTitle.Text" xml:space="preserve"><value>Vuelve a escucharlas</value></data>
+  <data name="HomeReasonRediscover" xml:space="preserve"><value>Ya la escuchaste, pero no hay escuchas válidas en los últimos 30 días</value></data>
+  <data name="HomeDiscoveryTitle.Text" xml:space="preserve"><value>Explora otros géneros</value></data>
+  <data name="HomeLoading.Text" xml:space="preserve"><value>Preparando tu música</value></data>
+  <data name="HomeEmptyTitle.Text" xml:space="preserve"><value>Empieza con tu música</value></data>
+  <data name="HomeEmptySubtitle.Text" xml:space="preserve"><value>Añade una carpeta de música. Tus escuchas y favoritos darán forma a las recomendaciones.</value></data>
+  <data name="HomeAddFolder.Content" xml:space="preserve"><value>Añadir carpeta de música</value></data>
+  <data name="HomeUnavailable" xml:space="preserve"><value>Tus fuentes de música no están disponibles. Comprueba la conexión o administra las fuentes.</value></data>
+  <data name="HomeRetry.Content" xml:space="preserve"><value>Reintentar</value></data>
+  <data name="HomeExplore" xml:space="preserve"><value>Explora tu biblioteca</value></data>
+  <data name="HomeForYou" xml:space="preserve"><value>Para ti</value></data>
+  <data name="HomeFamiliar" xml:space="preserve"><value>Lo que más escuchas</value></data>
+  <data name="HomeDiscovery" xml:space="preserve"><value>Explora otros géneros</value></data>
+  <data name="HomeFeaturedDescription" xml:space="preserve"><value>Sonidos familiares y nuevos descubrimientos de tu biblioteca.</value></data>
+  <data name="HomeFamiliarDescription" xml:space="preserve"><value>Vuelve a la música que has escuchado con atención.</value></data>
+  <data name="HomeDiscoveryDescription" xml:space="preserve"><value>Dale variedad a tu día con otros géneros.</value></data>
+  <data name="HomeReasonArtist" xml:space="preserve"><value>Porque escuchas a {0}</value></data>
+  <data name="HomeReasonGenre" xml:space="preserve"><value>De un género que disfrutas: {0}</value></data>
+  <data name="HomeReasonFavorite" xml:space="preserve"><value>De tus favoritos</value></data>
+  <data name="HomeReasonFamiliar" xml:space="preserve"><value>Una de tus favoritas recientes</value></data>
+  <data name="HomeReasonExplore" xml:space="preserve"><value>Descubre más de tu biblioteca</value></data>
+  <data name="HomeError" xml:space="preserve"><value>No se pudo actualizar la selección. Vuelve a intentarlo.</value></data>
+  <data name="HomePlaybackError" xml:space="preserve"><value>No se pudo reproducir la música. Vuelve a intentarlo.</value></data>
+  <data name="HomeFollowing.AutomationProperties.Name" xml:space="preserve"><value>Cambiar a otra selección</value></data>
+  <data name="HomeFavorite.ToolTipService.ToolTip" xml:space="preserve"><value>Cambiar favorito</value></data>
+  <data name="HomePlaySong.ToolTipService.ToolTip" xml:space="preserve"><value>Reproducir esta canción</value></data>
+  <data name="HomePrevious.ToolTipService.ToolTip" xml:space="preserve"><value>Selección anterior</value></data>
+  <data name="HomeNext.ToolTipService.ToolTip" xml:space="preserve"><value>Siguiente selección</value></data>
+  <data name="HomeAddToQueue.ToolTipService.ToolTip" xml:space="preserve"><value>Añadir a la cola de reproducción actual</value></data>
+  <data name="HomeShelfPrevious.AutomationProperties.Name" xml:space="preserve"><value>Canciones anteriores</value></data>
+  <data name="HomeShelfPrevious.ToolTipService.ToolTip" xml:space="preserve"><value>Canciones anteriores</value></data>
+  <data name="HomeShelfNext.AutomationProperties.Name" xml:space="preserve"><value>Canciones siguientes</value></data>
+  <data name="HomeShelfNext.ToolTipService.ToolTip" xml:space="preserve"><value>Canciones siguientes</value></data>
+  <data name="HomeNoPlaylists" xml:space="preserve"><value>Aún no hay listas de reproducción</value></data>
+  <data name="HomePlaylistAddFailed" xml:space="preserve"><value>No se pudo añadir la canción a la lista. Inténtalo de nuevo.</value></data>
+  <data name="HomeSongTags.Text" xml:space="preserve"><value>Información de la canción</value></data>
+  <data name="HomeSongAudio.Text" xml:space="preserve"><value>Propiedades de audio</value></data>
+  <data name="HomeSongChannels.Text" xml:space="preserve"><value>Canales</value></data>
+  <data name="HomeSongFormat.Text" xml:space="preserve"><value>Formato</value></data>
+  <data name="HomeSongOpen.AutomationProperties.HelpText" xml:space="preserve"><value>Abrir propiedades de la canción</value></data>
+  <data name="HomeDetailsOpenLocation.AutomationProperties.Name" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="HomeDetailsOpenLocation.ToolTipService.ToolTip" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="HomeDetailsReadEmbedded.AutomationProperties.Name" xml:space="preserve"><value>Recuperar la metainformación del archivo</value></data>
+  <data name="HomeDetailsReadEmbedded.ToolTipService.ToolTip" xml:space="preserve"><value>Recuperar la metainformación del archivo</value></data>
+  <data name="HomeDetailsExportLyrics.AutomationProperties.Name" xml:space="preserve"><value>Guardar la letra lrc en el dispositivo local</value></data>
+  <data name="HomeDetailsExportLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>Guardar la letra lrc en el dispositivo local</value></data>
+  <data name="HomeDetailsRefreshLyrics.AutomationProperties.Name" xml:space="preserve"><value>Emparejar letras en línea</value></data>
+  <data name="HomeDetailsRefreshLyrics.ToolTipService.ToolTip" xml:space="preserve"><value>Emparejar letras en línea</value></data>
+  <data name="HomeDetailsFindCover.AutomationProperties.Name" xml:space="preserve"><value>Emparejar portada en línea</value></data>
+  <data name="HomeDetailsFindCover.ToolTipService.ToolTip" xml:space="preserve"><value>Emparejar portada en línea</value></data>
+  <data name="HomeDetailsExportCover.AutomationProperties.Name" xml:space="preserve"><value>Guardar en disco local</value></data>
+  <data name="HomeDetailsExportCover.ToolTipService.ToolTip" xml:space="preserve"><value>Guardar en disco local</value></data>
+  <data name="HomeDetailsChooseCover.AutomationProperties.Name" xml:space="preserve"><value>Editar portada</value></data>
+  <data name="HomeDetailsChooseCover.ToolTipService.ToolTip" xml:space="preserve"><value>Editar portada</value></data>
+  <data name="HomeDetailsFiles.Text" xml:space="preserve"><value>Información del archivo</value></data>
+  <data name="HomeDetailsCredits.Header" xml:space="preserve"><value>Créditos y publicación</value></data>
+  <data name="HomeDetailsArtworkMenu.AutomationProperties.Name" xml:space="preserve"><value>Opciones de portada</value></data>
+  <data name="HomeDetailsArtworkMenu.ToolTipService.ToolTip" xml:space="preserve"><value>Opciones de portada</value></data>
+  <data name="HomeDetailsLyricsTools.AutomationProperties.Name" xml:space="preserve"><value>Herramientas de letras</value></data>
+  <data name="HomeDetailsLyricsTools.ToolTipService.ToolTip" xml:space="preserve"><value>Herramientas de letras</value></data>
+  <data name="HomeDetailsLyricsTab.Text" xml:space="preserve"><value>Letras</value></data>
+  <data name="HomeDetailsRestoreLrc.Text" xml:space="preserve"><value>Restaurar LRC anterior</value></data>
+  <data name="HomeDetailsRestoreKrc.Text" xml:space="preserve"><value>Restaurar KRC anterior</value></data>
+  <data name="HomeDetailsOpenLocation.Content" xml:space="preserve"><value>Abrir ubicación del archivo</value></data>
+  <data name="HomeDetailsFindCover.Text" xml:space="preserve"><value>Emparejar portada en línea</value></data>
+  <data name="HomeDetailsChooseCover.Text" xml:space="preserve"><value>Editar portada</value></data>
+  <data name="HomeDetailsExportCover.Text" xml:space="preserve"><value>Guardar en disco local</value></data>
+  <data name="HomeDetailsReadEmbedded.Text" xml:space="preserve"><value>Recuperar la metainformación del archivo</value></data>
+  <data name="HomeDetailsRefreshLyrics.Text" xml:space="preserve"><value>Emparejar letras en línea</value></data>
+  <data name="HomeDetailsExportLyrics.Text" xml:space="preserve"><value>Guardar la letra lrc en el dispositivo local</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Localizar pista actual</value></data>
+  <data name="LocateCurrentTrackButton.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve"><value>Localizar pista actual</value></data>
+  <data name="AnalysisTitle" xml:space="preserve"><value>Análisis musical en segundo plano</value></data>
+  <data name="AnalysisDescription" xml:space="preserve"><value>Extrae características de timbre y ritmo del audio disponible localmente.</value></data>
+  <data name="AnalysisProgress" xml:space="preserve"><value>Completados {0} / encontrados {1} · en cola {2} · fallidos {3}</value></data>
+  <data name="AnalysisIdle" xml:space="preserve"><value>Esperando nueva música</value></data>
+  <data name="AnalysisDisabled" xml:space="preserve"><value>Análisis desactivado</value></data>
+  <data name="AnalysisScanning" xml:space="preserve"><value>Comprobando archivos aptos</value></data>
+  <data name="AnalysisRunning" xml:space="preserve"><value>Analizando</value></data>
+  <data name="AnalysisError" xml:space="preserve"><value>Análisis interrumpido; se reintentará</value></data>
+  <data name="HomeReasonAudio" xml:space="preserve"><value>Estilo musical similar</value></data>
+  <data name="HomeReasonCommunity" xml:space="preserve"><value>Similar en Last.fm</value></data>
+  <data name="AnalysisScope" xml:space="preserve"><value>Analiza el audio disponible localmente con un bajo uso de CPU en segundo plano.</value></data>
+  <data name="AlbumDetailsInfoTab.Text" xml:space="preserve"><value>Información del álbum</value></data>
+  <data name="AlbumDetailsTracksTab.Text" xml:space="preserve"><value>Pistas</value></data>
+  <data name="AlbumDetailsWriteFailed" xml:space="preserve"><value>No se pudo escribir en {0} archivo(s): {1}</value></data>
+  <data name="SpectrumTab.Text" xml:space="preserve"><value>Espectro</value></data>
+  <data name="SpectrumReset.ToolTipService.ToolTip" xml:space="preserve"><value>Restablecer vista</value></data>
+  <data name="SpectrumOptions.ToolTipService.ToolTip" xml:space="preserve"><value>Opciones del espectro</value></data>
+  <data name="SpectrumChannel.Header" xml:space="preserve"><value>Canal</value></data>
+  <data name="SpectrumCombined.Content" xml:space="preserve"><value>Combinado</value></data>
+  <data name="SpectrumLeft.Content" xml:space="preserve"><value>Izquierdo</value></data>
+  <data name="SpectrumRight.Content" xml:space="preserve"><value>Derecho</value></data>
+  <data name="SpectrumResolution.Header" xml:space="preserve"><value>Resolución de frecuencia (FFT)</value></data>
+  <data name="SpectrumMinimum.Header" xml:space="preserve"><value>Nivel mínimo (dBFS)</value></data>
+  <data name="SpectrumMaximum.Header" xml:space="preserve"><value>Nivel máximo (dBFS)</value></data>
+  <data name="SpectrumAnalyzing" xml:space="preserve"><value>Analizando audio…</value></data>
+  <data name="SpectrumNeedsCache" xml:space="preserve"><value>Se necesita el archivo de audio completo en caché.</value></data>
+  <data name="SpectrumFailed" xml:space="preserve"><value>No se pudo analizar la pista. Vuelve a intentarlo.</value></data>
+  <data name="SpectrumDownmix" xml:space="preserve"><value>Mezcla estéreo</value></data>
+  <data name="SpectrumChart.AutomationProperties.Name" xml:space="preserve"><value>Espectrograma de audio</value></data>
+  <data name="SpectrumChart.AutomationProperties.HelpText" xml:space="preserve"><value>Rueda para ampliar el tiempo, Mayús+rueda para ampliar la frecuencia. Arrastra para desplazar; Izquierda/Derecha desplaza el tiempo, Arriba/Abajo amplía la frecuencia, Inicio restablece. Doble clic para buscar en la pista actual.</value></data>
+  <data name="SpectrumReset.AutomationProperties.Name" xml:space="preserve"><value>Restablecer vista</value></data>
+  <data name="SpectrumOptions.AutomationProperties.Name" xml:space="preserve"><value>Opciones del espectro</value></data>
+  <data name="SpectrumTransparency.ToolTipService.ToolTip" xml:space="preserve"><value>Modo opaco (desactivar para transparencia de niveles bajos)</value></data>
+  <data name="SpectrumTransparency.AutomationProperties.Name" xml:space="preserve"><value>Modo opaco</value></data>
+  <data name="SpectrumInteractionHint.Text" xml:space="preserve"><value>Rueda: ampliar tiempo · Mayús+rueda: ampliar frecuencia · Arrastrar: desplazar</value></data>
+  <data name="HomeNoNewRecommendations" xml:space="preserve"><value>No hay nuevas recomendaciones. Se excluyen las canciones cuyos títulos ya están en Favoritos o listas. Añade más música e inténtalo de nuevo.</value></data>
+  <data name="FolderBrowserTitle" xml:space="preserve">
+    <value>Biblioteca de listas</value>
+  </data>
+  <data name="FolderBrowserEmpty" xml:space="preserve">
+    <value>No hay canciones en esta carpeta</value>
+  </data>
+  <data name="FolderBrowserEmptyHint" xml:space="preserve">
+    <value>Selecciona una carpeta en el árbol de la izquierda o añade una carpeta de música.</value>
+  </data>
+  <data name="FolderBrowserLoadError" xml:space="preserve">
+    <value>No se pudieron cargar las carpetas. Vuelve a intentarlo.</value>
+  </data>
+  <data name="FolderBrowserSummary" xml:space="preserve">
+    <value>{0} canciones</value>
+  </data>
+  <data name="FolderBrowserRetry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="FolderBrowserResizePanes" xml:space="preserve">
+    <value>Ajustar el ancho de carpetas y canciones</value>
+  </data>
+  <data name="SongVersions" xml:space="preserve"><value>Versiones</value></data>
+  <data name="SongVersionsAuto" xml:space="preserve"><value>La reproducción automática da prioridad a los archivos locales disponibles, seguidos de las versiones en caché completa y las versiones en línea. Entre versiones comparables, se elige la de mayor calidad.</value></data>
+  <data name="SongVersionsRemoveMissing" xml:space="preserve"><value>Quitar versión ausente</value></data>
+  <data name="SongVersionsManual" xml:space="preserve"><value>Versión preferida fijada; la reproducción normal puede usar otra si no está disponible.</value></data>
+  <data name="SongVersionsPreferred" xml:space="preserve"><value>Preferida</value></data>
+  <data name="SongVersionsPlaying" xml:space="preserve"><value>Reproduciendo</value></data>
+  <data name="SongVersionsOwnLyrics" xml:space="preserve"><value>Letra propia</value></data>
+  <data name="SongVersionsMissing" xml:space="preserve"><value>Archivo ausente</value></data>
+  <data name="SongVersionsOffline" xml:space="preserve"><value>Sin conexión</value></data>
+  <data name="SongVersionsAvailable" xml:space="preserve"><value>Disponible</value></data>
+  <data name="SongVersionsPlay" xml:space="preserve"><value>Reproducir esta versión</value></data>
+  <data name="SongVersionsSetPreferred" xml:space="preserve"><value>Establecer como preferida</value></data>
+  <data name="SongVersionsUseAuto" xml:space="preserve"><value>Elegir automáticamente</value></data>
+  <data name="SongVersionsLink" xml:space="preserve"><value>Vincular versión existente</value></data>
+  <data name="SongVersionsSplit" xml:space="preserve"><value>Separar como canción</value></data>
+  <data name="SongVersionsUndo" xml:space="preserve"><value>Deshacer última agrupación</value></data>
+  <data name="SongVersionsUseSharedLyrics" xml:space="preserve"><value>Usar letra compartida</value></data>
+  <data name="SongVersionsNoCandidates" xml:space="preserve"><value>No hay otra canción con el mismo título, artista y álbum.</value></data>
+  <data name="SongVersionsLinkDescription" xml:space="preserve"><value>Elija un archivo coincidente. Etiquetas y portadas se conservan. Separe remasterizaciones y otras interpretaciones.</value></data>
+  <data name="SongVersionsMergeTitle" xml:space="preserve"><value>Confirmar agrupación</value></data>
+  <data name="SongVersionsMergeDescription" xml:space="preserve"><value>Los archivos no cambian. Se combinan favoritos. Las posiciones de lista permanecen y siguen la preferencia. Elija letra compartida; las distintas se conservan por versión y para recuperar. La reproducción continúa.</value></data>
+  <data name="SongVersionsSharedLyricsChoice" xml:space="preserve"><value>Letra compartida predeterminada</value></data>
+  <data name="SongVersionsLyricsTarget" xml:space="preserve"><value>Usar letra de canción actual</value></data>
+  <data name="SongVersionsLyricsOther" xml:space="preserve"><value>Usar letra de canción vinculada</value></data>
+  <data name="SongVersionsCollapseDuplicates" xml:space="preserve"><value>Combinar posiciones duplicadas (se conservan por defecto)</value></data>
+  <data name="SongVersionsConfirm" xml:space="preserve"><value>Confirmar</value></data>
+  <data name="SongVersionsCancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="SongVersionsConflict" xml:space="preserve"><value>Los datos cambiaron o las versiones no coinciden. Actualice y revise.</value></data>
+  <data name="SongVersionsRecoveryConflict" xml:space="preserve"><value>Los cambios posteriores impiden deshacer sin sobrescribir. Conserve los datos y separe versiones.</value></data>
+  <data name="SongVersionsNoOperation" xml:space="preserve"><value>No hay agrupaciones que deshacer.</value></data>
+  <data name="SongVersionsSaved" xml:space="preserve"><value>Guardado.</value></data>
+  <data name="SongVersionsUnavailable" xml:space="preserve"><value>Esta versión o todas las versiones del ámbito no están disponibles.</value></data>
+  <data name="SongVersionsFileChanged" xml:space="preserve"><value>La identidad del archivo cambió. Se conserva la escritura pendiente; revise el destino.</value></data>
+  <data name="MusicMetadataConflict" xml:space="preserve"><value>Otra operación cambió las etiquetas. Conserve el borrador y revise.</value></data>
+  <data name="SongVersionsDraftHint" xml:space="preserve"><value>Guarda los borradores antes de vincular, separar o deshacer.</value></data>
+  <data name="SongVersionsMergeStats" xml:space="preserve"><value>{0} versiones; {1} grupos favoritos; {2} entradas de listas, con {3} duplicados opcionales.</value></data>
+  <data name="MusicDetailsDatabaseSaveFailed" xml:space="preserve"><value>No se pudieron guardar los cambios de la canción. Vuelve a abrir los detalles de la canción e inténtalo de nuevo.</value></data>
+  <data name="UsbExportFailed" xml:space="preserve"><value>Se produjo un error al transferir a {0}: {1}. Se conservan los archivos ya copiados. Consulta el registro para ver los detalles.</value></data>
+  <data name="UsbExportIncomplete" xml:space="preserve"><value>Transferencia incompleta</value></data>
+  <data name="UsbExportSummary" xml:space="preserve"><value>{0}: audio enviado {1}/{2}, sin enviar {3}, letras incompletas {4}.</value></data>
+  <data name="UsbExportFailureExamples" xml:space="preserve"><value>Ejemplos de errores:
+{0}
+Consulta el registro para ver todos los detalles.</value></data>
+  <data name="UsbExportStatusFailed" xml:space="preserve"><value>Los archivos copiados se conservan, pero no se pudo actualizar por completo su registro de transferencia.</value></data>
+  <data name="UsbExportPathConflict" xml:space="preserve"><value>Ruta de destino en conflicto o pertenencia del archivo sin confirmar. Se ha omitido para evitar sobrescrituras: {0}</value></data>
+
+  <data name="NeteaseSignIn" xml:space="preserve">
+    <value>Iniciar con QR</value>
+  </data>
+  <data name="NeteaseRefresh" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="NeteaseSignOut" xml:space="preserve">
+    <value>Cerrar sesión</value>
+  </data>
+  <data name="NeteaseSignedIn" xml:space="preserve">
+    <value>Sesión iniciada</value>
+  </data>
+  <data name="NeteaseSignedOut" xml:space="preserve">
+    <value>Sin sesión. Escanea para sincronizar listas y roaming.</value>
+  </data>
+  <data name="NeteaseSessionExpired" xml:space="preserve">
+    <value>La sesión caducó, escanea de nuevo</value>
+  </data>
+  <data name="NeteaseRiskControl" xml:space="preserve">
+    <value>Bloqueado por control de riesgos, inténtalo más tarde</value>
+  </data>
+  <data name="NeteaseRateLimited" xml:space="preserve">
+    <value>Demasiadas solicitudes, pausado temporalmente</value>
+  </data>
+  <data name="NeteaseLoadFailed" xml:space="preserve">
+    <value>Error en la solicitud a NetEase</value>
+  </data>
+  <data name="NeteasePlaylistCount" xml:space="preserve">
+    <value>{0} listas sincronizadas</value>
+  </data>
+  <data name="NeteaseLoginClose" xml:space="preserve">
+    <value>Cerrar</value>
+  </data>
+  <data name="NeteaseLoginHint" xml:space="preserve">
+    <value>Escanea el código QR con la app NetEase Cloud Music y confirma en tu teléfono.</value>
+  </data>
+  <data name="NeteaseQrPreparing" xml:space="preserve">
+    <value>Generando código QR…</value>
+  </data>
+  <data name="NeteaseQrWaiting" xml:space="preserve">
+    <value>Esperando escaneo</value>
+  </data>
+  <data name="NeteaseQrScanned" xml:space="preserve">
+    <value>Escaneado, confirma en tu teléfono</value>
+  </data>
+  <data name="NeteaseQrExpired" xml:space="preserve">
+    <value>El código QR caducó</value>
+  </data>
+  <data name="NeteaseQrAuthorized" xml:space="preserve">
+    <value>Autorizado</value>
+  </data>
+  <data name="NeteaseQrRefresh" xml:space="preserve">
+    <value>Regenerar</value>
+  </data>
+  <data name="NeteaseUnofficialNotice" xml:space="preserve">
+    <value>API no oficial, solo para estudio personal; un uso anómalo puede restringir tu cuenta.</value>
+  </data>
+
+  <data name="NeteaseImport" xml:space="preserve">
+    <value>Sincronizar listas</value>
+  </data>
+  <data name="NeteaseImporting" xml:space="preserve">
+    <value>Sincronizando listas: {0}/{1}</value>
+  </data>
+  <data name="NeteaseImportDone" xml:space="preserve">
+    <value>Listas sincronizadas. Se añadieron {0} pistas nuevas.</value>
+  </data>
+  <data name="DesktopMiniPlayerToggle" xml:space="preserve"><value>Minireproductor de escritorio</value></data>
+  <data name="DesktopMiniPlayerDescription" xml:space="preserve"><value>Muestra una tarjeta flotante redondeada en el escritorio para controlar rápidamente la reproducción, el volumen y el progreso.</value></data>
+  <data name="DesktopMiniPlayerShow" xml:space="preserve"><value>Mostrar minireproductor</value></data>
+  <data name="DesktopMiniPlayerHide" xml:space="preserve"><value>Ocultar minireproductor</value></data>
+  <data name="DesktopMiniPlayerExpand" xml:space="preserve"><value>Abrir ventana principal</value></data>
+  <data name="DesktopMiniPlayerPin" xml:space="preserve"><value>Siempre visible</value></data>
+  <data name="DesktopMiniPlayerUnpin" xml:space="preserve"><value>Desfijar de arriba</value></data>
+  <data name="DesktopMiniPlayerClose" xml:space="preserve"><value>Cerrar minireproductor</value></data>
+  <data name="DesktopMiniPlayerResetPosition" xml:space="preserve"><value>Restablecer posición</value></data>
+  <data name="DesktopMiniPlayerNoTrack" xml:space="preserve"><value>Sin reproducción</value></data>
+  <data name="GreetingMorning" xml:space="preserve"><value>Buenos días</value></data>
+  <data name="GreetingNoon" xml:space="preserve"><value>Buen mediodía</value></data>
+  <data name="GreetingAfternoon" xml:space="preserve"><value>Buenas tardes</value></data>
+  <data name="GreetingEvening" xml:space="preserve"><value>Buenas noches</value></data>
+  <data name="SongViewList" xml:space="preserve"><value>Vista de lista</value></data>
+  <data name="SongViewGrid" xml:space="preserve"><value>Vista de cuadrícula</value></data>
+  <data name="NeteasePlaylistFolder" xml:space="preserve">
+    <value>Listas de NetEase</value>
+  </data>
+  <data name="NeteaseCacheFolder" xml:space="preserve">
+    <value>Caché de NetEase</value>
+  </data>
+  <data name="NeteaseCacheOpenFolder" xml:space="preserve">
+    <value>Abrir carpeta de caché</value>
+  </data>
+  <data name="NeteaseCacheOpenFailed" xml:space="preserve">
+    <value>No se pudo abrir la carpeta de caché.</value>
+  </data>
+  <data name="NeteaseCacheAction" xml:space="preserve">
+    <value>Transcodificar y guardar localmente</value>
+  </data>
+  <data name="NeteaseCacheUnavailable" xml:space="preserve">
+    <value>La pista completa no está disponible para esta cuenta.</value>
+  </data>
+  <data name="NeteaseCacheFailed" xml:space="preserve">
+    <value>No se pudo guardar. Comprueba la conexión y el espacio en disco.</value>
+  </data>
+  <data name="NeteaseCacheFormat" xml:space="preserve">
+    <value>Formato de caché</value>
+  </data>
+  <data name="NeteaseCacheFormatDescription" xml:space="preserve">
+    <value>MP4 usa AAC. Se guarda en FLAC cuando hay una fuente sin pérdida y en MP3 cuando la fuente tiene pérdida.</value>
+  </data>
+  <data name="NeteaseCacheQuality" xml:space="preserve">
+    <value>Calidad de origen de la caché</value>
+  </data>
+  <data name="NeteaseCacheQualityDescription" xml:space="preserve">
+    <value>Si la pista completa no está disponible en el nivel elegido, se usa un nivel inferior disponible.</value>
+  </data>
+  <data name="NeteaseCacheQualityHighest" xml:space="preserve">
+    <value>Máxima disponible</value>
+  </data>
+  <data name="NeteaseCacheQualityLossless" xml:space="preserve">
+    <value>Sin pérdida</value>
+  </data>
+  <data name="NeteaseCacheQualityHigh" xml:space="preserve">
+    <value>Alta</value>
+  </data>
+  <data name="NeteaseCacheQualityStandard" xml:space="preserve">
+    <value>Estándar</value>
+  </data>
+  <data name="CacheQueueTitle" xml:space="preserve">
+    <value>Cola de caché</value>
+  </data>
+  <data name="CacheQueueAdded" xml:space="preserve">
+    <value>Añadido a la cola de caché</value>
+  </data>
+  <data name="CacheQueueOpenLibrary" xml:space="preserve">
+    <value>Ver la caché de NetEase</value>
+  </data>
+  <data name="CacheQueueEmpty" xml:space="preserve">
+    <value>No hay tareas de caché</value>
+  </data>
+  <data name="CacheJobWaiting" xml:space="preserve">
+    <value>En espera</value>
+  </data>
+  <data name="CacheJobDownloading" xml:space="preserve">
+    <value>Descargando</value>
+  </data>
+  <data name="CacheJobEncoding" xml:space="preserve">
+    <value>Convirtiendo</value>
+  </data>
+  <data name="CacheJobRegistering" xml:space="preserve">
+    <value>Añadiendo a la biblioteca</value>
+  </data>
+  <data name="CacheJobResolving" xml:space="preserve">
+    <value>Buscando la fuente de audio</value>
+  </data>
+  <data name="CacheJobRetry" xml:space="preserve">
+    <value>Reintentar</value>
+  </data>
+  <data name="CacheJobDismiss" xml:space="preserve">
+    <value>Quitar</value>
+  </data>
+  <data name="CacheBatchConfirm" xml:space="preserve">
+    <value>Guardar selección ({0})</value>
+  </data>
+  <data name="CacheBatchTitle" xml:space="preserve">
+    <value>Guardar en lote</value>
+  </data>
+  <data name="CacheBatchCancel" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="CacheStatusAvailable" xml:space="preserve">
+    <value>En caché</value>
+  </data>
+  <data name="OnlineMusicSources" xml:space="preserve">
+    <value>Fuentes en línea</value>
+  </data>
+  <data name="CacheQueueActive" xml:space="preserve">
+    <value>En curso</value>
+  </data>
+  <data name="CacheQueueCompleted" xml:space="preserve">
+    <value>Completados</value>
+  </data>
+  <data name="CacheQueueNoCompleted" xml:space="preserve">
+    <value>No hay descargas completadas</value>
+  </data>
+  <data name="CacheSelectAll" xml:space="preserve">
+    <value>Seleccionar todo</value>
+  </data>
+  <data name="CacheClearSelection" xml:space="preserve">
+    <value>Deseleccionar todo</value>
+  </data>
+  <data name="GlobalSearchTitle" xml:space="preserve">
+    <value>Buscar toda la música</value>
+  </data>
+  <data name="GlobalSearchLoading" xml:space="preserve">
+    <value>Buscando…</value>
+  </data>
+  <data name="GlobalSearchEmpty" xml:space="preserve">
+    <value>No se encontraron canciones</value>
+  </data>
+  <data name="GlobalSearchLoadMore" xml:space="preserve">
+    <value>Cargar más resultados en línea</value>
+  </data>
+  <data name="GlobalSearchFailed" xml:space="preserve">
+    <value>La búsqueda no está disponible. Inténtalo de nuevo.</value>
+  </data>
+  <data name="GlobalSearchOnlineFailed" xml:space="preserve">
+    <value>La búsqueda en línea de NetEase no está disponible. Se muestran los resultados de la biblioteca.</value>
+  </data>
+  <data name="NeteaseSourceTitle" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="NeteaseSongCollect" xml:space="preserve">
+    <value>Añadir a una lista de NetEase</value>
+  </data>
+  <data name="NeteaseSongCollected" xml:space="preserve">
+    <value>Guardada en una lista de NetEase</value>
+  </data>
+  <data name="NeteaseSongCollectFailed" xml:space="preserve">
+    <value>No se pudo añadir a la lista. Inténtalo de nuevo.</value>
+  </data>
+  <data name="NeteaseSongCollectedIn" xml:space="preserve">
+    <value>Añadida a «{0}» y sincronizada con NetEase.</value>
+  </data>
+  <data name="NeteaseSongCollectedCloudOnly" xml:space="preserve">
+    <value>Añadida a «{0}» en la nube. La biblioteca se actualizará en la próxima sincronización.</value>
+  </data>
+  <data name="NeteaseSongCollectionsUnavailable" xml:space="preserve">
+    <value>Las listas de NetEase no están disponibles</value>
+  </data>
+  <data name="NeteaseSongNoOwnedPlaylists" xml:space="preserve">
+    <value>Esta cuenta no ha creado listas</value>
+  </data>
+  <data name="NeteaseAccessNoRights" xml:space="preserve">
+    <value>Sin derechos de reproducción</value>
+  </data>
+  <data name="NeteaseAccessFull" xml:space="preserve">
+    <value>Canción completa disponible</value>
+  </data>
+  <data name="NeteaseAccessTrialSeconds" xml:space="preserve">
+    <value>Solo muestra ({0} s)</value>
+  </data>
+  <data name="NeteaseAccessTrial" xml:space="preserve">
+    <value>Solo muestra</value>
+  </data>
+  <data name="NeteaseAccessMember" xml:space="preserve">
+    <value>Requiere suscripción</value>
+  </data>
+  <data name="NeteaseAccessPaid" xml:space="preserve">
+    <value>Requiere compra</value>
+  </data>
+  <data name="NeteaseAccessUnavailable" xml:space="preserve">
+    <value>No disponible ahora</value>
+  </data>
+  <data name="NeteaseAccessUnknown" xml:space="preserve">
+    <value>Permiso de reproducción sin confirmar</value>
+  </data>
+  <data name="NeteaseAccessHigher" xml:space="preserve">
+    <value>Calidad superior</value>
+  </data>
+  <data name="NeteaseRemoveFromPlaylist" xml:space="preserve">
+    <value>Quitar de la lista</value>
+  </data>
+  <data name="NeteaseMoveToPlaylist" xml:space="preserve">
+    <value>Mover a otra lista</value>
+  </data>
+  <data name="NeteasePlaylistEditFailed" xml:space="preserve">
+    <value>No se pudo modificar la lista de NetEase. Inténtalo de nuevo.</value>
+  </data>
+  <data name="NeteaseMoveNoDestination" xml:space="preserve">
+    <value>No hay otra lista creada por esta cuenta.</value>
+  </data>
+  <data name="NeteaseMoveOriginUnconfirmed" xml:space="preserve">
+    <value>Añadida a «{0}». No se ha confirmado la eliminación de la lista de origen.</value>
+  </data>
+  <data name="NeteasePlaylistEditCloudOnly" xml:space="preserve">
+    <value>Se actualizó la lista en la nube. La biblioteca se actualizará al sincronizar.</value>
+  </data>
+  <data name="NeteaseMoveDone" xml:space="preserve">
+    <value>Movida a «{0}».</value>
+  </data>
+  <data name="NeteaseRemoveDone" xml:space="preserve">
+    <value>Quitada de «{0}».</value>
+  </data>
+  <data name="NeteaseMenuQueue" xml:space="preserve"><value>Añadir a la cola</value></data>
+  <data name="NeteaseMenuCache" xml:space="preserve"><value>Guardar en caché local</value></data>
+  <data name="NeteaseMenuLocalPlaylist" xml:space="preserve"><value>Añadir a una lista local</value></data>
+  <data name="NeteaseMenuMore" xml:space="preserve"><value>Más</value></data>
+  <data name="LocateTrackOutsideLibrary" xml:space="preserve"><value>No se encontró la pista actual en la biblioteca.</value></data>
+
+  <data name="CloudSourceRemoveTitle" xml:space="preserve">
+    <value>Quitar esta fuente</value>
+  </data>
+  <data name="CloudSourceRemoveConfirm" xml:space="preserve">
+    <value>La fuente "{0}" y sus {1} pistas se quitarán de la biblioteca. Las listas en la nube no se eliminan; vuelve a iniciar sesión y sincronizar para restaurarlas.</value>
+  </data>
+  <data name="CloudSourceRemoveAction" xml:space="preserve">
+    <value>Quitar fuente</value>
+  </data>
+  <data name="NeteaseSourceBadge" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+
+  <data name="NeteaseAddAccount" xml:space="preserve">
+    <value>Añadir cuenta</value>
+  </data>
+  <data name="NeteasePrimaryBadge" xml:space="preserve">
+    <value>Principal</value>
+  </data>
+  <data name="NeteasePrimaryHint" xml:space="preserve">
+    <value>La reproducción y los cambios en la nube usan esta cuenta</value>
+  </data>
+  <data name="NeteaseSetPrimary" xml:space="preserve">
+    <value>Establecer como principal</value>
+  </data>
+  <data name="NeteasePrimarySwitched" xml:space="preserve">
+    <value>Cuenta principal cambiada: {0}</value>
+  </data>
+  <data name="NeteaseNoAccountHint" xml:space="preserve">
+    <value>Aún no hay cuenta NetEase. Pulsa "Añadir cuenta" para iniciar con QR.</value>
+  </data>
+  <data name="NeteasePrimaryRequired" xml:space="preserve">
+    <value>Los cambios en la nube solo los puede hacer la cuenta principal "{0}". Establécela como principal primero.</value>
+  </data>
+  <data name="StatsNeteaseSync.Text" xml:space="preserve"><value>Al iniciar sesión, el tiempo real de escucha de pistas de NetEase se envía a NetEase. Las estadísticas pueden tardar en actualizarse.</value></data>
+  <data name="LyricsAutoColor" xml:space="preserve">
+    <value>Ajustar color automáticamente</value>
+  </data>
+  <data name="LyricsAutoColorHint" xml:space="preserve">
+    <value>Adapta el color de la letra al fondo de reproducción. Al desactivarlo se restaura el último color elegido manualmente.</value>
+  </data>
+  <data name="OutputFollowSystemDefault" xml:space="preserve">
+    <value>Seguir el dispositivo predeterminado</value>
+  </data>
+  <data name="OutputDevicesRefreshing" xml:space="preserve">
+    <value>Actualizando dispositivos…</value>
+  </data>
+  <data name="OutputDevicesRefreshFailed" xml:space="preserve">
+    <value>Error al actualizar. Vuelve a abrir el menú.</value>
+  </data>
+  <data name="OutputModeLabel" xml:space="preserve"><value>Modo de salida</value></data>
+  <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>Descargas y caché</value></data>
+  <data name="DownloadDirectoryLabel" xml:space="preserve"><value>Carpeta de descargas</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Las nuevas descargas se guardan en NeteaseCache. Los archivos existentes permanecen en la biblioteca.</value></data>
+  <data name="CacheChangeFolder" xml:space="preserve"><value>Cambiar carpeta</value></data>
+  <data name="CacheOpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
+  <data name="CacheShowLibrary" xml:space="preserve"><value>Ver en biblioteca</value></data>
+  <data name="DownloadedStorageLabel" xml:space="preserve"><value>Música descargada (incluye carpetas anteriores)</value></data>
+  <data name="CoverStorageLabel" xml:space="preserve"><value>Uso de la caché de portadas</value></data>
+  <data name="ProcessMemoryLabel" xml:space="preserve"><value>Memoria de la app (instantánea)</value></data>
+  <data name="DecodedCoverMemory" xml:space="preserve"><value>Caché de píxeles</value></data>
+  <data name="DownloadDiskLabel" xml:space="preserve"><value>Disco de descargas</value></data>
+  <data name="CacheDiskUsage" xml:space="preserve"><value>Total {0} · Disponible {1}</value></data>
+  <data name="CacheRefreshUsage" xml:space="preserve"><value>Actualizar uso</value></data>
+  <data name="CacheActionFailed" xml:space="preserve"><value>Error. Comprueba los permisos y la conexión del disco.</value></data>
+  <data name="LyricsColorLikeFeedback" xml:space="preserve"><value>Me gusta este color de letra; clic derecho para deshacer</value></data>
+  <data name="LyricsColorDislikeFeedback" xml:space="preserve"><value>No me gusta: cambiar el color de letra; clic derecho para deshacer</value></data>
+  <data name="HomeTitleLabel" xml:space="preserve"><value>Inicio</value></data>
+  <data name="HomeMorning" xml:space="preserve"><value>Buenos días</value></data>
+  <data name="HomeAfternoon" xml:space="preserve"><value>Buenas tardes</value></data>
+  <data name="HomeEvening" xml:space="preserve"><value>Buenas noches</value></data>
+  <data name="HomeSubtitle" xml:space="preserve"><value>Música para acompañar tu día</value></data>
+  <data name="HomeLogin" xml:space="preserve"><value>Iniciar sesión en NetEase</value></data>
+  <data name="HomeDaily" xml:space="preserve"><value>Selección diaria</value></data>
+  <data name="HomeDailyHint" xml:space="preserve"><value>Elegida para ti</value></data>
+  <data name="HomeRadio" xml:space="preserve"><value>Radio personal</value></data>
+  <data name="HomeRadioHint" xml:space="preserve"><value>Reproduce tus recomendaciones</value></data>
+  <data name="HomeFavorites" xml:space="preserve"><value>Música favorita</value></data>
+  <data name="HomeFavoritesHint" xml:space="preserve"><value>Escucha tus favoritos</value></data>
+  <data name="HomeRecent" xml:space="preserve"><value>Recientes</value></data>
+  <data name="HomeRecentHint" xml:space="preserve"><value>Vuelve a tus melodías</value></data>
+  <data name="HomeRecommended" xml:space="preserve"><value>Listas recomendadas</value></data>
+  <data name="HomePlaylistSearch" xml:space="preserve"><value>Buscar listas</value></data>
+  <data name="HomeSearchHint" xml:space="preserve"><value>Busca listas o elige una etiqueta</value></data>
+  <data name="HomeRefreshLabel" xml:space="preserve"><value>Actualizar</value></data>
+  <data name="HomePlayAll" xml:space="preserve"><value>Reproducir todo</value></data>
+  <data name="HomeLoadMore" xml:space="preserve"><value>Cargar más</value></data>
+  <data name="HomeBannerEmpty" xml:space="preserve"><value>No hay canciones destacadas disponibles</value></data>
+  <data name="HomeRequestFailed" xml:space="preserve"><value>Contenido no disponible. Actualiza para reintentar.</value></data>
+  <data name="HomeNoNewPlaylistRecommendations" xml:space="preserve"><value>Por ahora no hay listas nuevas para recomendar. Vuelve a actualizar más tarde.</value></data>
+  <data name="HomeNoResults" xml:space="preserve"><value>No se encontraron listas</value></data>
+  <data name="HomeAdding" xml:space="preserve"><value>Añadiendo a la biblioteca local…</value></data>
+  <data name="HomeAdded" xml:space="preserve"><value>Añadida a la biblioteca local</value></data>
+  <data name="HomeJump" xml:space="preserve"><value>Abrir lista</value></data>
+  <data name="HomeCollectFailed" xml:space="preserve"><value>No se pudo guardar localmente. Reinténtalo.</value></data>
+  <data name="HomeNoPlayable" xml:space="preserve"><value>No hay canciones disponibles</value></data>
+  <data name="HomeCountLarge" xml:space="preserve"><value>{0:0.#}×100M</value></data>
+  <data name="HomeCountMedium" xml:space="preserve"><value>{0:0.#}×10k</value></data>
+  <data name="LocalPlaylistRemoveAction" xml:space="preserve"><value>Quitar de la biblioteca local</value></data>
+  <data name="LocalPlaylistRemoveTitle" xml:space="preserve"><value>Quitar lista</value></data>
+  <data name="LocalPlaylistRemoveConfirm" xml:space="preserve"><value>¿Quitar «{0}» de la biblioteca local? Se conservarán las otras listas, canciones y favoritos en la nube.</value></data>
+  <data name="LocalPlaylistRemoveFailed" xml:space="preserve"><value>No se pudo quitar la lista local.</value></data>
+  <data name="HomeSavePlaylist" xml:space="preserve"><value>Guardar localmente</value></data>
+  <data name="RadioNoFreshTracks" xml:space="preserve"><value>No hay nuevas recomendaciones de radio. Pulsa Siguiente para reintentar.</value></data>
+  <data name="SettingsAdvancedOptions" xml:space="preserve"><value>Opciones avanzadas</value></data>
+  <data name="SettingsAdvancedOutput" xml:space="preserve"><value>Opciones de salida avanzadas</value></data>
+  <data name="StartupMusicLibrary" xml:space="preserve"><value>Biblioteca de música</value></data>
+  <data name="StartupStatistics" xml:space="preserve"><value>Estadísticas</value></data>
+  <data name="StartupSources" xml:space="preserve"><value>Fuentes de música</value></data>
+  <data name="DesktopLyricsModeLabel" xml:space="preserve"><value>Modo de letra de escritorio</value></data>
+  <data name="DesktopLyricsFontShort" xml:space="preserve"><value>Fuente</value></data>
+  <data name="DesktopLyricsFontSizeShort" xml:space="preserve"><value>Tamaño</value></data>
+  <data name="DesktopLyricsFontSizeTaskbarLimit" xml:space="preserve"><value>Tamaño (≤{0})</value></data>
+  <data name="DesktopLyricsWeightShort" xml:space="preserve"><value>Grosor</value></data>
+  <data name="DesktopLyricsOutlineShort" xml:space="preserve"><value>Contorno</value></data>
+  <data name="DesktopLyricsOutlineNone" xml:space="preserve"><value>Sin contorno</value></data>
+  <data name="DesktopLyricsOutlineOn" xml:space="preserve"><value>Con contorno</value></data>
+  <data name="DesktopLyricsTaskbarWidthShort" xml:space="preserve"><value>Ancho de letra</value></data>
+  <data name="DesktopLyricsLayoutStyle" xml:space="preserve"><value>Estilo de diseño</value></data>
+  <data name="DesktopLyricsColorScheme" xml:space="preserve"><value>Esquema de color</value></data>
+  <data name="DesktopLyricsColorFollowBackground" xml:space="preserve"><value>Fondo</value></data>
+  <data name="DesktopLyricsColorAutoMatch" xml:space="preserve"><value>Automático</value></data>
+  <data name="DesktopLyricsColorCustom" xml:space="preserve"><value>Personalizado</value></data>
+  <data name="DesktopLyricsPlayedShort" xml:space="preserve"><value>Reproducido</value></data>
+  <data name="DesktopLyricsUnplayedShort" xml:space="preserve"><value>Pendiente</value></data>
+  <data name="DesktopLyricsPreviewToggle" xml:space="preserve"><value>Reproducir o pausar vista previa</value></data>
+  <data name="DesktopLyricsAutoHideShort" xml:space="preserve"><value>Ocultar en vista de reproducción</value></data>
+  <data name="DesktopLyricsShowTranslationShort" xml:space="preserve"><value>Traducción</value></data>
+  <data name="DesktopLyricsShowPronunciationShort" xml:space="preserve"><value>Pronunciación</value></data>
+  <data name="DesktopLyricsReuseMainEffects" xml:space="preserve"><value>Reutilizar efectos de letra principal</value></data>
+  <data name="DesktopLyricsReuseMainEffectsHint" xml:space="preserve"><value>Usa los mismos efectos palabra por palabra y parámetros de la letra principal. Desactívalo para ajustarlos aparte.</value></data>
+  <data name="FontEnglishLabel" xml:space="preserve"><value>Inglés</value></data>
+  <data name="FontChineseLabel" xml:space="preserve"><value>Chino</value></data>
+  <data name="FontDualLanguageHint" xml:space="preserve"><value>Elige fuentes separadas para inglés (incluidos números y texto no chino) y chino.</value></data>
+  <data name="DesktopLyricsEnglishFontShort" xml:space="preserve"><value>Fuente en inglés</value></data>
+  <data name="DesktopLyricsChineseFontShort" xml:space="preserve"><value>Fuente en chino</value></data>
+  <data name="DesktopLyricsResetBoundsTooltip" xml:space="preserve"><value>Restablecer posición y tamaño de la ventana</value></data>
+  <data name="DesktopLyricsTaskbarAutoSize" xml:space="preserve"><value>Tamaño (Auto)</value></data>
+  <data name="DesktopLyricsTaskbarAutoSizeHint" xml:space="preserve"><value>Se adapta automáticamente a la altura de la barra de tareas y las líneas visibles. Desactívalo para ajustar el tamaño manualmente.</value></data>
+  <data name="AboutSectionUpdate" xml:space="preserve">
+    <value>Actualización de software</value>
+  </data>
+  <data name="AboutSectionProject" xml:space="preserve">
+    <value>Código abierto y avisos</value>
+  </data>
+  <data name="AboutSectionData" xml:space="preserve">
+    <value>Registros y configuración</value>
+  </data>
+  <data name="AboutGitHubHeader" xml:space="preserve">
+    <value>Repositorio de GitHub</value>
+  </data>
+  <data name="AboutGitHubDescription" xml:space="preserve">
+    <value>https://github.com/JHR-deve/NekoPlayer</value>
+  </data>
+  <data name="AboutLicenseHeader" xml:space="preserve">
+    <value>Aviso legal y licencia de código abierto</value>
+  </data>
+  <data name="AboutLicenseDescription" xml:space="preserve">
+    <value>Ver aviso legal, atribución y licencia AGPL-3.0</value>
+  </data>
+  <data name="AboutLicenseDialogTitle" xml:space="preserve">
+    <value>Aviso legal y licencia</value>
+  </data>
+  <data name="AboutLicenseDialogBody" xml:space="preserve">
+    <value>NekoPlayer es software libre publicado bajo la licencia AGPL-3.0 (https://github.com/JHR-deve/NekoPlayer).
+
+1. Destinado exclusivamente a la reproducción personal de audio local. No aloja contenido protegido ni recopila telemetría.
+2. Basado en Johnwikix/original-sound-hq-player (AGPL-3.0).
+3. Los textos completos de las licencias se encuentran en la carpeta Licenses\ del programa.</value>
+  </data>
+  <data name="AboutThirdPartyDescription" xml:space="preserve">
+    <value>Consultar licencias de códecs, WinUI 3 y motores de letras</value>
+  </data>
+  <data name="UpdateCurrentVersionFormat" xml:space="preserve">
+    <value>Versión actual {0}</value>
+  </data>
+  <data name="UpdateIdleSubtitle" xml:space="preserve">
+    <value>Pulsa «Buscar actualizaciones» para comprobar GitHub Releases</value>
+  </data>
+  <data name="UpdateCheckButton" xml:space="preserve">
+    <value>Buscar actualizaciones</value>
+  </data>
+  <data name="UpdateChecking" xml:space="preserve">
+    <value>Buscando actualizaciones...</value>
+  </data>
+  <data name="UpdateCheckingSubtitle" xml:space="preserve">
+    <value>Consultando la última versión en GitHub Releases</value>
+  </data>
+  <data name="UpdateUpToDate" xml:space="preserve">
+    <value>Estás al día</value>
+  </data>
+  <data name="UpdateUpToDateSubtitle" xml:space="preserve">
+    <value>No hay versiones más recientes</value>
+  </data>
+  <data name="UpdateLastCheckedFormat" xml:space="preserve">
+    <value>Última comprobación a las {0}</value>
+  </data>
+  <data name="UpdateAvailableTitle" xml:space="preserve">
+    <value>Nueva versión {0} disponible</value>
+  </data>
+  <data name="UpdateAvailableBannerTitle" xml:space="preserve">
+    <value>Actualización disponible</value>
+  </data>
+  <data name="UpdateDialogTitle" xml:space="preserve">
+    <value>Actualización de software</value>
+  </data>
+  <data name="UpdateViewNotesButton" xml:space="preserve">
+    <value>Ver novedades</value>
+  </data>
+  <data name="UpdateDownloadAndInstall" xml:space="preserve">
+    <value>Descargar e instalar</value>
+  </data>
+  <data name="UpdateOpenGitHubRelease" xml:space="preserve">
+    <value>Descargar en GitHub</value>
+  </data>
+  <data name="UpdateOpenReleasePage" xml:space="preserve">
+    <value>Ver en GitHub</value>
+  </data>
+  <data name="UpdateDownloading" xml:space="preserve">
+    <value>Descargando paquete...</value>
+  </data>
+  <data name="UpdatePreparingInstall" xml:space="preserve">
+    <value>Extrayendo y reiniciando...</value>
+  </data>
+  <data name="UpdateCancelButton" xml:space="preserve">
+    <value>Cancelar</value>
+  </data>
+  <data name="UpdateSkipVersion" xml:space="preserve">
+    <value>Omitir versión</value>
+  </data>
+  <data name="UpdateRemindLater" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
+  <data name="UpdateAutoCheckHeader" xml:space="preserve">
+    <value>Buscar actualizaciones automáticamente</value>
+  </data>
+  <data name="UpdateAutoCheckDescription" xml:space="preserve">
+    <value>Comprobar GitHub Releases en segundo plano y mostrar el registro de cambios</value>
+  </data>
+  <data name="UpdatePublishedFormat" xml:space="preserve">
+    <value>Publicado el {0}</value>
+  </data>
+  <data name="UpdateEmptyNotes" xml:space="preserve">
+    <value>Esta versión no incluye notas detalladas.</value>
+  </data>
+  <data name="UpdateErrorTitle" xml:space="preserve">
+    <value>Error al buscar actualizaciones</value>
+  </data>
+  <data name="UpdateErrorNetwork" xml:space="preserve">
+    <value>No se pudo conectar con GitHub Releases. Revisa tu conexión.</value>
+  </data>
+  <data name="UpdateErrorNotFound" xml:space="preserve">
+    <value>No se encontró ninguna versión pública en GitHub Releases.</value>
+  </data>
+  <data name="UpdateErrorRateLimited" xml:space="preserve">
+    <value>Se alcanzó el límite de la API de GitHub. Inténtalo más tarde.</value>
+  </data>
+  <data name="UpdateErrorHttpStatus" xml:space="preserve">
+    <value>GitHub Releases devolvió HTTP {0}.</value>
+  </data>
+  <data name="UpdateErrorDownloadFailed" xml:space="preserve">
+    <value>Error al descargar la actualización.</value>
+  </data>
+  <data name="UpdateErrorExtractFailed" xml:space="preserve">
+    <value>No se encontró NekoPlayer.exe en el paquete descargado.</value>
+  </data>
+  <data name="UpdateNotificationTitle" xml:space="preserve">
+    <value>NekoPlayer {0} disponible</value>
+  </data>
+  <data name="UpdateNotificationBody" xml:space="preserve">
+    <value>{0} — Abre la aplicación para ver los cambios y actualizar.</value>
+  </data>
+</root>

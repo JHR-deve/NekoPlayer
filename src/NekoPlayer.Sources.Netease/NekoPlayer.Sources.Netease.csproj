@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>NekoPlayer.Sources.Netease</RootNamespace>
+    <!-- 平台无关：只用 HttpClient 与 BCL 加密，凭证保护由宿主注入，
+         将来非 Windows 宿主可直接引用本工程。 -->
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+</Project>

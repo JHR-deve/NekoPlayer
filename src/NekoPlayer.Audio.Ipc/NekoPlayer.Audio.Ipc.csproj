@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- 命名空间沿用上游：主程序与音频引擎两端共用同一套分帧/握手/载荷契约，
+         改名须两端同步，留待后续清理。 -->
+    <RootNamespace>BassPlayerIpc.Shared</RootNamespace>
+    <AssemblyName>NekoPlayer.Audio.Ipc</AssemblyName>
+  </PropertyGroup>
+
+</Project>

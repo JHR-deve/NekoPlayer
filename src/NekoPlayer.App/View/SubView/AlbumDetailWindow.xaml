@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<winex:WindowEx
+    x:Class="WinUIMusicPlayer.View.SubView.AlbumDetailWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:WinUIMusicPlayer.View.Controls"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:WinUIMusicPlayer.View.SubView"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:tool="using:WinUIMusicPlayer.Utils"
+    xmlns:winex="using:WinUIEx"
+    Title="专辑属性"
+    MinWidth="640"
+    MinHeight="560"
+    mc:Ignorable="d">
+
+    <winex:WindowEx.SystemBackdrop>
+        <DesktopAcrylicBackdrop />
+    </winex:WindowEx.SystemBackdrop>
+
+    <Grid tool:ApplicationFont.IsEnabled="True" RowDefinitions="44,*" KeyDown="Root_KeyDown">
+        <Grid x:Name="AlbumDetailTitleBar">
+            <StackPanel Margin="18,0,0,0" VerticalAlignment="Center" Orientation="Horizontal" Spacing="12">
+                <TextBlock
+                    x:Uid="AlbumDetailTitleBar"
+                    VerticalAlignment="Center"
+                    FontSize="16"
+                    Style="{StaticResource CaptionTextBlockStyle}" />
+                <ProgressRing
+                    Width="16"
+                    Height="16"
+                    VerticalAlignment="Center"
+                    IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+        <controls:AlbumDetailControl x:Name="DetailView" Grid.Row="1" />
+    </Grid>
+</winex:WindowEx>

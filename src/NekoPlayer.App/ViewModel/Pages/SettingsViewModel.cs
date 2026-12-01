@@ -1,0 +1,160 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using Microsoft.UI.Xaml;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Utils;
+
+namespace WinUIMusicPlayer.ViewModel
+{
+    public partial class SettingsViewModel : ObservableObject
+    {
+        public IReadOnlyList<string> StartupPageOptions { get; } =
+            StartupEntry.Options.Select(static option => ToolUtils.GetString(option.LabelKey)).ToArray();
+
+        public int StartupPageIndex
+        {
+            get => StartupEntry.IndexOf(State.Preferences.DefaultEntryComboBoxTag);
+            set
+            {
+                if ((uint)value < StartupEntry.Options.Count)
+                    State.Preferences.DefaultEntryComboBoxTag = StartupEntry.Options[value].Tag;
+            }
+        }
+
+        public AppViewModel AppViewModel { get; }
+        public WinUIMusicPlayer.State.AppState State => AppViewModel.State;
+        public DesktopLyrics.DesktopLyricsViewModel DesktopLyrics { get; }
+        public AppUpdateViewModel AppUpdate { get; }
+
+        public SettingsViewModel(AppViewModel appViewModel, DesktopLyrics.DesktopLyricsViewModel desktopLyrics, AppUpdateViewModel appUpdate)
+        {
+            AppViewModel = appViewModel;
+            DesktopLyrics = desktopLyrics;
+            AppUpdate = appUpdate;
+            // Both objects share the application lifetime; also reflect settings restored after construction.
+            State.Preferences.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(State.Preferences.DefaultEntryComboBoxTag))
+                {
+                    OnPropertyChanged(nameof(StartupPageIndex));
+                }
+                else if (e.PropertyName == nameof(State.Preferences.LocalLyricsFormatOrder))
+                {
+                    OnPropertyChanged(nameof(FirstLyricsFormatIndex));
+                    OnPropertyChanged(nameof(SecondLyricsFormatIndex));
+                    OnPropertyChanged(nameof(ThirdLyricsFormatIndex));
+                    OnPropertyChanged(nameof(FourthLyricsFormatIndex));
+                }
+                else if (e.PropertyName == nameof(State.Preferences.General.NeteaseCacheFormat))
+                {
+                    OnPropertyChanged(nameof(NeteaseCacheFormatIndex));
+                }
+                else if (e.PropertyName == nameof(State.Preferences.General.NeteaseCacheQuality))
+                {
+                    OnPropertyChanged(nameof(NeteaseCacheQualityIndex));
+                }
+                else if (e.PropertyName == nameof(State.Preferences.PreferDatabaseLyrics))
+                {
+                    OnPropertyChanged(nameof(FirstLyricsSourceIndex));
+                    OnPropertyChanged(nameof(SecondLyricsSourceIndex));
+                }
+            };
+        }
+
+        public string[] NeteaseCacheFormatOptions => NeteaseCacheFormats.Labels;
+        private static readonly string[] NeteaseCacheQualities = ["highest", "hires", "lossless", "exhigh", "standard"];
+
+        public int NeteaseCacheFormatIndex
+        {
+            get => NeteaseCacheFormats.IndexOf(State.Preferences.General.NeteaseCacheFormat);
+            set
+            {
+                if ((uint)value < NeteaseCacheFormatOptions.Length)
+                    State.Preferences.General.NeteaseCacheFormat = NeteaseCacheFormats.At(value);
+            }
+        }
+
+        public int NeteaseCacheQualityIndex
+        {
+            get => Array.IndexOf(NeteaseCacheQualities, State.Preferences.General.NeteaseCacheQuality);
+            set
+            {
+                if ((uint)value < NeteaseCacheQualities.Length)
+                    State.Preferences.General.NeteaseCacheQuality = NeteaseCacheQualities[value];
+            }
+        }
+
+        private static readonly string[] LyricsFormats = ["krc", "qrc", "lrc", "ttml"];
+        public IReadOnlyList<string> LyricsFormatOptions { get; } = (string[])["KRC", "QRC", "LRC", "TTML"];
+        public IReadOnlyList<string> LyricsSourceOptions { get; } =
+            (string[])[ToolUtils.GetString("LyricsSourceFile"), ToolUtils.GetString("LyricsSourceDatabase")];
+
+        public int FirstLyricsFormatIndex { get => GetLyricsFormatIndex(0); set => SetLyricsFormatIndex(0, value); }
+        public int SecondLyricsFormatIndex { get => GetLyricsFormatIndex(1); set => SetLyricsFormatIndex(1, value); }
+        public int ThirdLyricsFormatIndex { get => GetLyricsFormatIndex(2); set => SetLyricsFormatIndex(2, value); }
+        public int FourthLyricsFormatIndex { get => GetLyricsFormatIndex(3); set => SetLyricsFormatIndex(3, value); }
+
+        public int FirstLyricsSourceIndex
+        {
+            get => State.Preferences.PreferDatabaseLyrics ? 1 : 0;
+            set
+            {
+                if (value is 0 or 1) State.Preferences.PreferDatabaseLyrics = value == 1;
+            }
+        }
+
+        public int SecondLyricsSourceIndex
+        {
+            get => State.Preferences.PreferDatabaseLyrics ? 0 : 1;
+            set
+            {
+                if (value is 0 or 1) State.Preferences.PreferDatabaseLyrics = value == 0;
+            }
+        }
+
+        private int GetLyricsFormatIndex(int priority)
+        {
+            // 状态中保存的是规范化顺序；Span 枚举避免绑定取值时反复拆分字符串（.NET 10+）。
+            ReadOnlySpan<char> order = State.Preferences.LocalLyricsFormatOrder.AsSpan();
+            int position = 0;
+            foreach (Range range in order.Split(','))
+            {
+                if (position++ != priority) continue;
+                for (int index = 0; index < LyricsFormats.Length; index++)
+                    if (order[range].SequenceEqual(LyricsFormats[index])) return index;
+            }
+            return -1;
+        }
+
+        private void SetLyricsFormatIndex(int priority, int selectedIndex)
+        {
+            if ((uint)selectedIndex >= LyricsFormats.Length || GetLyricsFormatIndex(priority) == selectedIndex) return;
+            string[] order = State.Preferences.LocalLyricsFormatOrder.Split(',');
+            int occupied = Array.IndexOf(order, LyricsFormats[selectedIndex]);
+            if (occupied < 0) return;
+            // 原子交换两项，其他优先级保持不变；所有下拉框共用同一份偏好状态。
+            (order[priority], order[occupied]) = (order[occupied], order[priority]);
+            State.Preferences.LocalLyricsFormatOrder = string.Join(',', order);
+        }
+
+        public Visibility CheckSystemVersion()
+        {
+            if (Environment.OSVersion.Platform == PlatformID.Win32NT && Environment.OSVersion.Version.Major == 10 && Environment.OSVersion.Version.Minor == 0)
+            {
+                // 获取内部版本号（Build）
+                int buildNumber = Environment.OSVersion.Version.Build;
+                if (buildNumber >= 22000)
+                {
+                    return Visibility.Visible;
+                }
+                else
+                {
+                    return Visibility.Collapsed;
+                }
+            }
+            return Visibility.Collapsed;
+        }
+    }
+}

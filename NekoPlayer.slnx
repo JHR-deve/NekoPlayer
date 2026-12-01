@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NekoPlayer.App/NekoPlayer.App.csproj" />
+    <Project Path="src/NekoPlayer.Launcher/NekoPlayer.Launcher.csproj" />
+    <Project Path="src/NekoPlayer.Installer/NekoPlayer.Installer.csproj" />
+    <Project Path="src/NekoPlayer.Core/NekoPlayer.Core.csproj" />
+    <Project Path="src/NekoPlayer.Audio.Ipc/NekoPlayer.Audio.Ipc.csproj" />
+    <Project Path="src/NekoPlayer.Audio/NekoPlayer.Audio.csproj" />
+    <Project Path="src/NekoPlayer.Audio.Analysis/AudioAnalysisWorker.csproj" />
+  </Folder>
+  <Folder Name="/third_party/">
+    <Project Path="third_party/AnimatedWin2dControls/AnimatedWin2dControls/AnimatedWin2dControls.csproj" />
+    <Project Path="third_party/Lyricify.Lyrics.Helper/Lyricify.Lyrics.Helper.csproj" />
+  </Folder>
+</Solution>
