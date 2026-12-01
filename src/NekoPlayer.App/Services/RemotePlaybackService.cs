@@ -17,7 +17,7 @@ namespace WinUIMusicPlayer.Services;
 
 /// <summary>远程播放控制与供数生命周期。会话身份隔离迟到状态，显式意图独立于实际缓冲状态。</summary>
 public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTransport transport, RemoteAudioCache cache,
-    NeteaseSourceService netease, AppViewModel state, PlaybackStatsService statistics, ILogger<RemotePlaybackService> logger)
+    NeteaseSourceService netease, AppViewModel state, ILogger<RemotePlaybackService> logger)
 {
     private static readonly BufferPolicy NeteaseBuffer = new()
     {
@@ -37,7 +37,7 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
     private long _generation, _sessionGeneration, _intentVersion, _seekId;
     private long _failedPositionMs, _startPositionMs;
     private bool _intent = true, _active, _needsRestart, _holdFailedProgress;
-    private bool _canResumePosition = true, _retainInterruptedTrack;
+    private bool _canResumePosition = true, _retainInterruptedTrack, _resumingInterruptedTrack;
     private Snapshot? _snapshot;
     private Music? _music;
     private sealed record Snapshot(ProgressSnapshot Progress);
@@ -58,8 +58,8 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
     {
         lock (_gate)
         {
-            _startPositionMs = resumeInterrupted && _needsRestart && _canResumePosition && ReferenceEquals(_music, music)
-                ? _failedPositionMs : 0;
+            _resumingInterruptedTrack = resumeInterrupted && _needsRestart && ReferenceEquals(_music, music);
+            _startPositionMs = _resumingInterruptedTrack && _canResumePosition ? _failedPositionMs : 0;
             _canResumePosition = true;
             _retainInterruptedTrack = false;
             long totalMs = _snapshot?.Progress.TotalMs ?? (long)music.Duration.TotalMilliseconds;
@@ -296,7 +296,6 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
                 if (reply.Phase != previous)
                 {
                     previous = reply.Phase;
-                    bool countStart = false;
                     await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
                     {
                         if (token.IsCancellationRequested || generation != _generation || !state.CanPublishState) return;
@@ -307,10 +306,8 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
                         {
                             if (!started)
                             {
-                                statistics.StartSession(music);
                                 started = true;
-                                countStart = true;
-                                if (GetProgress() is { } confirmed) PlaybackStarted?.Invoke(music, confirmed, _startPositionMs > 0);
+                                if (GetProgress() is { } confirmed) PlaybackStarted?.Invoke(music, confirmed, _resumingInterruptedTrack);
                             }
                             state.StartProgressTimer();
                         }
@@ -322,7 +319,6 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
                             Ended?.Invoke();
                         }
                     });
-                    if (countStart) await statistics.RecordPlaybackStartAsync(music);
                 }
                 if (reply.Phase is StreamPhase.Failed)
                 {

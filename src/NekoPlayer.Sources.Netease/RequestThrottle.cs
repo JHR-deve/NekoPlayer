@@ -22,6 +22,7 @@ internal sealed class RequestThrottle
         "lyric" => TimeSpan.FromMilliseconds(250),
         "url" => TimeSpan.FromMilliseconds(200),
         "login" => TimeSpan.FromMilliseconds(1000),
+        "playback" => TimeSpan.FromSeconds(1),
         // 歌单同步会连续发几十次详情请求，密集调用是 -460 的主要诱因，这里刻意放慢。
         "catalog" => TimeSpan.FromMilliseconds(400),
         _ => TimeSpan.FromMilliseconds(120),

@@ -432,8 +432,9 @@ namespace WinUIMusicPlayer.Utils
             if (!string.IsNullOrEmpty(AppSettings.MusicCoverCache) && !string.IsNullOrEmpty(music.ImageHash))
             {
                 string cached = GetRawCachePath(music.ImageHash);
-                if (File.Exists(cached) && new FileInfo(cached).Length > 0)
-                    return await File.ReadAllBytesAsync(cached, token);
+                var cachedBytes = await ReadCacheFileSafeAsync(cached, token);
+                if (cachedBytes is { Length: > 0 })
+                    return cachedBytes;
             }
             var database = App.Services.GetRequiredService<MusicDatabaseService>();
             string coverUrl = music.RemoteCoverUrl;
@@ -471,13 +472,7 @@ namespace WinUIMusicPlayer.Utils
             }
             if (!string.IsNullOrEmpty(AppSettings.MusicCoverCache))
             {
-                try
-                {
-                    string cachePath = GetRawCachePath(imageHash);
-                    Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
-                    await File.WriteAllBytesAsync(cachePath, picture, token);
-                }
-                catch (Exception ex) { _logger.LogWarning(ex, "写网易云封面缓存失败"); }
+                await WriteCacheFileAtomicallyAsync(GetRawCachePath(imageHash), picture, token);
             }
             return picture;
         }
@@ -510,10 +505,16 @@ namespace WinUIMusicPlayer.Utils
                     if (File.Exists(cachePath))
                     {
                         if (File.GetLastWriteTime(cachePath) > File.GetLastWriteTime(music.Path))
-                            return await File.ReadAllBytesAsync(cachePath, cancellationToken);
-
-                        // 缓存过期：清理该 hash 的所有旧格式缓存 (_raw.bin / .bmp / .bgra8 / .jpg)
-                        DeleteRawCaches(music.ImageHash);
+                        {
+                            var cachedBytes = await ReadCacheFileSafeAsync(cachePath, cancellationToken);
+                            if (cachedBytes is { Length: > 0 })
+                                return cachedBytes;
+                        }
+                        else
+                        {
+                            // 缓存过期：清理该 hash 的所有旧格式缓存 (_raw.bin / .bmp / .bgra8 / .jpg)
+                            DeleteRawCaches(music.ImageHash);
+                        }
                     }
                 }
 
@@ -555,17 +556,11 @@ namespace WinUIMusicPlayer.Utils
                         _ = App.Services.GetRequiredService<MusicDatabaseService>().UpdateMusicInfo(music);
                     }
 
-                    // 写入 raw bytes 磁盘缓存
+                    // 写入 raw bytes 磁盘缓存（临时文件原子替换，避免并发读写触发用户映射区占用冲突）
                     if (!string.IsNullOrEmpty(AppSettings.MusicCoverCache)
                         && !string.IsNullOrEmpty(music.ImageHash))
                     {
-                        try
-                        {
-                            var cachePath = GetRawCachePath(music.ImageHash);
-                            Directory.CreateDirectory(Path.GetDirectoryName(cachePath)!);
-                            await File.WriteAllBytesAsync(cachePath, picture, cancellationToken);
-                        }
-                        catch (Exception ex) { _logger.LogError(ex, "写_raw.bin缓存失败"); }
+                        await WriteCacheFileAtomicallyAsync(GetRawCachePath(music.ImageHash), picture, cancellationToken);
                     }
                 }
                 else
@@ -596,6 +591,64 @@ namespace WinUIMusicPlayer.Utils
 
         internal static string GetRawCachePath(string imageHash)
             => Path.Combine(AppSettings.MusicCoverCache, "Cache", $"{imageHash}_raw.bin");
+
+        private static async Task<byte[]?> ReadCacheFileSafeAsync(string cachePath, CancellationToken token)
+        {
+            if (!File.Exists(cachePath)) return null;
+            try
+            {
+                await using var fs = new FileStream(
+                    cachePath, FileMode.Open, FileAccess.Read, FileShare.Read | FileShare.Delete,
+                    bufferSize: 8192, useAsync: true);
+                if (fs.Length <= 0 || fs.Length > 32 * 1024 * 1024) return null;
+                byte[] buffer = new byte[fs.Length];
+                await fs.ReadExactlyAsync(buffer.AsMemory(), token);
+                return buffer;
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                _logger.LogDebug(ex, "读取封面缓存失败，回退重取: {Path}", cachePath);
+                return null;
+            }
+        }
+
+        private static async Task WriteCacheFileAtomicallyAsync(string cachePath, byte[] data, CancellationToken token)
+        {
+            string? temporary = null;
+            try
+            {
+                string? dir = Path.GetDirectoryName(cachePath);
+                if (!string.IsNullOrEmpty(dir)) Directory.CreateDirectory(dir);
+                if (File.Exists(cachePath) && new FileInfo(cachePath).Length == data.Length)
+                    return;
+
+                temporary = $"{cachePath}.{Guid.NewGuid():N}.tmp";
+                await using (var fs = new FileStream(
+                    temporary, FileMode.CreateNew, FileAccess.Write, FileShare.None,
+                    bufferSize: 8192, useAsync: true))
+                {
+                    await fs.WriteAsync(data.AsMemory(), token);
+                    await fs.FlushAsync(token);
+                }
+                token.ThrowIfCancellationRequested();
+                File.Move(temporary, cachePath, overwrite: true);
+                temporary = null;
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                // 同哈希并发写入或目标正被解码器映射时允许直接跳过，保留已有完整缓存即可。
+                _logger.LogDebug(ex, "跳过并发封面缓存覆盖: {Path}", cachePath);
+            }
+            finally
+            {
+                if (temporary is not null)
+                {
+                    try { File.Delete(temporary); } catch { }
+                }
+            }
+        }
 
         internal static string FindRawCachePath(string imageHash)
             => Services.WebDav.WebDavCachePaths.FindCover(AppSettings.MusicCoverCache, imageHash);
@@ -1034,15 +1087,15 @@ namespace WinUIMusicPlayer.Utils
                     string filePath = System.IO.Path.Combine(AppSettings.MusicCoverCache, fileName + ".bin");
                     if (System.IO.File.Exists(filePath))
                     {
-                        picture = await System.IO.File.ReadAllBytesAsync(filePath, cancellationToken);
+                        picture = await ReadCacheFileSafeAsync(filePath, cancellationToken);
                     }
-                    else
+                    if (picture is null || picture.Length == 0)
                     {
-                        picture ??= await App.Services.GetRequiredService<LrcService>()
+                        picture = await App.Services.GetRequiredService<LrcService>()
                             .GetMixedCoverImageAsync(music, cancellationToken);
-                        if (picture is not null)
+                        if (picture is { Length: > 0 })
                         {
-                            await System.IO.File.WriteAllBytesAsync(filePath, picture, cancellationToken);
+                            await WriteCacheFileAtomicallyAsync(filePath, picture, cancellationToken);
                         }
                     }
                 }

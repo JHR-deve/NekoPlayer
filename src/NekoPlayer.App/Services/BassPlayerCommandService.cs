@@ -167,15 +167,15 @@ namespace WinUIMusicPlayer.Services
 
         public void MusicEnd(bool preserveInterruptedProgress = false, string? completionStatus = null)
         {
-            _ = _remote.StopAsync(preserveFailedProgress: preserveInterruptedProgress);
             try
             {
-                App.Services.GetService<PlaybackStatsService>()?.FlushSession();
+                if (!preserveInterruptedProgress) App.Services.GetService<PlaybackStatsService>()?.FlushSession();
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "结算播放统计失败: {Message}", ex.Message);
             }
+            _ = _remote.StopAsync(preserveFailedProgress: preserveInterruptedProgress);
             IpcService.MusicEnd();
             App.MainWindow.DispatcherQueue.TryEnqueue(() =>
             {
@@ -249,7 +249,12 @@ namespace WinUIMusicPlayer.Services
             IpcService.SetPosition(positionMs);
         }
 
-        private void RemoteEnded() { if (CanPlay) _ = AutoPlayNextTrack(); }
+        private void RemoteEnded()
+        {
+            if (!CanPlay) return;
+            App.Services.GetService<PlaybackStatsService>()?.FlushSession();
+            _ = AutoPlayNextTrack();
+        }
 
         public void SetVolume(double volume)
         {

@@ -292,6 +292,7 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
 
     private void OnRemotePlaybackStarted(Music music, BassPlayerIpc.Shared.ProgressSnapshot progress, bool resumed)
     {
+        statistics.ConfirmPlaybackStarted(music, progress, resumed);
         ConfirmVersion(music);
         PlaybackConfirmed?.Invoke(music, progress);
     }
@@ -316,6 +317,8 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
         if (_disposed || !state.CanStartPlayback) return;
         bool exact = _intentExact && (!resumeInterrupted || state.State.Queue.RequestedVersion(entryId) > 0);
         bool mayAdvance = _intentMayAdvance;
+        if (!resumeInterrupted || !ReferenceEquals(state.CurrentPlayingMusic, music))
+            statistics.FlushSession();
         long previousEpoch = 0;
         bool usesRemoteStream = PlaybackRoute.UsesRemoteStream(music);
         long remoteGeneration = usesRemoteStream ? remote.BeginSelection(music, resumeInterrupted) : 0;
@@ -339,8 +342,6 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
             state.CurrentPlayingMusic = music;
             state.RemotePlaybackStatus = usesRemoteStream ? Utils.ToolUtils.GetString("WebDavOpening") : "";
             if (usesRemoteStream) { state.IsPlaying = false; state.StopProgressTimer(); }
-            try { if (usesRemoteStream) statistics.FlushSession(); else statistics.StartSession(music); }
-            catch (Exception ex) { logger.LogError(ex, "记录播放统计会话失败"); }
             state.UILyrics = [];
             state.LoadLyricsToUI(music);
             state.UpdateProgressTimerUI();
@@ -375,11 +376,11 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
                         if (!_disposed && state.CanPublishState && !token.IsCancellationRequested
                             && ReferenceEquals(state.CurrentPlayingMusic, music))
                         {
+                            statistics.ConfirmPlaybackStarted(music, progress);
                             ConfirmVersion(music);
                             PlaybackConfirmed?.Invoke(music, progress);
                         }
                     });
-                    await statistics.RecordPlaybackStartAsync(music);
                     return;
                 }
                 await Task.Delay(50, token);

@@ -29,6 +29,15 @@ public sealed class AppearancePreferencesState : ObservableObject
     public bool IsCustomAppSize { get; set => SetProperty(ref field, value); } = false;
     public int AppWidth { get; set => SetProperty(ref field, value); } = 1440;
     public int AppHeight { get; set => SetProperty(ref field, value); } = 810;
+    public double UiZoomFactor
+    {
+        get => field;
+        set
+        {
+            if (double.IsFinite(value))
+                SetProperty(ref field, Math.Round(Math.Clamp(value, 0.80, 1.50), 2));
+        }
+    } = 1.0;
     public string BackdropType { get; set => SetProperty(ref field, value); } = "TransparentAcrylic";
     public string WindowBackgroundImagePath { get; set => SetProperty(ref field, value ?? string.Empty); } = string.Empty;
     public double WindowBackgroundBlurAmount

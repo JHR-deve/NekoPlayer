@@ -19,6 +19,9 @@ namespace WinUIMusicPlayer.Helper
         Back,
         ShowWindow,
         ToggleFullScreen,
+        ZoomIn,
+        ZoomOut,
+        ResetZoom,
         ToggleDesktopLyrics,
         ToggleDesktopLyricsLock,
         ToggleDesktopLyricsKaraoke,
@@ -124,6 +127,9 @@ namespace WinUIMusicPlayer.Helper
                 ShortcutId.Back => "GlobalHotKeyConflictBack",
                 ShortcutId.ShowWindow => "GlobalHotKeyConflictShowWindow",
                 ShortcutId.ToggleFullScreen => "GlobalHotKeyConflictToggleFullScreen",
+                ShortcutId.ZoomIn => "GlobalHotKeyConflictZoomIn",
+                ShortcutId.ZoomOut => "GlobalHotKeyConflictZoomOut",
+                ShortcutId.ResetZoom => "GlobalHotKeyConflictResetZoom",
                 ShortcutId.ToggleDesktopLyrics => "GlobalHotKeyConflictToggleDesktopLyrics",
                 ShortcutId.ToggleDesktopLyricsLock => "GlobalHotKeyConflictToggleDesktopLyricsLock",
                 ShortcutId.ToggleDesktopLyricsKaraoke => "GlobalHotKeyConflictToggleDesktopLyricsKaraoke",
@@ -155,6 +161,26 @@ namespace WinUIMusicPlayer.Helper
                     case "Shift": modifiers |= HotKeyModifiers.MOD_SHIFT; break;
                     case "Alt": modifiers |= HotKeyModifiers.MOD_ALT; break;
                     case "Win": modifiers |= HotKeyModifiers.MOD_WIN; break;
+                    case "+":
+                    case "OemPlus":
+                    case "187":
+                        key = (VirtualKey)187; // VK_OEM_PLUS
+                        break;
+                    case "-":
+                    case "OemMinus":
+                    case "189":
+                        key = (VirtualKey)189; // VK_OEM_MINUS
+                        break;
+                    case "0": key = VirtualKey.Number0; break;
+                    case "1": key = VirtualKey.Number1; break;
+                    case "2": key = VirtualKey.Number2; break;
+                    case "3": key = VirtualKey.Number3; break;
+                    case "4": key = VirtualKey.Number4; break;
+                    case "5": key = VirtualKey.Number5; break;
+                    case "6": key = VirtualKey.Number6; break;
+                    case "7": key = VirtualKey.Number7; break;
+                    case "8": key = VirtualKey.Number8; break;
+                    case "9": key = VirtualKey.Number9; break;
                     default:
                         if (Enum.TryParse<VirtualKey>(item, true, out var v) && v != VirtualKey.None)
                         {
@@ -164,6 +190,39 @@ namespace WinUIMusicPlayer.Helper
                 }
             }
             return (modifiers, key);
+        }
+
+        /// <summary>匹配应用内按键事件与快捷键配置，兼容主键盘与小键盘的 +/-/0。</summary>
+        public static bool MatchesKeyDown(List<string>? shortcut, bool ctrl, bool shift, bool alt, bool win, VirtualKey key)
+        {
+            if (shortcut is not { Count: > 0 }) return false;
+            var (expectedMods, expectedKey) = ParseModifiersAndKey(shortcut);
+            if (expectedKey == VirtualKey.None) return false;
+
+            HotKeyModifiers actualMods = HotKeyModifiers.MOD_NONE;
+            if (ctrl) actualMods |= HotKeyModifiers.MOD_CONTROL;
+            if (shift) actualMods |= HotKeyModifiers.MOD_SHIFT;
+            if (alt) actualMods |= HotKeyModifiers.MOD_ALT;
+            if (win) actualMods |= HotKeyModifiers.MOD_WIN;
+
+            if (actualMods != expectedMods)
+            {
+                // 主键盘按 Shift + = 输入 '+' 时，允许同时匹配 Alt + +。
+                bool shiftPlusTolerance = expectedKey == (VirtualKey)187
+                    && key == (VirtualKey)187
+                    && (actualMods & ~HotKeyModifiers.MOD_SHIFT) == expectedMods;
+                if (!shiftPlusTolerance) return false;
+            }
+
+            if (key == expectedKey) return true;
+            if (expectedKey == (VirtualKey)187 && key == VirtualKey.Add) return true;
+            if (expectedKey == VirtualKey.Add && key == (VirtualKey)187) return true;
+            if (expectedKey == (VirtualKey)189 && key == VirtualKey.Subtract) return true;
+            if (expectedKey == VirtualKey.Subtract && key == (VirtualKey)189) return true;
+            if (expectedKey is >= VirtualKey.Number0 and <= VirtualKey.Number9
+                && key == VirtualKey.NumberPad0 + (expectedKey - VirtualKey.Number0))
+                return true;
+            return false;
         }
     }
 

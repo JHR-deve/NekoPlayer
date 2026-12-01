@@ -43,6 +43,7 @@ public sealed partial class SettingsSnapshotFactory(AppState state)
         newSettings.IsCustomAppSize = state.Preferences.IsCustomAppSize;
         newSettings.AppHeight = state.Preferences.AppHeight;
         newSettings.AppWidth = state.Preferences.AppWidth;
+        newSettings.UiZoomFactor = state.Preferences.UiZoomFactor;
         newSettings.ApplicationFont = state.Preferences.ApplicationFontFamily.FontFamily.Source;
         newSettings.ApplicationChineseFont = state.Preferences.ApplicationChineseFontFamily.FontFamily.Source;
         newSettings.UseIndependentLyricsFont = state.Preferences.UseIndependentLyricsFont;
@@ -88,6 +89,9 @@ public sealed partial class SettingsSnapshotFactory(AppState state)
         newSettings.BackShortcut = new(state.HotKeys.BackShortcut);
         newSettings.ShowWindowShortcut = new(state.HotKeys.ShowWindowShortcut);
         newSettings.ToggleFullScreenShortcut = new(state.HotKeys.ToggleFullScreenShortcut);
+        newSettings.ZoomInShortcut = new(state.HotKeys.ZoomInShortcut);
+        newSettings.ZoomOutShortcut = new(state.HotKeys.ZoomOutShortcut);
+        newSettings.ResetZoomShortcut = new(state.HotKeys.ResetZoomShortcut);
         newSettings.ToggleDesktopLyricsShortcut = new(state.HotKeys.ToggleDesktopLyricsShortcut);
         newSettings.ToggleDesktopLyricsLockShortcut = new(state.HotKeys.ToggleDesktopLyricsLockShortcut);
         newSettings.ToggleDesktopLyricsKaraokeShortcut = new(state.HotKeys.ToggleDesktopLyricsKaraokeShortcut);

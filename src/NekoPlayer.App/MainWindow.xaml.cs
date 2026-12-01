@@ -4,11 +4,16 @@ using H.NotifyIcon.EfficiencyMode;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI;
+using Microsoft.UI.Dispatching;
+using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Input;
+using Microsoft.UI.Xaml.Media;
 using System;
 using System.Diagnostics;
 using System.Timers;
+using Windows.Foundation;
 using Windows.Graphics;
 using Windows.UI;
 using Windows.UI.ViewManagement;
@@ -43,6 +48,8 @@ namespace WinUIMusicPlayer
         private Controls.NotifyIconControl? _notifyIconControl;
         private ILogger<MainWindow> _logger;
         private readonly object _trimLock = new();
+        private double _uiZoomFactor = 1.0;
+        private Microsoft.UI.Dispatching.DispatcherQueueTimer? _zoomBadgeTimer;
 
         public MainWindow()
         {
@@ -326,10 +333,111 @@ namespace WinUIMusicPlayer
             GC.SuppressFinalize(this);
         }
 
+        public void ApplyUiZoom(double factor, bool showIndicator = true)
+        {
+            double clamped = double.IsFinite(factor) ? Math.Round(Math.Clamp(factor, 0.80, 1.50), 2) : 1.0;
+            _uiZoomFactor = clamped;
+            UpdateShellFrameZoomLayout();
+            if (showIndicator)
+            {
+                ZoomBadgeText.Text = $"{(int)Math.Round(clamped * 100)}%";
+                ZoomBadge.Opacity = 1;
+                _zoomBadgeTimer ??= CreateZoomBadgeTimer();
+                _zoomBadgeTimer.Stop();
+                _zoomBadgeTimer.Start();
+            }
+        }
+
+        private Microsoft.UI.Dispatching.DispatcherQueueTimer CreateZoomBadgeTimer()
+        {
+            var timer = DispatcherQueue.CreateTimer();
+            timer.Interval = TimeSpan.FromMilliseconds(1100);
+            timer.IsRepeating = false;
+            timer.Tick += (_, _) => ZoomBadge.Opacity = 0;
+            return timer;
+        }
+
+        private void UpdateShellFrameZoomLayout()
+        {
+            if (Math.Abs(_uiZoomFactor - 1.0) < 0.001)
+            {
+                ShellFrame.RenderTransform = null;
+                ShellFrame.Width = double.NaN;
+                ShellFrame.Height = double.NaN;
+                ShellFrame.HorizontalAlignment = HorizontalAlignment.Stretch;
+                ShellFrame.VerticalAlignment = VerticalAlignment.Stretch;
+                return;
+            }
+
+            double w = RootContainer.ActualWidth;
+            double h = RootContainer.ActualHeight;
+            if (w <= 0 || h <= 0) return;
+
+            ShellFrame.HorizontalAlignment = HorizontalAlignment.Left;
+            ShellFrame.VerticalAlignment = VerticalAlignment.Top;
+            ShellFrame.Width = w / _uiZoomFactor;
+            ShellFrame.Height = h / _uiZoomFactor;
+            ShellFrame.RenderTransformOrigin = new Point(0, 0);
+            ShellFrame.RenderTransform = new ScaleTransform
+            {
+                ScaleX = _uiZoomFactor,
+                ScaleY = _uiZoomFactor,
+            };
+        }
+
+        private void RootContainer_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            if (Math.Abs(_uiZoomFactor - 1.0) >= 0.001)
+                UpdateShellFrameZoomLayout();
+        }
+
+        private void RootContainer_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
+        {
+            // 正在快捷键输入框录制组合键时，不拦截按键。
+            DependencyObject? current = e.OriginalSource as DependencyObject;
+            while (current is not null)
+            {
+                if (current is Controls.ShortcutTextBox) return;
+                current = VisualTreeHelper.GetParent(current);
+            }
+
+            var vm = ViewModel;
+            if (!vm.IsInitialized) return;
+
+            bool ctrl = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+            bool shift = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+            bool alt = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Menu).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+            bool win = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.LeftWindows).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down)
+                || InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.RightWindows).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
+
+            if (!ctrl && !shift && !alt && !win) return;
+
+            if (GlobalHotKeyHook.MatchesKeyDown(vm.ZoomInShortcut, ctrl, shift, alt, win, e.Key))
+            {
+                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ZoomIn))
+                    vm.AdjustUiZoom(0.10);
+                e.Handled = true;
+            }
+            else if (GlobalHotKeyHook.MatchesKeyDown(vm.ZoomOutShortcut, ctrl, shift, alt, win, e.Key))
+            {
+                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ZoomOut))
+                    vm.AdjustUiZoom(-0.10);
+                e.Handled = true;
+            }
+            else if (GlobalHotKeyHook.MatchesKeyDown(vm.ResetZoomShortcut, ctrl, shift, alt, win, e.Key))
+            {
+                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ResetZoom))
+                    vm.ResetUiZoom();
+                e.Handled = true;
+            }
+        }
+
         private void Dispose(bool dispose)
         {
             if (dispose)
             {
+                _zoomBadgeTimer?.Stop();
+                _zoomBadgeTimer = null;
                 WindowBackground.LoadFailed -= OnWindowBackgroundLoadFailed;
                 WindowBackground.Dispose();
                 _notifyIconControl?.Dispose();

@@ -1519,15 +1519,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>タスクバー</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>前の曲</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>再生または一時停止</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>次の曲</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>デスクトップ歌詞をロック</value>
   </data>
@@ -3144,5 +3135,47 @@
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — クリックして更新内容の確認とアップデートを行います。</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>外部フォント</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>ドキュメント\NekoPlayer\Fonts\ 内の .ttf / .otf / .ttc フォントを自動認識します（管理者権限不要）。推奨デフォルト：Script MT、STKaiti、STXinwei。</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>フォントを取り込む</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>フォルダーを開く</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>{0} 件のフォントを取り込み、一覧を更新しました：{1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>有効な .ttf / .otf / .ttc フォントファイルが見つかりませんでした。</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>フォント一覧を更新しました（外部フォント {0} 件を検出）。</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>画面を拡大</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>画面を縮小</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>拡大率をリセット</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>画面を拡大</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>画面を縮小</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>拡大率をリセット</value>
   </data>
 </root>

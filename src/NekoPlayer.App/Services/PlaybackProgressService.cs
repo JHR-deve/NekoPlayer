@@ -27,6 +27,7 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
     private TimeSpan TotalTime;
     public event Action<long>? CurrentPlayingTimeChanged;
     public event Action? TimelineReset;
+    public event Action<BassPlayerIpc.Shared.ProgressSnapshot>? PlaybackSampled;
 
     /// <summary>启动时显式接入已存在的 IPC 与 UI 调度器，构造函数不启动后台工作。</summary>
     public void Attach(IpcService source, DispatcherQueue dispatcher)
@@ -44,8 +45,15 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
     }
     private void UpdateCore()
     {
-        if (_source?.TryGetProgressSnapshot(out var snapshot) == true) _cache.Apply(snapshot);
+        SampleCurrentPlayback();
         OnProgressTick(null, null!);
+    }
+
+    internal void SampleCurrentPlayback()
+    {
+        if (_source?.TryGetProgressSnapshot(out var snapshot) != true) return;
+        _cache.Apply(snapshot);
+        PlaybackSampled?.Invoke(snapshot);
     }
 
     public async Task StopAsync()
@@ -108,8 +116,10 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
 
     private void StopProgressTimerCore()
     {
+        SampleCurrentPlayback();
         _cache.SetPaused(true);
         _progressTimer?.Stop();
+        TimelineReset?.Invoke();
         if (_progressPollingTask is { IsCompleted: false }) _progressPollingCts?.Cancel();
     }
 
@@ -141,7 +151,10 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
                 try
                 {
                     if (svc.TryGetProgressSnapshot(out var snapshot) && !ct.IsCancellationRequested)
+                    {
                         _cache.Apply(snapshot);
+                        PlaybackSampled?.Invoke(snapshot);
+                    }
                 }
                 catch (Exception ex)
                 {

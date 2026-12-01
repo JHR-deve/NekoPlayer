@@ -167,6 +167,61 @@ namespace WinUIMusicPlayer.ViewModel
             set => SetProperty(ref field, value);
         }
 
+        public string CustomFontsStatusText
+        {
+            get => field;
+            set => SetProperty(ref field, value);
+        } = ToolUtils.GetString("CustomFontsDescriptionDefault");
+
+        /// <summary>重新枚举系统与用户外置字体，并在无损保留既有选择的前提下自动识别新导入的默认推荐字体。</summary>
+        public void ReloadSystemFonts(IReadOnlyCollection<string>? newlyImportedFamilies = null)
+        {
+            var (allFonts, englishFonts, chineseFonts) = ToolUtils.GetCategorizedSystemFonts();
+            string curAppEn = ApplicationFontFamily?.Name ?? "Segoe UI";
+            string curAppZh = ApplicationChineseFontFamily?.Name ?? "Microsoft YaHei UI";
+            string curLyrEn = FontFamily?.Name ?? "Segoe UI";
+            string curLyrZh = ChineseFontFamily?.Name ?? "Microsoft YaHei UI";
+            string curDeskEn = DesktopLyricsFontFamily?.Name ?? "Segoe UI";
+            string curDeskZh = DesktopLyricsChineseFontFamily?.Name ?? "Microsoft YaHei UI";
+
+            if (newlyImportedFamilies is { Count: > 0 })
+            {
+                var imported = new HashSet<string>(newlyImportedFamilies, StringComparer.OrdinalIgnoreCase);
+                var defaults = SaveSettings.CreateForNewUser();
+                if (IsFallbackEnglish(curAppEn) && imported.Contains(defaults.ApplicationFont))
+                    curAppEn = defaults.ApplicationFont;
+                if (IsFallbackChinese(curAppZh) && !string.IsNullOrEmpty(defaults.ApplicationChineseFont) && imported.Contains(defaults.ApplicationChineseFont))
+                    curAppZh = defaults.ApplicationChineseFont;
+                if (IsFallbackEnglish(curLyrEn) && imported.Contains(defaults.GlobalFont))
+                    curLyrEn = defaults.GlobalFont;
+                if (IsFallbackChinese(curLyrZh) && !string.IsNullOrEmpty(defaults.GlobalChineseFont) && imported.Contains(defaults.GlobalChineseFont))
+                    curLyrZh = defaults.GlobalChineseFont;
+                if (IsFallbackEnglish(curDeskEn) && imported.Contains(defaults.DesktopLyricsFontFamily))
+                    curDeskEn = defaults.DesktopLyricsFontFamily;
+                if (IsFallbackChinese(curDeskZh) && !string.IsNullOrEmpty(defaults.DesktopLyricsChineseFontFamily) && imported.Contains(defaults.DesktopLyricsChineseFontFamily))
+                    curDeskZh = defaults.DesktopLyricsChineseFontFamily;
+            }
+
+            FontFamilyList = new ObservableCollection<FontInfo>(allFonts);
+            EnglishFontFamilyList = new ObservableCollection<FontInfo>(englishFonts);
+            ChineseFontFamilyList = new ObservableCollection<FontInfo>(chineseFonts);
+
+            ApplicationFontFamily = ToolUtils.ResolveFont(EnglishFontFamilyList, curAppEn, "Segoe UI");
+            ApplicationChineseFontFamily = ToolUtils.ResolveFont(ChineseFontFamilyList, curAppZh, "Microsoft YaHei UI");
+            FontFamily = ToolUtils.ResolveFont(EnglishFontFamilyList, curLyrEn, "Segoe UI");
+            ChineseFontFamily = ToolUtils.ResolveFont(ChineseFontFamilyList, curLyrZh, "Microsoft YaHei UI");
+            DesktopLyricsFontFamily = ToolUtils.ResolveFont(EnglishFontFamilyList, curDeskEn, "Segoe UI");
+            DesktopLyricsChineseFontFamily = ToolUtils.ResolveFont(ChineseFontFamilyList, curDeskZh, "Microsoft YaHei UI");
+        }
+
+        private static bool IsFallbackEnglish(string name)
+            => string.IsNullOrWhiteSpace(name) || string.Equals(name, "Segoe UI", StringComparison.OrdinalIgnoreCase);
+
+        private static bool IsFallbackChinese(string name)
+            => string.IsNullOrWhiteSpace(name)
+                || string.Equals(name, "Microsoft YaHei UI", StringComparison.OrdinalIgnoreCase)
+                || string.Equals(name, "Microsoft YaHei", StringComparison.OrdinalIgnoreCase);
+
         public FontInfo ApplicationFontFamily { get => State.Preferences.ApplicationFontFamily; set => State.Preferences.ApplicationFontFamily = value; }
 
         public FontInfo ApplicationChineseFontFamily { get => State.Preferences.ApplicationChineseFontFamily; set => State.Preferences.ApplicationChineseFontFamily = value; }
@@ -359,6 +414,27 @@ namespace WinUIMusicPlayer.ViewModel
         public List<string> BackShortcut { get => State.HotKeys.BackShortcut; set => State.HotKeys.BackShortcut = value; }
         public List<string> ShowWindowShortcut { get => State.HotKeys.ShowWindowShortcut; set => State.HotKeys.ShowWindowShortcut = value; }
         public List<string> ToggleFullScreenShortcut { get => State.HotKeys.ToggleFullScreenShortcut; set => State.HotKeys.ToggleFullScreenShortcut = value; }
+        public List<string> ZoomInShortcut { get => State.HotKeys.ZoomInShortcut; set => State.HotKeys.ZoomInShortcut = value; }
+        public List<string> ZoomOutShortcut { get => State.HotKeys.ZoomOutShortcut; set => State.HotKeys.ZoomOutShortcut = value; }
+        public List<string> ResetZoomShortcut { get => State.HotKeys.ResetZoomShortcut; set => State.HotKeys.ResetZoomShortcut = value; }
+        public double UiZoomFactor { get => State.Preferences.UiZoomFactor; set => State.Preferences.UiZoomFactor = value; }
+
+        public void AdjustUiZoom(double delta)
+        {
+            double next = Math.Round(Math.Clamp(UiZoomFactor + delta, 0.80, 1.50), 2);
+            UiZoomFactor = next;
+            App.MainWindow?.ApplyUiZoom(next, showIndicator: true);
+            if (State.Lifecycle.IsReady)
+                _ = App.Services.GetRequiredService<MusicDatabaseService>().SaveSettingAsync();
+        }
+
+        public void ResetUiZoom()
+        {
+            UiZoomFactor = 1.0;
+            App.MainWindow?.ApplyUiZoom(1.0, showIndicator: true);
+            if (State.Lifecycle.IsReady)
+                _ = App.Services.GetRequiredService<MusicDatabaseService>().SaveSettingAsync();
+        }
         public List<string> ToggleDesktopLyricsShortcut { get => State.HotKeys.ToggleDesktopLyricsShortcut; set => State.HotKeys.ToggleDesktopLyricsShortcut = value; }
         public List<string> ToggleDesktopLyricsLockShortcut { get => State.HotKeys.ToggleDesktopLyricsLockShortcut; set => State.HotKeys.ToggleDesktopLyricsLockShortcut = value; }
         public List<string> ToggleDesktopLyricsKaraokeShortcut { get => State.HotKeys.ToggleDesktopLyricsKaraokeShortcut; set => State.HotKeys.ToggleDesktopLyricsKaraokeShortcut = value; }
@@ -390,6 +466,9 @@ namespace WinUIMusicPlayer.ViewModel
         public IRelayCommand OpenMainGitHubCommand => App.Services.GetRequiredService<SettingsActions>().OpenMainGitHubCommand;
         public IAsyncRelayCommand OpenCoverCacheLocationCommand => App.Services.GetRequiredService<SettingsActions>().OpenCoverCacheLocationCommand;
         public IAsyncRelayCommand ClearCoverCacheCommand => App.Services.GetRequiredService<SettingsActions>().ClearCoverCacheCommand;
+        public IAsyncRelayCommand ImportCustomFontsCommand => App.Services.GetRequiredService<SettingsActions>().ImportCustomFontsCommand;
+        public IAsyncRelayCommand OpenUserFontsFolderCommand => App.Services.GetRequiredService<SettingsActions>().OpenUserFontsFolderCommand;
+        public IAsyncRelayCommand RefreshFontsCommand => App.Services.GetRequiredService<SettingsActions>().RefreshFontsCommand;
         public IRelayCommand ResetWindowBoundsCommand => App.Services.GetRequiredService<SettingsActions>().ResetWindowBoundsCommand;
     }
 }

@@ -122,6 +122,27 @@ public sealed class HotKeyService(AppState state, MusicDatabaseService database,
             state.Shell.IsFullScreen = !state.Shell.IsFullScreen;
         });
 
+        GlobalHotKeyHook.UpdateHotKey(window, ShortcutId.ZoomIn, state.HotKeys.ZoomInShortcut, () =>
+        {
+            if (_disposed || !state.Lifecycle.IsReady) return;
+            if (App.MainWindow is not { Visible: true }) return;
+            App.Services.GetRequiredService<ViewModel.AppViewModel>().AdjustUiZoom(0.10);
+        });
+
+        GlobalHotKeyHook.UpdateHotKey(window, ShortcutId.ZoomOut, state.HotKeys.ZoomOutShortcut, () =>
+        {
+            if (_disposed || !state.Lifecycle.IsReady) return;
+            if (App.MainWindow is not { Visible: true }) return;
+            App.Services.GetRequiredService<ViewModel.AppViewModel>().AdjustUiZoom(-0.10);
+        });
+
+        GlobalHotKeyHook.UpdateHotKey(window, ShortcutId.ResetZoom, state.HotKeys.ResetZoomShortcut, () =>
+        {
+            if (_disposed || !state.Lifecycle.IsReady) return;
+            if (App.MainWindow is not { Visible: true }) return;
+            App.Services.GetRequiredService<ViewModel.AppViewModel>().ResetUiZoom();
+        });
+
         GlobalHotKeyHook.UpdateHotKey(window, ShortcutId.ToggleDesktopLyrics, state.HotKeys.ToggleDesktopLyricsShortcut, () =>
         {
             if (_disposed || !state.Lifecycle.IsReady) return;

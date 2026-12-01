@@ -8,11 +8,9 @@ using WinUIMusicPlayer.Model;
 namespace WinUIMusicPlayer.DesktopLyrics;
 
 /// <summary>
-/// 任务栏宿主。参考 AF-Media-Bar 的公开窗口托管方式，把歌词窗口作为任务栏子窗口挂载，
-/// 不注入 Explorer，也不携带频谱或系统指标；媒体信息和播放控件仍由歌词窗口本身渲染。
-/// 默认边界按固定媒体列和设置中的歌词列宽计算，手动解锁后的边界单独保存。
+/// 将只读歌词挂载为 Windows 任务栏子窗口，并保留原有的显示布局。
 /// </summary>
-internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyricsBoundsHost
+internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
 {
     // The taskbar media strip is the compact cover + metadata + spectrum row in
     // DesktopLyricsWindow.xaml. Keep the host geometry in the same unit as the
@@ -30,13 +28,15 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
     private const long WS_CAPTION = 0x00C00000L;
     private const long WS_THICKFRAME = 0x00040000L;
     private const long WS_BORDER = 0x00800000L;
-    private const long WS_VISIBLE = 0x10000000L;
 
     private const long WS_EX_APPWINDOW = 0x00040000L;
     private const long WS_EX_TOPMOST = 0x00000008L;
     private const long WS_EX_TOOLWINDOW = 0x00000080L;
     private const long WS_EX_NOACTIVATE = 0x08000000L;
+    private const long WS_EX_LAYERED = 0x00080000L;
     private const long WS_EX_TRANSPARENT = 0x00000020L;
+    private const long PassiveStyles = WS_EX_NOACTIVATE | WS_EX_LAYERED | WS_EX_TRANSPARENT;
+    private const uint LWA_ALPHA = 0x00000002;
 
     private const uint SWP_NOSIZE = 0x0001;
     private const uint SWP_NOMOVE = 0x0002;
@@ -54,15 +54,13 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
     private bool _disposed;
     private bool _visible = true;
     private readonly SaveDesktopLyricsState _savedBounds;
-    private readonly Func<bool> _isLocked;
     private readonly Func<int> _getLyricsWidth;
     private TaskbarWindowBounds _currentBounds;
     private bool _hasCurrentBounds;
 
-    public TaskbarDesktopLyricsHost(SaveDesktopLyricsState savedBounds, Func<bool> isLocked, Func<int> getLyricsWidth)
+    public TaskbarDesktopLyricsHost(SaveDesktopLyricsState savedBounds, Func<int> getLyricsWidth)
     {
         _savedBounds = savedBounds;
-        _isLocked = isLocked;
         _getLyricsWidth = getLyricsWidth;
     }
 
@@ -108,20 +106,22 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
         try
         {
             IntPtr taskbar = FindWindow("Shell_TrayWnd", null);
-            if (taskbar == IntPtr.Zero || !WindowHelper.IsWindow(taskbar)) return;
-            // Explorer may hide/recreate child windows while rebuilding the taskbar.
-            // Reassert visibility independently of geometry so a cached layout cannot
-            // prevent recovery after that transition.
-            ShowWindow(_lyricsHwnd, SW_SHOWNOACTIVATE);
-
-            if (!GetClientRect(taskbar, out RECT client)) return;
+            if (taskbar == IntPtr.Zero || !GetClientRect(taskbar, out RECT client))
+            {
+                ShowWindow(_lyricsHwnd, SW_HIDE);
+                _taskbarHwnd = IntPtr.Zero;
+                return;
+            }
             int clientWidth = Math.Max(1, client.Right - client.Left);
             int clientHeight = Math.Max(1, client.Bottom - client.Top);
             bool horizontal = clientWidth >= clientHeight;
 
-            if (_taskbarHwnd != taskbar)
+            long exStyle = GetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE).ToInt64();
+            if (_taskbarHwnd != taskbar || GetParent(_lyricsHwnd) != taskbar || (exStyle & PassiveStyles) != PassiveStyles)
             {
-                AttachToTaskbar(taskbar);
+                ShowWindow(_lyricsHwnd, SW_HIDE);
+                _taskbarHwnd = IntPtr.Zero;
+                if (!AttachToTaskbar(taskbar)) return;
                 _taskbarHwnd = taskbar;
                 _hasCurrentBounds = false;
             }
@@ -131,11 +131,16 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
             {
                 ApplyBounds(desired);
             }
-            else if (WindowHelper.GetWindow(_lyricsHwnd, 3) != IntPtr.Zero)
+            else
             {
-                // 点击任务栏后 Explorer 的子窗口/XAML 岛可能升到更前 Z 序，无焦点拉回子窗口顶层。
-                SetWindowPos(_lyricsHwnd, HWND_TOP, 0, 0, 0, 0,
-                    SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE | SWP_SHOWWINDOW);
+                if (!WindowHelper.IsWindowVisible(_lyricsHwnd))
+                    ShowWindow(_lyricsHwnd, SW_SHOWNOACTIVATE);
+                if (WindowHelper.GetWindow(_lyricsHwnd, 3) != IntPtr.Zero)
+                {
+                    // Explorer 可重排子窗口；恢复歌词绘制顺序时保持输入穿透。
+                    SetWindowPos(_lyricsHwnd, HWND_TOP, 0, 0, 0, 0,
+                        SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
+                }
             }
         }
         catch (Exception ex)
@@ -150,33 +155,17 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
         _visible = visible;
         if (!visible)
         {
+            _refreshTimer?.Stop();
             if (_lyricsHwnd != IntPtr.Zero && WindowHelper.IsWindow(_lyricsHwnd))
                 ShowWindow(_lyricsHwnd, SW_HIDE);
             return;
         }
-        if (_lyricsHwnd != IntPtr.Zero && WindowHelper.IsWindow(_lyricsHwnd))
-            ShowWindow(_lyricsHwnd, SW_SHOWNOACTIVATE);
+
+        _refreshTimer?.Start();
         Refresh();
     }
 
-    public bool TryGetBounds(out TaskbarWindowBounds bounds)
-    {
-        bounds = _currentBounds;
-        return _hasCurrentBounds;
-    }
-
-    public void SetUserBounds(TaskbarWindowBounds bounds)
-    {
-        if (_disposed || _isLocked() || _taskbarHwnd == IntPtr.Zero) return;
-        if (!GetClientRect(_taskbarHwnd, out RECT client)) return;
-        int clientWidth = Math.Max(1, client.Right - client.Left);
-        int clientHeight = Math.Max(1, client.Bottom - client.Top);
-        TaskbarWindowBounds clamped = ClampBounds(bounds, clientWidth, clientHeight, clientWidth >= clientHeight);
-        ApplyBounds(clamped);
-        SaveBounds(clamped);
-    }
-
-    public void ResetUserBounds()
+    internal void ResetUserBounds()
     {
         if (_disposed) return;
         _savedBounds.TaskbarHasBounds = false;
@@ -184,7 +173,7 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
         Refresh();
     }
 
-    public void SetLyricsWidth(int width)
+    internal void SetLyricsWidth(int width)
     {
         if (_disposed) return;
 
@@ -235,7 +224,7 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
                 clientWidth, clientHeight, horizontal);
         }
 
-        // 默认只占任务栏中段；用户解锁后可通过拖动和边缘缩放改变此布局。
+        // 沿用任务栏中段的默认位置和已经保存的边界。
         int lyricsWidth = ScaleLayoutLength(Math.Clamp(_getLyricsWidth(), MinimumLyricsWidth, MaximumLyricsWidth));
         int width = horizontal
             ? Math.Min(clientWidth, ScaleLayoutLength(MediaPanelWidth + MediaPanelGap) + lyricsWidth)
@@ -279,31 +268,32 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
     private void ApplyBounds(TaskbarWindowBounds bounds)
     {
         if (_lyricsHwnd == IntPtr.Zero || !WindowHelper.IsWindow(_lyricsHwnd)) return;
-        if (SetWindowPos(_lyricsHwnd, HWND_TOP, bounds.X, bounds.Y, bounds.Width, bounds.Height,
-            SWP_NOACTIVATE | SWP_SHOWWINDOW | SWP_FRAMECHANGED))
+        uint flags = SWP_NOACTIVATE | SWP_FRAMECHANGED;
+        if (_visible) flags |= SWP_SHOWWINDOW;
+        if (SetWindowPos(_lyricsHwnd, HWND_TOP, bounds.X, bounds.Y, bounds.Width, bounds.Height, flags))
         {
             _currentBounds = bounds;
             _hasCurrentBounds = true;
         }
     }
 
-    private void AttachToTaskbar(IntPtr taskbar)
+    private bool AttachToTaskbar(IntPtr taskbar)
     {
         long style = GetWindowLongPtr(_lyricsHwnd, GWL_STYLE).ToInt64();
         style &= ~(WS_POPUP | WS_CAPTION | WS_THICKFRAME | WS_BORDER);
-        style |= WS_CHILD | WS_VISIBLE;
-        SetWindowLongPtr(_lyricsHwnd, GWL_STYLE, new IntPtr(style));
-
-        long exStyle = GetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE).ToInt64();
-        exStyle &= ~(WS_EX_APPWINDOW | WS_EX_TOPMOST | WS_EX_NOACTIVATE | WS_EX_TRANSPARENT);
-        // 任务栏模式包含播放按钮，不能使用 WS_EX_TRANSPARENT 或 WS_EX_NOACTIVATE，
-        // 否则鼠标事件会直接落到 Explorer。WS_CHILD 已经限定了窗口的宿主和激活范围。
-        exStyle |= WS_EX_TOOLWINDOW;
-        SetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE, new IntPtr(exStyle));
+        SetWindowLongPtr(_lyricsHwnd, GWL_STYLE, new IntPtr(style | WS_CHILD));
 
         SetParent(_lyricsHwnd, taskbar);
-        if (GetParent(_lyricsHwnd) != taskbar)
-            throw new InvalidOperationException("无法将桌面歌词挂载到任务栏。");
+        if (GetParent(_lyricsHwnd) != taskbar) return false;
+
+        long exStyle = GetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE).ToInt64();
+        exStyle &= ~(WS_EX_APPWINDOW | WS_EX_TOPMOST);
+        SetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE, new IntPtr(exStyle | WS_EX_TOOLWINDOW | PassiveStyles));
+
+        // 分层子窗口配合 TRANSPARENT 让鼠标命中任务栏下方控件，同时保留正常绘制。
+        long appliedStyle = GetWindowLongPtr(_lyricsHwnd, GWL_EXSTYLE).ToInt64();
+        return (appliedStyle & PassiveStyles) == PassiveStyles &&
+            WindowHelper.SetLayeredWindowAttributes(_lyricsHwnd, 0, 255, LWA_ALPHA);
     }
 
     private void OnRefreshTimerTick(DispatcherQueueTimer sender, object args) => Refresh();
@@ -312,14 +302,18 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
     {
         if (_disposed) return;
         _disposed = true;
-        _refreshTimer?.Stop();
-        _refreshTimer = null;
+        if (_refreshTimer is { } timer)
+        {
+            timer.Stop();
+            timer.Tick -= OnRefreshTimerTick;
+            _refreshTimer = null;
+        }
         if (_lyricsHwnd != IntPtr.Zero && WindowHelper.IsWindow(_lyricsHwnd))
         {
             try
             {
-                SetParent(_lyricsHwnd, IntPtr.Zero);
                 ShowWindow(_lyricsHwnd, SW_HIDE);
+                SetParent(_lyricsHwnd, IntPtr.Zero);
             }
             catch (Exception ex)
             {
@@ -329,6 +323,8 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost, IDesktopLyr
         _taskbarHwnd = IntPtr.Zero;
         _lyricsHwnd = IntPtr.Zero;
     }
+
+    private readonly record struct TaskbarWindowBounds(int X, int Y, int Width, int Height);
 
     [StructLayout(LayoutKind.Sequential)]
     private struct RECT

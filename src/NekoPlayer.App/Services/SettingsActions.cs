@@ -158,6 +158,94 @@ public sealed partial class SettingsActions(AppState state, MusicDatabaseService
     }
 
     [RelayCommand]
+    private async Task ImportCustomFonts()
+    {
+        try
+        {
+            var picker = new FileOpenPicker(App.MainWindow.AppWindow.Id);
+            picker.FileTypeFilter.Add(".ttf");
+            picker.FileTypeFilter.Add(".otf");
+            picker.FileTypeFilter.Add(".ttc");
+            var picked = await picker.PickMultipleFilesAsync();
+            if (picked is null || picked.Count == 0) return;
+
+            var paths = new System.Collections.Generic.List<string>(picked.Count);
+            foreach (var item in picked)
+            {
+                if (!string.IsNullOrWhiteSpace(item.Path))
+                    paths.Add(item.Path);
+            }
+            if (paths.Count == 0) return;
+
+            var result = await Task.Run(() => UserFontService.ImportFontFiles(paths, logger));
+            var appViewModel = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions
+                .GetRequiredService<ViewModel.AppViewModel>(App.Services);
+
+            if (result.ImportedFiles > 0)
+            {
+                appViewModel.ReloadSystemFonts(result.ImportedFamilies);
+                string names = result.ImportedFamilies.Count > 0
+                    ? string.Join(" / ", result.ImportedFamilies)
+                    : string.Empty;
+                appViewModel.CustomFontsStatusText = string.Format(
+                    ToolUtils.GetString("CustomFontsImportSuccess"),
+                    result.ImportedFiles,
+                    names);
+                if (state.Lifecycle.IsReady)
+                    _ = database.SaveSettingAsync();
+            }
+            else
+            {
+                appViewModel.CustomFontsStatusText = ToolUtils.GetString("CustomFontsImportNone");
+            }
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "导入外置字体失败");
+        }
+    }
+
+    [RelayCommand]
+    private async Task OpenUserFontsFolder()
+    {
+        try
+        {
+            string fontsDir = Helper.AppPaths.UserFonts;
+            var folder = await StorageFolder.GetFolderFromPathAsync(fontsDir);
+            var options = new FolderLauncherOptions
+            {
+                DesiredRemainingView = Windows.UI.ViewManagement.ViewSizePreference.UseMore
+            };
+            await Launcher.LaunchFolderAsync(folder, options);
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "打开外置字体目录失败");
+        }
+    }
+
+    [RelayCommand]
+    private async Task RefreshFonts()
+    {
+        try
+        {
+            var sync = await Task.Run(() => UserFontService.SyncUserFonts(logger));
+            var appViewModel = Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions
+                .GetRequiredService<ViewModel.AppViewModel>(App.Services);
+            appViewModel.ReloadSystemFonts(sync.RecognizedFamilies);
+            appViewModel.CustomFontsStatusText = string.Format(
+                ToolUtils.GetString("CustomFontsRefreshDone"),
+                sync.ScannedFiles);
+            if (state.Lifecycle.IsReady)
+                _ = database.SaveSettingAsync();
+        }
+        catch (Exception ex)
+        {
+            logger.LogError(ex, "刷新字体列表失败");
+        }
+    }
+
+    [RelayCommand]
     private void ResetWindowBounds()
     {
         App.MainWindow.CenterOnScreen();

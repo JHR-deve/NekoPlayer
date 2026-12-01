@@ -55,6 +55,7 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     private readonly MusicDatabaseService _database;
     private readonly NeteaseSourceService _source;
     private readonly NeteaseLibraryService _library;
+    private readonly RecentPlaybackStore _recentPlayback;
     private readonly PlaybackCoordinator _playback;
     private readonly LibraryNavigationService _navigation;
     private readonly ApplicationTasks _tasks;
@@ -118,10 +119,11 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     private readonly IRelayCommand<string> _searchTag;
 
     public HomeViewModel(AppViewModel app, MusicDatabaseService database, NeteaseSourceService source,
-        NeteaseLibraryService library, PlaybackCoordinator playback, LibraryNavigationService navigation,
+        NeteaseLibraryService library, RecentPlaybackStore recentPlayback, PlaybackCoordinator playback, LibraryNavigationService navigation,
         ApplicationTasks tasks, ILogger<HomeViewModel> logger)
     {
         _app = app; _database = database; _source = source; _library = library;
+        _recentPlayback = recentPlayback;
         _playback = playback; _navigation = navigation; _tasks = tasks; _logger = logger;
         _collect = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => CollectAsync(item, token)));
         _playPlaylist = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => PlayPlaylistAsync(item, token)));
@@ -344,11 +346,37 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
 
     private async Task<List<Music>> ReadRecentAsync(bool allSources)
     {
-        try { return await _database.GetDbConnection().QueryAsync<Music>("""
-            SELECT m.* FROM Music m JOIN (SELECT MusicId, MAX(StartedAt) stamp FROM PlaybackHistory GROUP BY MusicId) h ON h.MusicId=m.Id
-            WHERE m.IsDetached=0 AND (? OR m.SourceId=0) ORDER BY h.stamp DESC LIMIT 30
-            """, allSources); }
-        catch (Exception ex) { _logger.LogWarning("Recent playback unavailable: {ErrorType}", ex.GetType().Name); return []; }
+        List<Music> rows = [];
+        HashSet<string> paths = new(StringComparer.OrdinalIgnoreCase);
+        foreach (var entry in await _recentPlayback.ReadAsync())
+        {
+            if (!allSources && entry.SourceId != 0) continue;
+            var track = entry.MusicId > 0 ? _app.FindById(entry.MusicId) : null;
+            if (track is not { IsDetached: false } || track.SourceId != entry.SourceId ||
+                !string.Equals(track.Path, entry.Path, StringComparison.OrdinalIgnoreCase))
+            {
+                if (!NeteaseLibraryService.IsNeteasePath(entry.Path)) continue;
+                track = entry.ToTemporaryTrack();
+            }
+            if (paths.Add(track.Path)) rows.Add(track);
+            if (rows.Count == 30) return rows;
+        }
+
+        // Keep previously recorded history available as the new start-based list fills up.
+        try
+        {
+            var previous = await _database.GetDbConnection().QueryAsync<Music>("""
+                SELECT m.* FROM Music m JOIN (SELECT MusicId, MAX(StartedAt) stamp FROM PlaybackHistory GROUP BY MusicId) h ON h.MusicId=m.Id
+                WHERE m.IsDetached=0 AND (? OR m.SourceId=0) ORDER BY h.stamp DESC LIMIT 30
+                """, allSources);
+            foreach (var track in previous)
+            {
+                if (paths.Add(track.Path)) rows.Add(track);
+                if (rows.Count == 30) break;
+            }
+        }
+        catch (Exception ex) { _logger.LogWarning("Recent playback unavailable: {ErrorType}", ex.GetType().Name); }
+        return rows;
     }
 
     private async Task<IReadOnlyList<T>> ReadAsync<T>(Func<CancellationToken, Task<IReadOnlyList<T>>> request, CancellationToken token)
@@ -477,6 +505,10 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     {
         target.Clear(); foreach (var item in items) target.Add(item);
     }
-    internal static BitmapImage? Cover(string? url) => Uri.TryCreate(url, UriKind.Absolute, out var uri)
-        && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
+    internal static BitmapImage? Cover(string? url)
+    {
+        string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 400);
+        return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
+            && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
+    }
 }

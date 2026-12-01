@@ -15,6 +15,9 @@ public sealed class HotKeyState : ObservableObject
     public List<string> BackShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "B"];
     public List<string> ShowWindowShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "W"];
     public List<string> ToggleFullScreenShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "F"];
+    public List<string> ZoomInShortcut { get; set => SetProperty(ref field, value); } = ["Alt", "+"];
+    public List<string> ZoomOutShortcut { get; set => SetProperty(ref field, value); } = ["Alt", "-"];
+    public List<string> ResetZoomShortcut { get; set => SetProperty(ref field, value); } = ["Alt", "0"];
     public List<string> ToggleDesktopLyricsShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "D"];
     public List<string> ToggleDesktopLyricsLockShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "L"];
     public List<string> ToggleDesktopLyricsKaraokeShortcut { get; set => SetProperty(ref field, value); } = ["Ctrl", "Alt", "K"];

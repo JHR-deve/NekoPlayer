@@ -1522,15 +1522,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>Görev çubuğu</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>Önceki parça</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>Oynat veya duraklat</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>Sonraki parça</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>Masaüstü şarkı sözlerini kilitle</value>
   </data>
@@ -3144,5 +3135,47 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — Değişiklik notlarını görmek ve güncellemek için açın.</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>Harici Yazı Tipleri</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>Belgeler\NekoPlayer\Fonts\ klasöründeki .ttf / .otf / .ttc yazı tiplerini otomatik tanır (yönetici izni gerekmez). Varsayılan öneri: Script MT, STKaiti, STXinwei.</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>Yazı Tipi İçe Aktar</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>Klasörü Aç</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>{0} yazı tipi dosyası içe aktarıldı ve liste yenilendi: {1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>Geçerli .ttf / .otf / .ttc yazı tipi dosyası bulunamadı.</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>Yazı tipi listesi yenilendi ({0} harici dosya tarandı).</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>Arayüzü Yakınlaştır</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>Arayüzü Uzaklaştır</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>Yakınlaştırmayı Sıfırla</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>Arayüzü Yakınlaştır</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>Arayüzü Uzaklaştır</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>Yakınlaştırmayı Sıfırla</value>
   </data>
 </root>

@@ -1519,15 +1519,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>Панель задач</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>Предыдущий трек</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>Воспроизвести или приостановить</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>Следующий трек</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>Заблокировать текст песни</value>
   </data>
@@ -3144,5 +3135,47 @@
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — Откройте плеер для просмотра изменений и обновления.</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>Внешние шрифты</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>Автоматически загружает шрифты .ttf / .otf / .ttc из Документы\NekoPlayer\Fonts\ (без прав администратора). Рекомендуемые: Script MT, STKaiti, STXinwei.</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>Импорт шрифтов</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>Открыть папку</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>Импортировано файлов шрифтов: {0} ({1})</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>Не найдено корректных файлов шрифтов .ttf / .otf / .ttc.</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>Список шрифтов обновлён (просканировано внешних файлов: {0}).</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>Увеличить масштаб</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>Уменьшить масштаб</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>Сбросить масштаб</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>Увеличить масштаб</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>Уменьшить масштаб</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>Сбросить масштаб</value>
   </data>
 </root>

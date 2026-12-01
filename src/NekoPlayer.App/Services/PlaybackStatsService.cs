@@ -1,6 +1,5 @@
 using Microsoft.Extensions.Logging;
-using System.Diagnostics;
-using System.ComponentModel;
+using BassPlayerIpc.Shared;
 using NekoPlayer.Sources.Netease;
 using NekoPlayer.Sources.Netease.Api;
 using WinUIMusicPlayer.Services.Netease;
@@ -37,30 +36,34 @@ namespace WinUIMusicPlayer.Services
 
         private PlaybackHistory? _currentSession;
 
-        /// <summary>当前会话上次心跳的播放位置（毫秒），用于按位置差分累计收听时长。</summary>
-        private long _lastPositionMs = -1;
-
-        private long _lastErrorLogTicks;
-
-        private long _lastSampleTick;
+        private Music? _currentTrack;
+        private ListeningClock? _clock;
         private readonly PlaybackProgressService _progress;
         private readonly NeteaseSourceService _netease;
+        private readonly RecentPlaybackStore _recent;
+        private readonly ApplicationTasks _tasks;
         private (NeteaseClient Client, string Credential, string SongId)? _reportTarget;
+        private Task<bool>? _startReport;
         private Task _pendingReports = Task.CompletedTask;
+        private Task _pendingHistory = Task.CompletedTask;
+        private readonly HashSet<(NeteaseClient Client, string Credential)> _blockedReporting = [];
         private int _queuedReports;
         private bool _disposed;
         private readonly CancellationTokenSource _reportStopping = new();
 
-        public PlaybackStatsService(AppViewModel appViewModel, MusicDatabaseService musicDatabaseService, ILogger<PlaybackStatsService> logger, PlaybackProgressService progress, NeteaseSourceService netease)
+        public PlaybackStatsService(AppViewModel appViewModel, MusicDatabaseService musicDatabaseService,
+            ILogger<PlaybackStatsService> logger, PlaybackProgressService progress, NeteaseSourceService netease,
+            RecentPlaybackStore recent, ApplicationTasks tasks)
         {
             _appViewModel = appViewModel;
             _musicDatabaseService = musicDatabaseService;
             _logger = logger;
             _progress = progress;
             _netease = netease;
+            _recent = recent;
+            _tasks = tasks;
             _progress.TimelineReset += ResetTimeline;
-            _appViewModel.State.Playback.PropertyChanged += OnPlaybackStateChanged;
-            _appViewModel.CurrentPlayingTimeChanged += OnCurrentPlayingTimeChanged;
+            _progress.PlaybackSampled += ObserveSample;
         }
 
         private SQLiteAsyncConnection Db => _musicDatabaseService.GetDbConnection();
@@ -71,58 +74,46 @@ namespace WinUIMusicPlayer.Services
             get { lock (_sessionLock) return _currentSession; }
         }
 
-        /// <summary>是否达到统计入库阈值（收听时长超过歌曲总时长比例）。</summary>
-        public bool IsQualified(PlaybackHistory session)
+        /// <summary>Starts statistics only after the audio engine confirms playback.</summary>
+        public void ConfirmPlaybackStarted(Music music, ProgressSnapshot progress, bool resumed = false)
         {
-            return session.TotalDurationMs > 0
-                && session.DurationPlayedMs >= session.TotalDurationMs * QualifiedRatio;
-        }
-
-        /// <summary>
-        /// 结算上一会话并开始一次新的播放会话。必须在 UI 线程调用（播放入口处）。
-        /// 会话不在开始时入库，而是在 <see cref="FlushSession"/> 结算且达标后一次性写入。
-        /// 同一首歌在短时间内重复进入（自动切歌与手动点击并发等）会被忽略，避免会话被误切短。
-        /// </summary>
-        public void StartSession(Music music)
-        {
-            // 未入库曲目（外部文件一次性播放，Id=0）不产生统计会话，避免写出 MusicId=0 的孤儿记录。
-            if (_disposed || music is null || music.Id <= 0) return;
-
+            var startedAt = DateTime.UtcNow;
             lock (_sessionLock)
             {
-                var existing = _currentSession;
-                if (existing is not null
-                    && existing.MusicId == music.Id
-                    && (DateTime.UtcNow - existing.StartedAt).TotalSeconds < 5)
+                if (_disposed) return;
+                if (ReferenceEquals(music, _currentTrack) && _clock is { } existing)
                 {
-                    return;
+                    if (existing.Matches(progress)) return;
+                    if (resumed)
+                    {
+                        existing.ResumeFrom(progress);
+                        return;
+                    }
                 }
-            }
-
-            FlushSession();
-
-            var session = new PlaybackHistory
-            {
-                MusicId = music.Id,
-                SongIdAtPlay = music.SongId,
-                Title = music.Title,
-                Author = music.Author,
-                Album = music.Album,
-                TotalDurationMs = music.Duration.TotalMilliseconds,
-                StartedAt = DateTime.UtcNow,
-            };
-            // FlushSession 会同步清空 _currentSession 后才返回，此处赋值无竞态。
-            lock (_sessionLock)
-            {
-                _currentSession = session;
+                EndSession();
+                _currentTrack = music;
+                _clock = new ListeningClock(progress);
+                _currentSession = new PlaybackHistory
+                {
+                    MusicId = music.Id,
+                    SongIdAtPlay = music.SongId,
+                    Title = music.Title,
+                    Author = music.Author,
+                    Album = music.Album,
+                    TotalDurationMs = progress.TotalMs > 0 ? progress.TotalMs : music.Duration.TotalMilliseconds,
+                    StartedAt = startedAt,
+                };
                 _reportTarget = _netease.CapturePlayback(music);
-                _lastPositionMs = -1;
-                _lastSampleTick = Stopwatch.GetTimestamp();
+                if (_reportTarget is { } target) _startReport = EnqueueReport(target, seconds: null);
             }
+            _ = _tasks.RunCommittedAsync(async () =>
+            {
+                await _recent.RecordAsync(music, startedAt);
+                await RecordPlaybackStartAsync(music);
+            });
         }
 
-        /// <summary>Called once by a confirmed playback start, independently of lyric loading and history qualification.</summary>
-        public async Task RecordPlaybackStartAsync(Music music)
+        private async Task RecordPlaybackStartAsync(Music music)
         {
             if (music.Id <= 0) return;
             try
@@ -133,149 +124,135 @@ namespace WinUIMusicPlayer.Services
             catch (Exception ex) { _logger.LogError(ex, "记录播放次数失败"); }
         }
 
-        /// <summary>结算当前会话（达标则写入数据库并触发更新，未达标丢弃）。幂等，可重复调用。</summary>
         public void FlushSession()
         {
-            _ = FlushSessionAsync();
+            _progress.SampleCurrentPlayback();
+            lock (_sessionLock) EndSession();
         }
 
-        /// <summary>结算当前会话并等待入池完成（退出应用时使用，避免最后会话丢库）。</summary>
-        public async Task FlushSessionAsync()
+        private void EndSession()
         {
-            PlaybackHistory? session;
-            lock (_sessionLock)
-            {
-                session = _currentSession;
-                _currentSession = null;
-                _lastPositionMs = -1;
-                if (session is not null && _reportTarget is { } target && session.DurationPlayedMs >= 1000)
-                {
-                    if (_queuedReports < 32)
-                    {
-                        _queuedReports++;
-                        Task previous = _pendingReports;
-                        long seconds = (long)(session.DurationPlayedMs / 1000);
-                        _pendingReports = Task.Run(() => ReportAfterAsync(previous, target, seconds));
-                    }
-                    else _logger.LogWarning("网易云上报队列已满，本次收听未同步");
-                }
-                _reportTarget = null;
-            }
-            if (session is null)
-            {
-                await _pendingReports;
-                return;
-            }
-
+            if (_currentSession is not { } session) return;
+            double playedMediaMs = _clock?.PlayedMediaMs ?? 0;
+            bool isNeteaseTrack = _currentTrack is { Path.Length: > 0 } track &&
+                NeteaseLibraryService.IsNeteasePath(track.Path);
+            _currentSession = null;
+            _currentTrack = null;
+            _clock = null;
             session.EndedAt = DateTime.UtcNow;
-            await PersistSessionAsync(session);
-            try
+            if (_reportTarget is { } target && _startReport is { } start && session.DurationPlayedMs >= 1000)
+                EnqueueReport(target, (long)(session.DurationPlayedMs / 1000), start);
+            _reportTarget = null;
+            _startReport = null;
+            // 已入库曲目以及私人雷达/首页推荐/搜索等临时网易云曲目均纳入本地统计。
+            if (session.MusicId > 0 || (isNeteaseTrack && !string.IsNullOrWhiteSpace(session.Title)))
             {
-                StatsUpdated?.Invoke();
+                var previous = _pendingHistory;
+                _pendingHistory = Task.Run(async () =>
+                {
+                    await previous.ConfigureAwait(false);
+                    await PersistSessionAsync(session, playedMediaMs).ConfigureAwait(false);
+                    try { StatsUpdated?.Invoke(); }
+                    catch (Exception ex) { _logger.LogError(ex, "通知统计更新失败"); }
+                });
             }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "通知统计更新失败: {Message}", ex.Message);
-            }
-            await _pendingReports;
         }
 
-        private async Task ReportAfterAsync(Task previous,
-            (NeteaseClient Client, string Credential, string SongId) target, long seconds)
+        private Task<bool>? EnqueueReport((NeteaseClient Client, string Credential, string SongId) target,
+            long? seconds, Task<bool>? started = null)
+        {
+            if (_blockedReporting.Contains((target.Client, target.Credential))) return null;
+            if (_queuedReports >= 32)
+            {
+                _logger.LogWarning("网易云上报队列已满，本次事件未同步");
+                return null;
+            }
+
+            _queuedReports++;
+            var previous = _pendingReports;
+            var next = Task.Run(() => ReportAfterAsync(previous, target, seconds, started));
+            _pendingReports = next;
+            return next;
+        }
+
+        private async Task<bool> ReportAfterAsync(Task previous,
+            (NeteaseClient Client, string Credential, string SongId) target, long? seconds, Task<bool>? started)
         {
             try
             {
                 await previous.ConfigureAwait(false);
+                if (started is not null && !await started.ConfigureAwait(false)) return false;
+                lock (_sessionLock)
+                    if (_blockedReporting.Contains((target.Client, target.Credential))) return false;
                 using var timeout = CancellationTokenSource.CreateLinkedTokenSource(_reportStopping.Token);
                 timeout.CancelAfter(TimeSpan.FromSeconds(12));
                 timeout.Token.ThrowIfCancellationRequested();
                 bool accepted = await PlaybackApi.ReportAsync(target.Client, target.SongId, seconds, target.Credential, timeout.Token)
                     .ConfigureAwait(false);
-                if (accepted) _logger.LogInformation("网易云播放上报完成: SongId={SongId}, Seconds={Seconds}", target.SongId, seconds);
+                if (accepted)
+                    _logger.LogInformation("网易云播放事件已接收: SongId={SongId}, Stage={Stage}, Seconds={Seconds}",
+                        target.SongId, seconds.HasValue ? "end" : "start", seconds);
+                return accepted;
             }
             catch (NeteaseApiException ex)
             {
-                _logger.LogWarning("网易云播放上报失败: Kind={Kind}, Code={Code}", ex.Kind, ex.Code);
+                if (ex.Kind is NeteaseErrorKind.RiskControl or NeteaseErrorKind.RateLimited or NeteaseErrorKind.NotLoggedIn)
+                {
+                    lock (_sessionLock) _blockedReporting.Add((target.Client, target.Credential));
+                    _logger.LogWarning("网易云拒绝播放上报，暂停此账号的后续上报: Kind={Kind}, Code={Code}", ex.Kind, ex.Code);
+                }
+                else _logger.LogWarning("网易云播放上报失败: Kind={Kind}, Code={Code}", ex.Kind, ex.Code);
+                return false;
             }
             catch (Exception ex)
             {
-                // 不记录请求/凭证或服务端响应内容；送达状态不确定时不重发。
+                // An uncertain delivery is never replayed.
                 _logger.LogWarning("网易云播放上报未确认: {ErrorType}", ex.GetType().Name);
+                return false;
             }
             finally { lock (_sessionLock) _queuedReports--; }
         }
 
-        private void OnPlaybackStateChanged(object? sender, PropertyChangedEventArgs args)
+        private void ResetTimeline()
         {
-            if (args.PropertyName == nameof(AppViewModel.IsPlaying)) ResetTimeline();
+            lock (_sessionLock) _clock?.ResetSample();
         }
 
-        private void ResetTimeline()
+        private void ObserveSample(ProgressSnapshot sample)
         {
             lock (_sessionLock)
             {
-                _lastPositionMs = -1;
-                _lastSampleTick = Stopwatch.GetTimestamp();
+                if (_currentSession is not { } session || _clock is not { } clock || !clock.Matches(sample)) return;
+                clock.Observe(sample);
+                session.DurationPlayedMs = clock.PlayedMs;
+                if (sample.TotalMs > 0) session.TotalDurationMs = sample.TotalMs;
             }
         }
 
         public async Task CompleteAsync()
         {
-            // 最终保存有网络总预算；取消后仍等待队列收尾，再释放账号客户端。
             _reportStopping.CancelAfter(TimeSpan.FromSeconds(15));
-            await FlushSessionAsync();
+            FlushSession();
+            Task reports, history;
+            lock (_sessionLock) { reports = _pendingReports; history = _pendingHistory; }
+            await Task.WhenAll(reports, history);
         }
 
         public void Dispose()
         {
             if (_disposed) return;
             _disposed = true;
-            _appViewModel.CurrentPlayingTimeChanged -= OnCurrentPlayingTimeChanged;
-            _appViewModel.State.Playback.PropertyChanged -= OnPlaybackStateChanged;
+            _progress.PlaybackSampled -= ObserveSample;
             _progress.TimelineReset -= ResetTimeline;
             _reportStopping.Cancel();
             _reportStopping.Dispose();
         }
 
-        private void OnCurrentPlayingTimeChanged(long currentMs)
+        private async Task PersistSessionAsync(PlaybackHistory session, double playedMediaMs)
         {
             try
             {
-                if (!_appViewModel.IsPlaying) return;
-
-                lock (_sessionLock)
-                {
-                    var session = _currentSession;
-                    if (session is null || session.TotalDurationMs <= 0) return;
-
-                    long now = Stopwatch.GetTimestamp();
-                    double elapsedMs = Stopwatch.GetElapsedTime(_lastSampleTick, now).TotalMilliseconds;
-                    _lastSampleTick = now;
-                    long delta = _lastPositionMs < 0 ? 0 : currentMs - _lastPositionMs;
-                    _lastPositionMs = currentMs;
-                    // 位置突变只重设基准。用单调时钟识别突变，保留正常媒体进度以免采样抖动累计丢时。
-                    if (delta <= 0 || delta > elapsedMs + 250) return;
-                    double played = session.DurationPlayedMs + delta;
-                    session.DurationPlayedMs = Math.Min(played, session.TotalDurationMs);
-                }
-            }
-            catch (Exception ex)
-            {
-                // 125ms 心跳路径：统计失败绝不影响播放器与歌词控件的事件链，限频记录。
-                long now = Environment.TickCount64;
-                if (now - _lastErrorLogTicks >= 10_000)
-                {
-                    _lastErrorLogTicks = now;
-                    _logger.LogError(ex, "统计心跳处理失败: {Message}", ex.Message);
-                }
-            }
-        }
-
-        private async Task PersistSessionAsync(PlaybackHistory session)
-        {
-            try
-            {
-                if (!IsQualified(session))
+                if (session.TotalDurationMs <= 0 || playedMediaMs < session.TotalDurationMs * QualifiedRatio)
                 {
                     _logger.LogInformation("播放会话未达标不入库: MusicId={MusicId}, 收听={PlayedMs:0}ms, 总时长={TotalMs:0}ms, 会话={SessionSec:0}s",
                         session.MusicId, session.DurationPlayedMs, session.TotalDurationMs,
@@ -313,7 +290,7 @@ namespace WinUIMusicPlayer.Services
                 "strftime('%Y-%m-%d', datetime((StartedAt / 10000000) - 62135596800, 'unixepoch', 'localtime')) AS Day, " +
                 "CAST(strftime('%H', datetime((StartedAt / 10000000) - 62135596800, 'unixepoch', 'localtime')) AS INTEGER) AS Hour, " +
                 "COUNT(*) AS Cnt, " +
-                "SUM(MIN(DurationPlayedMs, TotalDurationMs)) AS Ms " +
+                "SUM(DurationPlayedMs) AS Ms " +
                 "FROM PlaybackHistory WHERE StartedAt >= ? AND StartedAt <= ? " +
                 "GROUP BY Day, Hour",
                 startTicks, endTicks);
@@ -383,7 +360,7 @@ namespace WinUIMusicPlayer.Services
             cancellationToken.ThrowIfCancellationRequested();
             var rows = await Db.QueryAsync<SqlSongRow>(
                 "SELECT COALESCE(Title, '') AS Title, COALESCE(Author, '') AS Artist, COALESCE(MAX(Album), '') AS Album, " +
-                "MAX(MusicId) AS MusicId, COUNT(*) AS PlayCount, SUM(MIN(DurationPlayedMs, TotalDurationMs)) AS Ms " +
+                "MAX(MusicId) AS MusicId, COUNT(*) AS PlayCount, SUM(DurationPlayedMs) AS Ms " +
                 "FROM PlaybackHistory WHERE StartedAt >= ? AND StartedAt <= ? " +
                 "GROUP BY COALESCE(NULLIF((SELECT SongId FROM Music WHERE Id=PlaybackHistory.MusicId),0),NULLIF(SongIdAtPlay,0),-MusicId), " +
                 "CASE WHEN MusicId=0 THEN Title END, CASE WHEN MusicId=0 THEN Author END, CASE WHEN MusicId=0 THEN Album END " +
@@ -413,7 +390,7 @@ namespace WinUIMusicPlayer.Services
             cancellationToken.ThrowIfCancellationRequested();
             var rows = await Db.QueryAsync<SqlArtistRow>(
                 "SELECT COALESCE(Author, '') AS Artist, MAX(MusicId) AS MusicId, COUNT(*) AS PlayCount, " +
-                "SUM(MIN(DurationPlayedMs, TotalDurationMs)) AS Ms " +
+                "SUM(DurationPlayedMs) AS Ms " +
                 "FROM PlaybackHistory WHERE StartedAt >= ? AND StartedAt <= ? " +
                 "GROUP BY Artist ORDER BY PlayCount DESC, Ms DESC LIMIT ?",
                 startTicks, endTicks, topLimit);
@@ -439,7 +416,7 @@ namespace WinUIMusicPlayer.Services
             cancellationToken.ThrowIfCancellationRequested();
             var rows = await Db.QueryAsync<SqlAlbumRow>(
                 "SELECT COALESCE(Album, '') AS Album, MAX(MusicId) AS MusicId, COUNT(*) AS PlayCount, " +
-                "SUM(MIN(DurationPlayedMs, TotalDurationMs)) AS Ms " +
+                "SUM(DurationPlayedMs) AS Ms " +
                 "FROM PlaybackHistory WHERE StartedAt >= ? AND StartedAt <= ? " +
                 "GROUP BY Album ORDER BY PlayCount DESC, Ms DESC LIMIT ?",
                 startTicks, endTicks, topLimit);

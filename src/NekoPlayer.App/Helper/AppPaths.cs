@@ -50,6 +50,28 @@ internal static class AppPaths
     /// <summary>随程序分发的只读资源目录。</summary>
     public static string Assets => Path.Combine(AppContext.BaseDirectory, "Assets");
 
+    /// <summary>用户外置字体目录（文档\NekoPlayer\Fonts），程序启动及导入时自动扫描识别。</summary>
+    public static string UserFonts
+    {
+        get
+        {
+            try
+            {
+                string docs = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                if (!string.IsNullOrWhiteSpace(docs))
+                {
+                    string path = Path.Combine(docs, "NekoPlayer", "Fonts");
+                    Directory.CreateDirectory(path);
+                    return path;
+                }
+            }
+            catch { }
+            string fallback = Path.Combine(LocalData, "Fonts");
+            Directory.CreateDirectory(fallback);
+            return fallback;
+        }
+    }
+
     private static string CreateRoot()
     {
         string path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "NekoPlayer");

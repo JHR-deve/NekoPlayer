@@ -3,11 +3,9 @@ using AnimatedWin2dControls.Messages;
 using BassPlayerIpc.Shared;
 using Microsoft.UI;
 using Microsoft.UI.Dispatching;
-using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Shapes;
@@ -29,11 +27,6 @@ using Windows.UI;
 
 namespace WinUIMusicPlayer.DesktopLyrics
 {
-    public sealed class DesktopLyricsInputGrid : Grid
-    {
-        public void SetCursor(InputCursor? cursor) => ProtectedCursor = cursor;
-    }
-
     /// <summary>
     /// 桌面歌词悬浮窗：透明、置顶、不进任务栏/Alt-Tab。
     /// 基类与 spectrum 一致使用 WinUIEx.WindowEx。
@@ -70,9 +63,8 @@ namespace WinUIMusicPlayer.DesktopLyrics
 
         /// <summary>桌面歌词状态源（锁定图标绑定 / 按钮处理 / 边界与样式读写）。</summary>
         public DesktopLyricsViewModel ViewModel { get; } = App.Services.GetRequiredService<DesktopLyricsViewModel>();
-        /// <summary>任务栏模式媒体信息来源。播放命令仍由现有 PlaybackCommands 统一守卫。</summary>
+        /// <summary>任务栏模式媒体信息来源。</summary>
         public AppViewModel AppViewModel { get; } = App.Services.GetRequiredService<AppViewModel>();
-        public PlaybackCommands Playback { get; } = App.Services.GetRequiredService<PlaybackCommands>();
         private BassPlayerCommandService PlayerService { get; } = App.Services.GetRequiredService<BassPlayerCommandService>();
         private bool _locked = true;
         private bool _clickThrough;              // 当前穿透样式状态（false = 尚未设置）
@@ -84,13 +76,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
         private bool _isOverlayVisible = true;
         private CancellationTokenSource? _taskbarCoverCts;
         private Music? _taskbarCoverMusic;
-        private IDesktopLyricsBoundsHost? _taskbarHost;
-        private bool _isTaskbarManipulating;
-        private TaskbarResizeEdge _taskbarResizeEdge;
-        private InputSystemCursorShape? _taskbarCursorShape;
-        private InputCursor? _taskbarCursor;
-        private WindowHelper.POINT _taskbarStartCursor;
-        private TaskbarWindowBounds _taskbarStartBounds;
+        private TaskbarDesktopLyricsHost? _taskbarHost;
 
         private bool _isDragging;
         private WindowHelper.POINT _dragStartCursor;
@@ -107,16 +93,6 @@ namespace WinUIMusicPlayer.DesktopLyrics
         private long _taskbarLastFftSequence;
         private bool _taskbarFftRequested;
 
-        [Flags]
-        private enum TaskbarResizeEdge
-        {
-            None = 0,
-            Left = 1,
-            Top = 2,
-            Right = 4,
-            Bottom = 8,
-        }
-
         public DesktopLyricsWindow(DesktopLyricsMode mode = DesktopLyricsMode.Floating)
         {
             _mode = mode is DesktopLyricsMode.Floating or DesktopLyricsMode.Taskbar
@@ -124,16 +100,15 @@ namespace WinUIMusicPlayer.DesktopLyrics
                 : DesktopLyricsMode.Floating;
             InitializeComponent();
             // Window 的 x:Bind 默认等到 Activated 才初始化；歌词窗口以 Show(false)
-            // 显示，任务栏模式还会成为 WS_CHILD，必须主动连接命令、图标和双向绑定。
+            // 显示，需主动初始化悬浮控制按钮绑定。
             Bindings.Initialize();
             if (_mode == DesktopLyricsMode.Taskbar)
-                InitializeTaskbarSpectrum();
-            if (_mode == DesktopLyricsMode.Taskbar)
             {
-                // 任务栏客户区高度很小，媒体信息和歌词共用一行时不再额外占用上下边距。
+                InitializeTaskbarSpectrum();
                 RootGrid.Padding = new Thickness(0);
+                RootGrid.IsHitTestVisible = false;
+                ControlPanel.Visibility = Visibility.Collapsed;
             }
-            ConfigureTaskbarToolTips();
             _hwnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
 
             _verticalLayout = ViewModel.GetStyle(_mode).Vertical;
@@ -321,54 +296,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
             }
         }
 
-        private void SetTaskbarMediaHover(bool isOver)
-        {
-            TaskbarSongMetadata.Visibility = isOver ? Visibility.Collapsed : Visibility.Visible;
-            TaskbarSongControls.Visibility = isOver ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private void SetTaskbarCoverHover(bool isOver)
-        {
-            TaskbarCoverPlayIcon.Opacity = isOver ? 1 : 0;
-        }
-
-        private void TaskbarSongInfoPanel_PointerEntered(object sender, PointerRoutedEventArgs e) => SetTaskbarMediaHover(true);
-        private void TaskbarSongInfoPanel_PointerExited(object sender, PointerRoutedEventArgs e) => SetTaskbarMediaHover(false);
-        private void TaskbarCoverButtonHost_PointerEntered(object sender, PointerRoutedEventArgs e) => SetTaskbarCoverHover(true);
-        private void TaskbarCoverButtonHost_PointerExited(object sender, PointerRoutedEventArgs e) => SetTaskbarCoverHover(false);
-        private void TaskbarCoverPlayPauseButton_PointerEntered(object sender, PointerRoutedEventArgs e) => SetTaskbarCoverHover(true);
-        private void TaskbarCoverPlayPauseButton_PointerExited(object sender, PointerRoutedEventArgs e) => SetTaskbarCoverHover(false);
-
-        private void TaskbarVolumeSlider_PointerEntered(object sender, PointerRoutedEventArgs e)
-        {
-            AppViewModel.IsMouseOverVolumeSlider = true;
-        }
-
-        private void TaskbarVolumeSlider_PointerExited(object sender, PointerRoutedEventArgs e)
-        {
-            AppViewModel.IsMouseOverVolumeSlider = false;
-        }
-
-        private void TaskbarVolumeSlider_PointerWheelChanged(object sender, PointerRoutedEventArgs e)
-        {
-            if (!AppViewModel.IsMouseOverVolumeSlider) return;
-            int delta = e.GetCurrentPoint(TaskbarVolumeSlider).Properties.MouseWheelDelta;
-            if (delta > 0)
-                AppViewModel.AdjustVolume(1);
-            else if (delta < 0)
-                AppViewModel.AdjustVolume(-1);
-            e.Handled = true;
-        }
-
-        internal void AttachTaskbarHost(IDesktopLyricsBoundsHost host) => _taskbarHost = host;
-
-        private void ConfigureTaskbarToolTips()
-        {
-            if (_mode != DesktopLyricsMode.Taskbar) return;
-            ToolTipService.SetToolTip(TaskbarPreviousButton, ToolUtils.GetString("DesktopLyricsPreviousButtonTooltip"));
-            ToolTipService.SetToolTip(TaskbarCoverPlayPauseButton, ToolUtils.GetString("DesktopLyricsPlayPauseButtonTooltip"));
-            ToolTipService.SetToolTip(TaskbarNextButton, ToolUtils.GetString("DesktopLyricsNextButtonTooltip"));
-        }
+        internal void AttachTaskbarHost(TaskbarDesktopLyricsHost host) => _taskbarHost = host;
 
         /// <summary>复用窗口和渲染器；隐藏时停止采样、自愈及渲染，恢复时重拉状态。</summary>
         public void SetOverlayVisible(bool visible)
@@ -382,16 +310,9 @@ namespace WinUIMusicPlayer.DesktopLyrics
                 StopAdaptiveColorTimer();
                 _renderer?.SetSuspended(true);
                 _isDragging = false;
-                _isTaskbarManipulating = false;
-                _taskbarResizeEdge = TaskbarResizeEdge.None;
                 RootGrid.ReleasePointerCaptures();
                 if (_mode == DesktopLyricsMode.Taskbar)
-                {
-                    SetTaskbarMediaHover(false);
-                    SetTaskbarCoverHover(false);
                     SetTaskbarSpectrumTimerRunning(false);
-                    WindowHelper.ShowWindow(_hwnd, WindowHelper.SW_HIDE);
-                }
                 else
                     AppWindow.Hide();
                 UpdateTaskbarSpectrumState();
@@ -403,7 +324,6 @@ namespace WinUIMusicPlayer.DesktopLyrics
             if (_mode == DesktopLyricsMode.Taskbar)
             {
                 SetTaskbarSpectrumTimerRunning(true);
-                WindowHelper.ShowWindow(_hwnd, WindowHelper.SW_SHOWNOACTIVATE);
             }
             else
             {
@@ -418,17 +338,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
         public void ApplyLock(bool locked)
         {
             _locked = locked;
-            if (_mode == DesktopLyricsMode.Taskbar)
-            {
-                // 任务栏宿主始终保持锁定布局；媒体控制组仍需接收点击，因此不启用整窗穿透。
-                WindowHelper.SetClickThrough(_hwnd, false);
-                _clickThrough = false;
-                _isTaskbarManipulating = false;
-                _taskbarResizeEdge = TaskbarResizeEdge.None;
-                RootGrid.ReleasePointerCaptures();
-                UpdateControlPanelVisual();
-                return;
-            }
+            if (_mode == DesktopLyricsMode.Taskbar) return;
             // LAYERED 常驻且只在进锁定态时设置一次（穿透开关只切 TRANSPARENT）：
             // 运行期反复增删 LAYERED 会与 DWM 分层合成竞态，前后台切换时偶发整窗隐身
             if (locked) WindowHelper.EnsureLayered(_hwnd);
@@ -657,8 +567,6 @@ namespace WinUIMusicPlayer.DesktopLyrics
                 TaskbarTitleText.Text = string.Empty;
                 TaskbarArtistText.Text = string.Empty;
                 RefreshTaskbarCover(null);
-                SetTaskbarMediaHover(false);
-                SetTaskbarCoverHover(false);
                 return;
             }
 
@@ -801,8 +709,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
 
             if (_mode == DesktopLyricsMode.Taskbar)
             {
-                // 任务栏宿主是客户区子窗口，不能让 WinUI 的自定义标题栏命中测试覆盖媒体按钮。
-                // 宿主稍后还会移除 WS_CAPTION/WS_BORDER；这里同步清掉 XAML 标题栏意图。
+                // 任务栏歌词由独立无边框宿主定位。
                 AppWindow.TitleBar.ExtendsContentIntoTitleBar = false;
                 if (AppWindow.Presenter is OverlappedPresenter taskbarPresenter)
                     taskbarPresenter.SetBorderAndTitleBar(false, false);
@@ -821,14 +728,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
 
         private void UpdateControlPanelVisual()
         {
-            if (_mode == DesktopLyricsMode.Taskbar)
-            {
-                StopHoverTimer();
-                StopIdleTimer();
-                ControlPanel.Opacity = _locked ? 0 : 1;
-                ControlPanel.IsHitTestVisible = !_locked;
-                return;
-            }
+            if (_mode == DesktopLyricsMode.Taskbar) return;
             if (_locked && _isOverlayVisible)
             {
                 _cursorOverPanel = false;
@@ -991,20 +891,6 @@ namespace WinUIMusicPlayer.DesktopLyrics
 
         private void RootGrid_PointerPressed(object sender, PointerRoutedEventArgs e)
         {
-            if (_mode == DesktopLyricsMode.Taskbar)
-            {
-                if (_locked || !e.GetCurrentPoint(RootGrid).Properties.IsLeftButtonPressed
-                    || IsTaskbarInteractiveSource(e.OriginalSource as DependencyObject)
-                    || _taskbarHost is null || !_taskbarHost.TryGetBounds(out _taskbarStartBounds))
-                    return;
-                if (!WindowHelper.GetCursorPos(out _taskbarStartCursor)) return;
-                _taskbarResizeEdge = GetTaskbarResizeEdge(e.GetCurrentPoint(RootGrid).Position.X,
-                    e.GetCurrentPoint(RootGrid).Position.Y);
-                _isTaskbarManipulating = true;
-                RootGrid.CapturePointer(e.Pointer);
-                e.Handled = true;
-                return;
-            }
             if (_locked) return;
             if (!e.GetCurrentPoint(RootGrid).Properties.IsLeftButtonPressed) return;
             if (!WindowHelper.GetCursorPos(out _dragStartCursor)) return;
@@ -1015,147 +901,17 @@ namespace WinUIMusicPlayer.DesktopLyrics
 
         private void RootGrid_PointerMoved(object sender, PointerRoutedEventArgs e)
         {
-            if (_mode == DesktopLyricsMode.Taskbar)
-            {
-                if (_isTaskbarManipulating)
-                {
-                    if (WindowHelper.GetCursorPos(out WindowHelper.POINT cursor))
-                    {
-                        int dx = cursor.X - _taskbarStartCursor.X;
-                        int dy = cursor.Y - _taskbarStartCursor.Y;
-                        _taskbarHost?.SetUserBounds(AdjustTaskbarBounds(dx, dy));
-                    }
-                    e.Handled = true;
-                    return;
-                }
-                if (!_locked && !IsTaskbarInteractiveSource(e.OriginalSource as DependencyObject))
-                {
-                    var point = e.GetCurrentPoint(RootGrid).Position;
-                    SetTaskbarCursor(GetTaskbarResizeEdge(point.X, point.Y));
-                }
-                else if (IsTaskbarInteractiveSource(e.OriginalSource as DependencyObject))
-                {
-                    SetTaskbarCursor(TaskbarResizeEdge.None);
-                }
-                return;
-            }
             if (!_isDragging || !WindowHelper.GetCursorPos(out WindowHelper.POINT floatingCursor)) return;
             AppWindow.Move(new PointInt32(
                 _dragStartWindowPos.X + floatingCursor.X - _dragStartCursor.X,
                 _dragStartWindowPos.Y + floatingCursor.Y - _dragStartCursor.Y));
         }
 
-        private void RootGrid_PointerReleased(object sender, PointerRoutedEventArgs e)
-        {
-            if (_mode == DesktopLyricsMode.Taskbar && _isTaskbarManipulating)
-            {
-                EndTaskbarManipulation(e);
-                return;
-            }
-            EndDrag(e);
-        }
+        private void RootGrid_PointerReleased(object sender, PointerRoutedEventArgs e) => EndDrag(e);
 
-        private void RootGrid_PointerCanceled(object sender, PointerRoutedEventArgs e)
-        {
-            if (_mode == DesktopLyricsMode.Taskbar && _isTaskbarManipulating)
-            {
-                EndTaskbarManipulation(e);
-                return;
-            }
-            EndDrag(e);
-        }
+        private void RootGrid_PointerCanceled(object sender, PointerRoutedEventArgs e) => EndDrag(e);
 
-        private void RootGrid_PointerCaptureLost(object sender, PointerRoutedEventArgs e)
-        {
-            _isDragging = false;
-            if (_mode == DesktopLyricsMode.Taskbar)
-            {
-                if (_isTaskbarManipulating)
-                    ViewModel.PersistBounds();
-                _isTaskbarManipulating = false;
-                _taskbarResizeEdge = TaskbarResizeEdge.None;
-                SetTaskbarCursor(TaskbarResizeEdge.None);
-            }
-        }
-
-        private TaskbarWindowBounds AdjustTaskbarBounds(int dx, int dy)
-        {
-            var bounds = _taskbarStartBounds;
-            if ((_taskbarResizeEdge & TaskbarResizeEdge.Left) != 0)
-            {
-                bounds = bounds with { X = bounds.X + dx, Width = bounds.Width - dx };
-            }
-            else if ((_taskbarResizeEdge & TaskbarResizeEdge.Right) != 0)
-            {
-                bounds = bounds with { Width = bounds.Width + dx };
-            }
-            else if (_taskbarResizeEdge == TaskbarResizeEdge.None)
-            {
-                bounds = bounds with { X = bounds.X + dx, Y = bounds.Y + dy };
-            }
-
-            if ((_taskbarResizeEdge & TaskbarResizeEdge.Top) != 0)
-                bounds = bounds with { Y = bounds.Y + dy, Height = bounds.Height - dy };
-            else if ((_taskbarResizeEdge & TaskbarResizeEdge.Bottom) != 0)
-                bounds = bounds with { Height = bounds.Height + dy };
-            return bounds;
-        }
-
-        private TaskbarResizeEdge GetTaskbarResizeEdge(double x, double y)
-        {
-            const double edge = 10;
-            TaskbarResizeEdge result = TaskbarResizeEdge.None;
-            if (x <= edge) result |= TaskbarResizeEdge.Left;
-            else if (x >= RootGrid.ActualWidth - edge) result |= TaskbarResizeEdge.Right;
-            if (y <= edge) result |= TaskbarResizeEdge.Top;
-            else if (y >= RootGrid.ActualHeight - edge) result |= TaskbarResizeEdge.Bottom;
-            return result;
-        }
-
-        private void SetTaskbarCursor(TaskbarResizeEdge edge)
-        {
-            if (_locked || edge == TaskbarResizeEdge.None)
-            {
-                _taskbarCursorShape = null;
-                _taskbarCursor = null;
-                RootGrid.SetCursor(null);
-                return;
-            }
-            InputSystemCursorShape shape = edge switch
-            {
-                TaskbarResizeEdge.Left or TaskbarResizeEdge.Right => InputSystemCursorShape.SizeWestEast,
-                TaskbarResizeEdge.Top or TaskbarResizeEdge.Bottom => InputSystemCursorShape.SizeNorthSouth,
-                TaskbarResizeEdge.Left | TaskbarResizeEdge.Top
-                    or TaskbarResizeEdge.Right | TaskbarResizeEdge.Bottom => InputSystemCursorShape.SizeNorthwestSoutheast,
-                _ => InputSystemCursorShape.SizeNortheastSouthwest,
-            };
-            if (_taskbarCursorShape != shape)
-            {
-                _taskbarCursorShape = shape;
-                _taskbarCursor = InputSystemCursor.Create(shape);
-            }
-            RootGrid.SetCursor(_taskbarCursor);
-        }
-
-        private static bool IsTaskbarInteractiveSource(DependencyObject? source)
-        {
-            while (source is not null)
-            {
-                if (source is ButtonBase or RangeBase) return true;
-                source = VisualTreeHelper.GetParent(source);
-            }
-            return false;
-        }
-
-        private void EndTaskbarManipulation(PointerRoutedEventArgs e)
-        {
-            ViewModel.PersistBounds();
-            _isTaskbarManipulating = false;
-            _taskbarResizeEdge = TaskbarResizeEdge.None;
-            RootGrid.ReleasePointerCapture(e.Pointer);
-            SetTaskbarCursor(TaskbarResizeEdge.None);
-            e.Handled = true;
-        }
+        private void RootGrid_PointerCaptureLost(object sender, PointerRoutedEventArgs e) => _isDragging = false;
 
         private void EndDrag(PointerRoutedEventArgs e)
         {

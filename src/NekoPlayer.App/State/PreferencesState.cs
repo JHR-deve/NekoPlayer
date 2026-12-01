@@ -91,6 +91,7 @@ public sealed class PreferencesState : ObservableObject
     public bool IsCustomAppSize { get => Appearance.IsCustomAppSize; set => Appearance.IsCustomAppSize = value; }
     public int AppWidth { get => Appearance.AppWidth; set => Appearance.AppWidth = value; }
     public int AppHeight { get => Appearance.AppHeight; set => Appearance.AppHeight = value; }
+    public double UiZoomFactor { get => Appearance.UiZoomFactor; set => Appearance.UiZoomFactor = value; }
     public string BackdropType { get => Appearance.BackdropType; set => Appearance.BackdropType = value; }
     public bool IsDarkMode { get => Appearance.IsDarkMode; set => Appearance.IsDarkMode = value; }
     public FontInfo ApplicationFontFamily { get => Appearance.ApplicationFontFamily; set => Appearance.ApplicationFontFamily = value; }

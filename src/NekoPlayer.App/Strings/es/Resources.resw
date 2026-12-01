@@ -1519,15 +1519,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>Barra de tareas</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>Pista anterior</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>Reproducir o pausar</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>Pista siguiente</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>Bloquear letra en el escritorio</value>
   </data>
@@ -3144,5 +3135,47 @@ Consulta el registro para ver todos los detalles.</value></data>
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — Abre la aplicación para ver los cambios y actualizar.</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>Fuentes externas</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>Detecta automáticamente fuentes .ttf / .otf / .ttc en Documentos\NekoPlayer\Fonts\ (sin permisos de administrador). Recomendadas: Script MT, STKaiti, STXinwei.</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>Importar fuentes</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>Abrir carpeta</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>Actualizar</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>Se importaron {0} archivo(s) de fuente y se actualizó la lista: {1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>No se encontraron archivos de fuente .ttf / .otf / .ttc válidos.</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>Lista de fuentes actualizada ({0} archivo(s) externo(s) detectado(s)).</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>Acercar interfaz</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>Alejar interfaz</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>Restablecer zoom</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>Acercar interfaz</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>Alejar interfaz</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>Restablecer zoom</value>
   </data>
 </root>

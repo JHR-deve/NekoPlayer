@@ -155,9 +155,9 @@ namespace WinUIMusicPlayer.Services
             shutdown.RegisterCleanup(player.Dispose);
             shutdown.RegisterSave(() => stateStore.SaveAsync(App.MainWindow));
             shutdown.RegisterSave(MusicDatabaseService.FlushSettingsAsync);
+            shutdown.RegisterSave(() => { player.MusicEnd(); App.MainWindow.Hide(); return Task.CompletedTask; });
             shutdown.RegisterSave(statistics.CompleteAsync);
             shutdown.RegisterCleanup(statistics.Dispose);
-            shutdown.RegisterSave(() => { player.MusicEnd(); App.MainWindow.Hide(); return Task.CompletedTask; });
             shutdown.RegisterCleanup(() => CoverLoadQueue.Shutdown(TimeSpan.FromSeconds(3)));
             AppViewModel.Progress.Begin(ProgressCenter.Keys.LibraryLoading, ToolUtils.GetString("ProgressLoadingLibrary"));
             var libraryInitialization = Task.Run(async () =>

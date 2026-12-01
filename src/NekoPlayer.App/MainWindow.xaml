@@ -16,7 +16,11 @@
     <winex:WindowEx.SystemBackdrop>
         <DesktopAcrylicBackdrop />
     </winex:WindowEx.SystemBackdrop>
-    <Grid tool:ApplicationFont.IsEnabled="True">
+    <Grid
+        x:Name="RootContainer"
+        tool:ApplicationFont.IsEnabled="True"
+        PreviewKeyDown="RootContainer_PreviewKeyDown"
+        SizeChanged="RootContainer_SizeChanged">
         <controls:WindowBackgroundImage
             x:Name="WindowBackground"
             BlurAmount="{x:Bind ViewModel.WindowBackgroundBlurAmount, Mode=OneWay}"
@@ -26,7 +30,28 @@
             IsHitTestVisible="False"
             Opacity="0.8"
             Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(WindowBackground.HasImage), Mode=OneWay}" />
-        <Frame CacheSize="0" x:Name="ShellFrame" />
+        <Frame x:Name="ShellFrame" CacheSize="0" />
+        <Border
+            x:Name="ZoomBadge"
+            Margin="0,52,0,0"
+            Padding="14,6"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Background="#CC16181D"
+            BorderBrush="#33FFFFFF"
+            BorderThickness="1"
+            CornerRadius="999"
+            IsHitTestVisible="False"
+            Opacity="0">
+            <Border.OpacityTransition>
+                <ScalarTransition Duration="0:0:0.15" />
+            </Border.OpacityTransition>
+            <TextBlock
+                x:Name="ZoomBadgeText"
+                FontSize="13"
+                FontWeight="SemiBold"
+                Foreground="#FFFFFFFF" />
+        </Border>
         <!--  托盘随主窗口显式创建；命令可用性由生命周期控制。  -->
         <Grid x:Name="TrayHost" />
     </Grid>

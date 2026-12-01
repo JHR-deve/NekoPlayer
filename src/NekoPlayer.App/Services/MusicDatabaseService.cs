@@ -1172,6 +1172,9 @@ namespace WinUIMusicPlayer.Services
                 AppViewModel.IsCustomAppSize = settings.IsCustomAppSize;
                 AppViewModel.AppWidth = settings.AppWidth;
                 AppViewModel.AppHeight = settings.AppHeight;
+                AppViewModel.UiZoomFactor = settings.UiZoomFactor;
+                App.MainWindow?.ApplyUiZoom(AppViewModel.UiZoomFactor, showIndicator: false);
+                UserFontService.SyncUserFonts(_logger);
                 var (allFonts, englishFonts, chineseFonts) = ToolUtils.GetCategorizedSystemFonts();
                 AppViewModel.FontFamilyList = new ObservableCollection<FontInfo>(allFonts);
                 AppViewModel.EnglishFontFamilyList = new ObservableCollection<FontInfo>(englishFonts);
@@ -1258,6 +1261,9 @@ namespace WinUIMusicPlayer.Services
                 AppViewModel.BackShortcut = settings.BackShortcut;
                 AppViewModel.ShowWindowShortcut = settings.ShowWindowShortcut;
                 AppViewModel.ToggleFullScreenShortcut = settings.ToggleFullScreenShortcut;
+                AppViewModel.ZoomInShortcut = settings.ZoomInShortcut;
+                AppViewModel.ZoomOutShortcut = settings.ZoomOutShortcut;
+                AppViewModel.ResetZoomShortcut = settings.ResetZoomShortcut;
                 AppViewModel.ToggleDesktopLyricsShortcut = settings.ToggleDesktopLyricsShortcut;
                 AppViewModel.ToggleDesktopLyricsLockShortcut = settings.ToggleDesktopLyricsLockShortcut;
                 AppViewModel.ToggleDesktopLyricsKaraokeShortcut = settings.ToggleDesktopLyricsKaraokeShortcut;

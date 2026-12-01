@@ -1522,15 +1522,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>Taskbar</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>Previous track</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>Play or pause</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>Next track</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>Lock Desktop Lyrics</value>
   </data>
@@ -3145,5 +3136,47 @@ See the log for full details.</value></data>
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — Open NekoPlayer to view release notes and update.</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>External Fonts</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>Automatically detects .ttf / .otf / .ttc fonts in Documents\NekoPlayer\Fonts\ (no admin required). Default recommended fonts: Script MT, STKaiti, STXinwei.</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>Import Fonts</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>Open Folder</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>Imported {0} font file(s) and refreshed list: {1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>No valid .ttf / .otf / .ttc font files were found.</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>Font list refreshed ({0} external font file(s) scanned).</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>Zoom In UI</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>Zoom Out UI</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>Reset UI Zoom</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>Zoom In UI</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>Zoom Out UI</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>Reset UI Zoom</value>
   </data>
 </root>

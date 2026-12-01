@@ -60,7 +60,7 @@ public sealed class NeteaseClient : IDisposable
     }
 
     /// <summary>播放日志走独立 clientlog 域名，设备头同时参与 eapi 加密。</summary>
-    internal Task<JsonDocument> PlaybackLogAsync(JsonObject payload, CancellationToken token)
+    internal Task<JsonDocument> PlaybackLogAsync(JsonObject payload, string credential, CancellationToken token)
     {
         var header = new JsonObject
         {
@@ -70,7 +70,7 @@ public sealed class NeteaseClient : IDisposable
             ["buildver"] = DateTimeOffset.UtcNow.ToUnixTimeSeconds().ToString(),
             ["requestId"] = $"{DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()}_{Random.Shared.Next(1000):D4}",
             ["__csrf"] = Session.GetCookie("__csrf") ?? "",
-            ["MUSIC_U"] = Session.GetCookie("MUSIC_U") ?? "",
+            ["MUSIC_U"] = credential,
         };
         string cookie = string.Join("; ", header.Select(pair =>
             Uri.EscapeDataString(pair.Key) + "=" + Uri.EscapeDataString(pair.Value!.GetValue<string>())));
@@ -79,13 +79,16 @@ public sealed class NeteaseClient : IDisposable
         string body = "params=" + EapiCrypto.Encrypt("/api/feedback/weblog", payload.ToJsonString());
         return SendAsync("https://clientlog.music.163.com/eapi/feedback/weblog", body,
             true, "playback", token, false, cookie,
-            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36");
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+            credential);
     }
 
     private Task<JsonDocument> SendAsync(string url, string body, bool eapi, string bucket, CancellationToken token,
-        bool tolerateBusinessCode, string? cookie = null, string? userAgent = null)
+        bool tolerateBusinessCode, string? cookie = null, string? userAgent = null, string? playbackCredential = null)
         => _throttle.RunAsync(bucket, async () =>
         {
+            if (playbackCredential is not null && Session.GetCookie("MUSIC_U") != playbackCredential)
+                throw new NeteaseApiException(NeteaseErrorKind.NotLoggedIn, 301, "播放会话登录状态已改变");
             using var request = new HttpRequestMessage(HttpMethod.Post, url);
             request.Content = new StringContent(body, Encoding.UTF8, "application/x-www-form-urlencoded");
             request.Headers.TryAddWithoutValidation("User-Agent", userAgent ?? (eapi ? MobileUserAgent : PcUserAgent));
@@ -100,7 +103,7 @@ public sealed class NeteaseClient : IDisposable
                 response = await _http.SendAsync(request, token).ConfigureAwait(false);
                 using (response)
                 {
-                    CaptureCookies(response);
+                    if (playbackCredential is null) CaptureCookies(response);
                     text = await response.Content.ReadAsStringAsync(token).ConfigureAwait(false);
                 }
             }
@@ -113,12 +116,18 @@ public sealed class NeteaseClient : IDisposable
             if (response.StatusCode == HttpStatusCode.ServiceUnavailable)
                 throw new NeteaseApiException(NeteaseErrorKind.RateLimited, 503, "服务端提示调用过频");
 
+            if (playbackCredential is not null && response.StatusCode == HttpStatusCode.TooManyRequests)
+                throw new NeteaseApiException(NeteaseErrorKind.RateLimited, 429, "服务端提示调用过频");
+            if (playbackCredential is not null && response.StatusCode == HttpStatusCode.Forbidden)
+                throw new NeteaseApiException(NeteaseErrorKind.RiskControl, 403, "服务端拒绝播放上报");
+
             JsonDocument document = ParseBody(text, eapi);
             int code = ReadCode(document.RootElement);
             if (code is 200 or 0) return document;
 
             string message = ReadMessage(document.RootElement);
-            NeteaseErrorKind kind = Classify(code);
+            NeteaseErrorKind kind = playbackCredential is not null && code == 403
+                ? NeteaseErrorKind.RiskControl : Classify(code);
             if (tolerateBusinessCode && kind == NeteaseErrorKind.Business) return document;
             document.Dispose();
             throw new NeteaseApiException(kind, code, message);
@@ -189,7 +198,7 @@ public sealed class NeteaseClient : IDisposable
     {
         301 => NeteaseErrorKind.NotLoggedIn,
         -460 or 460 => NeteaseErrorKind.RiskControl,
-        503 => NeteaseErrorKind.RateLimited,
+        429 or 503 => NeteaseErrorKind.RateLimited,
         _ => NeteaseErrorKind.Business,
     };
 

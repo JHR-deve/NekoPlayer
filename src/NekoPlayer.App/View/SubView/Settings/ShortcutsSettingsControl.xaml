@@ -125,6 +125,33 @@
                 <controls:SettingsCard>
                     <controls:SettingsCard.Header>
                         <TextBlock
+                            x:Uid="SettingsPageZoomInShortcut"
+                            TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <customControl:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppViewModel.ZoomInShortcut, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock
+                            x:Uid="SettingsPageZoomOutShortcut"
+                            TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <customControl:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppViewModel.ZoomOutShortcut, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock
+                            x:Uid="SettingsPageResetZoomShortcut"
+                            TextWrapping="Wrap" />
+                    </controls:SettingsCard.Header>
+                    <customControl:ShortcutTextBox Shortcut="{x:Bind ViewModel.AppViewModel.ResetZoomShortcut, Mode=TwoWay}" />
+                </controls:SettingsCard>
+
+                <controls:SettingsCard>
+                    <controls:SettingsCard.Header>
+                        <TextBlock
                             x:Uid="SettingsPageToggleDesktopLyricsShortcut"
                             TextWrapping="Wrap" />
                     </controls:SettingsCard.Header>

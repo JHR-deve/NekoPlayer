@@ -1,3 +1,12 @@
+## 2026-12-01 发布 v1.0.1：更新限流回退、任务栏穿透、封面与时长统计修复、外置字体与界面缩放快捷键
+- `AppUpdateService.cs`：为 GitHub Releases API 检测加入 `ETag` 条件缓存（304 不消耗限额），并在匿名 IP 触发 403/429 频率受限时自动回退到网页版 `/releases/latest` 302 重定向探测最新版本，消除公开仓库仍报限流的问题。
+- `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsWindow.xaml(.cs)`、`DesktopLyricsManager.cs`、`DesktopLyricsMode.cs`、`BtnStyle.xaml`、`Resources.resw`（7 语言）：移除任务栏歌词悬停控制按钮与拖动交互，保留原有封面、歌曲信息、频谱与歌词样式，窗口常驻分层穿透（`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`），覆盖任务栏按钮时不再遮挡点击。
+- `ToolUtils.cs`、`NeteaseCoverDownloader.cs`、`HomeViewModel.cs`：封面磁盘缓存改用临时文件原子写入与容错读取，修复并发下载/读取时的用户映射区占用冲突；网易云 `music.126.net` 封面统一升级为 HTTPS 并增加单次重试与合理缩略图尺寸。
+- `SaveSettings.cs`：同步当前使用中的主题、三处中英文字体、常规与任务栏歌词字号/配色/动效、缓存格式与快捷键为新用户默认配置（不包含本机路径）。
+- `PlaybackStatsService.cs`、`ListeningClock.cs`、`RecentPlaybackStore.cs`、`PlaybackProgressService.cs`、`PlaybackCoordinator(.Gapless).cs`、`RemotePlaybackService.cs`、`BassPlayerCommandService.cs`、`HomeViewModel.cs`、`PlaybackApi.cs`、`NeteaseClient.cs`、`RequestThrottle.cs`：接入音频引擎起播确认与单调时钟计时（扣除暂停/缓冲/跳转，按真实经过时间统计），修复私人雷达、首页推荐及搜索播放等临时网易云曲目缺失本地时长统计、最近播放与云端 `startplay`/`play` 分段上报的问题。
+- `UserFontService.cs`、`AppPaths.cs`、`MusicDatabaseService.cs`、`SettingsActions.cs`、`AppViewModel.Settings.cs`、`GeneralSettingsControl.xaml`、`Resources.resw`（7 语言）：新增 `文档\NekoPlayer\Fonts\` 外置用户字体目录自动扫描识别（解析 TrueType/OpenType/TTC `name` 表并以当前用户级注册到 DirectWrite/WinUI，无需管理员权限），在设置页提供「导入字体」「打开目录」「刷新列表」入口，导入匹配默认推荐字体时自动应用并刷新全部字体下拉框。
+- `MainWindow.xaml(.cs)`、`HotKeyHelper.cs`、`HotKeyService.cs`、`ShortcutTextBox.xaml.cs`、`ShortcutsSettingsControl.xaml`、`AppearancePreferencesState.cs`、`HotKeyState.cs`、`SaveSettings.cs`：新增程序界面整体比例缩放（80%–150%，步长 10% 并持久化记忆），新增默认快捷键 `Alt + +`（界面放大）、`Alt + -`（界面缩小）与 `Alt + 0`（重置缩放）并列入设置页快捷键列表（应用内与全局热键双支持，兼容主键盘与小键盘）。
+
 ## 2026-12-01 新增方案 A 极简风格桌面安装程序与升级/卸载向导
 - `NekoPlayer.Installer`、`NekoPlayer.slnx`、`tools/Publish-Installer.ps1`：基于当前 `master` 分支构建独立单文件安装程序（深色曜石绿极简风格），支持自由选择/校验安装目录、剩余磁盘空间提示、桌面与开始菜单快捷方式、AGPL-3.0 协议弹窗、运行中进程提醒与按需管理员提权。
 - 安装与覆盖升级完全复用 `NekoPlayer.Launcher` 版本目录结构（保留用户歌单/设置/缓存及旧版本回退指针），内置同风格图形化卸载向导（默认保留本地配置与缓存，并在删除快捷方式时发送准确的 `SHCNE_DELETE` / `SHCNE_UPDATEDIR` 通知避免桌面残留幽灵图标，支持在 Windows「已安装的应用」注册管理），并随发布脚本同步产出 `NekoPlayer-v<version>-win-x64-setup.exe`、`NekoPlayer-v<version>-win-x64.zip` 与 `SHA256SUMS.txt`。

@@ -28,6 +28,7 @@ public sealed class AppUpdateService : IDisposable
     public const string GitHubRepo = "NekoPlayer";
     public const string GitHubRepoUrl = "https://github.com/JHR-deve/NekoPlayer";
     public const string GitHubReleasesUrl = "https://github.com/JHR-deve/NekoPlayer/releases";
+    private const string LatestReleaseWebUrl = "https://github.com/JHR-deve/NekoPlayer/releases/latest";
     private const string LatestReleaseApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases/latest";
     private const string ReleasesListApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases?per_page=5";
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
@@ -37,6 +38,7 @@ public sealed class AppUpdateService : IDisposable
     private readonly NotificationService _notifications;
     private readonly ILogger<AppUpdateService> _logger;
     private readonly HttpClient _apiClient;
+    private readonly HttpClient _webRedirectClient;
     private readonly HttpClient _downloadClient;
     private readonly SemaphoreSlim _operationGate = new(1, 1);
     private readonly object _snapshotLock = new();
@@ -45,6 +47,8 @@ public sealed class AppUpdateService : IDisposable
 
     private Task? _backgroundLoop;
     private CancellationTokenSource? _downloadCts;
+    private EntityTagHeaderValue? _lastLatestEtag;
+    private AppReleaseInfo? _lastLatestRelease;
     private bool _stopping;
     private bool _disposed;
     private AppUpdateSnapshot _snapshot;
@@ -66,8 +70,9 @@ public sealed class AppUpdateService : IDisposable
         _logger = logger;
         CurrentVersion = AppVersionComparer.FormatDisplayVersion(Assembly.GetExecutingAssembly().GetName().Version);
 
-        _apiClient = CreateClient(TimeSpan.FromSeconds(15), CurrentVersion);
-        _downloadClient = CreateClient(Timeout.InfiniteTimeSpan, CurrentVersion);
+        _apiClient = CreateClient(TimeSpan.FromSeconds(15), CurrentVersion, allowAutoRedirect: true);
+        _webRedirectClient = CreateClient(TimeSpan.FromSeconds(15), CurrentVersion, allowAutoRedirect: false);
+        _downloadClient = CreateClient(Timeout.InfiniteTimeSpan, CurrentVersion, allowAutoRedirect: true);
         _snapshot = new AppUpdateSnapshot(
             AppUpdateStatus.Idle,
             CurrentVersion,
@@ -81,12 +86,13 @@ public sealed class AppUpdateService : IDisposable
             false);
     }
 
-    private static HttpClient CreateClient(TimeSpan timeout, string version)
+    private static HttpClient CreateClient(TimeSpan timeout, string version, bool allowAutoRedirect)
     {
         var handler = new SocketsHttpHandler
         {
             AutomaticDecompression = DecompressionMethods.GZip | DecompressionMethods.Deflate,
             PooledConnectionLifetime = TimeSpan.FromMinutes(5),
+            AllowAutoRedirect = allowAutoRedirect,
         };
         var client = new HttpClient(handler) { Timeout = timeout };
         client.DefaultRequestHeaders.UserAgent.Clear();
@@ -512,18 +518,34 @@ public sealed class AppUpdateService : IDisposable
     {
         try
         {
-            using var resp = await _apiClient.GetAsync(LatestReleaseApiUrl, ct);
+            using var req = new HttpRequestMessage(HttpMethod.Get, LatestReleaseApiUrl);
+            if (_lastLatestEtag is not null && _lastLatestRelease is not null)
+                req.Headers.IfNoneMatch.Add(_lastLatestEtag);
+
+            using var resp = await _apiClient.SendAsync(req, ct);
+            if (resp.StatusCode == HttpStatusCode.NotModified && _lastLatestRelease is not null)
+                return (_lastLatestRelease, false, string.Empty);
+
             if (resp.StatusCode == HttpStatusCode.OK)
             {
                 string json = await resp.Content.ReadAsStringAsync(ct);
                 var dto = JsonSerializer.Deserialize(json, AppUpdateJsonContext.Default.GitHubReleaseDto);
                 if (dto is not null && !dto.Draft)
-                    return (MapRelease(dto), false, string.Empty);
+                {
+                    var mapped = MapRelease(dto);
+                    _lastLatestRelease = mapped;
+                    _lastLatestEtag = resp.Headers.ETag;
+                    return (mapped, false, string.Empty);
+                }
                 return (null, true, string.Empty);
             }
 
             if (resp.StatusCode is HttpStatusCode.Forbidden or (HttpStatusCode)429)
+            {
+                var fallback = await TryFetchLatestReleaseViaWebRedirectAsync(ct);
+                if (fallback is not null) return fallback.Value;
                 return (null, false, ToolUtils.GetString("UpdateErrorRateLimited"));
+            }
 
             if (resp.StatusCode == HttpStatusCode.NotFound)
             {
@@ -553,7 +575,11 @@ public sealed class AppUpdateService : IDisposable
                 if (listResp.StatusCode == HttpStatusCode.NotFound)
                     return (null, false, ToolUtils.GetString("UpdateErrorNotFound"));
                 if (listResp.StatusCode is HttpStatusCode.Forbidden or (HttpStatusCode)429)
+                {
+                    var fallback = await TryFetchLatestReleaseViaWebRedirectAsync(ct);
+                    if (fallback is not null) return fallback.Value;
                     return (null, false, ToolUtils.GetString("UpdateErrorRateLimited"));
+                }
             }
 
             return (null, false, string.Format(ToolUtils.GetString("UpdateErrorHttpStatus"), (int)resp.StatusCode));
@@ -566,6 +592,64 @@ public sealed class AppUpdateService : IDisposable
         {
             _logger.LogDebug(ex, "请求 GitHub Releases API 异常");
             return (null, false, ToolUtils.GetString("UpdateErrorNetwork"));
+        }
+    }
+
+    /// <summary>
+    /// GitHub REST API 触发 403/429 匿名限流时，改用网页版 /releases/latest 的 302 重定向探测最新版本标签（不受 60 次/小时 API 限流约束）。
+    /// </summary>
+    private async Task<(AppReleaseInfo? Release, bool NoPublishedReleasesYet, string ErrorMessage)?> TryFetchLatestReleaseViaWebRedirectAsync(CancellationToken ct)
+    {
+        try
+        {
+            using var resp = await _webRedirectClient.GetAsync(LatestReleaseWebUrl, HttpCompletionOption.ResponseHeadersRead, ct);
+            int code = (int)resp.StatusCode;
+            if (code is < 300 or >= 400 || resp.Headers.Location is null)
+                return null;
+
+            Uri baseUri = new(LatestReleaseWebUrl);
+            Uri location = resp.Headers.Location.IsAbsoluteUri
+                ? resp.Headers.Location
+                : new Uri(baseUri, resp.Headers.Location);
+            if (!string.Equals(location.Host, "github.com", StringComparison.OrdinalIgnoreCase))
+                return null;
+
+            string path = location.AbsolutePath.TrimEnd('/');
+            string tagPrefix = $"/{GitHubOwner}/{GitHubRepo}/releases/tag/";
+            if (path.StartsWith(tagPrefix, StringComparison.OrdinalIgnoreCase))
+            {
+                string rawTag = Uri.UnescapeDataString(path[tagPrefix.Length..]).Trim();
+                if (string.IsNullOrEmpty(rawTag)) return null;
+                string normalized = AppVersionComparer.NormalizeTag(rawTag);
+                var info = new AppReleaseInfo(
+                    rawTag,
+                    normalized,
+                    $"NekoPlayer {rawTag}",
+                    string.Empty,
+                    location.ToString(),
+                    null,
+                    null,
+                    null,
+                    0,
+                    null,
+                    false);
+                return (info, false, string.Empty);
+            }
+
+            string releasesPath = $"/{GitHubOwner}/{GitHubRepo}/releases";
+            if (string.Equals(path, releasesPath, StringComparison.OrdinalIgnoreCase))
+                return (null, true, string.Empty);
+
+            return null;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception ex)
+        {
+            _logger.LogDebug(ex, "GitHub 网页重定向回退探测失败");
+            return null;
         }
     }
 
@@ -638,6 +722,7 @@ public sealed class AppUpdateService : IDisposable
         }
         // ShutdownCoordinator calls StopAsync before disposing this service.
         _apiClient.Dispose();
+        _webRedirectClient.Dispose();
         _downloadClient.Dispose();
         _lifetime.Dispose();
         _operationGate.Dispose();

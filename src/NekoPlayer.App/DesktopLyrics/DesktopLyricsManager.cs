@@ -44,13 +44,18 @@ namespace WinUIMusicPlayer.DesktopLyrics
             if (_window is not null) return;
             _window = new DesktopLyricsWindow(ViewModel.Mode);
             _host = CreateHost(ViewModel.Mode);
-            if (_host is IDesktopLyricsBoundsHost taskbarHost)
-                _window.AttachTaskbarHost(taskbarHost);
-            // 必须先显示再应用锁定：对未激活的窗口做 GWL_STYLE 切 Popup / 加 WS_EX_LAYERED
-            // 会破坏 XAML 岛的呈现与输入管线，后续解锁时窗口无响应且内容丢失。
+            IntPtr hwnd = WinRT.Interop.WindowNative.GetWindowHandle(_window);
+            // 先初始化 WinUI 窗口，再让宿主调整原生边界和显示样式。
             _window.AppWindow.Show(false);
+            if (_host is TaskbarDesktopLyricsHost taskbarHost)
+            {
+                _window.AttachTaskbarHost(taskbarHost);
+                taskbarHost.Attach(hwnd, _window.DispatcherQueue);
+                return;
+            }
+
             _window.ApplyLock(ViewModel.IsLocked);
-            _host!.Attach(WinRT.Interop.WindowNative.GetWindowHandle(_window), _window.DispatcherQueue);
+            _host.Attach(hwnd, _window.DispatcherQueue);
         }
 
         private static IDesktopLyricsHost CreateHost(DesktopLyricsMode mode)
@@ -58,9 +63,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
             if (mode == DesktopLyricsMode.Taskbar)
             {
                 AppViewModel appViewModel = App.Services.GetRequiredService<AppViewModel>();
-                return new TaskbarDesktopLyricsHost(
-                    ViewModel.BoundsState,
-                    () => ViewModel.IsLocked,
+                return new TaskbarDesktopLyricsHost(ViewModel.BoundsState,
                     () => appViewModel.DesktopLyricsTaskbarLyricsWidth);
             }
 

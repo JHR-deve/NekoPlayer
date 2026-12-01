@@ -59,11 +59,28 @@ namespace WinUIMusicPlayer.Controls
                 e.Key != Windows.System.VirtualKey.LeftWindows &&
                 e.Key != Windows.System.VirtualKey.RightWindows)
             {
-                shortcut.Add(e.Key.ToString());
+                shortcut.Add(FormatKeyName(e.Key));
             }
             Shortcut = shortcut;
+            e.Handled = true;
 
             UpdateTextBox();
+        }
+
+        private static string FormatKeyName(Windows.System.VirtualKey key)
+        {
+            return (int)key switch
+            {
+                187 => "+",
+                (int)Windows.System.VirtualKey.Add => "+",
+                189 => "-",
+                (int)Windows.System.VirtualKey.Subtract => "-",
+                >= (int)Windows.System.VirtualKey.Number0 and <= (int)Windows.System.VirtualKey.Number9
+                    => ((int)key - (int)Windows.System.VirtualKey.Number0).ToString(),
+                >= (int)Windows.System.VirtualKey.NumberPad0 and <= (int)Windows.System.VirtualKey.NumberPad9
+                    => ((int)key - (int)Windows.System.VirtualKey.NumberPad0).ToString(),
+                _ => key.ToString(),
+            };
         }
 
         private void UpdateTextBox()

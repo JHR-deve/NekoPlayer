@@ -1519,15 +1519,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>Taskleiste</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>Vorheriger Titel</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>Wiedergabe oder Pause</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>Nächster Titel</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>Desktop-Songtext sperren</value>
   </data>
@@ -3144,5 +3135,47 @@ Vollständige Details stehen im Protokoll.</value></data>
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — Öffnen, um das Änderungsprotokoll anzuzeigen.</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>Externe Schriftarten</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>Erkennt .ttf / .otf / .ttc-Schriften in Dokumente\NekoPlayer\Fonts\ automatisch (ohne Adminrechte). Standardempfehlung: Script MT, STKaiti, STXinwei.</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>Importieren</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>Ordner öffnen</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>{0} Schriftdatei(en) importiert und Liste aktualisiert: {1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>Keine gültigen .ttf / .otf / .ttc-Schriftdateien gefunden.</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>Schriftliste aktualisiert ({0} externe Datei(en) gescannt).</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>Oberfläche vergrößern</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>Oberfläche verkleinern</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>Zoom zurücksetzen</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>Oberfläche vergrößern</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>Oberfläche verkleinern</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>Zoom zurücksetzen</value>
   </data>
 </root>

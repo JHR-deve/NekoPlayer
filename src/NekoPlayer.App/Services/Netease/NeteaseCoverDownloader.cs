@@ -22,12 +22,51 @@ internal static class NeteaseCoverDownloader
         return client;
     }
 
+    public static string NormalizeCoverUrl(string url, int size = 500)
+    {
+        if (string.IsNullOrWhiteSpace(url)) return string.Empty;
+        string trimmed = url.Trim();
+        if (Uri.TryCreate(trimmed, UriKind.Absolute, out var uri)
+            && string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+            && uri.Host.EndsWith(".music.126.net", StringComparison.OrdinalIgnoreCase))
+        {
+            var builder = new UriBuilder(uri) { Scheme = Uri.UriSchemeHttps, Port = -1 };
+            trimmed = builder.Uri.AbsoluteUri;
+        }
+        if (size > 0 && !trimmed.Contains("param=", StringComparison.OrdinalIgnoreCase))
+        {
+            trimmed = trimmed.Contains('?') ? $"{trimmed}&param={size}y{size}" : $"{trimmed}?param={size}y{size}";
+        }
+        return trimmed;
+    }
+
     public static async Task<byte[]> GetAsync(string url, CancellationToken token)
     {
-        // CDN 原图可能很大，统一取 500px 缩略图，够封面与取色使用。
-        string sized = url.Contains('?') ? url + "&param=500y500" : url + "?param=500y500";
-        using var response = await Http.GetAsync(sized, token).ConfigureAwait(false);
-        if (!response.IsSuccessStatusCode) return [];
-        return await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+        // CDN 原图可能很大，统一取 500px 缩略图，够封面与取色使用；并将 music.126.net 统一升级为 HTTPS。
+        string sized = NormalizeCoverUrl(url, 500);
+        if (string.IsNullOrEmpty(sized)) return [];
+
+        for (int attempt = 0; attempt < 2; attempt++)
+        {
+            try
+            {
+                using var response = await Http.GetAsync(sized, token).ConfigureAwait(false);
+                if (response.IsSuccessStatusCode)
+                    return await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false);
+                if ((int)response.StatusCode < 500 && response.StatusCode != System.Net.HttpStatusCode.RequestTimeout)
+                    return [];
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested)
+            {
+                throw;
+            }
+            catch when (attempt == 0)
+            {
+                // 首次冷缓存并发下载偶发连接抖动，短暂退避后重试一次。
+            }
+            if (attempt == 0)
+                await Task.Delay(250, token).ConfigureAwait(false);
+        }
+        return [];
     }
 }

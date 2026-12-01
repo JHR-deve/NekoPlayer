@@ -229,6 +229,23 @@
                     </controls:WrapPanel>
                 </controls:SettingsCard>
 
+                <controls:SettingsCard
+                    Description="{x:Bind ViewModel.AppViewModel.CustomFontsStatusText, Mode=OneWay}"
+                    Header="{x:Bind tool:ToolUtils.GetString('CustomFontsHeader')}">
+                    <controls:WrapPanel HorizontalSpacing="8" VerticalSpacing="6">
+                        <Button
+                            Command="{x:Bind ViewModel.AppViewModel.ImportCustomFontsCommand, Mode=OneWay}"
+                            Content="{x:Bind tool:ToolUtils.GetString('CustomFontsImportButton')}"
+                            Style="{StaticResource AccentButtonStyle}" />
+                        <Button
+                            Command="{x:Bind ViewModel.AppViewModel.OpenUserFontsFolderCommand, Mode=OneWay}"
+                            Content="{x:Bind tool:ToolUtils.GetString('CustomFontsOpenFolderButton')}" />
+                        <Button
+                            Command="{x:Bind ViewModel.AppViewModel.RefreshFontsCommand, Mode=OneWay}"
+                            Content="{x:Bind tool:ToolUtils.GetString('CustomFontsRefreshButton')}" />
+                    </controls:WrapPanel>
+                </controls:SettingsCard>
+
                 <controls:SettingsExpander>
                     <controls:SettingsExpander.Header>
                         <TextBlock x:Uid="AppStyle" TextWrapping="Wrap" />

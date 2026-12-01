@@ -197,6 +197,7 @@ namespace WinUIMusicPlayer
                  services.AddSingleton<LyricsRefreshService>();
                  services.AddSingleton<IpcService>();
                  services.AddSingleton<BassPlayerCommandService>();
+                 services.AddSingleton<RecentPlaybackStore>();
                  services.AddSingleton<PlaybackStatsService>();
                  services.AddSingleton<MusicDatabaseService>();
                  services.AddSingleton<LrcService>(sp =>

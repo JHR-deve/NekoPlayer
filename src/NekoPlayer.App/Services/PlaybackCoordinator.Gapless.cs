@@ -287,8 +287,6 @@ public sealed partial class PlaybackCoordinator
             _activeSelectionVersion = _selectionVersion;
             state.CurrentPlayingMusic = plan.Next;
             state.RemotePlaybackStatus = "";
-            try { statistics.StartSession(plan.Next); _ = tasks.RunAsync(_ => statistics.RecordPlaybackStartAsync(plan.Next)); }
-            catch (Exception ex) { logger.LogError(ex, "记录无缝播放统计失败"); }
             state.UILyrics = [];
             state.LoadLyricsToUI(plan.Next);
             state.UpdateProgressTimerUI();
@@ -299,6 +297,7 @@ public sealed partial class PlaybackCoordinator
             if (!hasProgress)
                 confirmed = new(0, 0, 0, (long)plan.Next.Duration.TotalMilliseconds,
                     System.Diagnostics.Stopwatch.GetTimestamp(), true, GaplessToken: plan.Token);
+            statistics.ConfirmPlaybackStarted(plan.Next, confirmed);
             PlaybackConfirmed?.Invoke(plan.Next, confirmed);
         }
         finally { _acceptingGapless = false; }

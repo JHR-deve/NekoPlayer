@@ -1521,15 +1521,6 @@
   <data name="DesktopLyricsModeTaskbar" xml:space="preserve">
     <value>任务栏</value>
   </data>
-  <data name="DesktopLyricsPreviousButtonTooltip" xml:space="preserve">
-    <value>上一首</value>
-  </data>
-  <data name="DesktopLyricsPlayPauseButtonTooltip" xml:space="preserve">
-    <value>播放或暂停</value>
-  </data>
-  <data name="DesktopLyricsNextButtonTooltip" xml:space="preserve">
-    <value>下一首</value>
-  </data>
   <data name="IconLockDesktopLyrics" xml:space="preserve">
     <value>锁定桌面歌词</value>
   </data>
@@ -3144,5 +3135,47 @@
   </data>
   <data name="UpdateNotificationBody" xml:space="preserve">
     <value>{0} — 点击打开播放器查看更新日志并一键升级。</value>
+  </data>
+  <data name="CustomFontsHeader" xml:space="preserve">
+    <value>外置字体</value>
+  </data>
+  <data name="CustomFontsDescriptionDefault" xml:space="preserve">
+    <value>自动识别 文档\NekoPlayer\Fonts\ 中的 .ttf / .otf / .ttc 字体（无需管理员权限）。默认推荐字体：Script MT、STKaiti（华文楷体）、STXinwei（华文新魏）。</value>
+  </data>
+  <data name="CustomFontsImportButton" xml:space="preserve">
+    <value>导入字体</value>
+  </data>
+  <data name="CustomFontsOpenFolderButton" xml:space="preserve">
+    <value>打开目录</value>
+  </data>
+  <data name="CustomFontsRefreshButton" xml:space="preserve">
+    <value>刷新列表</value>
+  </data>
+  <data name="CustomFontsImportSuccess" xml:space="preserve">
+    <value>已导入 {0} 个字体文件并刷新列表：{1}</value>
+  </data>
+  <data name="CustomFontsImportNone" xml:space="preserve">
+    <value>未发现有效的 .ttf / .otf / .ttc 字体文件。</value>
+  </data>
+  <data name="CustomFontsRefreshDone" xml:space="preserve">
+    <value>字体列表已刷新（外置目录扫描到 {0} 个字体文件）。</value>
+  </data>
+  <data name="SettingsPageZoomInShortcut.Text" xml:space="preserve">
+    <value>界面放大</value>
+  </data>
+  <data name="SettingsPageZoomOutShortcut.Text" xml:space="preserve">
+    <value>界面缩小</value>
+  </data>
+  <data name="SettingsPageResetZoomShortcut.Text" xml:space="preserve">
+    <value>重置界面缩放</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomIn" xml:space="preserve">
+    <value>界面放大</value>
+  </data>
+  <data name="GlobalHotKeyConflictZoomOut" xml:space="preserve">
+    <value>界面缩小</value>
+  </data>
+  <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
+    <value>重置界面缩放</value>
   </data>
 </root>
