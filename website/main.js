@@ -1,23 +1,87 @@
 "use strict";
 
-const themes = {
-  resonance: ["色彩共振 · 动态背景实机画面", "色彩共振播放页，银色光带穿过专辑封面和逐字歌词"],
-  rain: ["雨窗 · 自定义图片背景实机画面", "自定义雨窗背景，窗上的雨滴映衬浅色歌词"],
-  moon: ["月夜 · 自定义图片背景实机画面", "自定义月夜背景，弯月和深色天空映衬暖色歌词"]
-};
+const scene = document.querySelector("#scene");
+const gallery = document.querySelector(".gallery");
+const frame = document.querySelector(".screen-shell");
+const rotationButton = document.querySelector("#rotate-scenes");
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let rotating = !motion.matches;
+let galleryVisible = false;
+let rotationTimer;
 
-for (const button of document.querySelectorAll("[data-theme]")) {
-  button.addEventListener("click", () => {
-    const key = button.dataset.theme;
-    document.querySelector(".screen-shell").dataset.look = key;
-    const screen = document.querySelector("#screen");
-    screen.src = "./assets/" + key + ".webp";
-    screen.alt = themes[key][1];
-    document.querySelector("#screen-original").href = screen.src;
-    document.querySelector("#screen-caption").textContent = themes[key][0];
-    markSelected("[data-theme]", button);
-  });
+function scheduleScene() {
+  clearTimeout(rotationTimer);
+  rotationButton.textContent = rotating ? "暂停轮播" : "开始轮播";
+  if (rotating && galleryVisible && !document.hidden) {
+    const next = scene.options[(scene.selectedIndex + 1) % scene.options.length];
+    const upcoming = new Image();
+    upcoming.src = "./assets/" + next.value + ".webp";
+    rotationTimer = setTimeout(() => showScene(scene.selectedIndex + 1), 5500);
+  }
 }
+
+function showScene(index) {
+  scene.selectedIndex = (index + scene.options.length) % scene.options.length;
+  const option = scene.selectedOptions[0];
+  const url = "./assets/" + option.value + ".webp";
+  const colors = option.dataset.colors?.split(" ");
+  const cover = document.querySelector("#cover-study");
+  const screen = document.querySelector("#screen");
+  cover.hidden = !colors;
+  screen.hidden = Boolean(colors);
+  const picture = colors ? document.querySelector("#cover-art") : screen;
+  picture.src = url;
+  picture.alt = option.dataset.alt;
+  if (frame.dataset.look && frame.dataset.look !== option.value && !motion.matches) {
+    document.querySelector(".gallery-stage").animate([{opacity: .72}, {opacity: 1}], {duration: 350});
+  }
+  frame.dataset.look = option.value;
+  if (colors) {
+    cover.style.setProperty("--shade", colors[0]);
+    cover.style.setProperty("--highlight", colors[3]);
+    document.querySelector("#cover-title").textContent = option.text;
+    const swatches = colors.map(color => {
+      const swatch = document.createElement("span");
+      swatch.style.setProperty("--color", color);
+      swatch.textContent = color.toUpperCase();
+      return swatch;
+    });
+    document.querySelector("#palette").replaceChildren(...swatches);
+  }
+  document.querySelector("#screen-original").href = url;
+  document.querySelector("#screen-caption").textContent = option.text + " · " + (colors ? "封面取色" : "播放器实机画面");
+  document.querySelector("#scene-number").textContent = String(scene.selectedIndex + 1).padStart(2,"0") + " / " + scene.options.length;
+  scheduleScene();
+}
+
+function chooseScene(index) {
+  rotating = false;
+  showScene(index);
+}
+
+scene.addEventListener("change", () => chooseScene(scene.selectedIndex));
+document.querySelector("#previous-scene").addEventListener("click", () => chooseScene(scene.selectedIndex - 1));
+document.querySelector("#next-scene").addEventListener("click", () => chooseScene(scene.selectedIndex + 1));
+rotationButton.addEventListener("click", () => {
+  rotating = !rotating;
+  scheduleScene();
+});
+motion.addEventListener("change", () => {
+  rotating = !motion.matches;
+  scheduleScene();
+});
+document.addEventListener("visibilitychange", scheduleScene);
+gallery.addEventListener("focusin", event => {
+  if (event.target !== rotationButton && event.target.matches(":focus-visible")) {
+    rotating = false;
+    scheduleScene();
+  }
+});
+new IntersectionObserver(([entry]) => {
+  galleryVisible = entry.isIntersecting;
+  scheduleScene();
+}, {threshold: 0.08}).observe(gallery);
+showScene(0);
 
 function markSelected(selector, selected) {
   for (const item of document.querySelectorAll(selector)) {
@@ -56,30 +120,40 @@ let requestedPlayback = false;
 let playRequest = 0;
 let currentPosition = 0;
 
+function timeLabel(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(Math.floor(seconds % 60)).padStart(2,"0");
+}
+
 function renderPosition(seconds) {
   currentPosition = seconds;
   seek.value = seconds;
-  const stamp = "0:" + String(Math.floor(seconds)).padStart(2, "0");
+  const stamp = timeLabel(seconds);
   elapsed.textContent = stamp;
-  seek.setAttribute("aria-valuetext", stamp + " / 0:32");
-  document.querySelector("#wave").style.setProperty("--progress", (seconds / 32 * 100) + "%");
+  seek.setAttribute("aria-valuetext", stamp + " / " + timeLabel(Number(seek.max)));
+  document.querySelector("#wave").style.setProperty("--progress", (seconds / Number(seek.max) * 100) + "%");
 }
 
 function renderPlaying(playing) {
   document.body.classList.toggle("playing", playing);
   for (const button of playButtons) {
-    button.setAttribute("aria-label", playing ? "暂停余光" : "试听余光");
+    button.setAttribute("aria-label", playing ? "暂停潮汐线" : "试听潮汐线");
   }
-  document.querySelector("[data-play-label]").textContent = playing ? "暂停《余光》" : "试听《余光》";
+  document.querySelector("[data-play-label]").textContent = playing ? "暂停《潮汐线》" : "试听《潮汐线》";
 }
 
 function soundFor(key) {
   if (sounds.has(key)) return sounds.get(key);
   const audio = new Audio();
   audio.preload = "none";
-  audio.src = "./assets/afterglow" + (key === "flat" ? "" : "-" + key) + ".mp3";
+  audio.src = "./assets/tidal-line" + (key === "flat" ? "" : "-" + key) + ".mp3";
+  audio.addEventListener("loadedmetadata", () => {
+    if (key !== selectedPreset || !Number.isFinite(audio.duration)) return;
+    seek.max = audio.duration;
+    document.querySelector("#duration").textContent = timeLabel(audio.duration);
+    renderPosition(Math.min(currentPosition, audio.duration));
+  });
   audio.addEventListener("timeupdate", () => {
-    if (key === selectedPreset && !audio.paused) renderPosition(Math.min(audio.currentTime, 32));
+    if (key === selectedPreset && !audio.paused) renderPosition(Math.min(audio.currentTime, Number(seek.max)));
   });
   audio.addEventListener("ended", () => {
     if (key !== selectedPreset) return;
@@ -97,7 +171,7 @@ async function playSelected() {
   requestedPlayback = true;
   status.textContent = "";
   try {
-    audio.currentTime = currentPosition >= 32 ? 0 : currentPosition;
+    audio.currentTime = currentPosition >= Number(seek.max) ? 0 : currentPosition;
     await audio.play();
     if (request === playRequest) renderPlaying(true);
   } catch {
@@ -117,7 +191,7 @@ for (const button of playButtons) {
     ++playRequest;
     requestedPlayback = false;
     const audio = soundFor(selectedPreset);
-    renderPosition(Math.min(audio.currentTime, 32));
+    renderPosition(Math.min(audio.currentTime, Number(seek.max)));
     audio.pause();
     renderPlaying(false);
   });
@@ -134,7 +208,7 @@ for (const button of document.querySelectorAll("[data-preset]")) {
     const next = button.dataset.preset;
     if (next === selectedPreset) return;
     const previous = sounds.get(selectedPreset);
-    if (previous && !previous.paused) renderPosition(Math.min(previous.currentTime, 32));
+    if (previous && !previous.paused) renderPosition(Math.min(previous.currentTime, Number(seek.max)));
     previous?.pause();
     ++playRequest;
     selectedPreset = next;
