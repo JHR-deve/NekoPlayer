@@ -8,8 +8,8 @@
   <title>NekoPlayer · Windows 桌面音乐播放器</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" as="image" href="./assets/record.webp">
-  <link rel="stylesheet" href="./style.css">
-  <script src="./main.js" defer></script>
+  <link rel="stylesheet" href="./style.css?v=tidal-1">
+  <script src="./main.js?v=tidal-1" defer></script>
 </head>
 <body>
   <a class="skip" href="#content">跳至正文</a>
@@ -29,27 +29,60 @@
           <p class="hero-description">打开本地唱片，或从网易云选一首歌。让封面的颜色铺满屏幕，看歌词随人声逐字亮起。</p>
           <div class="actions"><a class="button primary" href="#download">下载 Windows 版</a><a class="button outline" href="#visual">探索播放界面</a></div>
         </div>
-        <div class="transport">
-          <button class="play-toggle" type="button" aria-label="试听余光" data-play><span class="play-icon" aria-hidden="true"></span></button>
-          <div class="track"><span>原创试听曲</span><strong>余光 <em>/ Afterglow</em></strong></div>
-          <div class="wave" id="wave"><div class="wave-ink" aria-hidden="true"></div><input id="seek" type="range" min="0" max="32" value="0" step=".1" aria-label="试听进度"></div>
-          <span class="clock"><span id="elapsed">0:00</span> / 0:32</span>
+        <div class="transport" id="listen">
+          <button class="play-toggle" type="button" aria-label="试听潮汐线" data-play><span class="play-icon" aria-hidden="true"></span></button>
+          <div class="track"><img src="./assets/tidal-sleeve.webp" width="44" height="44" alt=""><span>原创试听曲</span><strong>潮汐线 <em>/ Tidal Line</em></strong></div>
+          <div class="wave" id="wave"><div class="wave-ink" aria-hidden="true"></div><input id="seek" type="range" min="0" max="90" value="0" step=".1" aria-label="试听进度"></div>
+          <span class="clock"><span id="elapsed">0:00</span> / <span id="duration">1:30</span></span>
         </div>
       </div>
     </section>
     <section class="visual section" id="visual" aria-labelledby="visual-title">
       <div class="wrap">
         <p class="kicker">播放界面 <span>/</span> VISUALS</p>
-        <div class="section-head"><h2 id="visual-title">为下一首歌，<br class="mobile-break">换个风景。</h2><p>从封面取色，也可以换上自己的背景。<br>选一种画面，看看歌词如何融入其中。</p></div>
-        <div class="themes" role="group" aria-label="选择实机背景">
-          <button type="button" data-theme="resonance" aria-pressed="true"><i class="swatch silver"></i>色彩共振</button>
-          <button type="button" data-theme="rain" aria-pressed="false"><i class="swatch rain"></i>雨窗</button>
-          <button type="button" data-theme="moon" aria-pressed="false"><i class="swatch moon"></i>月夜</button>
+        <div class="section-head"><h2 id="visual-title">为下一首歌，<br class="mobile-break">换个风景。</h2><p>看一张封面如何变成四种颜色，再翻到播放器的实机画面。<br>可以跟着轮播看，也可以停下来慢慢选。</p></div>
+        <div class="gallery" role="region" aria-label="封面取色与实机画面轮播" aria-roledescription="轮播">
+          <div class="gallery-controls">
+            <label for="scene">当前画面</label>
+            <select id="scene">
+              <optgroup label="封面取色">
+                <option value="tidal-sleeve" data-colors="#21666d #ee655b #91867c #ffdd98" data-alt="珊瑚色天幕和米黄色太阳下，海浪线条随录音的强弱起伏">潮汐线</option>
+                <option value="phase-sleeve" data-colors="#46357b #856c9b #819ed4 #cba3cf" data-alt="紫色封面上的粉蓝轨迹由副歌的立体声差绘成">相位花园</option>
+                <option value="tidal-cover" data-colors="#0d1720 #353e49 #515459 #927f6f" data-alt="暮色中的山脊、湖泊与天边的暖光">湖山晚照</option>
+                <option value="cassette-cover" data-colors="#282222 #494328 #726249 #b7a952" data-alt="烟色透明卡带里透出黄绿色的光">琥珀卡带</option>
+                <option value="jade-cover" data-colors="#020b0b #141e1d #2d3b3a #5f7572" data-alt="青绿色玻璃的边缘弯成柔软的弧线">青瓷声纹</option>
+                <option value="prism-cover" data-colors="#070c0e #192021 #4d4d47 #b8b391" data-alt="耳机旁的玻璃棱镜向暗处折射金色光线">棱镜折光</option>
+              </optgroup>
+              <optgroup label="播放器实机">
+                <option value="resonance" data-alt="银色波纹穿过专辑封面和逐字歌词">色彩共振</option>
+                <option value="gold" data-alt="暖金色光波围绕封面延展到歌词区">暖金光波</option>
+                <option value="rain" data-alt="雨窗背景下显示双语歌词">雨窗</option>
+                <option value="fluid" data-alt="封面取色形成流动的灰蓝色背景">封面流体</option>
+                <option value="forest" data-alt="森林夜色映衬浅绿色逐字歌词">森林</option>
+                <option value="moon" data-alt="深色月夜背景与暖色逐字歌词">月夜</option>
+              </optgroup>
+            </select>
+            <div class="gallery-navigation">
+              <button id="previous-scene" type="button" aria-label="上一张画面">上一张</button>
+              <span id="scene-number">01 / 12</span>
+              <button id="next-scene" type="button" aria-label="下一张画面">下一张</button>
+              <button id="rotate-scenes" type="button">暂停轮播</button>
+            </div>
+          </div>
+          <figure class="screen-shell">
+            <div class="gallery-stage">
+              <div class="cover-study" id="cover-study">
+                <img id="cover-art" src="./assets/tidal-sleeve.webp" width="900" height="900" alt="从录音强弱绘出的海浪线条在暖色天空下起伏" loading="lazy">
+                <div class="cover-details">
+                  <span>封面取色</span><strong id="cover-title">潮汐线</strong>
+                  <div id="palette" aria-label="封面提取的四种颜色"></div>
+                </div>
+              </div>
+              <img id="screen" hidden width="1440" height="860" alt="">
+            </div>
+            <figcaption><span id="screen-caption">潮汐线 · 封面取色</span><a id="screen-original" href="./assets/tidal-sleeve.webp" target="_blank" rel="noopener">查看原图</a></figcaption>
+          </figure>
         </div>
-        <figure class="screen-shell" data-look="resonance">
-          <img id="screen" src="./assets/resonance.webp" width="1440" height="860" alt="色彩共振播放页，银色光带穿过专辑封面和逐字歌词" loading="lazy">
-          <figcaption><span class="caption-line"></span><span id="screen-caption" aria-live="polite">色彩共振 · 动态背景实机画面</span><a id="screen-original" href="./assets/resonance.webp" target="_blank" rel="noopener">查看原图</a></figcaption>
-        </figure>
         <div class="duo">
           <article><div class="detail-media library"><img src="./assets/albums.webp" alt="本地曲库中的专辑封面网格" loading="lazy" width="1407" height="790"></div>
             <h3>把收藏排成一面唱片墙。</h3><p>按歌曲、艺术家、专辑或文件夹翻找本地曲库，也可以搜索网易云的歌曲和歌单。</p></article>
@@ -60,8 +93,8 @@
     </section>
     <section class="sound section" id="sound" aria-labelledby="sound-title"><div class="wrap sound-layout">
       <div class="sound-copy"><p class="kicker">声音实验室 <span>/</span> SOUND LAB</p><h2 id="sound-title">这一拍，<br>你来调。</h2>
-        <p>用同一段《余光》对照试听。切换播放器的十段均衡器预设，留意低音鼓的重量，和高频合成器的亮度。</p>
-        <button class="listen" type="button" data-play><span class="play-icon" aria-hidden="true"></span><span data-play-label>试听《余光》</span></button>
+        <p>《潮汐线》从电钢琴开场，拨弦旋律在副歌升高。切换十段均衡器预设，听底鼓的重量和琴弦起音的亮度。</p>
+        <button class="listen" type="button" data-play><span class="play-icon" aria-hidden="true"></span><span data-play-label>试听《潮汐线》</span></button>
       </div>
       <div class="console"><div class="console-title"><strong>十段均衡器</strong><span>GAIN / dB</span></div>
         <div class="meter" role="img" aria-label="平直预设，所有频段增益为零"><div class="axis" aria-hidden="true"><span>+6</span><span>0</span><span>−6</span></div><div class="bands" id="bands" aria-hidden="true"></div></div>
