@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a08">
+  <meta name="description" content="NekoPlayer 是一款开源 Windows 桌面音乐播放器。试听原创配乐，探索动态播放背景、逐字歌词与十段均衡器。">
+  <title>NekoPlayer · Windows 桌面音乐播放器</title>
+  <link rel="icon" href="./assets/icon.png">
+  <link rel="preload" as="image" href="./assets/record.webp">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳至正文</a>
+  <header class="header"><div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="NekoPlayer 首页"><img src="./assets/icon.png" alt="" width="36" height="36">NekoPlayer</a>
+    <nav aria-label="主导航"><a href="#visual">播放界面</a><a href="#sound">声音实验室</a><a href="#download">下载</a></nav>
+    <a class="repo" href="https://github.com/JHR-deve/NekoPlayer">GitHub</a>
+  </div></header>
+  <main id="content">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero-art" aria-hidden="true"></div>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="windows-mark" aria-hidden="true"></span> WINDOWS 桌面音乐播放器</p>
+          <h1 id="hero-title">Neko<span>Player</span><i aria-hidden="true"></i></h1>
+          <h2>把音乐，调成你的样子。</h2>
+          <p class="hero-description">打开本地唱片，或从网易云选一首歌。让封面的颜色铺满屏幕，看歌词随人声逐字亮起。</p>
+          <div class="actions"><a class="button primary" href="#download">下载 Windows 版</a><a class="button outline" href="#visual">探索播放界面</a></div>
+        </div>
+        <div class="transport">
+          <button class="play-toggle" type="button" aria-label="试听余光" data-play><span class="play-icon" aria-hidden="true"></span></button>
+          <div class="track"><span>原创试听曲</span><strong>余光 <em>/ Afterglow</em></strong></div>
+          <div class="wave" id="wave"><div class="wave-ink" aria-hidden="true"></div><input id="seek" type="range" min="0" max="32" value="0" step=".1" aria-label="试听进度"></div>
+          <span class="clock"><span id="elapsed">0:00</span> / 0:32</span>
+        </div>
+      </div>
+    </section>
+    <section class="visual section" id="visual" aria-labelledby="visual-title">
+      <div class="wrap">
+        <p class="kicker">播放界面 <span>/</span> VISUALS</p>
+        <div class="section-head"><h2 id="visual-title">为下一首歌，<br class="mobile-break">换个风景。</h2><p>从封面取色，也可以换上自己的背景。<br>选一种画面，看看歌词如何融入其中。</p></div>
+        <div class="themes" role="group" aria-label="选择实机背景">
+          <button type="button" data-theme="resonance" aria-pressed="true"><i class="swatch silver"></i>色彩共振</button>
+          <button type="button" data-theme="rain" aria-pressed="false"><i class="swatch rain"></i>雨窗</button>
+          <button type="button" data-theme="moon" aria-pressed="false"><i class="swatch moon"></i>月夜</button>
+        </div>
+        <figure class="screen-shell" data-look="resonance">
+          <img id="screen" src="./assets/resonance.webp" width="1440" height="860" alt="色彩共振播放页，银色光带穿过专辑封面和逐字歌词" loading="lazy">
+          <figcaption><span class="caption-line"></span><span id="screen-caption" aria-live="polite">色彩共振 · 动态背景实机画面</span><a id="screen-original" href="./assets/resonance.webp" target="_blank" rel="noopener">查看原图</a></figcaption>
+        </figure>
+        <div class="duo">
+          <article><div class="detail-media library"><img src="./assets/albums.webp" alt="本地曲库中的专辑封面网格" loading="lazy" width="1407" height="790"></div>
+            <h3>把收藏排成一面唱片墙。</h3><p>按歌曲、艺术家、专辑或文件夹翻找本地曲库，也可以搜索网易云的歌曲和歌单。</p></article>
+          <article><div class="detail-media lyric"><video poster="./assets/lyrics.webp" controls muted playsinline preload="none" aria-label="约七秒的无声逐字歌词实机演示"><source src="./assets/lyric-demo.mp4" type="video/mp4"></video></div>
+            <h3>让每个字都跟得上。</h3><p>看原文与翻译逐字点亮。收起主窗口，桌面悬浮歌词和任务栏歌词也能接着显示。</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="sound section" id="sound" aria-labelledby="sound-title"><div class="wrap sound-layout">
+      <div class="sound-copy"><p class="kicker">声音实验室 <span>/</span> SOUND LAB</p><h2 id="sound-title">这一拍，<br>你来调。</h2>
+        <p>用同一段《余光》对照试听。切换播放器的十段均衡器预设，留意低音鼓的重量，和高频合成器的亮度。</p>
+        <button class="listen" type="button" data-play><span class="play-icon" aria-hidden="true"></span><span data-play-label>试听《余光》</span></button>
+      </div>
+      <div class="console"><div class="console-title"><strong>十段均衡器</strong><span>GAIN / dB</span></div>
+        <div class="meter" role="img" aria-label="平直预设，所有频段增益为零"><div class="axis" aria-hidden="true"><span>+6</span><span>0</span><span>−6</span></div><div class="bands" id="bands" aria-hidden="true"></div></div>
+        <div class="presets" role="group" aria-label="试听均衡器预设"><button data-preset="flat" aria-pressed="true">平直</button><button data-preset="rock" aria-pressed="false">摇滚</button><button data-preset="electronic" aria-pressed="false">电子</button></div>
+        <p id="preset-note" aria-live="polite">所有频段保持 0 dB，听听原曲的平衡。</p>
+      </div>
+    </div></section>
+    <section class="download section" id="download" aria-labelledby="download-title"><div class="wrap download-inner">
+      <div><p class="kicker">下载 <span>/</span> WINDOWS x64</p><h2 id="download-title">让下一首，在桌面响起。</h2><p>支持 Windows 10（版本 2004 / 内部版本 19041 起）和 Windows 11，均为 x64。</p></div>
+      <div class="download-links">
+        <a class="button dark" href="https://github.com/JHR-deve/NekoPlayer/releases/download/v1.0.1/NekoPlayer-v1.0.1-win-x64-setup.exe"><span class="windows-mark" aria-hidden="true"></span>下载安装版 <small>v1.0.1</small></a>
+        <div><a href="https://github.com/JHR-deve/NekoPlayer/releases/download/v1.0.1/NekoPlayer-v1.0.1-win-x64.zip">便携版 ZIP</a><span>·</span><a href="https://github.com/JHR-deve/NekoPlayer/releases/latest">最新发行说明</a></div>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="wrap footer-inner"><a class="brand" href="#top"><img src="./assets/icon.png" alt="" width="32" height="32">NekoPlayer</a><div><a href="https://github.com/JHR-deve/NekoPlayer">源代码</a><a href="https://github.com/JHR-deve/NekoPlayer/blob/master/LICENSE">AGPL-3.0</a></div></div></footer>
+  <p class="audio-status" id="audio-status" role="status"></p>
+</body>
+</html>
