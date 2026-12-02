@@ -4,6 +4,8 @@
 
 # NekoPlayer
 
+[访问 NekoPlayer 官网](https://jhr-deve.github.io/NekoPlayer/)
+
 基于 WinUI 3 的 Windows 桌面音乐播放器，支持本地、网易云音乐，兼顾无损播放、专业音频处理和动态歌词。
 
 **平台**：Windows 10 19041+ / Windows 11，仅 x64 &nbsp;|&nbsp; **许可证**：AGPL-3.0<br/>
