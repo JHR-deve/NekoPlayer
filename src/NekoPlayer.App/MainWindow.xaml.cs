@@ -8,6 +8,8 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
@@ -393,16 +395,10 @@ namespace WinUIMusicPlayer
 
         private void RootContainer_PreviewKeyDown(object sender, KeyRoutedEventArgs e)
         {
-            // 正在快捷键输入框录制组合键时，不拦截按键。
-            DependencyObject? current = e.OriginalSource as DependencyObject;
-            while (current is not null)
-            {
-                if (current is Controls.ShortcutTextBox) return;
-                current = VisualTreeHelper.GetParent(current);
-            }
+            if (IsModifierKey(e.Key)) return;
 
             var vm = ViewModel;
-            if (!vm.IsInitialized) return;
+            if (!vm.IsInitialized || !vm.EnableInAppHotKey) return;
 
             bool ctrl = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
             bool shift = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
@@ -410,27 +406,82 @@ namespace WinUIMusicPlayer
             bool win = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.LeftWindows).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down)
                 || InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.RightWindows).HasFlag(Windows.UI.Core.CoreVirtualKeyStates.Down);
 
-            if (!ctrl && !shift && !alt && !win) return;
+            if (ShouldSkipInAppShortcut(e.OriginalSource as DependencyObject, ctrl, shift, alt, win, e.Key))
+                return;
 
-            if (GlobalHotKeyHook.MatchesKeyDown(vm.ZoomInShortcut, ctrl, shift, alt, win, e.Key))
-            {
-                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ZoomIn))
-                    vm.AdjustUiZoom(0.10);
+            if (App.Services.GetRequiredService<HotKeyService>().TryHandleInAppKeyDown(ctrl, shift, alt, win, e.Key))
                 e.Handled = true;
-            }
-            else if (GlobalHotKeyHook.MatchesKeyDown(vm.ZoomOutShortcut, ctrl, shift, alt, win, e.Key))
-            {
-                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ZoomOut))
-                    vm.AdjustUiZoom(-0.10);
-                e.Handled = true;
-            }
-            else if (GlobalHotKeyHook.MatchesKeyDown(vm.ResetZoomShortcut, ctrl, shift, alt, win, e.Key))
-            {
-                if (!vm.EnableGlobalHotKey || !GlobalHotKeyHook.IsHotKeyRegistered(ShortcutId.ResetZoom))
-                    vm.ResetUiZoom();
-                e.Handled = true;
-            }
         }
+
+        private static bool IsModifierKey(Windows.System.VirtualKey key) => key is
+            Windows.System.VirtualKey.Control or
+            Windows.System.VirtualKey.LeftControl or
+            Windows.System.VirtualKey.RightControl or
+            Windows.System.VirtualKey.Shift or
+            Windows.System.VirtualKey.LeftShift or
+            Windows.System.VirtualKey.RightShift or
+            Windows.System.VirtualKey.Menu or
+            Windows.System.VirtualKey.LeftMenu or
+            Windows.System.VirtualKey.RightMenu or
+            Windows.System.VirtualKey.LeftWindows or
+            Windows.System.VirtualKey.RightWindows;
+
+        private static bool ShouldSkipInAppShortcut(DependencyObject? source, bool ctrl, bool shift, bool alt, bool win, Windows.System.VirtualKey key)
+        {
+            bool activatesFocusedControl = !ctrl && !shift && !alt && !win
+                && key is Windows.System.VirtualKey.Space or Windows.System.VirtualKey.Enter;
+            bool inTextInput = false;
+            bool inOpenComboBox = false;
+            DependencyObject? current = source;
+            while (current is not null)
+            {
+                // 正在快捷键输入框录制组合键时，绝不拦截。
+                if (current is Controls.ShortcutTextBox) return true;
+                // 空格和回车应先交给焦点控件的原生键盘操作。
+                if (activatesFocusedControl && current is ButtonBase or ToggleSwitch or ComboBox or SelectorItem or NavigationViewItemBase)
+                    return true;
+                if (current is TextBox or PasswordBox or RichEditBox)
+                {
+                    inTextInput = true;
+                }
+                else if (current is ComboBox { IsDropDownOpen: true })
+                {
+                    inOpenComboBox = true;
+                }
+                current = VisualTreeHelper.GetParent(current);
+            }
+
+            if (inTextInput)
+            {
+                if (!ctrl && !alt && !win && !IsFunctionKey(key)) return true;
+                if (ctrl && !alt && !win && IsTextEditCtrlKey(key)) return true;
+            }
+
+            if (inOpenComboBox && !ctrl && !alt && !win)
+                return true;
+
+            return false;
+        }
+
+        private static bool IsFunctionKey(Windows.System.VirtualKey key)
+            => key is >= Windows.System.VirtualKey.F1 and <= Windows.System.VirtualKey.F24;
+
+        private static bool IsTextEditCtrlKey(Windows.System.VirtualKey key) => key is
+            Windows.System.VirtualKey.A or
+            Windows.System.VirtualKey.C or
+            Windows.System.VirtualKey.V or
+            Windows.System.VirtualKey.X or
+            Windows.System.VirtualKey.Z or
+            Windows.System.VirtualKey.Y or
+            Windows.System.VirtualKey.Left or
+            Windows.System.VirtualKey.Right or
+            Windows.System.VirtualKey.Up or
+            Windows.System.VirtualKey.Down or
+            Windows.System.VirtualKey.Home or
+            Windows.System.VirtualKey.End or
+            Windows.System.VirtualKey.Back or
+            Windows.System.VirtualKey.Delete or
+            Windows.System.VirtualKey.Insert;
 
         private void Dispose(bool dispose)
         {

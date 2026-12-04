@@ -558,6 +558,14 @@ public sealed class SettingsCoordinator(AppState state, MusicDatabaseService dat
                     lyrics.ScheduleSettingsBroadcast();
                 }
                 break;
+            case nameof(state.Preferences.EnableInAppHotKey):
+                AppSettings.EnableInAppHotKey = state.Preferences.EnableInAppHotKey;
+                if (state.Lifecycle.IsReady)
+                {
+                    _ = database.SaveSettingAsync();
+                    hotKeys.UpdateInAppConflicts();
+                }
+                break;
             case nameof(state.Preferences.EnableGlobalHotKey):
                 AppSettings.EnableGlobalHotKey = state.Preferences.EnableGlobalHotKey;
                 if (state.Lifecycle.IsReady)

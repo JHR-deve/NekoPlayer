@@ -147,6 +147,7 @@ public sealed class PreferencesState : ObservableObject
     public double TargetFrameRate { get => Lyrics.TargetFrameRate; set => Lyrics.TargetFrameRate = value; }
     public EasingType ScrollEasingType { get => Lyrics.ScrollEasingType; set => Lyrics.ScrollEasingType = value; }
     public EaseMode ScrollEasingMode { get => Lyrics.ScrollEasingMode; set => Lyrics.ScrollEasingMode = value; }
+    public bool EnableInAppHotKey { get => General.EnableInAppHotKey; set => General.EnableInAppHotKey = value; }
     public bool EnableGlobalHotKey { get => General.EnableGlobalHotKey; set => General.EnableGlobalHotKey = value; }
     public bool AutoCheckUpdates { get => General.AutoCheckUpdates; set => General.AutoCheckUpdates = value; }
     public string SkippedUpdateVersion { get => General.SkippedUpdateVersion; set => General.SkippedUpdateVersion = value; }

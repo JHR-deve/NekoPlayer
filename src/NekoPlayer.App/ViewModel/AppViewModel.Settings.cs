@@ -419,10 +419,13 @@ namespace WinUIMusicPlayer.ViewModel
 
         private static readonly int MaxEaseModeIndex = (int)EaseMode.FlowWave; // 枚举尾成员
 
+        public bool EnableInAppHotKey { get => State.Preferences.EnableInAppHotKey; set => State.Preferences.EnableInAppHotKey = value; }
         public bool EnableGlobalHotKey { get => State.Preferences.EnableGlobalHotKey; set => State.Preferences.EnableGlobalHotKey = value; }
 
         public bool HasGlobalHotKeyConflict => State.HotKeys.HasGlobalHotKeyConflict;
         public string GlobalHotKeyConflictTitle => State.HotKeys.GlobalHotKeyConflictTitle;
+        public bool HasInAppHotKeyConflict => State.HotKeys.HasInAppHotKeyConflict;
+        public string InAppHotKeyConflictTitle => State.HotKeys.InAppHotKeyConflictTitle;
         public List<string> PlayOrPauseShortcut { get => State.HotKeys.PlayOrPauseShortcut; set => State.HotKeys.PlayOrPauseShortcut = value; }
         public List<string> NextSongShortcut { get => State.HotKeys.NextSongShortcut; set => State.HotKeys.NextSongShortcut = value; }
         public List<string> PreviousSongShortcut { get => State.HotKeys.PreviousSongShortcut; set => State.HotKeys.PreviousSongShortcut = value; }
@@ -457,7 +460,29 @@ namespace WinUIMusicPlayer.ViewModel
         public List<string> ToggleDesktopLyricsLockShortcut { get => State.HotKeys.ToggleDesktopLyricsLockShortcut; set => State.HotKeys.ToggleDesktopLyricsLockShortcut = value; }
         public List<string> ToggleDesktopLyricsKaraokeShortcut { get => State.HotKeys.ToggleDesktopLyricsKaraokeShortcut; set => State.HotKeys.ToggleDesktopLyricsKaraokeShortcut = value; }
         public List<string> ResetDesktopLyricsShortcut { get => State.HotKeys.ResetDesktopLyricsShortcut; set => State.HotKeys.ResetDesktopLyricsShortcut = value; }
+        public List<string> InAppPlayOrPauseShortcut { get => State.HotKeys.InAppPlayOrPauseShortcut; set => State.HotKeys.InAppPlayOrPauseShortcut = value; }
+        public List<string> InAppNextSongShortcut { get => State.HotKeys.InAppNextSongShortcut; set => State.HotKeys.InAppNextSongShortcut = value; }
+        public List<string> InAppPreviousSongShortcut { get => State.HotKeys.InAppPreviousSongShortcut; set => State.HotKeys.InAppPreviousSongShortcut = value; }
+        public List<string> InAppVolumeUpShortcut { get => State.HotKeys.InAppVolumeUpShortcut; set => State.HotKeys.InAppVolumeUpShortcut = value; }
+        public List<string> InAppVolumeDownShortcut { get => State.HotKeys.InAppVolumeDownShortcut; set => State.HotKeys.InAppVolumeDownShortcut = value; }
+        public List<string> InAppTogglePlayingDetailShortcut { get => State.HotKeys.InAppTogglePlayingDetailShortcut; set => State.HotKeys.InAppTogglePlayingDetailShortcut = value; }
+        public List<string> InAppBackShortcut { get => State.HotKeys.InAppBackShortcut; set => State.HotKeys.InAppBackShortcut = value; }
+        public List<string> InAppShowWindowShortcut { get => State.HotKeys.InAppShowWindowShortcut; set => State.HotKeys.InAppShowWindowShortcut = value; }
+        public List<string> InAppToggleFullScreenShortcut { get => State.HotKeys.InAppToggleFullScreenShortcut; set => State.HotKeys.InAppToggleFullScreenShortcut = value; }
+        public List<string> InAppZoomInShortcut { get => State.HotKeys.InAppZoomInShortcut; set => State.HotKeys.InAppZoomInShortcut = value; }
+        public List<string> InAppZoomOutShortcut { get => State.HotKeys.InAppZoomOutShortcut; set => State.HotKeys.InAppZoomOutShortcut = value; }
+        public List<string> InAppResetZoomShortcut { get => State.HotKeys.InAppResetZoomShortcut; set => State.HotKeys.InAppResetZoomShortcut = value; }
+        public List<string> InAppToggleDesktopLyricsShortcut { get => State.HotKeys.InAppToggleDesktopLyricsShortcut; set => State.HotKeys.InAppToggleDesktopLyricsShortcut = value; }
+        public List<string> InAppToggleDesktopLyricsLockShortcut { get => State.HotKeys.InAppToggleDesktopLyricsLockShortcut; set => State.HotKeys.InAppToggleDesktopLyricsLockShortcut = value; }
+        public List<string> InAppToggleDesktopLyricsKaraokeShortcut { get => State.HotKeys.InAppToggleDesktopLyricsKaraokeShortcut; set => State.HotKeys.InAppToggleDesktopLyricsKaraokeShortcut = value; }
+        public List<string> InAppResetDesktopLyricsShortcut { get => State.HotKeys.InAppResetDesktopLyricsShortcut; set => State.HotKeys.InAppResetDesktopLyricsShortcut = value; }
         public void InitHotKeys() => App.Services.GetRequiredService<HotKeyService>().Refresh();
+
+        [RelayCommand]
+        private void ResetInAppShortcuts() => App.Services.GetRequiredService<HotKeyService>().ResetInAppShortcuts();
+
+        [RelayCommand]
+        private void ResetGlobalShortcuts() => App.Services.GetRequiredService<HotKeyService>().ResetGlobalShortcuts();
 
         public List<double> TargetFrameRateOptions { get; } = [60, 72, 80, 90, 120, 144, 160, 165, 180, 240, 280, 320, 360, 480];
 

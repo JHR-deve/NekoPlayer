@@ -3190,4 +3190,19 @@
   <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
     <value>将任务栏歌词水平偏移重置为 0（居中）</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>应用内快捷键</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>仅在应用窗口获得焦点时生效，支持单键或组合键，与全局快捷键独立配置</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>应用内快捷键存在重复：{0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>恢复默认</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>全局快捷键未启用，请先开启全局快捷键开关。</value>
+  </data>
 </root>

@@ -3190,4 +3190,19 @@ Consulta el registro para ver todos los detalles.</value></data>
   <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
     <value>Restablecer el desplazamiento horizontal de la barra de tareas a 0 (centrado)</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>Atajos dentro de la aplicación</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>Activos solo cuando la ventana tiene el foco. Admiten teclas individuales o combinaciones independientes de los atajos globales</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Atajos duplicados en la aplicación: {0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>Restablecer</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>Los atajos globales están desactivados. Activa primero el interruptor de atajos globales.</value>
+  </data>
 </root>

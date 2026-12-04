@@ -95,6 +95,7 @@ namespace WinUIMusicPlayer.Model
         //public static CanvasHorizontalAlignment LyricsAlignment { get; set; } = CanvasHorizontalAlignment.Left;
         public static string MusicCoverCache { get; set; } = System.IO.Path.Combine(Helper.AppPaths.LocalData, "MusicCoverCache");
         public static ImageSwitchType ImageSwitchType = ImageSwitchType.ScaleInOut;
+        public static bool EnableInAppHotKey { get; set; } = true;
         public static bool EnableGlobalHotKey { get; set; } = false;
         private static string _artistSplitSymbols = ", ; / 、 & feat. :";
         private static string[] _artistSplitters = ParseArtistSplitSymbols(_artistSplitSymbols);

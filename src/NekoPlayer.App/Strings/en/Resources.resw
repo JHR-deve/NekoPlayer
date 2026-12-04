@@ -3191,4 +3191,19 @@ See the log for full details.</value></data>
   <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
     <value>Reset taskbar lyrics horizontal offset to 0 (centered)</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>In-App Shortcuts</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>Active only while the app window is focused. Supports single keys or combinations independently of global shortcuts</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Duplicate in-app shortcuts: {0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>Reset defaults</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>Global shortcuts are disabled. Enable the global shortcuts switch first.</value>
+  </data>
 </root>
