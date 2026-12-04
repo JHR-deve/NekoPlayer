@@ -70,10 +70,11 @@ public partial class AppUpdateViewModel : ObservableObject
         {
             long bytes = _snapshot.LatestRelease?.AssetSizeBytes ?? 0;
             if (bytes <= 0) return string.Empty;
-            double mb = bytes / (1024.0 * 1024.0);
-            return $"{mb:0.1} MB";
+            return FormatSize(bytes);
         }
     }
+
+    private static string FormatSize(long bytes) => $"{bytes / (1024.0 * 1024.0):F1} MiB";
 
     public string PrimaryActionText => CanSelfUpdate
         ? ToolUtils.GetString("UpdateDownloadAndInstall")
@@ -90,13 +91,13 @@ public partial class AppUpdateViewModel : ObservableObject
                 return ToolUtils.GetString("UpdatePreparingInstall");
             if (!IsDownloading)
                 return string.Empty;
-            double doneMb = _snapshot.DownloadedBytes / (1024.0 * 1024.0);
+            string downloaded = FormatSize(_snapshot.DownloadedBytes);
             if (_snapshot.TotalBytes > 0)
             {
-                double totalMb = _snapshot.TotalBytes / (1024.0 * 1024.0);
-                return $"{doneMb:0.1} MB / {totalMb:0.1} MB ({_snapshot.DownloadProgress:0}%)";
+                string total = FormatSize(_snapshot.TotalBytes);
+                return $"{downloaded} / {total} ({_snapshot.DownloadProgress:0}%)";
             }
-            return $"{doneMb:0.1} MB";
+            return downloaded;
         }
     }
 
