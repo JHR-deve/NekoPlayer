@@ -3178,4 +3178,19 @@ Vollständige Details stehen im Protokoll.</value></data>
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Zoom zurücksetzen</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>App-interne Tastenkürzel</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>Nur aktiv, wenn das App-Fenster den Fokus hat. Unterstützt Einzeltasten oder Kombinationen unabhängig von globalen Tastenkürzeln</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Doppelte App-Tastenkürzel: {0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>Standard wiederherstellen</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>Globale Tastenkürzel sind deaktiviert. Aktivieren Sie zuerst den Schalter für globale Tastenkürzel.</value>
+  </data>
 </root>

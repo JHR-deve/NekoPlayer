@@ -1,3 +1,8 @@
+## 2026-12-04 应用内与全局快捷键独立配置与开关
+- `HotKeyState.cs`、`GeneralPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel.Settings.cs`：新增独立的应用内快捷键开关（`EnableInAppHotKey`，默认开启）与 16 项应用内快捷键配置（默认使用单键/轻量组合键，如 `Space`、`Ctrl + Left/Right/Up/Down`、`F11`、`Ctrl + +/-/0` 等），保留原有全局快捷键字段及存量用户设置不变。
+- `HotKeyHelper.cs`、`HotKeyService.cs`、`MainWindow.xaml.cs`：统一 16 项快捷键动作分发，支持应用内全量快捷键响应并保护文本输入框/下拉框按键输入不被误截；修复全局热键检测的引用比较问题并新增应用内重复快捷键冲突提示，同时支持分别重置应用内/全局默认键位。
+- `ShortcutTextBox.xaml(.cs)`、`ShortcutsSettingsControl.xaml`、`Resources.resw`（7 语言）：设置页拆分为「应用内快捷键」与「全局快捷键」两个独立分组，各保留总开关与恢复默认按钮；修复输入框仅按修饰键即写入无效组合及 ViewModel 回写不刷新显示的问题，未开启全局快捷键时点击检测给出明确提示。
+
 ## 2026-12-01 发布 v1.0.1：更新限流回退、任务栏穿透、封面与时长统计修复、外置字体与界面缩放快捷键
 - `AppUpdateService.cs`：为 GitHub Releases API 检测加入 `ETag` 条件缓存（304 不消耗限额），并在匿名 IP 触发 403/429 频率受限时自动回退到网页版 `/releases/latest` 302 重定向探测最新版本，消除公开仓库仍报限流的问题。
 - `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsWindow.xaml(.cs)`、`DesktopLyricsManager.cs`、`DesktopLyricsMode.cs`、`BtnStyle.xaml`、`Resources.resw`（7 语言）：移除任务栏歌词悬停控制按钮与拖动交互，保留原有封面、歌曲信息、频谱与歌词样式，窗口常驻分层穿透（`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`），覆盖任务栏按钮时不再遮挡点击。

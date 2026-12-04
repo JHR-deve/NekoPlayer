@@ -16,6 +16,8 @@
             VerticalAlignment="Center"
             IsReadOnly="True"
             KeyDown="TextBox_KeyDown"
+            KeyUp="TextBox_KeyUp"
+            LostFocus="TextBox_LostFocus"
             Loaded="TextBox_Loaded" />
         <Button
             Grid.Column="1"
@@ -31,6 +33,7 @@
             </ToolTipService.ToolTip>
         </Button>
         <Button
+            x:Name="CheckButton"
             Grid.Column="2"
             Width="32"
             Height="32"

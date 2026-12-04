@@ -32,6 +32,7 @@ namespace WinUIMusicPlayer.Helper
     {
         private static readonly Dictionary<int, Action> _actions = [];
         private static readonly Dictionary<int, List<string>> _keys = [];
+        private static readonly Dictionary<int, NormalizedShortcut> _normalizedKeys = [];
         private static readonly HashSet<ShortcutId> _conflicts = [];
 
         public static event EventHandler? ConflictsChanged;
@@ -55,6 +56,7 @@ namespace WinUIMusicPlayer.Helper
             }
             _actions.Clear();
             _keys.Clear();
+            _normalizedKeys.Clear();
             if (_conflicts.Count > 0)
             {
                 _conflicts.Clear();
@@ -64,7 +66,7 @@ namespace WinUIMusicPlayer.Helper
 
         private static void RegisterHotKey(Window window, ShortcutId id, List<string> keys, Action action)
         {
-            if (keys.Count == 0) return;
+            if (keys is not { Count: > 0 }) return;
 
             IntPtr hwnd = WindowNative.GetWindowHandle(window);
             var (modifiers, key) = ParseModifiersAndKey(keys);
@@ -74,6 +76,7 @@ namespace WinUIMusicPlayer.Helper
             {
                 _actions[(int)id] = action;
                 _keys[(int)id] = keys;
+                _normalizedKeys[(int)id] = new NormalizedShortcut(modifiers, NormalizeKey(key));
                 if (_conflicts.Remove(id))
                 {
                     ConflictsChanged?.Invoke(null, EventArgs.Empty);
@@ -94,6 +97,7 @@ namespace WinUIMusicPlayer.Helper
             }
             _actions.Remove((int)id);
             _keys.Remove((int)id);
+            _normalizedKeys.Remove((int)id);
             if (_conflicts.Remove(id))
             {
                 ConflictsChanged?.Invoke(null, EventArgs.Empty);
@@ -105,9 +109,50 @@ namespace WinUIMusicPlayer.Helper
             return _actions.ContainsKey((int)id);
         }
 
-        public static bool IsHotKeyRegistered(List<string> keys)
+        public static bool IsHotKeyRegistered(List<string>? keys)
         {
-            return _keys.ContainsValue(keys);
+            if (!TryNormalize(keys, out var target)) return false;
+            return _normalizedKeys.ContainsValue(target);
+        }
+
+        public static bool IsRegisteredKeyDown(bool ctrl, bool shift, bool alt, bool win, VirtualKey key)
+        {
+            HotKeyModifiers actualMods = HotKeyModifiers.MOD_NONE;
+            if (ctrl) actualMods |= HotKeyModifiers.MOD_CONTROL;
+            if (shift) actualMods |= HotKeyModifiers.MOD_SHIFT;
+            if (alt) actualMods |= HotKeyModifiers.MOD_ALT;
+            if (win) actualMods |= HotKeyModifiers.MOD_WIN;
+
+            var target = new NormalizedShortcut(actualMods, NormalizeKey(key));
+            return _normalizedKeys.ContainsValue(target);
+        }
+
+        internal static bool TryNormalize(List<string>? keys, out NormalizedShortcut normalized)
+        {
+            if (keys is not { Count: > 0 })
+            {
+                normalized = default;
+                return false;
+            }
+
+            var (modifiers, key) = ParseModifiersAndKey(keys);
+            if (key == VirtualKey.None)
+            {
+                normalized = default;
+                return false;
+            }
+
+            normalized = new NormalizedShortcut(modifiers, NormalizeKey(key));
+            return true;
+        }
+
+        private static VirtualKey NormalizeKey(VirtualKey key)
+        {
+            if (key == VirtualKey.Add) return (VirtualKey)187;
+            if (key == VirtualKey.Subtract) return (VirtualKey)189;
+            if (key is >= VirtualKey.NumberPad0 and <= VirtualKey.NumberPad9)
+                return VirtualKey.Number0 + (key - VirtualKey.NumberPad0);
+            return key;
         }
 
         /// <summary>
@@ -235,6 +280,8 @@ namespace WinUIMusicPlayer.Helper
         MOD_SHIFT = 0x0004,
         MOD_WIN = 0x0008,
     }
+
+    internal readonly record struct NormalizedShortcut(HotKeyModifiers Modifiers, VirtualKey Key);
 
     internal static partial class NativeMethods
     {
