@@ -2,10 +2,11 @@ using Microsoft.UI.Input;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using System;
 using System.Collections.Generic;
+using Windows.System;
 using Windows.UI.Core;
 using WinUIMusicPlayer.Helper;
+using WinUIMusicPlayer.Model;
 using WinUIMusicPlayer.Utils;
 
 namespace WinUIMusicPlayer.Controls
@@ -18,7 +19,11 @@ namespace WinUIMusicPlayer.Controls
         }
 
         public static readonly DependencyProperty ShortcutProperty =
-            DependencyProperty.Register(nameof(Shortcut), typeof(List<string>), typeof(ShortcutTextBox), new PropertyMetadata(default));
+            DependencyProperty.Register(
+                nameof(Shortcut),
+                typeof(List<string>),
+                typeof(ShortcutTextBox),
+                new PropertyMetadata(default, OnShortcutChanged));
 
         public List<string> Shortcut
         {
@@ -26,71 +31,114 @@ namespace WinUIMusicPlayer.Controls
             set => SetValue(ShortcutProperty, value);
         }
 
+        public static readonly DependencyProperty ShowCheckButtonProperty =
+            DependencyProperty.Register(
+                nameof(ShowCheckButton),
+                typeof(bool),
+                typeof(ShortcutTextBox),
+                new PropertyMetadata(true, OnShowCheckButtonChanged));
+
+        public bool ShowCheckButton
+        {
+            get => (bool)GetValue(ShowCheckButtonProperty);
+            set => SetValue(ShowCheckButtonProperty, value);
+        }
+
+        private static void OnShortcutChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((ShortcutTextBox)d).UpdateTextBox();
+        }
+
+        private static void OnShowCheckButtonChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+        {
+            ((ShortcutTextBox)d).UpdateCheckButtonVisibility();
+        }
+
+        private void UpdateCheckButtonVisibility()
+        {
+            if (CheckButton is not null)
+                CheckButton.Visibility = ShowCheckButton ? Visibility.Visible : Visibility.Collapsed;
+        }
+
+        private static bool IsModifierKey(VirtualKey key) => key is
+            VirtualKey.Control or
+            VirtualKey.LeftControl or
+            VirtualKey.RightControl or
+            VirtualKey.Shift or
+            VirtualKey.LeftShift or
+            VirtualKey.RightShift or
+            VirtualKey.Menu or
+            VirtualKey.LeftMenu or
+            VirtualKey.RightMenu or
+            VirtualKey.LeftWindows or
+            VirtualKey.RightWindows;
+
         private void TextBox_KeyDown(object sender, KeyRoutedEventArgs e)
         {
             List<string> shortcut = [];
 
-            bool ctrl = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Control).HasFlag(CoreVirtualKeyStates.Down);
-            bool shift = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Shift).HasFlag(CoreVirtualKeyStates.Down);
-            bool alt = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.Menu).HasFlag(CoreVirtualKeyStates.Down);
-            bool win = InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.LeftWindows).HasFlag(CoreVirtualKeyStates.Down) ||
-                       InputKeyboardSource.GetKeyStateForCurrentThread(Windows.System.VirtualKey.RightWindows).HasFlag(CoreVirtualKeyStates.Down);
+            bool ctrl = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Control).HasFlag(CoreVirtualKeyStates.Down);
+            bool shift = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Shift).HasFlag(CoreVirtualKeyStates.Down);
+            bool alt = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.Menu).HasFlag(CoreVirtualKeyStates.Down);
+            bool win = InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.LeftWindows).HasFlag(CoreVirtualKeyStates.Down) ||
+                       InputKeyboardSource.GetKeyStateForCurrentThread(VirtualKey.RightWindows).HasFlag(CoreVirtualKeyStates.Down);
 
-            if (ctrl)
+            if (ctrl) shortcut.Add("Ctrl");
+            if (shift) shortcut.Add("Shift");
+            if (alt) shortcut.Add("Alt");
+            if (win) shortcut.Add("Win");
+
+            if (IsModifierKey(e.Key))
             {
-                shortcut.Add("Ctrl");
-            }
-            if (shift)
-            {
-                shortcut.Add("Shift");
-            }
-            if (alt)
-            {
-                shortcut.Add("Alt");
-            }
-            if (win)
-            {
-                shortcut.Add("Win");
+                TextBox.Text = shortcut.Count > 0 ? $"{string.Join(" + ", shortcut)} + ..." : string.Empty;
+                e.Handled = true;
+                return;
             }
 
-            if (e.Key != Windows.System.VirtualKey.Control &&
-                e.Key != Windows.System.VirtualKey.Shift &&
-                e.Key != Windows.System.VirtualKey.Menu &&
-                e.Key != Windows.System.VirtualKey.LeftWindows &&
-                e.Key != Windows.System.VirtualKey.RightWindows)
-            {
-                shortcut.Add(FormatKeyName(e.Key));
-            }
+            shortcut.Add(FormatKeyName(e.Key));
             Shortcut = shortcut;
             e.Handled = true;
 
             UpdateTextBox();
         }
 
-        private static string FormatKeyName(Windows.System.VirtualKey key)
+        private void TextBox_KeyUp(object sender, KeyRoutedEventArgs e)
+        {
+            if (IsModifierKey(e.Key))
+                UpdateTextBox();
+        }
+
+        private void TextBox_LostFocus(object sender, RoutedEventArgs e)
+        {
+            UpdateTextBox();
+        }
+
+        private static string FormatKeyName(VirtualKey key)
         {
             return (int)key switch
             {
                 187 => "+",
-                (int)Windows.System.VirtualKey.Add => "+",
+                (int)VirtualKey.Add => "+",
                 189 => "-",
-                (int)Windows.System.VirtualKey.Subtract => "-",
-                >= (int)Windows.System.VirtualKey.Number0 and <= (int)Windows.System.VirtualKey.Number9
-                    => ((int)key - (int)Windows.System.VirtualKey.Number0).ToString(),
-                >= (int)Windows.System.VirtualKey.NumberPad0 and <= (int)Windows.System.VirtualKey.NumberPad9
-                    => ((int)key - (int)Windows.System.VirtualKey.NumberPad0).ToString(),
+                (int)VirtualKey.Subtract => "-",
+                >= (int)VirtualKey.Number0 and <= (int)VirtualKey.Number9
+                    => ((int)key - (int)VirtualKey.Number0).ToString(),
+                >= (int)VirtualKey.NumberPad0 and <= (int)VirtualKey.NumberPad9
+                    => ((int)key - (int)VirtualKey.NumberPad0).ToString(),
                 _ => key.ToString(),
             };
         }
 
         private void UpdateTextBox()
         {
+            if (TextBox is null) return;
             TextBox.Text = Shortcut is { Count: > 0 } ? string.Join(" + ", Shortcut) : string.Empty;
         }
 
         private void TextBox_Loaded(object sender, RoutedEventArgs e)
         {
             TextBox.PlaceholderText = ToolUtils.GetString("ShortcutTextBoxPlaceholder");
+            UpdateCheckButtonVisibility();
             UpdateTextBox();
         }
 
@@ -100,44 +148,34 @@ namespace WinUIMusicPlayer.Controls
             UpdateTextBox();
         }
 
-        private async void CheckButton_Click(object sender, RoutedEventArgs e)
+        private void CheckButton_Click(object sender, RoutedEventArgs e)
         {
+            string message;
             if (Shortcut is not { Count: > 0 })
             {
-                var noKeyDialog = new ContentDialog
-                {
-                    Title = ToolUtils.GetString("ShortcutCheckTitle"),
-                    Content = ToolUtils.GetString("ShortcutCheckNoKey"),
-                    CloseButtonText = ToolUtils.GetString("CloseButton"),
-                    XamlRoot = XamlRoot
-                };
-                _ = noKeyDialog.ShowAsync();
-                return;
+                message = ToolUtils.GetString("ShortcutCheckNoKey");
             }
-
-            bool registered = GlobalHotKeyHook.IsHotKeyRegistered(Shortcut);
-            if (registered)
+            else if (!AppSettings.EnableGlobalHotKey)
             {
-                var successDialog = new ContentDialog
-                {
-                    Title = ToolUtils.GetString("ShortcutCheckTitle"),
-                    Content = ToolUtils.GetString("ShortcutCheckRegistered"),
-                    CloseButtonText = ToolUtils.GetString("CloseButton"),
-                    XamlRoot = XamlRoot
-                };
-                _ = successDialog.ShowAsync();
+                message = ToolUtils.GetString("ShortcutCheckGlobalDisabled");
+            }
+            else if (GlobalHotKeyHook.IsHotKeyRegistered(Shortcut))
+            {
+                message = ToolUtils.GetString("ShortcutCheckRegistered");
             }
             else
             {
-                var failDialog = new ContentDialog
-                {
-                    Title = ToolUtils.GetString("ShortcutCheckTitle"),
-                    Content = ToolUtils.GetString("ShortcutCheckConflict"),
-                    CloseButtonText = ToolUtils.GetString("CloseButton"),
-                    XamlRoot = XamlRoot
-                };
-                _ = failDialog.ShowAsync();
+                message = ToolUtils.GetString("ShortcutCheckConflict");
             }
+
+            var dialog = new ContentDialog
+            {
+                Title = ToolUtils.GetString("ShortcutCheckTitle"),
+                Content = message,
+                CloseButtonText = ToolUtils.GetString("CloseButton"),
+                XamlRoot = XamlRoot
+            };
+            _ = dialog.ShowAsync();
         }
     }
 }

@@ -3178,4 +3178,19 @@
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Сбросить масштаб</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>Горячие клавиши в приложении</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>Действуют только при активном окне приложения. Поддерживают отдельные клавиши и сочетания независимо от глобальных</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Повторяющиеся горячие клавиши в приложении: {0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>Сбросить</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>Глобальные горячие клавиши отключены. Сначала включите их переключатель.</value>
+  </data>
 </root>

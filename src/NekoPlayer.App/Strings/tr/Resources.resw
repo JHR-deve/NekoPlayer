@@ -3178,4 +3178,19 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Yakınlaştırmayı Sıfırla</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>Uygulama İçi Kısayollar</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>Yalnızca uygulama penceresi odaktayken çalışır. Genel kısayollardan bağımsız olarak tek tuş veya kombinasyon destekler</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>Yinelenen uygulama içi kısayollar: {0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>Varsayılanı yükle</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>Genel kısayollar devre dışı. Önce genel kısayollar anahtarını açın.</value>
+  </data>
 </root>

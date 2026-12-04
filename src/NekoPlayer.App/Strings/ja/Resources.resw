@@ -3178,4 +3178,19 @@
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>拡大率をリセット</value>
   </data>
+  <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
+    <value>アプリ内ショートカット</value>
+  </data>
+  <data name="SettingsPageEnableInAppHotKeyDescription" xml:space="preserve">
+    <value>アプリウィンドウがフォーカスされている時のみ有効です。グローバルショートカットとは別に単一キーや組み合わせを設定できます</value>
+  </data>
+  <data name="InAppHotKeyConflictTitleFormat" xml:space="preserve">
+    <value>アプリ内ショートカットが重複しています：{0}</value>
+  </data>
+  <data name="ShortcutResetDefaults" xml:space="preserve">
+    <value>デフォルトに戻す</value>
+  </data>
+  <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
+    <value>グローバルショートカットが無効です。先にスイッチをオンにしてください。</value>
+  </data>
 </root>
