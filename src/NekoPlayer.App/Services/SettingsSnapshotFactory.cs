@@ -114,6 +114,7 @@ public sealed partial class SettingsSnapshotFactory(AppState state)
         newSettings.DesktopLyricsAppearance = state.Preferences.Lyrics.DesktopLyricsAppearance;
         newSettings.DesktopLyricsFontSize = AppSettings.DesktopLyricsFontSize;
         newSettings.DesktopLyricsTaskbarLyricsWidth = state.Preferences.DesktopLyricsTaskbarLyricsWidth;
+        newSettings.DesktopLyricsTaskbarHorizontalOffset = state.Preferences.DesktopLyricsTaskbarHorizontalOffset;
         newSettings.UseIndependentDesktopLyricsFont = state.Preferences.UseIndependentDesktopLyricsFont;
         newSettings.DesktopLyricsFontFamily = AppSettings.DesktopLyricsFontFamily;
         newSettings.DesktopLyricsChineseFontFamily = AppSettings.DesktopLyricsChineseFontFamily;

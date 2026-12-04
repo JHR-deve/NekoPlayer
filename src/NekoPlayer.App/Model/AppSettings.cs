@@ -59,6 +59,7 @@ namespace WinUIMusicPlayer.Model
         public static string DesktopLyricsMode { get; set; } = nameof(WinUIMusicPlayer.Model.DesktopLyricsMode.Floating);
         public static double DesktopLyricsFontSize { get; set; } = 36;
         public static int DesktopLyricsTaskbarLyricsWidth { get; set; } = 640;
+        public static int DesktopLyricsTaskbarHorizontalOffset { get; set; } = 0;
         public static string DesktopLyricsFontFamily { get; set; } = "Segoe UI";
         public static string DesktopLyricsChineseFontFamily { get; set; } = "Microsoft YaHei UI";
         public static uint DesktopLyricsColorRgb { get; set; } = 0x00FFFFFFu;

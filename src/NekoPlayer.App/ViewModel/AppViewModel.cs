@@ -275,6 +275,11 @@ namespace WinUIMusicPlayer.ViewModel
             if (computed is not null) OnPropertyChanged(computed);
             if (e.PropertyName is nameof(IsLyricsAutoColorEnabled) or nameof(LyricsCustomColor) or nameof(State.Presentation.LyricsAutomaticColor))
                 OnPropertyChanged(nameof(LyricsPickerColor));
+            if (e.PropertyName == nameof(DesktopLyricsTaskbarHorizontalOffset))
+            {
+                OnPropertyChanged(nameof(DesktopLyricsTaskbarHorizontalOffsetValue));
+                OnPropertyChanged(nameof(CanResetTaskbarHorizontalOffset));
+            }
         }
 
         private void OnQueueStateChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

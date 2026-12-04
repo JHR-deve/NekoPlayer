@@ -253,6 +253,24 @@ namespace WinUIMusicPlayer.ViewModel
 
         public int DesktopLyricsTaskbarLyricsWidth { get => State.Preferences.DesktopLyricsTaskbarLyricsWidth; set => State.Preferences.DesktopLyricsTaskbarLyricsWidth = value; }
 
+        public int DesktopLyricsTaskbarHorizontalOffset { get => State.Preferences.DesktopLyricsTaskbarHorizontalOffset; set => State.Preferences.DesktopLyricsTaskbarHorizontalOffset = value; }
+
+        /// <summary>供 Slider 与 NumberBox 双向绑定使用，拦截清空输入框时传入的 NaN。</summary>
+        public double DesktopLyricsTaskbarHorizontalOffsetValue
+        {
+            get => DesktopLyricsTaskbarHorizontalOffset;
+            set
+            {
+                if (!double.IsFinite(value)) return;
+                DesktopLyricsTaskbarHorizontalOffset = (int)Math.Round(value);
+            }
+        }
+
+        public bool CanResetTaskbarHorizontalOffset => DesktopLyricsTaskbarHorizontalOffset != 0;
+
+        [RelayCommand]
+        private void ResetTaskbarHorizontalOffset() => DesktopLyricsTaskbarHorizontalOffset = 0;
+
         public bool UseIndependentDesktopLyricsFont { get => State.Preferences.UseIndependentDesktopLyricsFont; set => State.Preferences.UseIndependentDesktopLyricsFont = value; }
 
         public FontInfo DesktopLyricsFontFamily { get => State.Preferences.DesktopLyricsFontFamily; set => State.Preferences.DesktopLyricsFontFamily = value; }

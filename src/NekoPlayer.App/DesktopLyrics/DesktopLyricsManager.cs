@@ -64,7 +64,8 @@ namespace WinUIMusicPlayer.DesktopLyrics
             {
                 AppViewModel appViewModel = App.Services.GetRequiredService<AppViewModel>();
                 return new TaskbarDesktopLyricsHost(ViewModel.BoundsState,
-                    () => appViewModel.DesktopLyricsTaskbarLyricsWidth);
+                    () => appViewModel.DesktopLyricsTaskbarLyricsWidth,
+                    () => appViewModel.DesktopLyricsTaskbarHorizontalOffset);
             }
 
             return new FloatingDesktopLyricsHost();

@@ -3178,4 +3178,16 @@
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>拡大率をリセット</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>水平オフセット</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>負の値で左へ、正の値で右へ移動します。0 で中央揃え（単位：DIP）</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>中央に戻す</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>タスクバー歌詞の水平オフセットを 0（中央）に戻します</value>
+  </data>
 </root>

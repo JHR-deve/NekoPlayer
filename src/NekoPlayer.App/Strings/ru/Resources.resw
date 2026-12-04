@@ -3178,4 +3178,16 @@
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Сбросить масштаб</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>Смещение по горизонтали</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>Отрицательное значение сдвигает влево, положительное — вправо, 0 — по центру (DIP)</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>По центру</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>Сбросить горизонтальное смещение текста на панели задач к 0 (по центру)</value>
+  </data>
 </root>

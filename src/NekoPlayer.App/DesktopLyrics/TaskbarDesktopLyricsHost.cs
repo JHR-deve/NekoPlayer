@@ -19,6 +19,8 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
     private const int MediaPanelGap = 8;
     private const int MinimumLyricsWidth = 240;
     private const int MaximumLyricsWidth = 2400;
+    private const int MinimumHorizontalOffset = -2000;
+    private const int MaximumHorizontalOffset = 2000;
 
     private const int GWL_STYLE = -16;
     private const int GWL_EXSTYLE = -20;
@@ -55,13 +57,18 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
     private bool _visible = true;
     private readonly SaveDesktopLyricsState _savedBounds;
     private readonly Func<int> _getLyricsWidth;
+    private readonly Func<int> _getHorizontalOffset;
     private TaskbarWindowBounds _currentBounds;
     private bool _hasCurrentBounds;
 
-    public TaskbarDesktopLyricsHost(SaveDesktopLyricsState savedBounds, Func<int> getLyricsWidth)
+    public TaskbarDesktopLyricsHost(
+        SaveDesktopLyricsState savedBounds,
+        Func<int> getLyricsWidth,
+        Func<int> getHorizontalOffset)
     {
         _savedBounds = savedBounds;
         _getLyricsWidth = getLyricsWidth;
+        _getHorizontalOffset = getHorizontalOffset;
     }
 
     public DesktopLyricsMode Mode => DesktopLyricsMode.Taskbar;
@@ -173,6 +180,13 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
         Refresh();
     }
 
+    internal void SetHorizontalOffset(int offset)
+    {
+        if (_disposed) return;
+        _hasCurrentBounds = false;
+        Refresh();
+    }
+
     internal void SetLyricsWidth(int width)
     {
         if (_disposed) return;
@@ -202,35 +216,37 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
             return;
         }
 
-        if (!_hasCurrentBounds)
-            Refresh();
-        if (!_hasCurrentBounds) return;
-
         int totalWidth = ScaleLayoutLength(MediaPanelWidth + MediaPanelGap + width);
-        TaskbarWindowBounds resized = ClampBounds(
-            new TaskbarWindowBounds(_currentBounds.X, _currentBounds.Y, totalWidth, _currentBounds.Height),
+        TaskbarWindowBounds savedBase = ClampBounds(
+            new TaskbarWindowBounds(_savedBounds.TaskbarX, _savedBounds.TaskbarY, totalWidth, _savedBounds.TaskbarHeight),
             clientWidth, clientHeight, horizontal);
-        ApplyBounds(resized);
-        SaveBounds(resized);
+        SaveBounds(savedBase);
+        _hasCurrentBounds = false;
+        Refresh();
     }
 
     private TaskbarWindowBounds GetDesiredBounds(int clientWidth, int clientHeight, bool horizontal)
     {
+        int offsetPx = horizontal
+            ? ScaleSignedLayoutLength(Math.Clamp(_getHorizontalOffset(), MinimumHorizontalOffset, MaximumHorizontalOffset))
+            : 0;
+
         if (_savedBounds.TaskbarHasBounds)
         {
             return ClampBounds(
-                new TaskbarWindowBounds(_savedBounds.TaskbarX, _savedBounds.TaskbarY,
+                new TaskbarWindowBounds(_savedBounds.TaskbarX + offsetPx, _savedBounds.TaskbarY,
                     _savedBounds.TaskbarWidth, _savedBounds.TaskbarHeight),
                 clientWidth, clientHeight, horizontal);
         }
 
-        // 沿用任务栏中段的默认位置和已经保存的边界。
+        // 沿用任务栏中段的默认位置，在此基础上叠加整体水平平移偏移。
         int lyricsWidth = ScaleLayoutLength(Math.Clamp(_getLyricsWidth(), MinimumLyricsWidth, MaximumLyricsWidth));
         int width = horizontal
             ? Math.Min(clientWidth, ScaleLayoutLength(MediaPanelWidth + MediaPanelGap) + lyricsWidth)
             : clientWidth;
         int height = horizontal ? clientHeight : Math.Min(clientHeight, 260);
-        int x = horizontal ? Math.Max(0, (clientWidth - width) / 2) : 0;
+        int baseX = horizontal ? Math.Max(0, (clientWidth - width) / 2) : 0;
+        int x = horizontal ? Math.Clamp(baseX + offsetPx, 0, Math.Max(0, clientWidth - width)) : 0;
         int y = horizontal ? 0 : Math.Max(0, (clientHeight - height) / 2);
         return new TaskbarWindowBounds(x, y, width, height);
     }
@@ -254,6 +270,14 @@ internal sealed class TaskbarDesktopLyricsHost : IDesktopLyricsHost
         uint dpi = _taskbarHwnd == IntPtr.Zero ? 96u : GetDpiForWindow(_taskbarHwnd);
         if (dpi == 0) dpi = 96;
         return Math.Max(1, (int)Math.Round(dipLength * dpi / 96d));
+    }
+
+    private int ScaleSignedLayoutLength(int dipLength)
+    {
+        if (dipLength == 0) return 0;
+        uint dpi = _taskbarHwnd == IntPtr.Zero ? 96u : GetDpiForWindow(_taskbarHwnd);
+        if (dpi == 0) dpi = 96;
+        return (int)Math.Round(dipLength * dpi / 96d);
     }
 
     private void SaveBounds(TaskbarWindowBounds bounds)
