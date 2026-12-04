@@ -8,6 +8,8 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Input;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using System;
@@ -426,6 +428,8 @@ namespace WinUIMusicPlayer
 
         private static bool ShouldSkipInAppShortcut(DependencyObject? source, bool ctrl, bool shift, bool alt, bool win, Windows.System.VirtualKey key)
         {
+            bool activatesFocusedControl = !ctrl && !shift && !alt && !win
+                && key is Windows.System.VirtualKey.Space or Windows.System.VirtualKey.Enter;
             bool inTextInput = false;
             bool inOpenComboBox = false;
             DependencyObject? current = source;
@@ -433,13 +437,14 @@ namespace WinUIMusicPlayer
             {
                 // 正在快捷键输入框录制组合键时，绝不拦截。
                 if (current is Controls.ShortcutTextBox) return true;
-                if (current is Microsoft.UI.Xaml.Controls.TextBox
-                    or Microsoft.UI.Xaml.Controls.PasswordBox
-                    or Microsoft.UI.Xaml.Controls.RichEditBox)
+                // 空格和回车应先交给焦点控件的原生键盘操作。
+                if (activatesFocusedControl && current is ButtonBase or ToggleSwitch or ComboBox or SelectorItem or NavigationViewItemBase)
+                    return true;
+                if (current is TextBox or PasswordBox or RichEditBox)
                 {
                     inTextInput = true;
                 }
-                else if (current is Microsoft.UI.Xaml.Controls.ComboBox { IsDropDownOpen: true })
+                else if (current is ComboBox { IsDropDownOpen: true })
                 {
                     inOpenComboBox = true;
                 }

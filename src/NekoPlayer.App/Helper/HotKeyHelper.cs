@@ -31,8 +31,7 @@ namespace WinUIMusicPlayer.Helper
     public static class GlobalHotKeyHook
     {
         private static readonly Dictionary<int, Action> _actions = [];
-        private static readonly Dictionary<int, List<string>> _keys = [];
-        private static readonly Dictionary<int, NormalizedShortcut> _normalizedKeys = [];
+        private static readonly Dictionary<int, (HotKeyModifiers Modifiers, VirtualKey Key)> _registeredKeys = [];
         private static readonly HashSet<ShortcutId> _conflicts = [];
 
         public static event EventHandler? ConflictsChanged;
@@ -55,8 +54,7 @@ namespace WinUIMusicPlayer.Helper
                 NativeMethods.UnregisterHotKey(hwnd, id);
             }
             _actions.Clear();
-            _keys.Clear();
-            _normalizedKeys.Clear();
+            _registeredKeys.Clear();
             if (_conflicts.Count > 0)
             {
                 _conflicts.Clear();
@@ -75,8 +73,7 @@ namespace WinUIMusicPlayer.Helper
             if (NativeMethods.RegisterHotKey(hwnd, (int)id, (uint)modifiers, (uint)key))
             {
                 _actions[(int)id] = action;
-                _keys[(int)id] = keys;
-                _normalizedKeys[(int)id] = new NormalizedShortcut(modifiers, NormalizeKey(key));
+                _registeredKeys[(int)id] = (modifiers, key);
                 if (_conflicts.Remove(id))
                 {
                     ConflictsChanged?.Invoke(null, EventArgs.Empty);
@@ -96,8 +93,7 @@ namespace WinUIMusicPlayer.Helper
                 NativeMethods.UnregisterHotKey(hwnd, (int)id);
             }
             _actions.Remove((int)id);
-            _keys.Remove((int)id);
-            _normalizedKeys.Remove((int)id);
+            _registeredKeys.Remove((int)id);
             if (_conflicts.Remove(id))
             {
                 ConflictsChanged?.Invoke(null, EventArgs.Empty);
@@ -111,8 +107,7 @@ namespace WinUIMusicPlayer.Helper
 
         public static bool IsHotKeyRegistered(List<string>? keys)
         {
-            if (!TryNormalize(keys, out var target)) return false;
-            return _normalizedKeys.ContainsValue(target);
+            return keys is { Count: > 0 } && _registeredKeys.ContainsValue(ParseModifiersAndKey(keys));
         }
 
         public static bool IsRegisteredKeyDown(bool ctrl, bool shift, bool alt, bool win, VirtualKey key)
@@ -123,8 +118,8 @@ namespace WinUIMusicPlayer.Helper
             if (alt) actualMods |= HotKeyModifiers.MOD_ALT;
             if (win) actualMods |= HotKeyModifiers.MOD_WIN;
 
-            var target = new NormalizedShortcut(actualMods, NormalizeKey(key));
-            return _normalizedKeys.ContainsValue(target);
+            // WM_HOTKEY 按实际注册的虚拟键匹配。应用内允许的小键盘别名仍由应用内处理。
+            return _registeredKeys.ContainsValue((actualMods, key));
         }
 
         internal static bool TryNormalize(List<string>? keys, out NormalizedShortcut normalized)

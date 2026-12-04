@@ -1,3 +1,7 @@
+## 2026-12-05 保留焦点控件的键盘操作并修复小键盘快捷键漏触发
+- `MainWindow.xaml.cs`：空格和回车优先交给焦点按钮、开关和选择控件。
+- `HotKeyHelper.cs`：全局快捷键去重按实际注册的虚拟键比较，小键盘别名仍可在应用内触发。
+
 ## 2026-12-04 应用内与全局快捷键独立配置与开关
 - `HotKeyState.cs`、`GeneralPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel.Settings.cs`：新增独立的应用内快捷键开关（`EnableInAppHotKey`，默认开启）与 16 项应用内快捷键配置（默认使用单键/轻量组合键，如 `Space`、`Ctrl + Left/Right/Up/Down`、`F11`、`Ctrl + +/-/0` 等），保留原有全局快捷键字段及存量用户设置不变。
 - `HotKeyHelper.cs`、`HotKeyService.cs`、`MainWindow.xaml.cs`：统一 16 项快捷键动作分发，支持应用内全量快捷键响应并保护文本输入框/下拉框按键输入不被误截；修复全局热键检测的引用比较问题并新增应用内重复快捷键冲突提示，同时支持分别重置应用内/全局默认键位。
