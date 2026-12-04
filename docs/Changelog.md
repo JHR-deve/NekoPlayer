@@ -1,3 +1,6 @@
+## 2026-12-05 首页轮播在不同窗口宽度下完整显示原图
+- `HomePage.xaml`：轮播图片按原比例缩放并居中显示，容器比例不同时保留留白。
+
 ## 2026-12-04 新增任务栏歌词整体水平平移调节与修复首页轮播图比例
 - `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsManager.cs`、`DesktopLyricsWindow.xaml.cs`：新增任务栏歌词水平平移偏移（`DesktopLyricsTaskbarHorizontalOffset`，单位 DIP，负值左移、正值右移、0 居中），仅整体平移任务栏歌词窗口 X 坐标并自动限位在任务栏边界内，保持宽度、字号、封面、频谱与对齐方式等其他属性不变；重置桌面歌词窗口时同步归零偏移。
 - `LyricsPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel(.Settings).cs`、`LyricsSettingsControl.xaml`、`Resources.resw`（7 语言）：新增持久化设置项及任务栏歌词设置区的「水平偏移」滑块、数值框与「归中」按钮。

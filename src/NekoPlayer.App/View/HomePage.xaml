@@ -65,7 +65,7 @@
                                 <FlipView.ItemTemplate><DataTemplate x:DataType="vm:HomeBannerItem">
                                     <Button Padding="0" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"
                                         Command="{x:Bind PlayCommand}" CommandParameter="{x:Bind}" BorderThickness="0" CornerRadius="14" AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('FlyoutPlayItem')}">
-                                        <Grid><Image Source="{x:Bind Cover}" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        <Grid><Image Source="{x:Bind Cover}" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
                                             <Border VerticalAlignment="Bottom" Height="62"><Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#00000000" /><GradientStop Color="#BB000000" Offset="1" /></LinearGradientBrush></Border.Background></Border>
                                             <TextBlock Text="{x:Bind Title}" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Bottom" Margin="16,0,60,18" TextTrimming="CharacterEllipsis" />
                                             <Border Width="40" Height="40" CornerRadius="20" Background="White" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="14"><FontIcon Glyph="&#xE768;" Foreground="#FF202020" FontSize="18" /></Border>
