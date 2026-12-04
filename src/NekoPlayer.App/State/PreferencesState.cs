@@ -109,6 +109,7 @@ public sealed class PreferencesState : ObservableObject
     public Color LyricsCustomColor { get => Lyrics.LyricsCustomColor; set => Lyrics.LyricsCustomColor = value; }
     public double DesktopLyricsFontSize { get => Lyrics.DesktopLyricsFontSize; set => Lyrics.DesktopLyricsFontSize = value; }
     public int DesktopLyricsTaskbarLyricsWidth { get => Lyrics.DesktopLyricsTaskbarLyricsWidth; set => Lyrics.DesktopLyricsTaskbarLyricsWidth = value; }
+    public int DesktopLyricsTaskbarHorizontalOffset { get => Lyrics.DesktopLyricsTaskbarHorizontalOffset; set => Lyrics.DesktopLyricsTaskbarHorizontalOffset = value; }
     public Color DesktopLyricsColor { get => Lyrics.DesktopLyricsColor; set => Lyrics.DesktopLyricsColor = value; }
     public bool IsDesktopLyricsCustomColorEnabled { get => Lyrics.IsDesktopLyricsCustomColorEnabled; set => Lyrics.IsDesktopLyricsCustomColorEnabled = value; }
     public bool IsDesktopLyricsTranslationEnabled { get => Lyrics.IsDesktopLyricsTranslationEnabled; set => Lyrics.IsDesktopLyricsTranslationEnabled = value; }

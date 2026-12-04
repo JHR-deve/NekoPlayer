@@ -655,6 +655,46 @@
                                     SpinButtonPlacementMode="Inline"
                                     Value="{x:Bind ViewModel.AppViewModel.DesktopLyricsTaskbarLyricsWidth, Mode=TwoWay}" />
                             </StackPanel>
+
+                            <StackPanel
+                                Spacing="6"
+                                Visibility="{x:Bind tool:BindUtils.BoolToVisibilityReConverter(ViewModel.DesktopLyrics.IsFloatingMode), Mode=OneWay}">
+                                <TextBlock
+                                    FontSize="12"
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetShort')}" />
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <Slider
+                                        Width="180"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetShort')}"
+                                        Maximum="2000"
+                                        Minimum="-2000"
+                                        SmallChange="10"
+                                        StepFrequency="5"
+                                        ToolTipService.ToolTip="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetHint')}"
+                                        Value="{x:Bind ViewModel.AppViewModel.DesktopLyricsTaskbarHorizontalOffsetValue, Mode=TwoWay}" />
+                                    <NumberBox
+                                        Width="136"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetShort')}"
+                                        LargeChange="50"
+                                        Maximum="2000"
+                                        Minimum="-2000"
+                                        SmallChange="10"
+                                        SpinButtonPlacementMode="Inline"
+                                        ToolTipService.ToolTip="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetHint')}"
+                                        Value="{x:Bind ViewModel.AppViewModel.DesktopLyricsTaskbarHorizontalOffsetValue, Mode=TwoWay}" />
+                                    <Button
+                                        Height="32"
+                                        Padding="10,0"
+                                        VerticalAlignment="Center"
+                                        Command="{x:Bind ViewModel.AppViewModel.ResetTaskbarHorizontalOffsetCommand, Mode=OneWay}"
+                                        Content="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetReset')}"
+                                        IsEnabled="{x:Bind ViewModel.AppViewModel.CanResetTaskbarHorizontalOffset, Mode=OneWay}"
+                                        ToolTipService.ToolTip="{x:Bind tool:ToolUtils.GetString('DesktopLyricsTaskbarHorizontalOffsetResetHint')}" />
+                                </StackPanel>
+                            </StackPanel>
                         </controls:WrapPanel>
 
                         <controls:WrapPanel HorizontalSpacing="24" VerticalSpacing="12">

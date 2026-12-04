@@ -65,6 +65,8 @@ public sealed class LyricsPreferencesState : ObservableObject
     public double DesktopLyricsFontSize { get; set => SetProperty(ref field, value); } = 36;
     /// <summary>任务栏歌词区域宽度（DIP）；宿主按任务栏 DPI 转换为窗口客户区像素。</summary>
     public int DesktopLyricsTaskbarLyricsWidth { get => field; set { value = Math.Clamp(value, 240, 2400); SetProperty(ref field, value); } } = 640;
+    /// <summary>任务栏歌词整体水平平移偏移（DIP，负值左移、正值右移，0 为居中）。</summary>
+    public int DesktopLyricsTaskbarHorizontalOffset { get => field; set { value = Math.Clamp(value, -2000, 2000); SetProperty(ref field, value); } } = 0;
     public Color DesktopLyricsColor { get; set => SetProperty(ref field, value); } = Color.FromArgb(0xFF, 0xFF, 0xFF, 0xFF);
     public bool IsDesktopLyricsCustomColorEnabled { get; set => SetProperty(ref field, value); } = false;
     public bool IsDesktopLyricsTranslationEnabled { get; set => SetProperty(ref field, value); } = true;

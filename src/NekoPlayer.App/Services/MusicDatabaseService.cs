@@ -1136,6 +1136,7 @@ namespace WinUIMusicPlayer.Services
                 AppSettings.DesktopLyricsMode = settings.DesktopLyricsMode;
                 AppSettings.DesktopLyricsFontSize = settings.DesktopLyricsFontSize;
                 AppSettings.DesktopLyricsTaskbarLyricsWidth = settings.DesktopLyricsTaskbarLyricsWidth;
+                AppSettings.DesktopLyricsTaskbarHorizontalOffset = settings.DesktopLyricsTaskbarHorizontalOffset;
                 AppSettings.DesktopLyricsFontFamily = settings.DesktopLyricsFontFamily;
                 AppSettings.DesktopLyricsChineseFontFamily = ResolveSavedChineseFont(settings.DesktopLyricsChineseFontFamily, settings.DesktopLyricsFontFamily);
                 AppSettings.DesktopLyricsColorRgb = settings.DesktopLyricsColorRgb;
@@ -1187,6 +1188,7 @@ namespace WinUIMusicPlayer.Services
                 AppViewModel.State.Preferences.Lyrics.DesktopLyricsAppearance = settings.DesktopLyricsAppearance ?? new();
                 AppViewModel.DesktopLyricsFontSize = settings.DesktopLyricsFontSize;
                 AppViewModel.DesktopLyricsTaskbarLyricsWidth = settings.DesktopLyricsTaskbarLyricsWidth;
+                AppViewModel.DesktopLyricsTaskbarHorizontalOffset = settings.DesktopLyricsTaskbarHorizontalOffset;
                 AppViewModel.UseIndependentDesktopLyricsFont = settings.UseIndependentDesktopLyricsFont;
                 AppViewModel.DesktopLyricsFontFamily = ToolUtils.ResolveFont(AppViewModel.EnglishFontFamilyList, settings.DesktopLyricsFontFamily, "Segoe UI");
                 AppViewModel.DesktopLyricsChineseFontFamily = ToolUtils.ResolveFont(AppViewModel.ChineseFontFamilyList, ResolveSavedChineseFont(settings.DesktopLyricsChineseFontFamily, settings.DesktopLyricsFontFamily), "Microsoft YaHei UI");

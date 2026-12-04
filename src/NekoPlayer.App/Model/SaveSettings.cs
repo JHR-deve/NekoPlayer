@@ -108,6 +108,7 @@ namespace WinUIMusicPlayer.Model
             },
             DesktopLyricsFontSize = 36,
             DesktopLyricsTaskbarLyricsWidth = 640,
+            DesktopLyricsTaskbarHorizontalOffset = 0,
             UseIndependentDesktopLyricsFont = true,
             DesktopLyricsFontFamily = "Script MT",
             DesktopLyricsChineseFontFamily = "STXinwei",
@@ -259,6 +260,7 @@ namespace WinUIMusicPlayer.Model
         public DesktopLyricsAppearance DesktopLyricsAppearance { get; set; } = new();
         public double DesktopLyricsFontSize { get; set; } = 36;
         public int DesktopLyricsTaskbarLyricsWidth { get; set; } = 640;
+        public int DesktopLyricsTaskbarHorizontalOffset { get; set; } = 0;
         public bool UseIndependentDesktopLyricsFont { get; set; }
         public string DesktopLyricsFontFamily { get; set; } = "Segoe UI";
         public string? DesktopLyricsChineseFontFamily { get; set; }

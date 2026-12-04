@@ -3178,6 +3178,18 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Yakınlaştırmayı Sıfırla</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>Yatay kaydırma</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>Negatif değer sola, pozitif değer sağa kaydırır; 0 ortalar (DIP)</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>Ortala</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>Görev çubuğu sözlerinin yatay kaydırmasını 0'a (ortaya) sıfırla</value>
+  </data>
   <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
     <value>Uygulama İçi Kısayollar</value>
   </data>

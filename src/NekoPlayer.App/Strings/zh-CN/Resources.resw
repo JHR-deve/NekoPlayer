@@ -3178,6 +3178,18 @@
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>重置界面缩放</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>水平偏移</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>负值向左平移，正值向右平移，0 为居中（单位：DIP）</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>归中</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>将任务栏歌词水平偏移重置为 0（居中）</value>
+  </data>
   <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
     <value>应用内快捷键</value>
   </data>

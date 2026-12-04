@@ -1,6 +1,14 @@
+## 2026-12-05 首页轮播在不同窗口宽度下完整显示原图
+- `HomePage.xaml`：轮播图片按原比例缩放并居中显示，容器比例不同时保留留白。
+
 ## 2026-12-05 保留焦点控件的键盘操作并修复小键盘快捷键漏触发
 - `MainWindow.xaml.cs`：空格和回车优先交给焦点按钮、开关和选择控件。
 - `HotKeyHelper.cs`：全局快捷键去重按实际注册的虚拟键比较，小键盘别名仍可在应用内触发。
+
+## 2026-12-04 新增任务栏歌词整体水平平移调节与修复首页轮播图比例
+- `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsManager.cs`、`DesktopLyricsWindow.xaml.cs`：新增任务栏歌词水平平移偏移（`DesktopLyricsTaskbarHorizontalOffset`，单位 DIP，负值左移、正值右移、0 居中），仅整体平移任务栏歌词窗口 X 坐标并自动限位在任务栏边界内，保持宽度、字号、封面、频谱与对齐方式等其他属性不变；重置桌面歌词窗口时同步归零偏移。
+- `LyricsPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel(.Settings).cs`、`LyricsSettingsControl.xaml`、`Resources.resw`（7 语言）：新增持久化设置项及任务栏歌词设置区的「水平偏移」滑块、数值框与「归中」按钮。
+- `HomeViewModel.cs`、`HomePage.xaml(.cs)`：修复首页 Banner 轮播图复用 `HomeViewModel.Cover` 时被追加方形 `?param=400y400` 参数导致横幅被裁成 1:1 并严重放大截断的问题（改为保留原图 1080×420 比例并维持 HTTPS 升级），同时让轮播容器高度随窗口宽度按 `1080:420` 自适应并与右侧快捷入口等高对齐；首页右上角账号按钮登录后同步展示圆形用户头像与昵称（未登录或无头像时保留默认人像图标）。
 
 ## 2026-12-04 应用内与全局快捷键独立配置与开关
 - `HotKeyState.cs`、`GeneralPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel.Settings.cs`：新增独立的应用内快捷键开关（`EnableInAppHotKey`，默认开启）与 16 项应用内快捷键配置（默认使用单键/轻量组合键，如 `Space`、`Ctrl + Left/Right/Up/Down`、`F11`、`Ctrl + +/-/0` 等），保留原有全局快捷键字段及存量用户设置不变。

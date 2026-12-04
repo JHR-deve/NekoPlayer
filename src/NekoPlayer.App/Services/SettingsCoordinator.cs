@@ -289,6 +289,13 @@ public sealed class SettingsCoordinator(AppState state, MusicDatabaseService dat
                     _ = database.SaveSettingAsync();
                 }
                 break;
+            case nameof(state.Preferences.DesktopLyricsTaskbarHorizontalOffset):
+                AppSettings.DesktopLyricsTaskbarHorizontalOffset = state.Preferences.DesktopLyricsTaskbarHorizontalOffset;
+                if (state.Lifecycle.IsReady)
+                {
+                    _ = database.SaveSettingAsync();
+                }
+                break;
             case nameof(state.Preferences.DesktopLyricsColor):
                 AppSettings.DesktopLyricsColorRgb = (uint)((state.Preferences.DesktopLyricsColor.R << 16) | (state.Preferences.DesktopLyricsColor.G << 8) | state.Preferences.DesktopLyricsColor.B);
                 if (state.Lifecycle.IsReady)

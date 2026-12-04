@@ -537,6 +537,14 @@ namespace WinUIMusicPlayer.DesktopLyrics
                     DispatcherQueue.TryEnqueue(UpdateTaskbarLyricsWidth);
                 return;
             }
+            if (e.PropertyName == nameof(AppViewModel.DesktopLyricsTaskbarHorizontalOffset))
+            {
+                if (DispatcherQueue.HasThreadAccess)
+                    UpdateTaskbarHorizontalOffset();
+                else
+                    DispatcherQueue.TryEnqueue(UpdateTaskbarHorizontalOffset);
+                return;
+            }
             if (e.PropertyName is nameof(AppViewModel.CurrentPlayingMusic)
                 or nameof(AppViewModel.IsPlaying)
                 or nameof(AppViewModel.IsPlaybackEngineReady))
@@ -553,6 +561,12 @@ namespace WinUIMusicPlayer.DesktopLyrics
         {
             if (_mode != DesktopLyricsMode.Taskbar || _disposed) return;
             _taskbarHost?.SetLyricsWidth(AppViewModel.DesktopLyricsTaskbarLyricsWidth);
+        }
+
+        private void UpdateTaskbarHorizontalOffset()
+        {
+            if (_mode != DesktopLyricsMode.Taskbar || _disposed) return;
+            _taskbarHost?.SetHorizontalOffset(AppViewModel.DesktopLyricsTaskbarHorizontalOffset);
         }
 
         private void UpdateTaskbarMedia()
@@ -641,6 +655,7 @@ namespace WinUIMusicPlayer.DesktopLyrics
         {
             if (_mode == DesktopLyricsMode.Taskbar)
             {
+                AppViewModel.DesktopLyricsTaskbarHorizontalOffset = 0;
                 _taskbarHost?.ResetUserBounds();
                 ViewModel.PersistBounds();
                 return;

@@ -3178,6 +3178,18 @@ Consulta el registro para ver todos los detalles.</value></data>
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Restablecer zoom</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>Desplazamiento horizontal</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>Valores negativos mueven a la izquierda, positivos a la derecha, 0 centra (DIP)</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>Centrar</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>Restablecer el desplazamiento horizontal de la barra de tareas a 0 (centrado)</value>
+  </data>
   <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
     <value>Atajos dentro de la aplicación</value>
   </data>

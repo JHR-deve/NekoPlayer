@@ -3179,6 +3179,18 @@ See the log for full details.</value></data>
   <data name="GlobalHotKeyConflictResetZoom" xml:space="preserve">
     <value>Reset UI Zoom</value>
   </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetShort" xml:space="preserve">
+    <value>Horizontal offset</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetHint" xml:space="preserve">
+    <value>Negative shifts left, positive shifts right, 0 centers on the taskbar (DIP)</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetReset" xml:space="preserve">
+    <value>Center</value>
+  </data>
+  <data name="DesktopLyricsTaskbarHorizontalOffsetResetHint" xml:space="preserve">
+    <value>Reset taskbar lyrics horizontal offset to 0 (centered)</value>
+  </data>
   <data name="SettingsPageEnableInAppHotKey" xml:space="preserve">
     <value>In-App Shortcuts</value>
   </data>
