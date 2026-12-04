@@ -136,8 +136,8 @@ try {
     $sumsPath = Join-Path $resolvedOutput 'SHA256SUMS.txt'
     [System.IO.File]::WriteAllText($sumsPath, "$setupHash *$setupExeName`r`n$zipHash *$portableZipName`r`n", [System.Text.UTF8Encoding]::new($false))
 
-    Write-Output "Setup EXE : $setupExePath ($([Math]::Round((Get-Item $setupExePath).Length / 1MB, 2)) MB)"
-    Write-Output "Update ZIP: $finalZipPath ($([Math]::Round((Get-Item $finalZipPath).Length / 1MB, 2)) MB)"
+    Write-Output "Setup EXE : $setupExePath ($([Math]::Round((Get-Item $setupExePath).Length / 1MB, 2)) MiB)"
+    Write-Output "Update ZIP: $finalZipPath ($([Math]::Round((Get-Item $finalZipPath).Length / 1MB, 2)) MiB)"
     Write-Output "Checksums : $sumsPath"
 }
 finally {
