@@ -27,6 +27,8 @@ public sealed partial class HomePage : Page
     }
     private void Page_Loaded(object sender, RoutedEventArgs e) { ApplyLayout(); ViewModel.Activate(); _carousel.Start(); }
     private void Page_Unloaded(object sender, RoutedEventArgs e) { _carousel.Stop(); ViewModel.Deactivate(); }
+    private const double BannerAspectHeightOverWidth = 420.0 / 1080.0;
+
     private void ApplyLayout()
     {
         bool wide = ActualWidth >= 1000;
@@ -34,6 +36,16 @@ public sealed partial class HomePage : Page
         Grid.SetColumn(QuickCards, wide ? 1 : 0);
         Grid.SetRow(QuickCards, wide ? 0 : 1);
         Grid.SetColumnSpan(QuickCards, wide ? 1 : 2);
+
+        double contentWidth = Math.Max(320, ActualWidth - 44);
+        double heroWidth = wide ? (contentWidth - 14) * 3.0 / 7.0 : contentWidth;
+        double heroHeight = Math.Clamp(
+            Math.Round(heroWidth * BannerAspectHeightOverWidth),
+            176,
+            wide ? 280 : 320);
+        Hero.Height = heroHeight;
+        QuickCards.Height = wide ? heroHeight : 164;
+
         bool split = ActualWidth >= 820;
         Grid.SetColumnSpan(SongSection, split ? 1 : 2);
         Grid.SetColumn(SearchSection, split ? 1 : 0);

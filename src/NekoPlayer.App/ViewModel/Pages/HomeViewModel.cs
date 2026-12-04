@@ -35,7 +35,7 @@ public sealed class HomeBannerItem(DiscoveryBanner data, ICommand play)
 {
     internal DiscoveryBanner Data => data;
     public string Title => data.Title;
-    public BitmapImage? Cover { get; } = HomeViewModel.Cover(data.ImageUrl);
+    public BitmapImage? Cover { get; } = HomeViewModel.BannerCover(data.ImageUrl);
     public ICommand PlayCommand => play;
 }
 public sealed record HomeTagItem(string Title, ICommand SearchCommand);
@@ -508,6 +508,14 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     internal static BitmapImage? Cover(string? url)
     {
         string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 400);
+        return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
+            && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
+    }
+
+    /// <summary>横幅轮播保留原图宽高比（不追加方形 param=400y400 裁切），仅将 music.126.net 升级为 HTTPS。</summary>
+    internal static BitmapImage? BannerCover(string? url)
+    {
+        string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 0);
         return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
             && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
     }

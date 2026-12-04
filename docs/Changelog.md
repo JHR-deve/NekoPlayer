@@ -1,3 +1,8 @@
+## 2026-12-04 新增任务栏歌词整体水平平移调节与修复首页轮播图比例
+- `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsManager.cs`、`DesktopLyricsWindow.xaml.cs`：新增任务栏歌词水平平移偏移（`DesktopLyricsTaskbarHorizontalOffset`，单位 DIP，负值左移、正值右移、0 居中），仅整体平移任务栏歌词窗口 X 坐标并自动限位在任务栏边界内，保持宽度、字号、封面、频谱与对齐方式等其他属性不变；重置桌面歌词窗口时同步归零偏移。
+- `LyricsPreferencesState.cs`、`PreferencesState.cs`、`AppSettings.cs`、`SaveSettings.cs`、`SettingsSnapshotFactory.cs`、`MusicDatabaseService.cs`、`SettingsCoordinator.cs`、`AppViewModel(.Settings).cs`、`LyricsSettingsControl.xaml`、`Resources.resw`（7 语言）：新增持久化设置项及任务栏歌词设置区的「水平偏移」滑块、数值框与「归中」按钮。
+- `HomeViewModel.cs`、`HomePage.xaml(.cs)`：修复首页 Banner 轮播图复用 `HomeViewModel.Cover` 时被追加方形 `?param=400y400` 参数导致横幅被裁成 1:1 并严重放大截断的问题（改为保留原图 1080×420 比例并维持 HTTPS 升级），同时让轮播容器高度随窗口宽度按 `1080:420` 自适应并与右侧快捷入口等高对齐。
+
 ## 2026-12-01 发布 v1.0.1：更新限流回退、任务栏穿透、封面与时长统计修复、外置字体与界面缩放快捷键
 - `AppUpdateService.cs`：为 GitHub Releases API 检测加入 `ETag` 条件缓存（304 不消耗限额），并在匿名 IP 触发 403/429 频率受限时自动回退到网页版 `/releases/latest` 302 重定向探测最新版本，消除公开仓库仍报限流的问题。
 - `TaskbarDesktopLyricsHost.cs`、`DesktopLyricsWindow.xaml(.cs)`、`DesktopLyricsManager.cs`、`DesktopLyricsMode.cs`、`BtnStyle.xaml`、`Resources.resw`（7 语言）：移除任务栏歌词悬停控制按钮与拖动交互，保留原有封面、歌曲信息、频谱与歌词样式，窗口常驻分层穿透（`WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_NOACTIVATE`），覆盖任务栏按钮时不再遮挡点击。
