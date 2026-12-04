@@ -101,7 +101,18 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     public bool ShowRecommendationNotice => Notice.Length > 0 && !_noticeIsSearch;
     public bool ShowSearchNotice => Notice.Length > 0 && _noticeIsSearch;
     public bool ShowJump { get; private set => SetProperty(ref field, value); }
+    private string _accountAvatarUrl = "";
     public string AccountLabel { get; private set => SetProperty(ref field, value); } = "";
+    public BitmapImage? AccountAvatar
+    {
+        get;
+        private set
+        {
+            if (SetProperty(ref field, value))
+                OnPropertyChanged(nameof(HasAccountAvatar));
+        }
+    }
+    public bool HasAccountAvatar => AccountAvatar is not null;
     public string SongsTitle { get; private set => SetProperty(ref field, value); } = "";
     public string Greeting => ToolUtils.GetString(DateTime.Now.Hour < 11 ? "HomeMorning" : DateTime.Now.Hour < 18 ? "HomeAfternoon" : "HomeEvening");
     public IRelayCommand ToggleSearchCommand { get; }
@@ -235,6 +246,7 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
             int section = _songSectionRevision;
             IsLoggedIn = _source.IsLoggedIn;
             AccountLabel = IsLoggedIn ? _source.Account?.Nickname ?? "" : ToolUtils.GetString("HomeLogin");
+            UpdateAccountAvatar(IsLoggedIn ? _source.Account?.AvatarUrl : null);
             if (_loadedAccount != account)
             {
                 Banners.Clear(); Recommendations.Clear(); SearchResults.Clear(); Tags.Clear(); Songs.Clear();
@@ -517,6 +529,17 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     {
         string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 0);
         return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
+            && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
+    }
+
+    private void UpdateAccountAvatar(string? rawUrl)
+    {
+        string normalized = string.IsNullOrWhiteSpace(rawUrl)
+            ? ""
+            : Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(rawUrl, 128);
+        if (string.Equals(_accountAvatarUrl, normalized, StringComparison.Ordinal)) return;
+        _accountAvatarUrl = normalized;
+        AccountAvatar = Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
             && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
     }
 }
