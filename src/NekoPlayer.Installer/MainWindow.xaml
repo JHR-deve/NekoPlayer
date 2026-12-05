@@ -132,7 +132,7 @@
                                                FontSize="11.5"
                                                FontWeight="SemiBold"
                                                Foreground="{StaticResource AccentLimeBrush}"
-                                               Text="v1.0.2" />
+                                               Text="v2.0.0" />
                                 </Border>
                             </StackPanel>
                             <TextBlock x:Name="HeroSubtitleText"
