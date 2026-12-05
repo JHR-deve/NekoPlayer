@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 
 namespace WinUIMusicPlayer.Services;
@@ -34,24 +35,13 @@ public sealed class FolderBrowserIndex
 
     internal void Rebuild(IReadOnlyList<TrackDirectory> songs, List<Folder> folders, int sourceFilter,
         IReadOnlyList<FolderLocation> playlists, FolderLocation cacheFolder,
-        IReadOnlyDictionary<int, string> cloudSourceNames, int primarySourceId, CancellationToken token)
+        IReadOnlyDictionary<int, string> cloudSourceNames, IReadOnlySet<int> primarySourceIds, CancellationToken token)
     {
         _nodes.Clear();
         Roots.Clear();
         folders.Sort(static (a, b) => (a.Path?.Length ?? 0).CompareTo(b.Path?.Length ?? 0));
+        // 歌单库中仅保留单个统一「我的缓存」目录节点，不展开历史子目录。
         var cacheRoot = Add(cacheFolder, null);
-        if (cacheFolder.CacheDirectories is not null)
-        {
-            var usedCacheDirectories = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (var song in songs)
-            {
-                token.ThrowIfCancellationRequested();
-                if (song.SourceId == 0 && IsCacheDirectory(cacheFolder, song.Path)) usedCacheDirectories.Add(song.Path);
-            }
-            foreach (string directory in cacheFolder.CacheDirectories)
-                if (!string.Equals(directory, cacheFolder.Path, StringComparison.OrdinalIgnoreCase) && usedCacheDirectories.Contains(directory))
-                    Add(new(0, directory, directory) { DisplayPath = directory }, cacheRoot);
-        }
         if (sourceFilter is -1 or 0)
         {
             foreach (var folder in folders)
@@ -60,12 +50,14 @@ public sealed class FolderBrowserIndex
         foreach (var playlist in playlists)
         {
             if (sourceFilter is not (-1 or -2) && sourceFilter != playlist.SourceId) continue;
-            string root = NeteaseLibraryService.GetPlaylistRootPath(playlist.SourceId);
+            string root = playlist.CloudSourceKind == MusicSourceKind.Kugou
+                ? KugouLibraryService.GetPlaylistRootPath(playlist.SourceId)
+                : NeteaseLibraryService.GetPlaylistRootPath(playlist.SourceId);
             // 每个云端来源用自己的账号昵称，多账号时才能区分；缺名时退回来源号。
             string name = cloudSourceNames.TryGetValue(playlist.SourceId, out var named) && named.Length > 0
                 ? named : $"来源 {playlist.SourceId}";
             var parent = Add(new(playlist.SourceId, root, name) { DisplayPath = "" }, null);
-            parent.IsPrimarySource = primarySourceId != 0 && playlist.SourceId == primarySourceId;
+            parent.IsPrimarySource = primarySourceIds.Contains(playlist.SourceId);
             var node = Add(playlist, parent);
             node.DirectSongCount = playlist.PlaylistOrder?.Count ?? 0;
         }
@@ -75,8 +67,13 @@ public sealed class FolderBrowserIndex
         foreach (var song in songs)
         {
             token.ThrowIfCancellationRequested();
-            if (sourceFilter != -1 && (sourceFilter == -2 ? song.SourceId == 0 : song.SourceId != sourceFilter) &&
-                (song.SourceId != 0 || !IsCacheDirectory(cacheFolder, song.Path))) continue;
+            if (song.SourceId == 0 && IsCacheDirectory(cacheFolder, song.Path))
+            {
+                cacheRoot.DirectSongCount++;
+                cacheRoot.SongCount++;
+                continue;
+            }
+            if (sourceFilter != -1 && (sourceFilter == -2 ? song.SourceId == 0 : song.SourceId != sourceFilter)) continue;
             var id = new FolderKey(song.SourceId, song.Path);
             ref var count = ref System.Runtime.InteropServices.CollectionsMarshal.GetValueRefOrAddDefault(counts, id, out bool exists);
             if (!exists) count.DisplayPath = song.DisplayPath;

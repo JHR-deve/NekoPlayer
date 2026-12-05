@@ -6,7 +6,10 @@
     xmlns:vm="using:WinUIMusicPlayer.ViewModel">
     <StackPanel Spacing="12">
         <Grid ColumnDefinitions="*,Auto">
-            <TextBlock Text="网易云音乐" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Image Width="18" Height="18" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}" />
+                <TextBlock Text="{x:Bind tools:ToolUtils.GetString('NeteaseSourceName')}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
             <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
                 <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
                 <Button Click="SignIn_Click" Content="{x:Bind tools:ToolUtils.GetString('NeteaseAddAccount')}" />

@@ -33,10 +33,14 @@ namespace WinUIMusicPlayer.WebService
         private readonly HttpClientHandler _clientHandler;
         private ILogger<LrcService> _logger;
         private readonly Services.Netease.NeteaseSourceService? _neteaseSource;
+        private readonly Services.Kugou.KugouSourceService? _kugouSource;
         private readonly NekoPlayer.Sources.Netease.NeteaseClient _lyricsGuest = new(new());
-        public LrcService(ILogger<LrcService> logger, Services.Netease.NeteaseSourceService? neteaseSource = null)
+        public LrcService(ILogger<LrcService> logger,
+            Services.Netease.NeteaseSourceService? neteaseSource = null,
+            Services.Kugou.KugouSourceService? kugouSource = null)
         {
             _neteaseSource = neteaseSource;
+            _kugouSource = kugouSource;
             _logger = logger;
             _clientHandler = new HttpClientHandler
             {
@@ -102,6 +106,21 @@ namespace WinUIMusicPlayer.WebService
         }
         public async Task<(string Lyrics, string Trans, LyricsSearchStatus Status)> GetMixedLyricsAsync(Music music, CancellationToken cancellationToken = default)
         {
+            if (Services.Kugou.KugouLibraryService.IsKugouPath(music.Path) && _kugouSource is not null)
+            {
+                try
+                {
+                    var kugou = await _kugouSource.GetLyricsAsync(music, cancellationToken);
+                    if (kugou is not null && !string.IsNullOrWhiteSpace(kugou.Lrc))
+                        return (kugou.Lrc, kugou.Translation ?? string.Empty, LyricsSearchStatus.Found);
+                }
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+                catch (Exception ex)
+                {
+                    _logger.LogWarning(ex, "酷狗原生歌词获取失败，回退常规歌词检索");
+                }
+            }
+
             var netease = await GetLyricsAsync(music, Searchers.Netease, cancellationToken);
             if (netease.Status == LyricsSearchStatus.Found) return netease;
 
@@ -193,6 +212,27 @@ namespace WinUIMusicPlayer.WebService
             {
                 _logger.LogWarning("Netease word lyrics unavailable: {ErrorType}", ex.GetType().Name);
                 return ("", "", LyricsSearchStatus.NetworkError, null);
+            }
+        }
+
+        public async Task<(string Lyrics, string Trans, LyricsSearchStatus Status)> GetKugouWordLyricsAsync(
+            Music music, CancellationToken cancellationToken = default)
+        {
+            if (_kugouSource is null) return (string.Empty, string.Empty, LyricsSearchStatus.NoResult);
+            try
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+                var result = await _kugouSource.GetLyricsAsync(music, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+                if (result is null || string.IsNullOrWhiteSpace(result.Krc))
+                    return (string.Empty, string.Empty, LyricsSearchStatus.NoResult);
+                return (result.Krc, result.Translation ?? string.Empty, LyricsSearchStatus.Found);
+            }
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested) { throw; }
+            catch (Exception ex)
+            {
+                _logger.LogWarning("Kugou word lyrics unavailable: {ErrorType}", ex.GetType().Name);
+                return (string.Empty, string.Empty, LyricsSearchStatus.NetworkError);
             }
         }
 

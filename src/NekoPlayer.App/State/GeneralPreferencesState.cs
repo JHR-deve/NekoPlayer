@@ -35,6 +35,16 @@ public sealed class GeneralPreferencesState : ObservableObject
         get;
         set => SetProperty(ref field, value is "hires" or "lossless" or "exhigh" or "standard" ? value : "highest");
     } = "highest";
+    public string OnlinePlaybackQuality
+    {
+        get;
+        set => SetProperty(ref field, value is "hires" or "lossless" or "exhigh" or "standard" ? value : "highest");
+    } = "highest";
+    public string HomeActivePlatform
+    {
+        get;
+        set => SetProperty(ref field, string.Equals(value, "Kugou", System.StringComparison.OrdinalIgnoreCase) ? "Kugou" : "Netease");
+    } = "Netease";
     public bool EnableInAppHotKey { get; set => SetProperty(ref field, value); } = true;
     public bool EnableGlobalHotKey { get; set => SetProperty(ref field, value); } = false;
     public bool AutoCheckUpdates { get; set => SetProperty(ref field, value); } = true;

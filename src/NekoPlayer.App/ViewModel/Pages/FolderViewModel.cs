@@ -10,11 +10,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.ComponentModel;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
 using WinUIMusicPlayer.Helper;
 using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using WinUIMusicPlayer.Services;
 using WinUIMusicPlayer.Utils;
@@ -30,6 +32,9 @@ public partial class FolderViewModel : ObservableObject
     private readonly NeteaseSourceViewModel _neteaseSync;
     private readonly FolderAccessService _folderAccess;
     private readonly NeteaseSourceService _neteaseSource;
+    private readonly KugouLibraryService _kugou;
+    private readonly KugouSourceViewModel _kugouSync;
+    private readonly KugouSourceService _kugouSource;
     private readonly ApplicationTasks _tasks;
     private FolderLocation? _pendingLocation;
     private int _activationRevision;
@@ -50,6 +55,10 @@ public partial class FolderViewModel : ObservableObject
     private Task _songsTask = Task.CompletedTask;
     private int _navigationRevision;
     private List<FolderLocation> _playlists = [];
+    private string _cachePlatformFilter = "All";
+    private int _cacheTotalCount;
+    private int _cacheNeteaseCount;
+    private int _cacheKugouCount;
 
     public AppViewModel AppViewModel { get; }
     public MusicBrowseViewModel MusicBrowseViewModel { get; }
@@ -67,6 +76,12 @@ public partial class FolderViewModel : ObservableObject
     public bool ShowAddFolder => Roots.Count == 0 || (Roots.Count == 1 && Roots[0].Location == _cacheFolder);
     public bool CanOpenCacheFolder => SelectedNode?.Location == _cacheFolder;
     public bool IsNeteasePlaylist => SelectedNode?.Location.PlaylistOrder is not null;
+    public bool IsCacheFilterAll => _cachePlatformFilter == "All";
+    public bool IsCacheFilterNetease => _cachePlatformFilter == "Netease";
+    public bool IsCacheFilterKugou => _cachePlatformFilter == "Kugou";
+    public string CacheFilterAllLabel => $"{ToolUtils.GetString("GlobalSearchFilterAll")} ({_cacheTotalCount})";
+    public string CacheFilterNeteaseLabel => $"{ToolUtils.GetString("HomePlatformNetease")} ({_cacheNeteaseCount})";
+    public string CacheFilterKugouLabel => $"{ToolUtils.GetString("HomePlatformKugou")} ({_cacheKugouCount})";
     public bool HasSongs => !IsBusy && Error.Length == 0 && AppViewModel.FolderSongs.Count > 0;
     // 会话内保留分栏比例；GridSplitter 的两列通过双向绑定共享同一份布局状态。
     public GridLength FolderColumnWidth { get; set => SetProperty(ref field, value); } = new(1, GridUnitType.Star);
@@ -79,7 +94,9 @@ public partial class FolderViewModel : ObservableObject
 
     public FolderViewModel(MusicBrowseViewModel musicBrowseViewModel, AppViewModel appViewModel,
         MusicDatabaseService database, LibraryProjectionService projections, NeteaseLibraryService netease,
-        NeteaseSourceViewModel neteaseSync, FolderAccessService folderAccess, NeteaseSourceService neteaseSource, ApplicationTasks tasks, ILogger<FolderViewModel> logger)
+        NeteaseSourceViewModel neteaseSync, FolderAccessService folderAccess, NeteaseSourceService neteaseSource,
+        KugouLibraryService kugou, KugouSourceViewModel kugouSync, KugouSourceService kugouSource,
+        ApplicationTasks tasks, ILogger<FolderViewModel> logger)
     {
         MusicBrowseViewModel = musicBrowseViewModel;
         AppViewModel = appViewModel;
@@ -89,6 +106,9 @@ public partial class FolderViewModel : ObservableObject
         _neteaseSync = neteaseSync;
         _folderAccess = folderAccess;
         _neteaseSource = neteaseSource;
+        _kugou = kugou;
+        _kugouSync = kugouSync;
+        _kugouSource = kugouSource;
         _tasks = tasks;
         _logger = logger;
     }
@@ -131,7 +151,11 @@ public partial class FolderViewModel : ObservableObject
         int activation = _activationRevision;
         App.MainWindow.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.Low, () =>
         {
-            if (_active && activation == _activationRevision) _ = _neteaseSync.TryAutoSyncAsync();
+            if (_active && activation == _activationRevision)
+            {
+                _ = _neteaseSync.TryAutoSyncAsync();
+                _ = _kugouSync.TryAutoSyncAsync();
+            }
         });
         return _loadTask;
     }
@@ -172,9 +196,10 @@ public partial class FolderViewModel : ObservableObject
                 long started = Stopwatch.GetTimestamp();
                 var roots = await _database.GetFolders();
                 var playlists = await _netease.GetPlaylistFoldersAsync();
+                playlists.AddRange(await _kugou.GetPlaylistFoldersAsync());
                 var names = new Dictionary<int, string>();
                 foreach (var source in await _database.Sources.ListAsync()) names[source.Id] = source.Name;
-                int primary = await _database.GetPrimaryNeteaseSourceIdAsync();
+                var primaryIds = await _database.GetPrimaryOnlineSourceIdsAsync();
                 if (!IsReadCurrent(request)) return;
                 if (key != CurrentIndexKey()) { _refreshPending = true; continue; }
 
@@ -188,7 +213,7 @@ public partial class FolderViewModel : ObservableObject
                 var next = await Task.Run(() =>
                 {
                     var index = new FolderBrowserIndex();
-                    index.Rebuild(directories, roots, key.SourceFilter, playlists, cache, names, primary, token);
+                    index.Rebuild(directories, roots, key.SourceFilter, playlists, cache, names, primaryIds, token);
                     return index;
                 }, token);
                 if (!IsReadCurrent(request)) return;
@@ -370,9 +395,18 @@ public partial class FolderViewModel : ObservableObject
 
     internal async Task<FolderLocation?> FindTrackLocationAsync(Music music, string? originPath)
     {
-        if (NeteaseLibraryService.ParseSongId(music.Path) is not null)
+        if (NeteaseLibraryService.ParseSongId(music.Path) is not null || KugouLibraryService.IsKugouPath(music.Path))
         {
-            var playlists = _active && !IsLoading ? _playlists : await _netease.GetPlaylistFoldersAsync();
+            List<FolderLocation> playlists;
+            if (_active && !IsLoading)
+            {
+                playlists = _playlists;
+            }
+            else
+            {
+                playlists = await _netease.GetPlaylistFoldersAsync();
+                playlists.AddRange(await _kugou.GetPlaylistFoldersAsync());
+            }
             FolderLocation? fallback = null;
             foreach (var playlist in playlists)
             {
@@ -404,9 +438,9 @@ public partial class FolderViewModel : ObservableObject
 
     internal async Task RemovePlaylistAsync(FolderBrowserNode? node)
     {
-        if (!_active || node is not { IsNeteasePlaylist: true } || LibraryOperationGate.IsBusy) return;
+        if (!_active || node is not { IsCloudPlaylist: true } || LibraryOperationGate.IsBusy) return;
         var target = _index.Find(node.Location);
-        if (target is not { IsNeteasePlaylist: true } || target.Location.NeteasePlaylistId is not long playlistId) return;
+        if (target is not { IsCloudPlaylist: true }) return;
         int activation = _activationRevision;
         int sourceId = target.Location.SourceId;
         string message = string.Format(ToolUtils.GetString("LocalPlaylistRemoveConfirm"), target.Name);
@@ -416,7 +450,10 @@ public partial class FolderViewModel : ObservableObject
         {
             await _tasks.RunCommittedAsync(async () =>
             {
-                await _neteaseSource.RemovePlaylistLocallyAsync(sourceId, playlistId, CancellationToken.None);
+                if (target.IsNeteasePlaylist && target.Location.NeteasePlaylistId is long playlistId)
+                    await _neteaseSource.RemovePlaylistLocallyAsync(sourceId, playlistId, CancellationToken.None);
+                else if (target.IsKugouPlaylist && !string.IsNullOrWhiteSpace(target.Location.CloudPlaylistId))
+                    await _kugouSource.RemovePlaylistLocallyAsync(sourceId, target.Location.CloudPlaylistId, CancellationToken.None);
                 if (AppViewModel.CanPublishState) RefreshFolders();
             });
         }
@@ -459,10 +496,71 @@ public partial class FolderViewModel : ObservableObject
             _projections.ClearSongCollection(AppViewModel.FolderSongs);
         PublishAvailability();
     }
+    [RelayCommand]
+    private void SetCachePlatformFilter(string? filter)
+    {
+        string normalized = filter is "Netease" or "Kugou" ? filter : "All";
+        if (_cachePlatformFilter == normalized) return;
+        _cachePlatformFilter = normalized;
+        NotifyCacheFilterProperties();
+        if (CanOpenCacheFolder)
+        {
+            int revision = ++_navigationRevision;
+            IsLoadingSongs = true;
+            _songsTask = LoadSongsAsync(revision);
+        }
+    }
+
+    private void NotifyCacheFilterProperties()
+    {
+        OnPropertyChanged(nameof(IsCacheFilterAll));
+        OnPropertyChanged(nameof(IsCacheFilterNetease));
+        OnPropertyChanged(nameof(IsCacheFilterKugou));
+        OnPropertyChanged(nameof(CacheFilterAllLabel));
+        OnPropertyChanged(nameof(CacheFilterNeteaseLabel));
+        OnPropertyChanged(nameof(CacheFilterKugouLabel));
+    }
+
     private async Task LoadSongsAsync(int revision)
     {
         try
         {
+            if (CanOpenCacheFolder)
+            {
+                List<Music> allCached = [];
+                int neteaseCount = 0;
+                int kugouCount = 0;
+                foreach (var music in AppViewModel.SongsSource)
+                {
+                    if (music.IsDetached || music.IsMissing || !_cacheFolder.Matches(music)) continue;
+                    var platform = music.CachePlatform ?? NeteaseCacheMarkers.DetectCachePlatform(music.Path);
+                    if (platform is not null && music.CachePlatform != platform)
+                        music.CachePlatform = platform;
+                    if (platform == MusicSourceKind.Kugou) kugouCount++;
+                    else if (platform == MusicSourceKind.Netease) neteaseCount++;
+                    allCached.Add(music);
+                }
+                _cacheTotalCount = allCached.Count;
+                _cacheNeteaseCount = neteaseCount;
+                _cacheKugouCount = kugouCount;
+                NotifyCacheFilterProperties();
+
+                IEnumerable<Music> filtered = _cachePlatformFilter switch
+                {
+                    "Netease" => allCached.Where(static m => m.CachePlatform == MusicSourceKind.Netease),
+                    "Kugou" => allCached.Where(static m => m.CachePlatform == MusicSourceKind.Kugou),
+                    _ => allCached,
+                };
+                // 「我的缓存」默认严格按缓存时间倒序排列（最新缓存优先）。
+                var ordered = filtered
+                    .OrderByDescending(static m => m.CreateTime > DateTime.MinValue ? m.CreateTime : m.UpdateTime)
+                    .ThenByDescending(static m => m.Id)
+                    .ToList();
+                if (_active && revision == _navigationRevision)
+                    AppViewModel.FolderSongs.FillFrom(CollectionsMarshal.AsSpan(ordered));
+                return;
+            }
+
             await _projections.UpdateSongCollectionsAsync(AppViewModel.FolderSongs, SongViewType.Folder,
                 music => AppViewModel.State.Browse.CurrentFolder?.Matches(music) == true);
         }

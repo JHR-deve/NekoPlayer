@@ -73,6 +73,20 @@ namespace WinUIMusicPlayer.ViewModel
         public BulkObservableCollection<Music> FolderSongs { get => State.LibraryViews.FolderSongs; set => State.LibraryViews.FolderSongs = value; }
         public Music? CurrentPlayingMusic { get => State.Playback.CurrentPlayingMusic; set => State.Playback.CurrentPlayingMusic = value; }
         public Music? SelectedPlaybackMusic => State.Playback.PendingSelection?.Music ?? CurrentPlayingMusic;
+        public bool CanCacheCurrentMusic => Services.Netease.NeteaseCacheService.CanCache(SelectedPlaybackMusic);
+        public string CurrentMusicCacheGlyph => SelectedPlaybackMusic?.HasLocalCache == true ? "\uE73E" : "\uE896";
+        public System.Windows.Input.ICommand CacheCurrentMusicCommand => Services.Netease.NeteaseCacheCommand.Command;
+
+        public string CacheNoticeTitle { get; set => SetProperty(ref field, value); } = "";
+        public string CacheNoticeMessage { get; set => SetProperty(ref field, value); } = "";
+        public bool CacheNoticeIsOpen { get; set => SetProperty(ref field, value); }
+
+        internal void NotifyCurrentMusicCacheState()
+        {
+            OnPropertyChanged(nameof(CanCacheCurrentMusic));
+            OnPropertyChanged(nameof(CurrentMusicCacheGlyph));
+            Services.Netease.NeteaseCacheCommand.NotifyCanExecuteChanged();
+        }
         public bool HasSelectedPlaybackMusic => SelectedPlaybackMusic is { IsDetached: false };
         internal long SelectedQueueEntryId => State.Playback.PendingSelection?.EntryId ?? State.Queue.CurrentEntryId;
         public int GetSelectedPlaybackIndex()
@@ -228,6 +242,7 @@ namespace WinUIMusicPlayer.ViewModel
             {
                 OnPropertyChanged(nameof(SelectedPlaybackMusic));
                 OnPropertyChanged(nameof(HasSelectedPlaybackMusic));
+                NotifyCurrentMusicCacheState();
             }
             if (e.PropertyName == nameof(Volume) && IsInitialized)
             {

@@ -8,7 +8,8 @@
     xmlns:interactivity="using:Microsoft.Xaml.Interactivity"
     xmlns:model="using:WinUIMusicPlayer.Model"
     xmlns:toolkit="using:CommunityToolkit.WinUI.Controls"
-    xmlns:tools="using:WinUIMusicPlayer.Utils">
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    xmlns:vm="using:WinUIMusicPlayer.ViewModel">
     <Grid>
         <ContentControl
             x:Name="MusicDetailsSource"
@@ -53,9 +54,22 @@
                             Background="Transparent"
                             BorderBrush="Transparent"
                             BorderThickness="0"
-                            DisplayMemberPath="Name"
                             ItemsSource="{x:Bind ViewModel.MusicBrowseViewModel.SourceFilter.Choices}"
-                            SelectedItem="{x:Bind ViewModel.MusicBrowseViewModel.SourceFilter.SelectedSource, Mode=TwoWay}" />
+                            SelectedItem="{x:Bind ViewModel.MusicBrowseViewModel.SourceFilter.SelectedSource, Mode=TwoWay}">
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="vm:MusicSourceChoice">
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
+                                        <Image Width="14" Height="14" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}"
+                                            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}" />
+                                        <Image Width="14" Height="14" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}"
+                                            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsKugou)}" />
+                                        <FontIcon FontSize="13" Glyph="&#xE753;"
+                                            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsCloud)}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                         <ListView
                             x:Name="FolderTree"
                             Grid.Row="2"
@@ -129,13 +143,19 @@
                                                 Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsOtherCloud)}">
                                                 <FontIcon FontSize="8" Glyph="&#xE753;" />
                                             </Border>
-                                            <!--  网易云来源用音符角标与强调色，便于多账号时区分来源  -->
-                                            <Border Width="13" Height="11" CornerRadius="4" HorizontalAlignment="Right"
+                                            <!--  网易云来源用官方图标角标，便于多平台区分  -->
+                                            <Border Width="13" Height="13" CornerRadius="6" HorizontalAlignment="Right"
                                                 VerticalAlignment="Bottom" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
                                                 ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('NeteaseSourceBadge')}"
                                                 Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}">
-                                                <FontIcon FontSize="8" Glyph="&#xE8D6;"
-                                                    Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                                <Image Width="11" Height="11" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}" />
+                                            </Border>
+                                            <!--  酷狗来源用官方图标角标，便于多平台区分  -->
+                                            <Border Width="13" Height="13" CornerRadius="6" HorizontalAlignment="Right"
+                                                VerticalAlignment="Bottom" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                                                ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('KugouSourceName')}"
+                                                Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsKugou)}">
+                                                <Image Width="11" Height="11" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}" />
                                             </Border>
                                         </Grid>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
@@ -216,6 +236,7 @@
                                     Background="Transparent"
                                     BorderBrush="Transparent"
                                     BorderThickness="0"
+                                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityReConverter(ViewModel.CanOpenCacheFolder), Mode=OneWay}"
                                     ItemsSource="{x:Bind ViewModel.AppViewModel.SortOptions}"
                                     SelectedItem="{x:Bind ViewModel.AppViewModel.SelectedSortOption, Mode=TwoWay}">
                                     <ComboBox.ItemTemplate>
@@ -224,6 +245,43 @@
                                         </DataTemplate>
                                     </ComboBox.ItemTemplate>
                                 </ComboBox>
+                                <!--  「我的缓存」专属平台筛选（仅保留全部 / 网易云 / 酷狗，默认按缓存时间倒序）  -->
+                                <StackPanel
+                                    Orientation="Horizontal"
+                                    Spacing="8"
+                                    VerticalAlignment="Center"
+                                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.CanOpenCacheFolder), Mode=OneWay}">
+                                    <ToggleButton
+                                        IsChecked="{x:Bind ViewModel.IsCacheFilterAll, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.SetCachePlatformFilterCommand}"
+                                        CommandParameter="All"
+                                        CornerRadius="15"
+                                        Padding="11,4">
+                                        <TextBlock Text="{x:Bind ViewModel.CacheFilterAllLabel, Mode=OneWay}" FontSize="12" />
+                                    </ToggleButton>
+                                    <ToggleButton
+                                        IsChecked="{x:Bind ViewModel.IsCacheFilterNetease, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.SetCachePlatformFilterCommand}"
+                                        CommandParameter="Netease"
+                                        CornerRadius="15"
+                                        Padding="11,4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <Image Width="13" Height="13" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}" />
+                                            <TextBlock Text="{x:Bind ViewModel.CacheFilterNeteaseLabel, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                    <ToggleButton
+                                        IsChecked="{x:Bind ViewModel.IsCacheFilterKugou, Mode=OneWay}"
+                                        Command="{x:Bind ViewModel.SetCachePlatformFilterCommand}"
+                                        CommandParameter="Kugou"
+                                        CornerRadius="15"
+                                        Padding="11,4">
+                                        <StackPanel Orientation="Horizontal" Spacing="6">
+                                            <Image Width="13" Height="13" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}" />
+                                            <TextBlock Text="{x:Bind ViewModel.CacheFilterKugouLabel, Mode=OneWay}" FontSize="12" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                    </ToggleButton>
+                                </StackPanel>
                                 <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8"
                                     Visibility="{x:Bind tools:BindUtils.BoolToVisibilityReConverter(DetailView.ViewModel.IsSelectingCache), Mode=OneWay}">
                                     <Button Command="{x:Bind DetailView.ViewModel.StartCacheSelectionCommand}"

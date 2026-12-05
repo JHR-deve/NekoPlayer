@@ -106,10 +106,15 @@ namespace WinUIMusicPlayer.Utils
              : string.Empty;
 
         private static Microsoft.UI.Xaml.Media.Imaging.BitmapImage? _neteaseSourceIcon;
+        private static Microsoft.UI.Xaml.Media.Imaging.BitmapImage? _kugouSourceIcon;
 
         public static Microsoft.UI.Xaml.Media.Imaging.BitmapImage GetNeteaseSourceIcon()
             => _neteaseSourceIcon ??= new(new Uri(System.IO.Path.Combine(
                 WinUIMusicPlayer.Helper.AppPaths.Assets, "NeteaseMusic.png")));
+
+        public static Microsoft.UI.Xaml.Media.Imaging.BitmapImage GetKugouSourceIcon()
+            => _kugouSourceIcon ??= new(new Uri(System.IO.Path.Combine(
+                WinUIMusicPlayer.Helper.AppPaths.Assets, "KugouMusic.png")));
 
         public static Visibility NeteaseCacheVisibility(Music? music)
             => BoolToVisibilityConverter(Services.Netease.NeteaseCacheService.CanCache(music));

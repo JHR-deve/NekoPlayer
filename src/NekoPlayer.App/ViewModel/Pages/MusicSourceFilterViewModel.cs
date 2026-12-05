@@ -12,7 +12,8 @@ namespace WinUIMusicPlayer.ViewModel;
 public sealed record MusicSourceChoice(int Id, string Name, MusicSourceKind? Kind = null)
 {
     public bool IsNetease => Kind == MusicSourceKind.Netease;
-    public bool IsCloud => !IsNetease && (Kind is not null || Id == -2);
+    public bool IsKugou => Kind == MusicSourceKind.Kugou;
+    public bool IsCloud => !IsNetease && !IsKugou && (Kind is not null || Id == -2);
 }
 
 /// <summary>音乐库与歌单库共用的来源筛选，使用已登记来源。</summary>

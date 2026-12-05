@@ -2,8 +2,11 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
 using Microsoft.UI.Xaml.Media.Imaging;
+using NekoPlayer.Sources.Kugou.Api;
 using NekoPlayer.Sources.Netease;
 using NekoPlayer.Sources.Netease.Api;
+using NeteaseCatalogApi = NekoPlayer.Sources.Netease.Api.CatalogApi;
+using NeteaseDiscoveryApi = NekoPlayer.Sources.Netease.Api.DiscoveryApi;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -13,32 +16,81 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using WinUIMusicPlayer.Model;
 using WinUIMusicPlayer.Services;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using WinUIMusicPlayer.Utils;
 
 namespace WinUIMusicPlayer.ViewModel;
 
-public sealed class HomePlaylistItem(DiscoveryPlaylist data, ICommand collect, ICommand play, bool isSearchResult = false)
+public sealed class HomePlaylistItem
 {
-    internal DiscoveryPlaylist Data => data;
-    internal bool IsSearchResult => isSearchResult;
-    public string Title => data.Playlist.Name;
-    public string Count => data.PlayCount >= 100_000_000
-        ? string.Format(ToolUtils.GetString("HomeCountLarge"), data.PlayCount / 100_000_000d)
-        : data.PlayCount >= 10_000 ? string.Format(ToolUtils.GetString("HomeCountMedium"), data.PlayCount / 10_000d)
-        : data.PlayCount.ToString("N0");
-    public BitmapImage? Cover { get; } = HomeViewModel.Cover(data.Playlist.CoverUrl);
-    public ICommand CollectCommand => collect;
-    public ICommand PlayCommand => play;
+    internal DiscoveryPlaylist? NeteaseData { get; }
+    internal KugouPlaylist? KugouData { get; }
+    internal bool IsKugou => KugouData is not null;
+    internal bool IsSearchResult { get; }
+    public string UniqueId { get; }
+    public string Title { get; }
+    public string Count { get; }
+    public BitmapImage? Cover { get; }
+    public ICommand CollectCommand { get; }
+    public ICommand PlayCommand { get; }
+
+    public HomePlaylistItem(DiscoveryPlaylist data, ICommand collect, ICommand play, bool isSearchResult = false)
+    {
+        NeteaseData = data;
+        IsSearchResult = isSearchResult;
+        UniqueId = "netease:" + data.Playlist.Id;
+        Title = data.Playlist.Name;
+        Count = data.PlayCount >= 100_000_000
+            ? string.Format(ToolUtils.GetString("HomeCountLarge"), data.PlayCount / 100_000_000d)
+            : data.PlayCount >= 10_000 ? string.Format(ToolUtils.GetString("HomeCountMedium"), data.PlayCount / 10_000d)
+            : data.PlayCount.ToString("N0");
+        Cover = HomeViewModel.Cover(data.Playlist.CoverUrl);
+        CollectCommand = collect;
+        PlayCommand = play;
+    }
+
+    public HomePlaylistItem(KugouPlaylist data, ICommand collect, ICommand play, bool isSearchResult = false)
+    {
+        KugouData = data;
+        IsSearchResult = isSearchResult;
+        UniqueId = "kugou:" + data.GlobalCollectionId;
+        Title = data.Name;
+        Count = data.TrackCount > 0 ? data.TrackCount.ToString("N0") : "—";
+        Cover = HomeViewModel.KugouCover(data.CoverUrl);
+        CollectCommand = collect;
+        PlayCommand = play;
+    }
 }
-public sealed class HomeBannerItem(DiscoveryBanner data, ICommand play)
+
+public sealed class HomeBannerItem
 {
-    internal DiscoveryBanner Data => data;
-    public string Title => data.Title;
-    public BitmapImage? Cover { get; } = HomeViewModel.BannerCover(data.ImageUrl);
-    public ICommand PlayCommand => play;
+    internal DiscoveryBanner? NeteaseData { get; }
+    internal KugouBanner? KugouData { get; }
+    internal bool IsKugou => KugouData is not null;
+    public string Title { get; }
+    public BitmapImage? Cover { get; }
+    public ICommand PlayCommand { get; }
+
+    public HomeBannerItem(DiscoveryBanner data, ICommand play)
+    {
+        NeteaseData = data;
+        Title = data.Title;
+        Cover = HomeViewModel.BannerCover(data.ImageUrl);
+        PlayCommand = play;
+    }
+
+    public HomeBannerItem(KugouBanner data, ICommand play)
+    {
+        KugouData = data;
+        Title = data.Title;
+        Cover = HomeViewModel.KugouCover(data.ImageUrl);
+        PlayCommand = play;
+    }
 }
+
 public sealed record HomeTagItem(string Title, ICommand SearchCommand);
+
 public sealed class HomeSongItem(Music music, ICommand play)
 {
     internal Music Music => music;
@@ -48,13 +100,23 @@ public sealed class HomeSongItem(Music music, ICommand play)
     public ICommand PlayCommand => play;
 }
 
-/// <summary>One home session; page reads are cancelled on exit and all asynchronous work joins the application barrier.</summary>
+/// <summary>首页多平台会话（方案 A）：支持网易云/酷狗平台切换，右上角账号带平台角标，最近播放聚合全平台+本地。</summary>
 public sealed class HomeViewModel : ObservableObject, IDisposable
 {
+    private static readonly string[] KugouDefaultTags =
+    [
+        "华语流行", "抖音热歌", "经典老歌", "治愈轻音乐", "欧美流行",
+        "说唱电音", "ACG动漫", "民谣吉他", "影视金曲", "运动健身"
+    ];
+
+    private sealed record NoticeTarget(int SourceId, long NeteasePlaylistId, string? KugouPlaylistId);
+
     private readonly AppViewModel _app;
     private readonly MusicDatabaseService _database;
     private readonly NeteaseSourceService _source;
     private readonly NeteaseLibraryService _library;
+    private readonly KugouSourceService _kugou;
+    private readonly KugouLibraryService _kugouLibrary;
     private readonly RecentPlaybackStore _recentPlayback;
     private readonly PlaybackCoordinator _playback;
     private readonly LibraryNavigationService _navigation;
@@ -63,21 +125,32 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     private readonly NeteaseClient _guest = new(new());
     private CancellationTokenSource? _page, _search, _notice;
     private readonly List<Music> _daily = [], _recent = [];
-    private int _loadedAccount = -1, _searchOffset, _requestVersion;
+    private string _loadedContextKey = "";
+    private int _searchOffset, _kugouSearchPage = 1, _requestVersion;
     private DateTime _loadedAt;
-    private HashSet<long> _previousRecommendationIds = [];
+    private HashSet<string> _previousRecommendationIds = [];
     private int _recommendationTagCursor;
     private const int RecommendationCount = 12;
     private bool _openedDailyThisSession;
     private int _songSectionRevision;
-    private (int SourceId, long PlaylistId)? _noticeTarget;
+    private NoticeTarget? _noticeTarget;
     private readonly IAsyncRelayCommand<HomePlaylistItem> _collect, _playPlaylist;
     private readonly IAsyncRelayCommand<HomeSongItem> _playSong;
+    private readonly IAsyncRelayCommand<HomeBannerItem> _playBanner;
+    private readonly IRelayCommand<string> _searchTag;
+
+    public AppViewModel AppViewModel => _app;
     public ObservableCollection<HomeBannerItem> Banners { get; } = [];
     public ObservableCollection<HomePlaylistItem> Recommendations { get; } = [];
     public ObservableCollection<HomePlaylistItem> SearchResults { get; } = [];
     public ObservableCollection<HomeTagItem> Tags { get; } = [];
     public ObservableCollection<HomeSongItem> Songs { get; } = [];
+
+    public string ActivePlatform => _app.State.Preferences.General.HomeActivePlatform;
+    public bool IsNeteaseActive => !string.Equals(ActivePlatform, "Kugou", StringComparison.OrdinalIgnoreCase);
+    public bool IsKugouActive => string.Equals(ActivePlatform, "Kugou", StringComparison.OrdinalIgnoreCase);
+    public BitmapImage ActivePlatformIcon => IsKugouActive ? BindUtils.GetKugouSourceIcon() : BindUtils.GetNeteaseSourceIcon();
+
     public bool IsLoggedIn { get; private set => SetProperty(ref field, value); }
     public bool IsBusy
     {
@@ -103,6 +176,7 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     public bool ShowJump { get; private set => SetProperty(ref field, value); }
     private string _accountAvatarUrl = "";
     public string AccountLabel { get; private set => SetProperty(ref field, value); } = "";
+    public string AccountTooltip { get; private set => SetProperty(ref field, value); } = "";
     public BitmapImage? AccountAvatar
     {
         get;
@@ -115,6 +189,8 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     public bool HasAccountAvatar => AccountAvatar is not null;
     public string SongsTitle { get; private set => SetProperty(ref field, value); } = "";
     public string Greeting => ToolUtils.GetString(DateTime.Now.Hour < 11 ? "HomeMorning" : DateTime.Now.Hour < 18 ? "HomeAfternoon" : "HomeEvening");
+
+    public IRelayCommand<string> SelectPlatformCommand { get; }
     public IRelayCommand ToggleSearchCommand { get; }
     public IRelayCommand LoginCommand { get; }
     public IAsyncRelayCommand RefreshCommand { get; }
@@ -126,88 +202,93 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     public IAsyncRelayCommand RecentCommand { get; }
     public IAsyncRelayCommand JumpCommand { get; }
     public IAsyncRelayCommand PlayAllCommand { get; }
-    private readonly IAsyncRelayCommand<HomeBannerItem> _playBanner;
-    private readonly IRelayCommand<string> _searchTag;
 
-    public HomeViewModel(AppViewModel app, MusicDatabaseService database, NeteaseSourceService source,
-        NeteaseLibraryService library, RecentPlaybackStore recentPlayback, PlaybackCoordinator playback, LibraryNavigationService navigation,
-        ApplicationTasks tasks, ILogger<HomeViewModel> logger)
+    public HomeViewModel(
+        AppViewModel app,
+        MusicDatabaseService database,
+        NeteaseSourceService source,
+        NeteaseLibraryService library,
+        KugouSourceService kugou,
+        KugouLibraryService kugouLibrary,
+        RecentPlaybackStore recentPlayback,
+        PlaybackCoordinator playback,
+        LibraryNavigationService navigation,
+        ApplicationTasks tasks,
+        ILogger<HomeViewModel> logger)
     {
-        _app = app; _database = database; _source = source; _library = library;
+        _app = app;
+        _database = database;
+        _source = source;
+        _library = library;
+        _kugou = kugou;
+        _kugouLibrary = kugouLibrary;
         _recentPlayback = recentPlayback;
-        _playback = playback; _navigation = navigation; _tasks = tasks; _logger = logger;
+        _playback = playback;
+        _navigation = navigation;
+        _tasks = tasks;
+        _logger = logger;
+
+        SelectPlatformCommand = new RelayCommand<string>(SelectPlatform);
         _collect = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => CollectAsync(item, token)));
         _playPlaylist = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => PlayPlaylistAsync(item, token)));
         _playSong = new AsyncRelayCommand<HomeSongItem>(item => RunAsync(token => item is null ? Task.CompletedTask : PlayAsync([item.Music], true, token)));
-        _playBanner = new AsyncRelayCommand<HomeBannerItem>(item => RunAsync(async token =>
-        {
-            if (item is null || !RequireLogin()) return;
-            int scope = _source.SourceId;
-            var rows = await (await CatalogAsync(token)).GetTracksAsync([item.Data.TargetId], token);
-            if (scope == _source.SourceId) await PlayAsync(Project(rows, scope), true, token);
-        }));
+        _playBanner = new AsyncRelayCommand<HomeBannerItem>(item => RunAsync(token => PlayBannerAsync(item, token)));
         _searchTag = new RelayCommand<string>(tag => { SearchText = tag ?? ""; IsSearchOpen = true; SearchCommand.Execute(null); });
         ToggleSearchCommand = new RelayCommand(() => IsSearchOpen = !IsSearchOpen);
         LoginCommand = new RelayCommand(_navigation.ShowSources);
         RefreshCommand = new AsyncRelayCommand(() => RunAsync(RefreshRecommendationsAsync), () => !IsBusy);
         SearchCommand = new AsyncRelayCommand(() => SearchAsync(false), AsyncRelayCommandOptions.AllowConcurrentExecutions);
         LoadMoreCommand = new AsyncRelayCommand(() => SearchAsync(true));
-        DailyCommand = new AsyncRelayCommand(() => RunAsync(async token =>
-        {
-            if (!RequireLogin()) return;
-            int revision = ++_songSectionRevision;
-            int source = _source.SourceId;
-            if (_daily.Count == 0)
-            {
-                var rows = await (await ApiAsync(token)).GetDailyTracksAsync(token);
-                token.ThrowIfCancellationRequested();
-                if (source != _source.SourceId || revision != _songSectionRevision) return;
-                _daily.Clear();
-                _daily.AddRange(Project(rows, source));
-            }
-            ShowDailySongs();
-        }));
-        RadioCommand = new AsyncRelayCommand(() => RunAsync(async token =>
-        {
-            if (!RequireLogin()) return;
-            if (await _playback.StartRadioAsync(token) && _app.CanPublishState)
-                _navigation.ShowPlayingDetail();
-        }));
-        FavoritesCommand = new AsyncRelayCommand(() => RunAsync(async token =>
-        {
-            int revision = ++_songSectionRevision;
-            if (!_source.IsLoggedIn) { ShowSongs(_app.SongsSource.Where(m => !m.IsRemote && m.IsFavorite).Take(200), "HomeFavorites"); return; }
-            int scope = _source.SourceId;
-            var rows = await (await ApiAsync(token)).GetLikedTracksAsync(_source.Account!.ProfileUserId, token);
-            token.ThrowIfCancellationRequested();
-            if (scope == _source.SourceId && revision == _songSectionRevision)
-                ShowSongs(Project(rows, scope), "HomeFavorites");
-        }));
-        RecentCommand = new AsyncRelayCommand(() => RunAsync(async token =>
-        {
-            int revision = ++_songSectionRevision;
-            var rows = await ReadRecentAsync(_source.IsLoggedIn);
-            token.ThrowIfCancellationRequested();
-            if (revision != _songSectionRevision) return;
-            _recent.Clear(); _recent.AddRange(rows); ShowSongs(_recent, "HomeRecent");
-        }));
-        JumpCommand = new AsyncRelayCommand(() => _noticeTarget is { } target
-            ? _navigation.ShowNeteasePlaylistAsync(target.SourceId, target.PlaylistId) : Task.CompletedTask);
+        DailyCommand = new AsyncRelayCommand(() => RunAsync(OpenDailyAsync));
+        RadioCommand = new AsyncRelayCommand(() => RunAsync(StartRadioAsync));
+        FavoritesCommand = new AsyncRelayCommand(() => RunAsync(OpenFavoritesAsync));
+        RecentCommand = new AsyncRelayCommand(() => RunAsync(OpenRecentAsync));
+        JumpCommand = new AsyncRelayCommand(JumpToNoticeTargetAsync);
         PlayAllCommand = new AsyncRelayCommand(() => RunAsync(token => PlayAsync(Songs.Select(row => row.Music).ToArray(), true, token)));
+    }
+
+    private void SelectPlatform(string? platform)
+    {
+        string normalized = string.Equals(platform, "Kugou", StringComparison.OrdinalIgnoreCase) ? "Kugou" : "Netease";
+        if (string.Equals(ActivePlatform, normalized, StringComparison.OrdinalIgnoreCase))
+        {
+            NotifyPlatformProperties();
+            return;
+        }
+        _app.State.Preferences.General.HomeActivePlatform = normalized;
+        NotifyPlatformProperties();
+        if (_page is not null)
+        {
+            _loadedContextKey = "";
+            _loadedAt = default;
+            _openedDailyThisSession = false;
+            Activate();
+        }
+    }
+
+    private void NotifyPlatformProperties()
+    {
+        OnPropertyChanged(nameof(ActivePlatform));
+        OnPropertyChanged(nameof(IsNeteaseActive));
+        OnPropertyChanged(nameof(IsKugouActive));
+        OnPropertyChanged(nameof(ActivePlatformIcon));
     }
 
     public void Activate()
     {
         Deactivate();
+        NotifyPlatformProperties();
         _page = new();
         _ = RunAsync(LoadAsync);
     }
+
     public void Deactivate()
     {
         _page?.Cancel(); _page?.Dispose(); _page = null;
         _search?.Cancel(); _notice?.Cancel();
         Notice = ""; ShowJump = false; IsBusy = false; IsSearching = false;
     }
+
     public void Dispose() { Deactivate(); _guest.Dispose(); }
 
     private Task RunAsync(Func<CancellationToken, Task> action)
@@ -226,13 +307,43 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
             }
         });
     }
-    private async Task<DiscoveryApi> ApiAsync(CancellationToken token) => new(await _source.GetDiscoveryClientAsync(_guest, token));
-    private async Task<CatalogApi> CatalogAsync(CancellationToken token) => new(await _source.GetDiscoveryClientAsync(_guest, token));
-    private bool RequireLogin()
+
+    private async Task<NeteaseDiscoveryApi> ApiAsync(CancellationToken token) => new(await _source.GetDiscoveryClientAsync(_guest, token));
+    private async Task<NeteaseCatalogApi> CatalogAsync(CancellationToken token) => new(await _source.GetDiscoveryClientAsync(_guest, token));
+
+    private bool RequireActivePlatformLogin()
     {
-        if (_source.IsLoggedIn) return true;
+        bool loggedIn = IsKugouActive ? _kugou.IsLoggedIn : _source.IsLoggedIn;
+        if (loggedIn) return true;
         _navigation.ShowSources();
         return false;
+    }
+
+    private string CurrentContextKey() => IsKugouActive
+        ? $"Kugou:{_kugou.PrimaryAccountId}:{(_kugou.IsLoggedIn ? 1 : 0)}"
+        : $"Netease:{_source.PrimaryAccountId}:{(_source.IsLoggedIn ? 1 : 0)}";
+
+    private void RefreshHeaderAccount()
+    {
+        if (IsKugouActive)
+        {
+            IsLoggedIn = _kugou.IsLoggedIn;
+            string nick = _kugou.Account?.Nickname ?? "";
+            AccountLabel = IsLoggedIn && nick.Length > 0 ? nick : ToolUtils.GetString("HomeLogin");
+            AccountTooltip = string.Format(ToolUtils.GetString("HomeAccountFollowing"),
+                ToolUtils.GetString("KugouSourceName"), AccountLabel);
+            UpdateAccountAvatar(IsLoggedIn ? _kugou.Account?.AvatarUrl : null, isKugou: true);
+        }
+        else
+        {
+            IsLoggedIn = _source.IsLoggedIn;
+            string nick = _source.Account?.Nickname ?? "";
+            AccountLabel = IsLoggedIn && nick.Length > 0 ? nick : ToolUtils.GetString("HomeLogin");
+            AccountTooltip = string.Format(ToolUtils.GetString("HomeAccountFollowing"),
+                ToolUtils.GetString("NeteaseSourceName"), AccountLabel);
+            UpdateAccountAvatar(IsLoggedIn ? _source.Account?.AvatarUrl : null, isKugou: false);
+        }
+        NotifyPlatformProperties();
     }
 
     private async Task LoadAsync(CancellationToken token)
@@ -240,106 +351,287 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         IsBusy = true;
         try
         {
-            await _source.RefreshOnLoadAsync(token);
+            await Task.WhenAll(
+                _source.RefreshOnLoadAsync(token),
+                _kugou.RefreshOnLoadAsync(token));
             token.ThrowIfCancellationRequested();
-            int account = _source.PrimaryAccountId;
+
+            RefreshHeaderAccount();
+            string contextKey = CurrentContextKey();
             int section = _songSectionRevision;
-            IsLoggedIn = _source.IsLoggedIn;
-            AccountLabel = IsLoggedIn ? _source.Account?.Nickname ?? "" : ToolUtils.GetString("HomeLogin");
-            UpdateAccountAvatar(IsLoggedIn ? _source.Account?.AvatarUrl : null);
-            if (_loadedAccount != account)
+
+            if (!string.Equals(_loadedContextKey, contextKey, StringComparison.Ordinal))
             {
                 Banners.Clear(); Recommendations.Clear(); SearchResults.Clear(); Tags.Clear(); Songs.Clear();
-                _daily.Clear(); _recent.Clear(); _loadedAt = default; _loadedAccount = account;
+                _daily.Clear(); _recent.Clear(); _loadedAt = default; _loadedContextKey = contextKey;
                 _previousRecommendationIds.Clear();
                 _recommendationTagCursor = 0;
             }
             if (DateTime.UtcNow - _loadedAt < TimeSpan.FromMinutes(10)) return;
             Status = "";
-            var api = await ApiAsync(token);
-            async Task PublishAsync<T>(Func<CancellationToken, Task<IReadOnlyList<T>>> read, Action<IReadOnlyList<T>> publish)
-            {
-                var rows = await ReadAsync(read, token);
-                token.ThrowIfCancellationRequested();
-                if (account == _source.PrimaryAccountId) publish(rows);
-            }
-            async Task<IReadOnlyList<DiscoveryPlaylist>> ReadRecommendationsAsync(CancellationToken request)
-            {
-                var rows = await ReadAsync(t => api.GetRecommendedAsync(IsLoggedIn, t), request);
-                return rows.Count == 0 && IsLoggedIn ? await ReadAsync(t => api.GetRecommendedAsync(false, t), request) : rows;
-            }
-            async Task ReadRecentSectionAsync()
-            {
-                var rows = await ReadRecentAsync(IsLoggedIn);
-                token.ThrowIfCancellationRequested();
-                if (account != _source.PrimaryAccountId) return;
-                _recent.Clear(); _recent.AddRange(rows);
-                if (_daily.Count == 0 && section == _songSectionRevision) ShowSongs(_recent.Take(5), "HomeRecent");
-            }
-            await Task.WhenAll(
-                PublishAsync(api.GetBannersAsync, rows => Replace(Banners, rows.Select(row => new HomeBannerItem(row, _playBanner)))),
-                PublishAsync(api.GetHotTagsAsync, rows => Replace(Tags, rows.Select(tag => new HomeTagItem(tag, _searchTag)))),
-                PublishAsync(ReadRecommendationsAsync, rows => PublishRecommendations(rows)),
-                IsLoggedIn ? PublishAsync(api.GetDailyTracksAsync, rows =>
-                {
-                    _daily.Clear(); _daily.AddRange(Project(rows, _source.SourceId));
-                    if (_daily.Count == 0 || section != _songSectionRevision) return;
-                    // 首页本来就并行读取日推，首次直接展开同一批歌曲。
-                    if (!_openedDailyThisSession || SongsTitle == ToolUtils.GetString("HomeDaily"))
-                        ShowDailySongs();
-                    else
-                        ShowSongs(_daily.Take(5), "HomeForYou");
-                }) : Task.CompletedTask,
-                ReadRecentSectionAsync());
-            token.ThrowIfCancellationRequested();
-            if (account != _source.PrimaryAccountId) return;
-            _loadedAt = Recommendations.Count > 0 ? DateTime.UtcNow : default;
-            if (Recommendations.Count == 0) Status = ToolUtils.GetString("HomeRequestFailed");
+
+            if (IsKugouActive)
+                await LoadKugouHomeAsync(contextKey, section, token);
+            else
+                await LoadNeteaseHomeAsync(contextKey, section, token);
         }
         finally { if (!token.IsCancellationRequested) IsBusy = false; }
     }
+
+    private async Task LoadNeteaseHomeAsync(string contextKey, int section, CancellationToken token)
+    {
+        var api = await ApiAsync(token);
+        async Task PublishAsync<T>(Func<CancellationToken, Task<IReadOnlyList<T>>> read, Action<IReadOnlyList<T>> publish)
+        {
+            var rows = await ReadAsync(read, token);
+            token.ThrowIfCancellationRequested();
+            if (string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) publish(rows);
+        }
+        async Task<IReadOnlyList<DiscoveryPlaylist>> ReadRecommendationsAsync(CancellationToken request)
+        {
+            var rows = await ReadAsync(t => api.GetRecommendedAsync(IsLoggedIn, t), request);
+            return rows.Count == 0 && IsLoggedIn ? await ReadAsync(t => api.GetRecommendedAsync(false, t), request) : rows;
+        }
+        async Task ReadRecentSectionAsync()
+        {
+            var rows = await ReadRecentAsync(allSources: true);
+            token.ThrowIfCancellationRequested();
+            if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
+            _recent.Clear(); _recent.AddRange(rows);
+            if (_daily.Count == 0 && section == _songSectionRevision) ShowSongs(_recent.Take(5), "HomeRecent");
+        }
+
+        await Task.WhenAll(
+            PublishAsync(api.GetBannersAsync, rows => Replace(Banners, rows.Select(row => new HomeBannerItem(row, _playBanner)))),
+            PublishAsync(api.GetHotTagsAsync, rows => Replace(Tags, rows.Select(tag => new HomeTagItem(tag, _searchTag)))),
+            PublishAsync(ReadRecommendationsAsync, rows => PublishNeteaseRecommendations(rows)),
+            IsLoggedIn ? PublishAsync(api.GetDailyTracksAsync, rows =>
+            {
+                _daily.Clear(); _daily.AddRange(ProjectNetease(rows, _source.SourceId));
+                if (_daily.Count == 0 || section != _songSectionRevision) return;
+                if (!_openedDailyThisSession || SongsTitle == ToolUtils.GetString("HomeDaily"))
+                    ShowDailySongs();
+                else
+                    ShowSongs(_daily.Take(5), "HomeForYou");
+            }) : Task.CompletedTask,
+            ReadRecentSectionAsync());
+
+        token.ThrowIfCancellationRequested();
+        if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
+        _loadedAt = Recommendations.Count > 0 ? DateTime.UtcNow : default;
+        if (Recommendations.Count == 0) Status = ToolUtils.GetString("HomeRequestFailed");
+    }
+
+    private async Task LoadKugouHomeAsync(string contextKey, int section, CancellationToken token)
+    {
+        Replace(Tags, KugouDefaultTags.Select(tag => new HomeTagItem(tag, _searchTag)));
+
+        async Task PublishAsync<T>(Func<CancellationToken, Task<IReadOnlyList<T>>> read, Action<IReadOnlyList<T>> publish)
+        {
+            var rows = await ReadAsync(read, token);
+            token.ThrowIfCancellationRequested();
+            if (string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) publish(rows);
+        }
+        async Task ReadRecentSectionAsync()
+        {
+            var rows = await ReadRecentAsync(allSources: true);
+            token.ThrowIfCancellationRequested();
+            if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
+            _recent.Clear(); _recent.AddRange(rows);
+            if (_daily.Count == 0 && section == _songSectionRevision) ShowSongs(_recent.Take(5), "HomeRecent");
+        }
+
+        await Task.WhenAll(
+            PublishAsync(_kugou.GetBannersAsync, rows => Replace(Banners, rows.Select(row => new HomeBannerItem(row, _playBanner)))),
+            PublishAsync(t => _kugou.GetRecommendedPlaylistsAsync(RecommendationCount, t), rows => PublishKugouRecommendations(rows)),
+            PublishAsync(_kugou.GetDailyRecommendAsync, rows =>
+            {
+                _daily.Clear();
+                _daily.AddRange(rows.Select(r => _kugou.ProjectTransientTrack(r)));
+                if (_daily.Count == 0 || section != _songSectionRevision) return;
+                if (!_openedDailyThisSession || SongsTitle == ToolUtils.GetString("HomeDaily"))
+                    ShowDailySongs();
+                else
+                    ShowSongs(_daily.Take(5), "HomeForYou");
+            }),
+            ReadRecentSectionAsync());
+
+        token.ThrowIfCancellationRequested();
+        if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
+        _loadedAt = Recommendations.Count > 0 ? DateTime.UtcNow : default;
+        if (Recommendations.Count == 0) Status = ToolUtils.GetString("HomeRequestFailed");
+    }
+
+    private async Task PlayBannerAsync(HomeBannerItem? item, CancellationToken token)
+    {
+        if (item is null) return;
+        if (item.IsKugou && item.KugouData is { } kugouBanner)
+        {
+            var tracks = await _kugou.GetRankTracksAsync(kugouBanner.RankId, 30, token);
+            token.ThrowIfCancellationRequested();
+            if (tracks.Count > 0)
+                await PlayAsync(tracks.Select(t => _kugou.ProjectTransientTrack(t)).ToArray(), true, token);
+            return;
+        }
+        if (item.NeteaseData is { } neteaseBanner && RequireActivePlatformLogin())
+        {
+            int scope = _source.SourceId;
+            var rows = await (await CatalogAsync(token)).GetTracksAsync([neteaseBanner.TargetId], token);
+            if (scope == _source.SourceId) await PlayAsync(ProjectNetease(rows, scope), true, token);
+        }
+    }
+
+    private async Task OpenDailyAsync(CancellationToken token)
+    {
+        if (IsKugouActive)
+        {
+            int revision = ++_songSectionRevision;
+            if (_daily.Count == 0)
+            {
+                var rows = await _kugou.GetDailyRecommendAsync(token);
+                token.ThrowIfCancellationRequested();
+                if (!IsKugouActive || revision != _songSectionRevision) return;
+                _daily.Clear();
+                _daily.AddRange(rows.Select(r => _kugou.ProjectTransientTrack(r)));
+            }
+            ShowDailySongs();
+            return;
+        }
+
+        if (!RequireActivePlatformLogin()) return;
+        int neteaseRev = ++_songSectionRevision;
+        int source = _source.SourceId;
+        if (_daily.Count == 0)
+        {
+            var rows = await (await ApiAsync(token)).GetDailyTracksAsync(token);
+            token.ThrowIfCancellationRequested();
+            if (source != _source.SourceId || neteaseRev != _songSectionRevision) return;
+            _daily.Clear();
+            _daily.AddRange(ProjectNetease(rows, source));
+        }
+        ShowDailySongs();
+    }
+
+    private async Task StartRadioAsync(CancellationToken token)
+    {
+        if (IsKugouActive)
+        {
+            var tracks = await _kugou.GetStyleRadioTracksAsync(token);
+            token.ThrowIfCancellationRequested();
+            if (tracks.Count > 0)
+                await PlayAsync(tracks.Select(t => _kugou.ProjectTransientTrack(t)).ToArray(), true, token);
+            return;
+        }
+        if (!RequireActivePlatformLogin()) return;
+        if (await _playback.StartRadioAsync(token) && _app.CanPublishState)
+            _navigation.ShowPlayingDetail();
+    }
+
+    private async Task OpenFavoritesAsync(CancellationToken token)
+    {
+        int revision = ++_songSectionRevision;
+        if (IsKugouActive)
+        {
+            if (!_kugou.IsLoggedIn)
+            {
+                ShowSongs(_app.SongsSource.Where(m => !m.IsRemote && m.IsFavorite).Take(200), "HomeFavorites");
+                return;
+            }
+            var folders = await _kugouLibrary.GetPlaylistFoldersAsync();
+            token.ThrowIfCancellationRequested();
+            if (!IsKugouActive || revision != _songSectionRevision) return;
+            var favFolder = folders.FirstOrDefault(f => f.SourceId == _kugou.SourceId
+                && (f.Name.Contains("我喜欢", StringComparison.Ordinal) || f.Name.Contains("收藏", StringComparison.Ordinal)))
+                ?? folders.FirstOrDefault(f => f.SourceId == _kugou.SourceId);
+            if (favFolder is not null)
+            {
+                var songs = _app.SongsSource.Where(m => !m.IsDetached && favFolder.Matches(m)).Take(200).ToList();
+                ShowSongs(songs, "HomeFavorites");
+                return;
+            }
+            ShowSongs(_app.SongsSource.Where(m => !m.IsDetached && m.SourceId == _kugou.SourceId).Take(200), "HomeFavorites");
+            return;
+        }
+
+        if (!_source.IsLoggedIn)
+        {
+            ShowSongs(_app.SongsSource.Where(m => !m.IsRemote && m.IsFavorite).Take(200), "HomeFavorites");
+            return;
+        }
+        int scope = _source.SourceId;
+        var rows = await (await ApiAsync(token)).GetLikedTracksAsync(_source.Account!.ProfileUserId, token);
+        token.ThrowIfCancellationRequested();
+        if (scope == _source.SourceId && revision == _songSectionRevision)
+            ShowSongs(ProjectNetease(rows, scope), "HomeFavorites");
+    }
+
+    private async Task OpenRecentAsync(CancellationToken token)
+    {
+        int revision = ++_songSectionRevision;
+        var rows = await ReadRecentAsync(allSources: true);
+        token.ThrowIfCancellationRequested();
+        if (revision != _songSectionRevision) return;
+        _recent.Clear(); _recent.AddRange(rows); ShowSongs(_recent, "HomeRecent");
+    }
+
     private async Task RefreshRecommendationsAsync(CancellationToken token)
     {
         if (IsBusy) return;
         IsBusy = true;
-        int account = _source.PrimaryAccountId;
-        bool personal = _source.IsLoggedIn;
-        var currentIds = Recommendations.Select(item => item.Data.Playlist.Id).ToHashSet();
+        string contextKey = CurrentContextKey();
+        var currentIds = Recommendations.Select(item => item.UniqueId).ToHashSet();
         try
         {
+            if (IsKugouActive)
+            {
+                string tag = KugouDefaultTags[_recommendationTagCursor % KugouDefaultTags.Length];
+                int page = (_recommendationTagCursor / KugouDefaultTags.Length % 3) + 1;
+                _recommendationTagCursor++;
+                var rows = await ReadAsync(t => _kugou.SearchPlaylistsAsync(tag, page, RecommendationCount + 6, t), token);
+                token.ThrowIfCancellationRequested();
+                if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
+                var candidates = rows.Where(r => !currentIds.Contains("kugou:" + r.GlobalCollectionId)).ToArray();
+                if (candidates.Length == 0)
+                {
+                    if (Notice.Length == 0)
+                        ShowNotice(ToolUtils.GetString("HomeNoNewPlaylistRecommendations"), null, false, token);
+                    return;
+                }
+                PublishKugouRecommendations(candidates.Take(RecommendationCount));
+                _previousRecommendationIds = currentIds;
+                return;
+            }
+
+            bool personal = _source.IsLoggedIn;
             var api = await ApiAsync(token);
             token.ThrowIfCancellationRequested();
-            if (account != _source.PrimaryAccountId) return;
+            if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
 
-            // The featured feed can stay stable. Also read a rotating category using the playlist search.
             var batches = await Task.WhenAll(
                 ReadAsync(t => api.GetRecommendedAsync(personal, t, limit: 36), token),
                 ReadRecommendationCategoryAsync(api, token));
             token.ThrowIfCancellationRequested();
-            if (account != _source.PrimaryAccountId) return;
+            if (!string.Equals(contextKey, CurrentContextKey(), StringComparison.Ordinal)) return;
 
-            var candidates = batches.SelectMany(static batch => batch)
-                .Where(row => !currentIds.Contains(row.Playlist.Id))
+            var neteaseCandidates = batches.SelectMany(static batch => batch)
+                .Where(row => !currentIds.Contains("netease:" + row.Playlist.Id))
                 .DistinctBy(static row => row.Playlist.Id)
                 .ToArray();
-            if (candidates.Length == 0)
+            if (neteaseCandidates.Length == 0)
             {
                 if (Notice.Length == 0)
                     ShowNotice(ToolUtils.GetString("HomeNoNewPlaylistRecommendations"), null, false, token);
                 return;
             }
-
-            // Prefer playlists absent from the last two displays. Keep the current display excluded
-            // even when the provider only returns enough new material for a short batch.
-            var next = candidates.OrderBy(row => _previousRecommendationIds.Contains(row.Playlist.Id))
+            var next = neteaseCandidates.OrderBy(row => _previousRecommendationIds.Contains("netease:" + row.Playlist.Id))
                 .Take(RecommendationCount);
-            PublishRecommendations(next);
+            PublishNeteaseRecommendations(next);
             _previousRecommendationIds = currentIds;
         }
         finally { if (!token.IsCancellationRequested) IsBusy = false; }
     }
 
-    private async Task<IReadOnlyList<DiscoveryPlaylist>> ReadRecommendationCategoryAsync(DiscoveryApi api, CancellationToken token)
+    private async Task<IReadOnlyList<DiscoveryPlaylist>> ReadRecommendationCategoryAsync(NeteaseDiscoveryApi api, CancellationToken token)
     {
         IReadOnlyList<string> categories = Tags.Count > 0 ? Tags.Select(tag => tag.Title).ToArray()
             : await ReadAsync(api.GetHotTagsAsync, token);
@@ -352,8 +644,12 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         return await ReadAsync(t => api.SearchPlaylistsAsync(category, offset, t), token);
     }
 
-    private void PublishRecommendations(IEnumerable<DiscoveryPlaylist> rows)
+    private void PublishNeteaseRecommendations(IEnumerable<DiscoveryPlaylist> rows)
         => Replace(Recommendations, rows.DistinctBy(static row => row.Playlist.Id)
+            .Select(row => new HomePlaylistItem(row, _collect, _playPlaylist)));
+
+    private void PublishKugouRecommendations(IEnumerable<KugouPlaylist> rows)
+        => Replace(Recommendations, rows.DistinctBy(static row => row.GlobalCollectionId)
             .Select(row => new HomePlaylistItem(row, _collect, _playPlaylist)));
 
     private async Task<List<Music>> ReadRecentAsync(bool allSources)
@@ -367,14 +663,14 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
             if (track is not { IsDetached: false } || track.SourceId != entry.SourceId ||
                 !string.Equals(track.Path, entry.Path, StringComparison.OrdinalIgnoreCase))
             {
-                if (!NeteaseLibraryService.IsNeteasePath(entry.Path)) continue;
+                if (!NeteaseLibraryService.IsNeteasePath(entry.Path) && !KugouLibraryService.IsKugouPath(entry.Path))
+                    continue;
                 track = entry.ToTemporaryTrack();
             }
             if (paths.Add(track.Path)) rows.Add(track);
             if (rows.Count == 30) return rows;
         }
 
-        // Keep previously recorded history available as the new start-based list fills up.
         try
         {
             var previous = await _database.GetDbConnection().QueryAsync<Music>("""
@@ -407,16 +703,37 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         _search?.Cancel();
         var request = CancellationTokenSource.CreateLinkedTokenSource(token); _search = request;
         int version = ++_requestVersion;
-        if (!more) { _searchOffset = 0; SearchResults.Clear(); }
+        if (!more) { _searchOffset = 0; _kugouSearchPage = 1; SearchResults.Clear(); }
         IsSearching = true; IsSearchOpen = true; HasMore = false; Status = "";
         try
         {
-            var rows = await (await ApiAsync(request.Token)).SearchPlaylistsAsync(query, _searchOffset, request.Token);
+            if (IsKugouActive)
+            {
+                var rows = await _kugou.SearchPlaylistsAsync(query, _kugouSearchPage, 20, request.Token);
+                request.Token.ThrowIfCancellationRequested();
+                if (version != _requestVersion) return;
+                foreach (var row in rows)
+                {
+                    string uid = "kugou:" + row.GlobalCollectionId;
+                    if (!SearchResults.Any(item => item.UniqueId == uid))
+                        SearchResults.Add(new(row, _collect, _playPlaylist, isSearchResult: true));
+                }
+                _kugouSearchPage++;
+                HasMore = rows.Count >= 20;
+                if (SearchResults.Count == 0) Status = ToolUtils.GetString("HomeNoResults");
+                return;
+            }
+
+            var neteaseRows = await (await ApiAsync(request.Token)).SearchPlaylistsAsync(query, _searchOffset, request.Token);
             request.Token.ThrowIfCancellationRequested();
             if (version != _requestVersion) return;
-            foreach (var row in rows)
-                if (!SearchResults.Any(item => item.Data.Playlist.Id == row.Playlist.Id)) SearchResults.Add(new(row, _collect, _playPlaylist, isSearchResult: true));
-            _searchOffset += rows.Count; HasMore = rows.Count == 24;
+            foreach (var row in neteaseRows)
+            {
+                string uid = "netease:" + row.Playlist.Id;
+                if (!SearchResults.Any(item => item.UniqueId == uid))
+                    SearchResults.Add(new(row, _collect, _playPlaylist, isSearchResult: true));
+            }
+            _searchOffset += neteaseRows.Count; HasMore = neteaseRows.Count == 24;
             if (SearchResults.Count == 0) Status = ToolUtils.GetString("HomeNoResults");
         }
         catch (OperationCanceledException) when (request.IsCancellationRequested) { }
@@ -425,16 +742,27 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
 
     private async Task CollectAsync(HomePlaylistItem? item, CancellationToken token)
     {
-        if (item is null || !RequireLogin()) return;
+        if (item is null || !RequireActivePlatformLogin()) return;
         Status = "";
         _notice?.Cancel();
         SetNotice(ToolUtils.GetString("HomeAdding"), null, item.IsSearchResult);
         try
         {
-            int source = await _source.SaveDiscoveryPlaylistLocallyAsync(item.Data.Playlist, token);
-            token.ThrowIfCancellationRequested();
-            Status = "";
-            ShowNotice(ToolUtils.GetString("HomeAdded"), (source, item.Data.Playlist.Id), item.IsSearchResult, token);
+            if (item.IsKugou && item.KugouData is { } kugouPlaylist)
+            {
+                int source = await _kugou.SaveDiscoveryPlaylistLocallyAsync(kugouPlaylist, token);
+                token.ThrowIfCancellationRequested();
+                Status = "";
+                ShowNotice(ToolUtils.GetString("HomeAdded"), new(source, 0, kugouPlaylist.GlobalCollectionId), item.IsSearchResult, token);
+                return;
+            }
+            if (item.NeteaseData is { } neteaseData)
+            {
+                int source = await _source.SaveDiscoveryPlaylistLocallyAsync(neteaseData.Playlist, token);
+                token.ThrowIfCancellationRequested();
+                Status = "";
+                ShowNotice(ToolUtils.GetString("HomeAdded"), new(source, neteaseData.Playlist.Id, null), item.IsSearchResult, token);
+            }
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
         catch (Exception ex)
@@ -443,12 +771,22 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
             ShowNotice(ToolUtils.GetString("HomeCollectFailed"), null, item.IsSearchResult, token);
         }
     }
+
+    private Task JumpToNoticeTargetAsync()
+    {
+        if (_noticeTarget is not { } target) return Task.CompletedTask;
+        if (!string.IsNullOrWhiteSpace(target.KugouPlaylistId))
+            return _navigation.ShowKugouPlaylistAsync(target.SourceId, target.KugouPlaylistId);
+        return _navigation.ShowNeteasePlaylistAsync(target.SourceId, target.NeteasePlaylistId);
+    }
+
     private void NotifyNoticePlacement()
     {
         OnPropertyChanged(nameof(ShowRecommendationNotice));
         OnPropertyChanged(nameof(ShowSearchNotice));
     }
-    private void SetNotice(string message, (int SourceId, long PlaylistId)? target, bool isSearch)
+
+    private void SetNotice(string message, NoticeTarget? target, bool isSearch)
     {
         _noticeIsSearch = isSearch;
         _noticeTarget = target;
@@ -456,7 +794,8 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         Notice = message;
         NotifyNoticePlacement();
     }
-    private void ShowNotice(string message, (int SourceId, long PlaylistId)? target, bool isSearch, CancellationToken token)
+
+    private void ShowNotice(string message, NoticeTarget? target, bool isSearch, CancellationToken token)
     {
         SetNotice(message, target, isSearch);
         _notice?.Cancel(); var notice = CancellationTokenSource.CreateLinkedTokenSource(token); _notice = notice;
@@ -469,8 +808,9 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         });
     }
 
-    private List<Music> Project(IEnumerable<NeteaseTrack> rows, int scope) => rows.Select(row =>
+    private static List<Music> ProjectNetease(IEnumerable<NeteaseTrack> rows, int scope) => rows.Select(row =>
         NeteaseLibraryService.ProjectTrack(scope, row)).ToList();
+
     private void ShowDailySongs()
     {
         _openedDailyThisSession = true;
@@ -482,24 +822,36 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         SongsTitle = ToolUtils.GetString(title);
         Replace(Songs, songs.Select(music => new HomeSongItem(music, _playSong)));
     }
+
     private async Task PlayPlaylistAsync(HomePlaylistItem? item, CancellationToken token)
     {
-        if (item is null || !RequireLogin()) return;
-        int scope = _source.SourceId;
-        var catalog = await CatalogAsync(token);
-        var ids = await catalog.GetPlaylistTrackIdsAsync(item.Data.Playlist.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), token);
-        List<Music> songs = [];
-        foreach (var batch in ids.Chunk(500))
+        if (item is null) return;
+        if (item.IsKugou && item.KugouData is { } kugouPlaylist)
         {
+            var tracks = await _kugou.GetPlaylistTracksAsync(kugouPlaylist.GlobalCollectionId, 200, token);
             token.ThrowIfCancellationRequested();
-            if (scope != _source.SourceId || !_source.IsLoggedIn) return;
-            var tracks = await catalog.GetTracksAsync(batch, token);
-            var byId = tracks.ToDictionary(track => track.Id);
-            foreach (string id in batch)
-                if (byId.TryGetValue(id, out var track)) songs.Add(NeteaseLibraryService.ProjectTrack(scope, track));
+            var songs = tracks.Select(t => _kugou.ProjectTransientTrack(t)).ToList();
+            if (songs.Count > 0) await PlayAsync(songs, false, token);
+            return;
         }
-        token.ThrowIfCancellationRequested();
-        if (scope == _source.SourceId && _source.IsLoggedIn) await PlayAsync(songs, false, token);
+        if (item.NeteaseData is { } neteaseData && RequireActivePlatformLogin())
+        {
+            int scope = _source.SourceId;
+            var catalog = await CatalogAsync(token);
+            var ids = await catalog.GetPlaylistTrackIdsAsync(neteaseData.Playlist.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), token);
+            List<Music> songs = [];
+            foreach (var batch in ids.Chunk(500))
+            {
+                token.ThrowIfCancellationRequested();
+                if (scope != _source.SourceId || !_source.IsLoggedIn) return;
+                var tracks = await catalog.GetTracksAsync(batch, token);
+                var byId = tracks.ToDictionary(track => track.Id);
+                foreach (string id in batch)
+                    if (byId.TryGetValue(id, out var track)) songs.Add(NeteaseLibraryService.ProjectTrack(scope, track));
+            }
+            token.ThrowIfCancellationRequested();
+            if (scope == _source.SourceId && _source.IsLoggedIn) await PlayAsync(songs, false, token);
+        }
     }
 
     private async Task PlayAsync(IReadOnlyList<Music> songs, bool expand, CancellationToken token)
@@ -513,13 +865,22 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         token.ThrowIfCancellationRequested();
         if (expand && _app.CanPublishState) _navigation.ShowPlayingDetail();
     }
+
     private static void Replace<T>(ObservableCollection<T> target, IEnumerable<T> items)
     {
         target.Clear(); foreach (var item in items) target.Add(item);
     }
+
     internal static BitmapImage? Cover(string? url)
     {
-        string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 400);
+        string normalized = NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 400);
+        return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
+            && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
+    }
+
+    internal static BitmapImage? KugouCover(string? url)
+    {
+        string normalized = KugouCoverDownloader.NormalizeCoverUrl(url, 400);
         return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
             && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
     }
@@ -527,16 +888,18 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
     /// <summary>横幅轮播保留原图宽高比（不追加方形 param=400y400 裁切），仅将 music.126.net 升级为 HTTPS。</summary>
     internal static BitmapImage? BannerCover(string? url)
     {
-        string normalized = Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 0);
+        string normalized = NeteaseCoverDownloader.NormalizeCoverUrl(url ?? string.Empty, 0);
         return Uri.TryCreate(normalized, UriKind.Absolute, out var uri)
             && uri.Scheme is "https" or "http" ? new BitmapImage(uri) : null;
     }
 
-    private void UpdateAccountAvatar(string? rawUrl)
+    private void UpdateAccountAvatar(string? rawUrl, bool isKugou)
     {
         string normalized = string.IsNullOrWhiteSpace(rawUrl)
             ? ""
-            : Services.Netease.NeteaseCoverDownloader.NormalizeCoverUrl(rawUrl, 128);
+            : isKugou
+                ? KugouCoverDownloader.NormalizeCoverUrl(rawUrl, 128)
+                : NeteaseCoverDownloader.NormalizeCoverUrl(rawUrl, 128);
         if (string.Equals(_accountAvatarUrl, normalized, StringComparison.Ordinal)) return;
         _accountAvatarUrl = normalized;
         AccountAvatar = Uri.TryCreate(normalized, UriKind.Absolute, out var uri)

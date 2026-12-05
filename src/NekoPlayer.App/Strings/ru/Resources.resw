@@ -1676,7 +1676,7 @@
     <value>Чем выше Q, тем уже полоса; чем ниже — тем шире. Диапазон: 0,1–20. По умолчанию: 1.</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>Звуковые эффекты</value>
+    <value>Качество и эффекты</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>Эквалайзер</value>
@@ -2661,7 +2661,7 @@
     <value>Плейлисты NetEase</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>Кэш NetEase</value>
+    <value>Мой кэш</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>Открыть папку кэша</value>
@@ -2709,7 +2709,7 @@
     <value>Добавлено в очередь кэширования</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>Открыть кэш NetEase</value>
+    <value>Открыть «Мой кэш»</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>Нет задач кэширования</value>
@@ -2917,7 +2917,7 @@
   <data name="OutputModeLabel" xml:space="preserve"><value>Режим вывода</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>Загрузки и кэш</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>Папка загрузок</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Новые загрузки сохраняются в NeteaseCache. Старые файлы остаются на месте и в библиотеке.</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Новые кэшированные треки сохраняются в выбранной папке и отображаются вместе в «Моём кэше»; существующие файлы сохраняются.</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>Изменить папку</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>Показать в библиотеке</value></data>
@@ -3204,5 +3204,83 @@
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>Глобальные горячие клавиши отключены. Сначала включите их переключатель.</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>Kugou Music</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>Ошибка запроса Kugou Music. Проверьте сеть и повторите попытку.</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>Выполнен вход в Kugou Music</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>Вход в Kugou Music не выполнен</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>«{0}» назначен основным аккаунтом Kugou</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>Синхронизация плейлистов Kugou для «{0}»…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>Синхронизация завершена, добавлено треков Kugou: {0}</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>Сессия Kugou истекла. Отсканируйте QR-код для повторного входа.</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>Отсканируйте QR-код в приложении Kugou Music для входа.</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>Ожидание сканирования в приложении Kugou Music…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>Неофициальная сторонняя интеграция. Используются только стандартные аудиопотоки без обхода DRM и VIP-ограничений.</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>Аккаунт Kugou Music ещё не добавлен. Нажмите «Добавить аккаунт» выше, чтобы войти и синхронизировать плейлисты.</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>Основной аккаунт Kugou: определяет права воспроизведения Kugou и главную страницу Kugou.</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>Kugou онлайн</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>Все</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>NetEase</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>Kugou</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>Главная следует за: {0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>Обновить аккаунт</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>Аккаунт Kugou и статус VIP обновлены</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>Этот трек Kugou требует Kugou VIP или доступен только для предпрослушивания.</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>Для этого трека Kugou нет доступного стандартного аудиопотока.</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>Нет входа в {0}. Войдите в разделе «Источники», чтобы искать здесь.</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>Макс. качество онлайн-воспроизведения</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>Предпочитаемое максимальное качество для онлайн-треков (NetEase / Kugou). При отсутствии прав или поддержки автоматически снижается для стабильного воспроизведения.</value>
   </data>
 </root>

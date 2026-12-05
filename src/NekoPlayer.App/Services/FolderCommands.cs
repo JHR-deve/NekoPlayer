@@ -27,7 +27,7 @@ namespace WinUIMusicPlayer.Services
         public static IAsyncRelayCommand<FolderBrowserNode> RemovePlaylistCommand { get; } =
             new AsyncRelayCommand<FolderBrowserNode>(node =>
                 App.Services.GetRequiredService<FolderViewModel>().RemovePlaylistAsync(node),
-                node => node is { IsNeteasePlaylist: true } && !LibraryOperationGate.IsBusy);
+                node => node is { IsCloudPlaylist: true } && !LibraryOperationGate.IsBusy);
 
         private static async Task RemoveCloudSourceAsync(FolderBrowserNode? node)
         {
@@ -39,6 +39,7 @@ namespace WinUIMusicPlayer.Services
             if (!await DialogHelper.ShowConfirmAsync(App.MainWindow.Content.XamlRoot, "CloudSourceRemoveTitle", message))
                 return;
             if (node.IsNetease) await database.RemoveNeteaseSourceTracksAsync(sourceId);
+            else if (node.IsKugou) await database.RemoveKugouSourceTracksAsync(sourceId);
             else await database.RemoveWebDavSourceAsync(sourceId);
             await database.Sources.RemoveAsync(sourceId);
             var app = App.Services.GetRequiredService<AppViewModel>();

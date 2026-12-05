@@ -477,6 +477,56 @@ namespace WinUIMusicPlayer.Utils
             return picture;
         }
 
+        private static async Task<byte[]> GetKugouCover(Music music, CancellationToken token)
+        {
+            if (!string.IsNullOrEmpty(AppSettings.MusicCoverCache) && !string.IsNullOrEmpty(music.ImageHash))
+            {
+                string cached = GetRawCachePath(music.ImageHash);
+                var cachedBytes = await ReadCacheFileSafeAsync(cached, token);
+                if (cachedBytes is { Length: > 0 })
+                    return cachedBytes;
+            }
+            var database = App.Services.GetRequiredService<MusicDatabaseService>();
+            string coverUrl = music.RemoteCoverUrl;
+            if (string.IsNullOrWhiteSpace(coverUrl) && music.Id > 0)
+            {
+                var info = await database.GetDbConnection().Table<Model.KugouTrackInfo>()
+                    .Where(t => t.MusicId == music.Id).FirstOrDefaultAsync();
+                coverUrl = info?.CoverUrl ?? "";
+            }
+            if (string.IsNullOrWhiteSpace(coverUrl)) return [];
+            byte[] picture;
+            try
+            {
+                picture = await Services.Kugou.KugouCoverDownloader.GetAsync(coverUrl, token);
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+            catch (Exception ex)
+            {
+                _logger.LogWarning(ex, "酷狗封面下载失败: {MusicId}", music.Id);
+                return [];
+            }
+            token.ThrowIfCancellationRequested();
+            if (picture.Length == 0) return [];
+            Span<byte> hashSpan = stackalloc byte[8];
+            System.Buffers.Binary.BinaryPrimitives.WriteUInt64LittleEndian(hashSpan, XxHash64.HashToUInt64(picture));
+            string imageHash = Convert.ToHexString(hashSpan);
+            if (music.ImageHash != imageHash)
+            {
+                await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
+                {
+                    token.ThrowIfCancellationRequested();
+                    music.ImageHash = imageHash;
+                });
+                if (music.Id > 0) await database.UpdateMusicInfo(music);
+            }
+            if (!string.IsNullOrEmpty(AppSettings.MusicCoverCache))
+            {
+                await WriteCacheFileAtomicallyAsync(GetRawCachePath(imageHash), picture, token);
+            }
+            return picture;
+        }
+
         public static async Task<byte[]> GetRawImage(
             Music music,
             bool isManual = false,
@@ -487,9 +537,12 @@ namespace WinUIMusicPlayer.Utils
                 return await File.ReadAllBytesAsync(music.CoverOverridePath, cancellationToken);
             if (music.IsRemote)
             {
-                // 远程封面按来源类型分流：WebDAV 走目录读取，网易云走 CDN 图片地址。
-                if (Services.PlaybackRoute.KindOf(music) == MusicSourceKind.Netease)
+                // 远程封面按来源类型分流：WebDAV 走目录读取，网易云与酷狗走各自 CDN 图片地址。
+                var kind = Services.PlaybackRoute.KindOf(music);
+                if (kind == MusicSourceKind.Netease)
                     return await GetNeteaseCover(music, cancellationToken);
+                if (kind == MusicSourceKind.Kugou)
+                    return await GetKugouCover(music, cancellationToken);
                 var remotePicture = await App.Services.GetRequiredService<WebDavLibraryService>()
                     .ReadCoverAsync(music, cancellationToken);
                 cancellationToken.ThrowIfCancellationRequested();

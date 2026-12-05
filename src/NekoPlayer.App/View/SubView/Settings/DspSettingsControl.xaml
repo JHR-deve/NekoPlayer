@@ -13,6 +13,21 @@
                     IsOpen="{x:Bind ViewModel.InfoOpen, Mode=OneWay}"
                     Message="{x:Bind ViewModel.InfoMessage, Mode=OneWay}"
                     Visibility="{x:Bind tool:BindUtils.BoolToVisibilityConverter(ViewModel.InfoOpen), Mode=OneWay}" />
+                <controls:SettingsCard
+                    Header="{x:Bind tool:ToolUtils.GetString('OnlinePlaybackQualityHeader')}"
+                    Description="{x:Bind tool:ToolUtils.GetString('OnlinePlaybackQualityDescription')}">
+                    <ComboBox
+                        x:Name="OnlinePlaybackQualityComboBox"
+                        MinWidth="160"
+                        AutomationProperties.Name="{x:Bind tool:ToolUtils.GetString('OnlinePlaybackQualityHeader')}"
+                        SelectedIndex="{x:Bind ViewModel.OnlinePlaybackQualityIndex, Mode=TwoWay}">
+                        <ComboBoxItem Content="{x:Bind tool:ToolUtils.GetString('NeteaseCacheQualityHighest')}" />
+                        <ComboBoxItem Content="Hi-Res" />
+                        <ComboBoxItem Content="{x:Bind tool:ToolUtils.GetString('NeteaseCacheQualityLossless')}" />
+                        <ComboBoxItem Content="{x:Bind tool:ToolUtils.GetString('NeteaseCacheQualityHigh')}" />
+                        <ComboBoxItem Content="{x:Bind tool:ToolUtils.GetString('NeteaseCacheQualityStandard')}" />
+                    </ComboBox>
+                </controls:SettingsCard>
                 <controls:SettingsCard Header="{x:Bind tool:ToolUtils.GetString('GaplessPlayback')}"
                     Description="{x:Bind tool:ToolUtils.GetString('GaplessPlaybackDescription')}">
                     <ToggleSwitch MinWidth="0" IsOn="{x:Bind ViewModel.GaplessPlayback, Mode=TwoWay}"

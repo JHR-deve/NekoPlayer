@@ -52,6 +52,19 @@ namespace WinUIMusicPlayer.Model
                 if (SetProperty(ref field, value)) OnPropertyChanged(nameof(HasLocalCache));
             }
         }
+        /// <summary>本地缓存文件来源平台（仅我的缓存目录内曲目有值），用于歌单库筛选与平台角标。</summary>
+        [Ignore] public MusicSourceKind? CachePlatform
+        {
+            get;
+            internal set
+            {
+                if (!SetProperty(ref field, value)) return;
+                OnPropertyChanged(nameof(IsCachedNetease));
+                OnPropertyChanged(nameof(IsCachedKugou));
+            }
+        }
+        [Ignore] public bool IsCachedNetease => CachePlatform == MusicSourceKind.Netease;
+        [Ignore] public bool IsCachedKugou => CachePlatform == MusicSourceKind.Kugou;
         [Ignore] public bool HasLocalCache => IsRemoteCached || HasNeteaseCache;
 
         /// <summary>WebDAV 来源最近一次连通性检查失败；仅运行时状态，不写入数据库。</summary>

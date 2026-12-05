@@ -65,6 +65,8 @@ namespace WinUIMusicPlayer.Model
             LyricsFontWeight = 700,
             NeteaseCacheFormat = "mp4",
             NeteaseCacheQuality = "highest",
+            OnlinePlaybackQuality = "highest",
+            HomeActivePlatform = "Netease",
             CharFloatAmount = 6.0,
             CharScaleAmount = 110.0,
             GlowAmount = 6.5,
@@ -193,6 +195,8 @@ namespace WinUIMusicPlayer.Model
         public string[] NeteaseCacheLocations { get; set; } = [];
         public string NeteaseCacheFormat { get; set; } = "mp4";
         public string NeteaseCacheQuality { get; set; } = "highest";
+        public string OnlinePlaybackQuality { get; set; } = "highest";
+        public string HomeActivePlatform { get; set; } = "Netease";
         public bool UseImageDominantTheme { get; set; } = false;
         public bool EnableLightWave { get; set; } = true;
         public int PaletteAlgorithm { get; set; } = 0;

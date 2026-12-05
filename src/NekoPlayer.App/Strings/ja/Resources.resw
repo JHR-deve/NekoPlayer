@@ -1676,7 +1676,7 @@
     <value>Q が大きいほど帯域が狭く、小さいほど広くなります。範囲: 0.1～20、既定値: 1。</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>音響効果</value>
+    <value>音質とエフェクト</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>イコライザー</value>
@@ -2661,7 +2661,7 @@
     <value>NetEase プレイリスト</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>NetEase キャッシュ</value>
+    <value>マイキャッシュ</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>キャッシュフォルダーを開く</value>
@@ -2709,7 +2709,7 @@
     <value>キャッシュ一覧に追加しました</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>NetEase のキャッシュを表示</value>
+    <value>マイキャッシュへ</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>キャッシュタスクはありません</value>
@@ -2917,7 +2917,7 @@
   <data name="OutputModeLabel" xml:space="preserve"><value>出力モード</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>ダウンロードとキャッシュ</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>保存フォルダー</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>新規ダウンロードは選択先の NeteaseCache に保存します。既存ファイルは移動せずライブラリに表示します。</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>新しいキャッシュは選択したフォルダー内に保存され、プレイリスト庫の「マイキャッシュ」に統合表示されます。既存ファイルは保持されます。</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>保存先を変更</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>フォルダーを開く</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>ライブラリで表示</value></data>
@@ -3204,5 +3204,83 @@
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>グローバルショートカットが無効です。先にスイッチをオンにしてください。</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>網易雲音楽</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>酷狗音楽 (Kugou)</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>酷狗音楽のリクエストに失敗しました。ネットワークを確認して再試行してください。</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>酷狗音楽にサインイン済み</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>酷狗音楽に未サインイン</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>「{0}」を酷狗メインアカウントに設定しました</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>「{0}」の酷狗プレイリストを同期中…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>同期完了、酷狗トラックを {0} 曲追加しました</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>酷狗のセッション期限が切れました。再度QRログインしてください。</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>酷狗音楽アプリで下のQRコードをスキャンしてログインしてください。</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>酷狗音楽アプリでのスキャンを待機中…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>非公式のサードパーティ連携です。通常ストリームのみを使用し、著作権・VIP制限の回避は行いません。</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>酷狗音楽アカウントが未登録です。右上の「アカウントを追加」からQRログインするとプレイリスト同期や横断検索が利用できます。</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>酷狗メインアカウント：酷狗の再生権限およびホームの酷狗ビューに使用されます。</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>酷狗オンライン</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>すべて</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>網易雲</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>酷狗</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>ホーム連携中：{0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>アカウント更新</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>酷狗アカウントとVIP状態を更新しました</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>この酷狗トラックはVIP限定または試聴のみのためフル再生できません。</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>この酷狗トラックの再生可能な通常ストリームが取得できませんでした。</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>{0}に未ログインです。「ソース」からログインすると検索できます</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>オンライン再生の最高音質</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>オンライン楽曲（網易雲 / 酷狗）で優先する最高音質を選択します。アカウント権限や楽曲が非対応の場合は再生可能な音質へ自動降格します。</value>
   </data>
 </root>

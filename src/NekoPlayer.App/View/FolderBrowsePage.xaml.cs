@@ -21,12 +21,12 @@ public sealed partial class FolderBrowsePage : Page
     {
         if (sender is not FrameworkElement { DataContext: FolderBrowserNode node } row) return;
         e.Handled = true;
-        if (!node.IsCloudRoot && !node.IsNeteasePlaylist) return;
+        if (!node.IsCloudRoot && !node.IsCloudPlaylist) return;
         var item = new MenuFlyoutItem
         {
-            Text = Utils.ToolUtils.GetString(node.IsNeteasePlaylist ? "LocalPlaylistRemoveAction" : "CloudSourceRemoveAction"),
+            Text = Utils.ToolUtils.GetString(node.IsCloudPlaylist ? "LocalPlaylistRemoveAction" : "CloudSourceRemoveAction"),
             Icon = new FontIcon { Glyph = "\uE74D" },
-            Command = node.IsNeteasePlaylist ? node.RemovePlaylistCommand : node.RemoveCloudSourceCommand,
+            Command = node.IsCloudPlaylist ? node.RemovePlaylistCommand : node.RemoveCloudSourceCommand,
             CommandParameter = node,
         };
         var flyout = new MenuFlyout();

@@ -12,6 +12,8 @@ public static class WebDavText
         "InvalidAddress" or "InvalidResource" or "InvalidRedirect" => "WebDavAddressError",
         "NameRequired" or "NameExists" => "WebDavNameError",
         "ResourceMissing" or "SourceUnavailable" => "WebDavMissingError",
+        "KugouVipRequired" => "KugouVipRequiredError",
+        "KugouTrackUnavailable" => "KugouTrackUnavailableError",
         "ResourceChanged" => "WebDavChangedError",
         "RangeNotSupported" => "WebDavRangeError",
         "Cancelled" => "WebDavCancelled",

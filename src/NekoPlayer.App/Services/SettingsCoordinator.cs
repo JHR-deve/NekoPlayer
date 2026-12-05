@@ -61,6 +61,8 @@ public sealed class SettingsCoordinator(AppState state, MusicDatabaseService dat
             case nameof(state.Preferences.WindowBackgroundBlurAmount):
             case nameof(GeneralPreferencesState.NeteaseCacheFormat):
             case nameof(GeneralPreferencesState.NeteaseCacheQuality):
+            case nameof(GeneralPreferencesState.OnlinePlaybackQuality):
+            case nameof(GeneralPreferencesState.HomeActivePlatform):
             case nameof(GeneralPreferencesState.AutoCheckUpdates):
             case nameof(GeneralPreferencesState.SkippedUpdateVersion):
                 if (state.Lifecycle.IsReady)

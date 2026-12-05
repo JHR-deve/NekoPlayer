@@ -1676,7 +1676,7 @@
     <value>Un Q mayor estrecha la banda; uno menor la amplía. Rango: 0,1–20. Predeterminado: 1.</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>Efectos de audio</value>
+    <value>Calidad y efectos</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>Ecualizador</value>
@@ -2661,7 +2661,7 @@ Consulta el registro para ver todos los detalles.</value></data>
     <value>Listas de NetEase</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>Caché de NetEase</value>
+    <value>Mi caché</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>Abrir carpeta de caché</value>
@@ -2709,7 +2709,7 @@ Consulta el registro para ver todos los detalles.</value></data>
     <value>Añadido a la cola de caché</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>Ver la caché de NetEase</value>
+    <value>Ir a Mi caché</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>No hay tareas de caché</value>
@@ -2917,7 +2917,7 @@ Consulta el registro para ver todos los detalles.</value></data>
   <data name="OutputModeLabel" xml:space="preserve"><value>Modo de salida</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>Descargas y caché</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>Carpeta de descargas</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Las nuevas descargas se guardan en NeteaseCache. Los archivos existentes permanecen en la biblioteca.</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Las nuevas pistas en caché se guardan en la carpeta elegida y se muestran juntas en Mi caché; los archivos existentes se conservan.</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>Cambiar carpeta</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>Abrir carpeta</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>Ver en biblioteca</value></data>
@@ -3204,5 +3204,83 @@ Consulta el registro para ver todos los detalles.</value></data>
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>Los atajos globales están desactivados. Activa primero el interruptor de atajos globales.</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>Kugou Music</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>Error en la solicitud de Kugou Music. Comprueba tu red e inténtalo de nuevo.</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>Sesión iniciada en Kugou Music</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>Sin sesión en Kugou Music</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>«{0}» establecido como cuenta principal de Kugou</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>Sincronizando listas de Kugou para «{0}»…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>Sincronización completada, {0} pistas de Kugou añadidas</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>La sesión de Kugou expiró. Escanea el código QR para volver a iniciar sesión.</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>Escanea el código QR con la app de Kugou Music para iniciar sesión.</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>Esperando escaneo desde la app de Kugou Music…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>Integración no oficial de terceros. Solo reproduce transmisiones estándar sin eludir restricciones de derechos o VIP.</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>Aún no hay ninguna cuenta de Kugou Music iniciada. Haz clic en «Agregar cuenta» arriba para sincronizar tus listas.</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>Cuenta principal de Kugou: controla los permisos de reproducción y la vista de inicio de Kugou.</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>Kugou en línea</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>Todo</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>NetEase</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>Kugou</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>Inicio sigue a: {0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>Actualizar cuenta</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>Cuenta de Kugou y estado VIP actualizados</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>Esta pista de Kugou requiere Kugou VIP o solo admite vista previa.</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>No hay una transmisión estándar reproducible disponible para esta pista de Kugou.</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>Sin sesión en {0}. Inicia sesión en Fuentes para buscar aquí.</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>Calidad máxima de reproducción en línea</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>Prioriza hasta esta calidad para pistas en línea (NetEase / Kugou). Reduce la calidad automáticamente si la cuenta o la pista no la admiten.</value>
   </data>
 </root>
