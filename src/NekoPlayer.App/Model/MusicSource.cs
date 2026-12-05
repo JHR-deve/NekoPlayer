@@ -9,6 +9,7 @@ public enum MusicSourceKind
     Local = 0,
     WebDav = 1,
     Netease = 2,
+    Kugou = 3,
 }
 
 /// <summary>

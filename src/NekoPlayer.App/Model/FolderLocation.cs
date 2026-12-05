@@ -10,6 +10,8 @@ public sealed record FolderLocation(int SourceId, string Path, string Name)
     public string DisplayPath { get; init; } = Path;
     internal IReadOnlyDictionary<int, int>? PlaylistOrder { get; init; }
     internal long? NeteasePlaylistId { get; init; }
+    internal string? CloudPlaylistId { get; init; }
+    internal MusicSourceKind CloudSourceKind { get; init; }
     internal IReadOnlyList<string>? CacheDirectories { get; init; }
     private bool MatchesCache(Music music)
     {

@@ -17,11 +17,18 @@ public sealed class FolderBrowserNode(FolderLocation location, FolderBrowserNode
     /// <summary>网易云来源按路径前缀判定，用于区分角标。</summary>
     public bool IsNetease => Location.Path.StartsWith("netease://", System.StringComparison.Ordinal)
         || Location.Path.StartsWith("netease-playlists://", System.StringComparison.Ordinal);
+    /// <summary>酷狗来源按路径前缀判定，用于区分角标。</summary>
+    public bool IsKugou => Location.Path.StartsWith("kugou://", System.StringComparison.Ordinal)
+        || Location.Path.StartsWith("kugou-playlists://", System.StringComparison.Ordinal);
     public bool IsNeteasePlaylist => IsCloud && Parent is not null && Location.NeteasePlaylistId is > 0;
-    /// <summary>非网易云的云端来源（WebDAV），用通用云角标。</summary>
-    public bool IsOtherCloud => IsCloud && !IsNetease;
+    public bool IsKugouPlaylist => IsCloud && Parent is not null && Location.CloudSourceKind == MusicSourceKind.Kugou
+        && !string.IsNullOrWhiteSpace(Location.CloudPlaylistId);
+    public bool IsCloudPlaylist => IsNeteasePlaylist || IsKugouPlaylist;
+    /// <summary>非网易云/酷狗的云端来源（WebDAV），用通用云角标。</summary>
+    public bool IsOtherCloud => IsCloud && !IsNetease && !IsKugou;
     /// <summary>云端来源根节点：只有这一级提供「删除来源」入口。</summary>
-    public bool IsCloudRoot => Parent is null && IsCloud && Location.NeteasePlaylistId is null && Location.DisplayPath.Length == 0;
+    public bool IsCloudRoot => Parent is null && IsCloud && Location.NeteasePlaylistId is null
+        && string.IsNullOrWhiteSpace(Location.CloudPlaylistId) && Location.DisplayPath.Length == 0;
     /// <summary>该云端来源对应主账号：取址与云端改动都用它，树上标出以便区分。</summary>
     public bool IsPrimarySource { get; internal set; }
     public List<FolderBrowserNode> Children { get; } = [];

@@ -246,8 +246,8 @@ public sealed class LyricsRefreshService(MusicDatabaseService database, LyricsPa
 
     private List<LyricLine> Project(LyricsDocument document, double duration, CancellationToken token)
     {
-        // 格式以内容为准，旧缓存可能记录过错误的格式。
-        bool preserveExplicitTiming = parser.Detect(document.Original.Content) is LyricsFormat.Ttml or LyricsFormat.Yrc;
+        // 格式以内容为准，旧缓存可能记录过错误的格式。TTML/YRC/KRC 均携带精确逐字起止时序，直接保留原时序不压缩。
+        bool preserveExplicitTiming = parser.Detect(document.Original.Content) is LyricsFormat.Ttml or LyricsFormat.Yrc or LyricsFormat.Krc;
         var parsed = parser.Parse(document, duration, token);
         // Explicit tags take precedence; untagged lines are routed by their script.
         // Han-only lyrics default to Mandarin because script alone cannot prove Yue.

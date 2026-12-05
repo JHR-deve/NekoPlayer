@@ -1,6 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Microsoft.Extensions.Logging;
+using NekoPlayer.Sources.Kugou.Api;
 using NekoPlayer.Sources.Netease.Api;
 using System;
 using System.Collections.Generic;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using WinUIMusicPlayer.Model;
 using WinUIMusicPlayer.Services;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using WinUIMusicPlayer.Utils;
 
@@ -24,6 +26,8 @@ public sealed class GlobalMusicSearchResult : ObservableObject
 {
     private NeteasePlaybackAccess? _access;
     private int _neteaseFee;
+    private string _kugouQualityHint = "";
+    private bool _cacheRequested;
     internal Music Music { get; }
     internal MusicSourceKind Kind { get; }
 
@@ -32,14 +36,25 @@ public sealed class GlobalMusicSearchResult : ObservableObject
     public string Album => Music.Album;
     public string SourceName { get; }
     public bool IsNetease => Kind == MusicSourceKind.Netease;
+    public bool IsKugou => Kind == MusicSourceKind.Kugou;
+    public bool IsOtherSource => !IsNetease && !IsKugou;
+    public bool HasPlaybackLabel => IsNetease || IsKugou;
     public string SourceGlyph => Kind == MusicSourceKind.Local ? "\uE8B7" : "\uE753";
     public bool CanPlay => !Music.IsDetached &&
-        (Kind == MusicSourceKind.WebDav || Music.IsPlayable && _access?.Availability != NeteaseAvailability.Unavailable);
+        (Kind is MusicSourceKind.WebDav or MusicSourceKind.Kugou
+            || (Music.IsPlayable && _access?.Availability != NeteaseAvailability.Unavailable));
+    public bool CanCache => CanPlay && NeteaseCacheService.CanCache(Music);
+    public string CacheGlyph => _cacheRequested || Music.HasLocalCache ? "\uE73E" : "\uE896";
+    public ICommand CacheCommand { get; }
 
     public string PlaybackLabel
     {
         get
         {
+            if (IsKugou)
+                return string.IsNullOrWhiteSpace(_kugouQualityHint)
+                    ? ToolUtils.GetString("KugouAccessOnline")
+                    : _kugouQualityHint;
             if (!IsNetease) return "";
             if (Music.IsMissing) return ToolUtils.GetString("NeteaseAccessNoRights");
             return _access?.Availability switch
@@ -84,13 +99,23 @@ public sealed class GlobalMusicSearchResult : ObservableObject
         OnPropertyChanged(nameof(PlaybackLabel));
     }
 
+    internal void SetKugouHint(string hint)
+    {
+        if (string.Equals(_kugouQualityHint, hint, StringComparison.Ordinal)) return;
+        _kugouQualityHint = hint;
+        OnPropertyChanged(nameof(PlaybackLabel));
+    }
+
     internal void SetPlaybackAccess(NeteasePlaybackAccess access)
     {
         if (_access == access) return;
         _access = access;
         OnPropertyChanged(nameof(PlaybackLabel));
         OnPropertyChanged(nameof(CanPlay));
+        OnPropertyChanged(nameof(CanCache));
+        (CacheCommand as IRelayCommand)?.NotifyCanExecuteChanged();
     }
+
     public ICommand PlayCommand { get; }
     public string PlaylistGlyph => IsInNeteasePlaylist ? "\uE73E" : "\uE896";
     public string PlaylistTooltip => ToolUtils.GetString(IsInNeteasePlaylist ? "NeteaseSongCollected" : "NeteaseSongCollect");
@@ -111,29 +136,47 @@ public sealed class GlobalMusicSearchResult : ObservableObject
         Kind = kind;
         SourceName = name;
         PlayCommand = playCommand;
+        CacheCommand = new RelayCommand(() =>
+        {
+            NeteaseCacheCommand.Command.Execute(Music);
+            if (!_cacheRequested)
+            {
+                _cacheRequested = true;
+                OnPropertyChanged(nameof(CacheGlyph));
+            }
+        }, () => CanCache);
     }
 }
 
-/// <summary>全站搜索使用独立结果集。在线搜索结果只在当前页面和播放队列中使用。</summary>
+/// <summary>全站多平台搜索：并发检索本地与所有已登录在线平台（网易云、酷狗），支持按平台筛选。</summary>
 public sealed class GlobalMusicSearchViewModel : ObservableObject
 {
     private const int PageSize = 30;
+    private readonly List<GlobalMusicSearchResult> _allResults = [];
     private readonly BulkObservableCollection<GlobalMusicSearchResult> _results = [];
     private readonly Dictionary<string, Music> _neteaseLibraryTracks = new(StringComparer.Ordinal);
     private readonly Dictionary<string, GlobalMusicSearchResult> _shownNeteasePaths = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Music> _kugouLibraryTracks = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, GlobalMusicSearchResult> _shownKugouPaths = new(StringComparer.OrdinalIgnoreCase);
     private readonly AppViewModel _app;
     private readonly MusicDatabaseService _database;
     private readonly NeteaseSourceService _netease;
     private readonly NeteaseSongCollections _collections;
+    private readonly KugouSourceService _kugou;
     private readonly PlaybackCoordinator _playback;
     private readonly ApplicationTasks _tasks;
     private readonly ILogger<GlobalMusicSearchViewModel> _logger;
     private readonly IAsyncRelayCommand<GlobalMusicSearchResult> _play;
     private CancellationTokenSource? _request;
-    private int _onlineOffset;
+    private int _neteaseOffset;
+    private int _kugouPage;
+    private bool _neteaseHasMore;
+    private bool _kugouHasMore;
     private int _searchVersion;
     private NeteasePlaylistSnapshot? _playlistSnapshot;
+    private string _platformFilter = "All";
 
+    public AppViewModel AppViewModel => _app;
     public ReadOnlyObservableCollection<GlobalMusicSearchResult> Results { get; }
     public string Input { get; set => SetProperty(ref field, value); } = "";
     public string Query { get; private set => SetProperty(ref field, value); } = "";
@@ -147,24 +190,127 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
     public bool IsBusy { get; private set => SetProperty(ref field, value); }
     public bool HasMore { get; private set => SetProperty(ref field, value); }
     public bool HasNoResults => !IsBusy && Query.Length > 0 && _results.Count == 0;
+
+    public bool IsFilterAll => _platformFilter == "All";
+    public bool IsFilterLocal => _platformFilter == "Local";
+    public bool IsFilterNetease => _platformFilter == "Netease";
+    public bool IsFilterKugou => _platformFilter == "Kugou";
+
+    public string FilterAllLabel => $"{ToolUtils.GetString("GlobalSearchFilterAll")} ({_allResults.Count})";
+    public string FilterLocalLabel => $"{ToolUtils.GetString("MusicSourceLocal")} ({_allResults.Count(static r => r.Kind is MusicSourceKind.Local or MusicSourceKind.WebDav)})";
+    public string FilterNeteaseLabel => $"{ToolUtils.GetString("NeteaseSourceName")} ({_allResults.Count(static r => r.Kind == MusicSourceKind.Netease)})";
+    public string FilterKugouLabel => $"{ToolUtils.GetString("KugouSourceName")} ({_allResults.Count(static r => r.Kind == MusicSourceKind.Kugou)})";
+    public string FilterNeteaseTooltip => _netease.IsLoggedIn
+        ? ToolUtils.GetString("NeteaseSourceName")
+        : string.Format(ToolUtils.GetString("GlobalSearchPlatformNotSignedIn"), ToolUtils.GetString("NeteaseSourceName"));
+    public string FilterKugouTooltip => _kugou.IsLoggedIn
+        ? ToolUtils.GetString("KugouSourceName")
+        : string.Format(ToolUtils.GetString("GlobalSearchPlatformNotSignedIn"), ToolUtils.GetString("KugouSourceName"));
+    public double FilterNeteaseOpacity => _netease.IsLoggedIn ? 1.0 : 0.65;
+    public double FilterKugouOpacity => _kugou.IsLoggedIn ? 1.0 : 0.65;
+
+    public IRelayCommand<string> SetPlatformFilterCommand { get; }
     public IAsyncRelayCommand LoadMoreCommand { get; }
     internal IAsyncRelayCommand<GlobalSearchPlaylistSelection> AddToPlaylistCommand { get; }
 
-    internal GlobalMusicSearchViewModel(AppViewModel app, MusicDatabaseService database, NeteaseSourceService netease,
-        NeteaseSongCollections collections, PlaybackCoordinator playback, ApplicationTasks tasks, ILogger<GlobalMusicSearchViewModel> logger)
+    internal GlobalMusicSearchViewModel(
+        AppViewModel app,
+        MusicDatabaseService database,
+        NeteaseSourceService netease,
+        NeteaseSongCollections collections,
+        KugouSourceService kugou,
+        PlaybackCoordinator playback,
+        ApplicationTasks tasks,
+        ILogger<GlobalMusicSearchViewModel> logger)
     {
         _app = app;
         _database = database;
         _netease = netease;
         _collections = collections;
+        _kugou = kugou;
         _playback = playback;
         _tasks = tasks;
         _logger = logger;
         Results = new(_results);
         _play = new AsyncRelayCommand<GlobalMusicSearchResult>(PlayAsync, item => item?.CanPlay == true,
             AsyncRelayCommandOptions.AllowConcurrentExecutions);
+        SetPlatformFilterCommand = new RelayCommand<string>(SetPlatformFilter);
         LoadMoreCommand = new AsyncRelayCommand(() => StartRequest(initial: false), () => HasMore && !IsBusy);
         AddToPlaylistCommand = new AsyncRelayCommand<GlobalSearchPlaylistSelection>(AddToPlaylistAsync);
+    }
+
+    private void SetPlatformFilter(string? filter)
+    {
+        string normalized = filter is "Local" or "Netease" or "Kugou" ? filter : "All";
+        if (_platformFilter == normalized) return;
+        _platformFilter = normalized;
+        ApplyFilter();
+        NotifyFilterState();
+        if (!IsBusy)
+        {
+            if (normalized == "Netease" && !_netease.IsLoggedIn)
+                Status = FilterNeteaseTooltip;
+            else if (normalized == "Kugou" && !_kugou.IsLoggedIn)
+                Status = FilterKugouTooltip;
+            else if (Status == FilterNeteaseTooltip || Status == FilterKugouTooltip)
+                Status = "";
+        }
+    }
+
+    private bool MatchesFilter(GlobalMusicSearchResult item) => _platformFilter switch
+    {
+        "Local" => item.Kind is MusicSourceKind.Local or MusicSourceKind.WebDav,
+        "Netease" => item.Kind == MusicSourceKind.Netease,
+        "Kugou" => item.Kind == MusicSourceKind.Kugou,
+        _ => true,
+    };
+
+    private void AppendResult(GlobalMusicSearchResult item)
+    {
+        _allResults.Add(item);
+        if (MatchesFilter(item))
+            _results.Add(item);
+    }
+
+    private void AppendResults(IEnumerable<GlobalMusicSearchResult> items)
+    {
+        List<GlobalMusicSearchResult> visible = [];
+        foreach (var item in items)
+        {
+            _allResults.Add(item);
+            if (MatchesFilter(item)) visible.Add(item);
+        }
+        if (visible.Count > 0) _results.AddRange(visible);
+        NotifyFilterCounts();
+    }
+
+    private void ApplyFilter()
+    {
+        _results.Clear();
+        _results.AddRange(_allResults.Where(MatchesFilter));
+        OnPropertyChanged(nameof(HasNoResults));
+    }
+
+    private void NotifyFilterState()
+    {
+        OnPropertyChanged(nameof(IsFilterAll));
+        OnPropertyChanged(nameof(IsFilterLocal));
+        OnPropertyChanged(nameof(IsFilterNetease));
+        OnPropertyChanged(nameof(IsFilterKugou));
+        NotifyFilterCounts();
+    }
+
+    private void NotifyFilterCounts()
+    {
+        OnPropertyChanged(nameof(FilterAllLabel));
+        OnPropertyChanged(nameof(FilterLocalLabel));
+        OnPropertyChanged(nameof(FilterNeteaseLabel));
+        OnPropertyChanged(nameof(FilterKugouLabel));
+        OnPropertyChanged(nameof(FilterNeteaseTooltip));
+        OnPropertyChanged(nameof(FilterKugouTooltip));
+        OnPropertyChanged(nameof(FilterNeteaseOpacity));
+        OnPropertyChanged(nameof(FilterKugouOpacity));
+        OnPropertyChanged(nameof(HasNoResults));
     }
 
     public Task SearchAsync(string query)
@@ -173,11 +319,18 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
         if (query.Length == 0 || !_app.CanPublishState) return Task.CompletedTask;
         CancelSearch();
         Input = Query = query;
-        _onlineOffset = 0;
+        _neteaseOffset = 0;
+        _kugouPage = 1;
+        _neteaseHasMore = false;
+        _kugouHasMore = false;
         HasMore = false;
+        _allResults.Clear();
         _results.Clear();
         _neteaseLibraryTracks.Clear();
         _shownNeteasePaths.Clear();
+        _kugouLibraryTracks.Clear();
+        _shownKugouPaths.Clear();
+        NotifyFilterCounts();
         return StartRequest(initial: true);
     }
 
@@ -214,40 +367,92 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
                 {
                     await LoadIndexedAsync(query, token);
                     indexedResultsReady = true;
-                    await _netease.RefreshOnLoadAsync(token);
+                    await Task.WhenAll(
+                        _netease.RefreshOnLoadAsync(token),
+                        _kugou.RefreshOnLoadAsync(token));
                     token.ThrowIfCancellationRequested();
                     AddIndexedNetease(query);
+                    AddIndexedKugou(query);
                     if (_netease.IsLoggedIn && _netease.SourceId != 0)
                         _ = RefreshPlaylistBadgesAsync(_netease.SourceId, _searchVersion);
                 }
 
-                var page = await _netease.SearchCatalogAsync(query, PageSize, _onlineOffset, token);
+                // 并发搜索所有活跃（已登录）在线平台；单个平台异常不阻断另一平台结果展示。
+                bool searchNetease = initial || _neteaseHasMore;
+                bool searchKugou = _kugou.IsLoggedIn && (initial || _kugouHasMore);
+
+                Task<(NeteaseCatalogPage? Page, Exception? Error)> neteaseTask = searchNetease
+                    ? SearchNeteaseSafeAsync(query, token)
+                    : Task.FromResult<(NeteaseCatalogPage?, Exception?)>((null, null));
+
+                Task<(IReadOnlyList<KugouTrack> Tracks, Exception? Error)> kugouTask = searchKugou
+                    ? SearchKugouSafeAsync(query, token)
+                    : Task.FromResult<(IReadOnlyList<KugouTrack>, Exception?)>((Array.Empty<KugouTrack>(), null));
+
+                await Task.WhenAll(neteaseTask, kugouTask);
                 token.ThrowIfCancellationRequested();
-                if (page is null)
+
+                var (neteasePage, neteaseErr) = await neteaseTask;
+                var (kugouTracks, kugouErr) = await kugouTask;
+
+                var accessRows = new Dictionary<string, GlobalMusicSearchResult>(StringComparer.Ordinal);
+                int neteaseSourceId = 0;
+
+                if (neteasePage is not null)
                 {
-                    HasMore = false;
-                    return;
+                    neteaseSourceId = neteasePage.SourceId;
+                    string name = NeteaseLabel(neteasePage.SourceName);
+                    List<GlobalMusicSearchResult> added = [];
+                    foreach (var track in neteasePage.Tracks)
+                    {
+                        if (!long.TryParse(track.Id, NumberStyles.None, CultureInfo.InvariantCulture, out long id) || id <= 0) continue;
+                        string path = NeteaseLibraryService.BuildPath(neteasePage.SourceId, track.Id);
+                        if (!_shownNeteasePaths.TryGetValue(path, out var result))
+                        {
+                            var music = _neteaseLibraryTracks.GetValueOrDefault(path) ?? NeteaseLibraryService.ProjectTrack(neteasePage.SourceId, track);
+                            result = CreateNeteaseResult(music, name);
+                            _shownNeteasePaths.Add(path, result);
+                            added.Add(result);
+                        }
+                        if (!string.IsNullOrWhiteSpace(track.CoverUrl)) result.Music.RemoteCoverUrl = track.CoverUrl;
+                        result.SetNeteaseFee(track.Fee);
+                        if (!result.Music.IsMissing) accessRows.TryAdd(track.Id, result);
+                    }
+                    if (added.Count > 0) AppendResults(added);
+                    _neteaseOffset += neteasePage.Tracks.Count;
+                    _neteaseHasMore = neteasePage.Tracks.Count == PageSize;
+                }
+                else if (searchNetease)
+                {
+                    _neteaseHasMore = false;
                 }
 
-                string name = NeteaseLabel(page.SourceName);
-                var accessRows = new Dictionary<string, GlobalMusicSearchResult>(StringComparer.Ordinal);
-                foreach (var track in page.Tracks)
+                if (kugouTracks.Count > 0)
                 {
-                    if (!long.TryParse(track.Id, NumberStyles.None, CultureInfo.InvariantCulture, out long id) || id <= 0) continue;
-                    string path = NeteaseLibraryService.BuildPath(page.SourceId, track.Id);
-                    if (!_shownNeteasePaths.TryGetValue(path, out var result))
+                    int kugouSourceId = _kugou.SourceId;
+                    string kugouName = KugouLabel(_kugou.Account?.Nickname);
+                    List<GlobalMusicSearchResult> added = [];
+                    foreach (var track in kugouTracks)
                     {
-                        var music = _neteaseLibraryTracks.GetValueOrDefault(path) ?? NeteaseLibraryService.ProjectTrack(page.SourceId, track);
-                        result = CreateNeteaseResult(music, name);
-                        _shownNeteasePaths.Add(path, result);
-                        _results.Add(result);
+                        var projected = _kugou.ProjectTransientTrack(track, kugouSourceId > 0 ? kugouSourceId : null);
+                        if (_shownKugouPaths.ContainsKey(projected.Path)) continue;
+                        var music = _kugouLibraryTracks.GetValueOrDefault(projected.Path) ?? projected;
+                        if (!string.IsNullOrWhiteSpace(track.CoverUrl)) music.RemoteCoverUrl = track.CoverUrl;
+                        var result = new GlobalMusicSearchResult(music, MusicSourceKind.Kugou, kugouName, _play);
+                        result.SetKugouHint(FormatKugouHint(track));
+                        _shownKugouPaths.Add(projected.Path, result);
+                        added.Add(result);
                     }
-                    // Indexed results can also use fresh catalog artwork without rewriting the library.
-                    if (!string.IsNullOrWhiteSpace(track.CoverUrl)) result.Music.RemoteCoverUrl = track.CoverUrl;
-                    result.SetNeteaseFee(track.Fee);
-                    if (!result.Music.IsMissing) accessRows.TryAdd(track.Id, result);
+                    if (added.Count > 0) AppendResults(added);
+                    _kugouPage++;
+                    _kugouHasMore = kugouTracks.Count >= PageSize;
                 }
-                if (initial)
+                else if (searchKugou)
+                {
+                    _kugouHasMore = false;
+                }
+
+                if (initial && neteaseSourceId > 0)
                 {
                     int indexedBudget = PageSize;
                     foreach (var result in _shownNeteasePaths.Values)
@@ -257,9 +462,19 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
                             && accessRows.TryAdd(id, result)) indexedBudget--;
                     }
                 }
-                _onlineOffset += page.Tracks.Count;
-                HasMore = page.Tracks.Count == PageSize;
-                await LoadPlaybackAccessAsync(page.SourceId, accessRows, token);
+
+                HasMore = _neteaseHasMore || _kugouHasMore;
+                NotifyFilterCounts();
+
+                if (neteaseSourceId > 0 && accessRows.Count > 0)
+                    await LoadPlaybackAccessAsync(neteaseSourceId, accessRows, token);
+
+                if ((neteaseErr is not null && !searchKugou)
+                    || (kugouErr is not null && !searchNetease)
+                    || (neteaseErr is not null && kugouErr is not null))
+                {
+                    throw neteaseErr ?? kugouErr!;
+                }
             });
             if (ReferenceEquals(_request, request)) Status = "";
         }
@@ -279,6 +494,48 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
             }
             request.Dispose();
         }
+    }
+
+    private async Task<(NeteaseCatalogPage? Page, Exception? Error)> SearchNeteaseSafeAsync(string query, CancellationToken token)
+    {
+        try
+        {
+            var page = await _netease.SearchCatalogAsync(query, PageSize, _neteaseOffset, token);
+            return (page, null);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogDebug("网易云在线搜索异常: {ErrorType}", ex.GetType().Name);
+            return (null, ex);
+        }
+    }
+
+    private async Task<(IReadOnlyList<KugouTrack> Tracks, Exception? Error)> SearchKugouSafeAsync(string query, CancellationToken token)
+    {
+        try
+        {
+            var tracks = await _kugou.SearchSongsAsync(query, page: _kugouPage, limit: PageSize, token: token);
+            return (tracks, null);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            _logger.LogDebug("酷狗在线搜索异常: {ErrorType}", ex.GetType().Name);
+            return (Array.Empty<KugouTrack>(), ex);
+        }
+    }
+
+    private static string FormatKugouHint(KugouTrack track)
+    {
+        string quality = !string.IsNullOrWhiteSpace(track.HashFlac)
+            ? ToolUtils.GetString("NeteaseCacheQualityLossless")
+            : !string.IsNullOrWhiteSpace(track.Hash320)
+                ? ToolUtils.GetString("NeteaseCacheQualityHigh")
+                : ToolUtils.GetString("NeteaseCacheQualityStandard");
+        return track.Privilege >= 8
+            ? $"{quality} · VIP"
+            : quality;
     }
 
     private async Task LoadPlaybackAccessAsync(int sourceId, Dictionary<string, GlobalMusicSearchResult> rows, CancellationToken token)
@@ -325,7 +582,7 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
                 matches.Add(new(music, MusicSourceKind.WebDav, name, _play));
             }
         }
-        _results.AddRange(matches);
+        AppendResults(matches);
     }
 
     private void AddIndexedNetease(string query)
@@ -342,7 +599,24 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
             _shownNeteasePaths.Add(music.Path, result);
             matches.Add(result);
         }
-        _results.AddRange(matches);
+        AppendResults(matches);
+    }
+
+    private void AddIndexedKugou(string query)
+    {
+        if (!_kugou.IsLoggedIn || _kugou.SourceId == 0) return;
+        int sourceId = _kugou.SourceId;
+        string name = KugouLabel(_kugou.Account?.Nickname);
+        List<GlobalMusicSearchResult> matches = [];
+        foreach (var music in _app.SongsSource)
+        {
+            if (music.SourceId != sourceId || music.IsDetached || !_kugouLibraryTracks.TryAdd(music.Path, music)) continue;
+            if (!LibraryProjectionService.MusicMatchesSearch(music, query)) continue;
+            var result = new GlobalMusicSearchResult(music, MusicSourceKind.Kugou, name, _play);
+            _shownKugouPaths.Add(music.Path, result);
+            matches.Add(result);
+        }
+        AppendResults(matches);
     }
 
     private GlobalMusicSearchResult CreateNeteaseResult(Music music, string name)
@@ -363,7 +637,7 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
     private void ApplyPlaylistSnapshot(NeteasePlaylistSnapshot? snapshot)
     {
         _playlistSnapshot = snapshot;
-        foreach (var result in _results) UpdatePlaylistBadge(result);
+        foreach (var result in _allResults) UpdatePlaylistBadge(result);
     }
 
     private async Task RefreshPlaylistBadgesAsync(int sourceId, int version)
@@ -454,6 +728,7 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
     }
 
     private static string NeteaseLabel(string? name) => SourceLabel(ToolUtils.GetString("NeteaseSourceTitle"), name);
+    private static string KugouLabel(string? name) => SourceLabel(ToolUtils.GetString("KugouSourceName"), name);
 
     private static string SourceLabel(string platform, string? name)
         => string.IsNullOrWhiteSpace(name) || string.Equals(platform, name, StringComparison.OrdinalIgnoreCase)

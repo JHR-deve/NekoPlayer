@@ -1,4 +1,5 @@
 using Microsoft.Extensions.Logging;
+using NekoPlayer.Sources.Kugou.Api;
 using NekoPlayer.Sources.Netease.Api;
 using System;
 using System.Buffers;
@@ -12,6 +13,7 @@ using System.Threading.Tasks;
 using WinUIMusicPlayer.AudioConverters;
 using WinUIMusicPlayer.Helper;
 using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.Kugou;
 
 namespace WinUIMusicPlayer.Services.Netease;
 
@@ -20,9 +22,12 @@ internal enum NeteaseCacheStage { Resolving, Downloading, Encoding, Registering 
 internal readonly record struct NeteaseCacheProgress(NeteaseCacheStage Stage, double? Percent = null,
     long Transferred = 0, long Total = 0, string? SourceQuality = null, string? OutputFormat = null);
 
-/// <summary>把获准完整播放的音频流按用户选择转码为本地文件。</summary>
+/// <summary>跨平台统一缓存服务：将网易云或酷狗获准完整播放的明文音频流转码并登记到「我的缓存」。</summary>
 internal sealed class NeteaseCacheService(
-    NeteaseSourceService source, MusicDatabaseService database, ILogger<NeteaseCacheService> logger) : IDisposable
+    NeteaseSourceService source,
+    KugouSourceService kugou,
+    MusicDatabaseService database,
+    ILogger<NeteaseCacheService> logger) : IDisposable
 {
     internal const string VerifiedLosslessSuffix = "-verified";
 
@@ -31,13 +36,30 @@ internal sealed class NeteaseCacheService(
     private readonly SemaphoreSlim _gate = new(1, 1);
 
     internal static bool CanCache(Music? music) => music is { IsRemote: true, IsDetached: false }
-        && long.TryParse(NeteaseLibraryService.ParseSongId(music.Path), NumberStyles.None,
+        && (IsCacheableNetease(music) || IsCacheableKugou(music));
+
+    private static bool IsCacheableNetease(Music music)
+        => long.TryParse(NeteaseLibraryService.ParseSongId(music.Path), NumberStyles.None,
             CultureInfo.InvariantCulture, out long songId) && songId > 0;
+
+    private static bool IsCacheableKugou(Music music)
+        => KugouLibraryService.IsKugouPath(music.Path)
+            && !string.IsNullOrWhiteSpace(KugouLibraryService.ParseTrackId(music.Path));
 
     internal async Task<Music?> CacheAsync(Music music, string format, string quality,
         IProgress<NeteaseCacheProgress> progress, CancellationToken token)
     {
         if (!CanCache(music) || !NeteaseCacheFormats.IsSupported(format)) return null;
+
+        if (IsCacheableKugou(music))
+            return await CacheKugouAsync(music, format, quality, progress, token).ConfigureAwait(false);
+
+        return await CacheNeteaseAsync(music, format, quality, progress, token).ConfigureAwait(false);
+    }
+
+    private async Task<Music?> CacheNeteaseAsync(Music music, string format, string quality,
+        IProgress<NeteaseCacheProgress> progress, CancellationToken token)
+    {
         string songId = NeteaseLibraryService.ParseSongId(music.Path)!;
 
         await _gate.WaitAsync(token).ConfigureAwait(false);
@@ -50,81 +72,201 @@ internal sealed class NeteaseCacheService(
             if (resolved?.Url is null || !Uri.TryCreate(resolved.Url, UriKind.Absolute, out var uri)
                 || uri.Scheme is not ("http" or "https")) return null;
 
-            // 按实际获准的音质区分文件。平台降级的旧缓存不覆盖较高音质的后续缓存。
             string level = Array.IndexOf(SongApi.QualityLevels, resolved.Level) >= 0 ? resolved.Level!
                 : resolved.Bitrate > 0 ? resolved.Bitrate.ToString(CultureInfo.InvariantCulture) : "unknown";
             string folder = AppPaths.NeteaseCache;
             string outputFormat = format;
             string baseName = Path.Combine(folder, $"{songId}-{level}");
-            string file = baseName + "." + format;
-            // 旧的 .flac 可能由有损源转码。通过校验的新文件独立保存，避免覆盖已有缓存。
-            if (preferLossless) file = baseName + VerifiedLosslessSuffix + ".flac";
+            string file = preferLossless ? baseName + VerifiedLosslessSuffix + ".flac" : baseName + "." + format;
             bool canReuse = File.Exists(file) && (!preferLossless || IsPotentiallyLossless(resolved, SongApi.QualityLevels.Length));
             if (!canReuse)
             {
-                Directory.CreateDirectory(folder);
-                string staging = Path.Combine(folder, Guid.NewGuid().ToString("N"));
-                string input = staging + ".download";
-                string output = staging + ".encoding";
-                try
-                {
-                    await DownloadAsync(uri, input, resolved.SizeBytes, level, progress, token).ConfigureAwait(false);
-                    if (preferLossless)
-                    {
-                        if (!FFmpegMetadataProbe.TryProbe(input, out var inputInfo, validateDownloadedInput: true))
-                            throw new InvalidDataException("无法确认缓存音源编码");
-                        if (!inputInfo.IsLossless)
-                        {
-                            outputFormat = "mp3";
-                            file = baseName + ".mp3";
-                            logger.LogInformation("网易云缓存从 FLAC 回退 MP3: MusicId={MusicId}, SourceQuality={SourceQuality}",
-                                music.Id, resolved.Level);
-                        }
-                    }
-                    if (!source.IsLoggedIn || source.SourceId != music.SourceId) return null;
-                    if (File.Exists(file))
-                    {
-                        progress.Report(new(NeteaseCacheStage.Registering, SourceQuality: level, OutputFormat: outputFormat));
-                        return await database.AddNeteaseCacheFileAsync(file).ConfigureAwait(false);
-                    }
-                    logger.LogInformation("网易云缓存转码: MusicId={MusicId}, RequestedQuality={RequestedQuality}, SourceQuality={SourceQuality}, Format={Format}",
-                        music.Id, quality, resolved.Level, outputFormat);
-                    progress.Report(new(NeteaseCacheStage.Encoding, 0, OutputFormat: outputFormat));
-                    var metadata = new ConversionMetadata { Title = music.Title, Artist = music.Author, Album = music.Album };
-                    await Task.Run(() =>
-                    {
-                        var converter = new FFmpegAudioConverter();
-                        double reported = 0;
-                        converter.progressEvent += (_, percent) =>
-                        {
-                            if (percent < reported + 4 && percent < 100) return;
-                            reported = percent;
-                            progress.Report(new(NeteaseCacheStage.Encoding, percent));
-                        };
-                        converter.Convert(input, output, outputFormat, metadata: metadata,
-                            cancellationToken: token, validateDownloadedInput: true);
-                    }, token).ConfigureAwait(false);
-                    token.ThrowIfCancellationRequested();
-                    if (!FFmpegMetadataProbe.TryProbe(output, out var info) || info.DurationMs <= 0 ||
-                        info.DurationMs + 3000 < music.Duration.TotalMilliseconds)
-                        throw new InvalidDataException("缓存文件没有完整音轨");
-                    token.ThrowIfCancellationRequested();
-                    if (!source.IsLoggedIn || source.SourceId != music.SourceId) return null;
-                    File.Move(output, file);
-                }
-                finally
-                {
-                    DeleteTemporaryFile(input);
-                    DeleteTemporaryFile(output);
-                }
+                (file, outputFormat) = await DownloadAndEncodeAsync(
+                    uri, resolved.SizeBytes, level, folder, baseName, file, outputFormat, preferLossless,
+                    music, () => source.IsLoggedIn && source.SourceId == music.SourceId, progress, token).ConfigureAwait(false);
+                if (file.Length == 0) return null;
             }
-            // 文件一旦原子发布，完成登记。若登记失败，重试会复用完整文件。
             progress.Report(new(NeteaseCacheStage.Registering, SourceQuality: level, OutputFormat: outputFormat));
-            return await database.AddNeteaseCacheFileAsync(file).ConfigureAwait(false);
+            var registered = await database.AddNeteaseCacheFileAsync(file).ConfigureAwait(false);
+            registered.CachePlatform = MusicSourceKind.Netease;
+            registered.HasNeteaseCache = true;
+            return registered;
         }
         finally
         {
             _gate.Release();
+        }
+    }
+
+    private async Task<Music?> CacheKugouAsync(Music music, string format, string quality,
+        IProgress<NeteaseCacheProgress> progress, CancellationToken token)
+    {
+        string rawTrackId = KugouLibraryService.ParseTrackId(music.Path)!;
+        string safeTrackId = NeteaseCacheMarkers.SanitizeTrackId(rawTrackId);
+
+        await _gate.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            await kugou.RefreshOnLoadAsync(token).ConfigureAwait(false);
+            bool preferLossless = format == "flac";
+            string kugouQuality = MapKugouQuality(quality, preferLossless);
+            var resolved = await kugou.ResolveForMusicAsync(music, kugouQuality, token).ConfigureAwait(false);
+            if (resolved is not { Availability: KugouAvailability.Playable, Url.Length: > 0 }
+                || !Uri.TryCreate(resolved.Url, UriKind.Absolute, out var uri)
+                || uri.Scheme is not ("http" or "https"))
+            {
+                return null;
+            }
+
+            string level = string.IsNullOrWhiteSpace(resolved.Quality) ? "128" : resolved.Quality.ToLowerInvariant();
+            string folder = AppPaths.NeteaseCache;
+            string outputFormat = format;
+            string baseName = Path.Combine(folder, $"{NeteaseCacheMarkers.KugouFilePrefix}{safeTrackId}-{level}");
+            string file = preferLossless ? baseName + VerifiedLosslessSuffix + ".flac" : baseName + "." + format;
+            bool isLosslessSource = resolved.Extension.Equals("flac", StringComparison.OrdinalIgnoreCase)
+                || resolved.Quality.Equals("flac", StringComparison.OrdinalIgnoreCase);
+            bool canReuse = File.Exists(file) && (!preferLossless || isLosslessSource);
+            if (!canReuse)
+            {
+                (file, outputFormat) = await DownloadAndEncodeAsync(
+                    uri, resolved.SizeBytes, level, folder, baseName, file, outputFormat, preferLossless,
+                    music, () => true, progress, token).ConfigureAwait(false);
+                if (file.Length == 0) return null;
+            }
+            progress.Report(new(NeteaseCacheStage.Registering, SourceQuality: level, OutputFormat: outputFormat));
+            var registered = await database.AddNeteaseCacheFileAsync(file).ConfigureAwait(false);
+            registered.CachePlatform = MusicSourceKind.Kugou;
+            registered.HasNeteaseCache = true;
+            return registered;
+        }
+        finally
+        {
+            _gate.Release();
+        }
+    }
+
+    private static string MapKugouQuality(string settingQuality, bool preferLossless)
+    {
+        if (preferLossless) return "flac";
+        return settingQuality switch
+        {
+            "highest" or "hires" or "lossless" => "flac",
+            "exhigh" or "higher" => "320",
+            "standard" => "128",
+            _ => "320",
+        };
+    }
+
+    private async Task<(string FilePath, string OutputFormat)> DownloadAndEncodeAsync(
+        Uri uri,
+        long expectedBytes,
+        string level,
+        string folder,
+        string baseName,
+        string file,
+        string outputFormat,
+        bool preferLossless,
+        Music music,
+        Func<bool> stillAuthorized,
+        IProgress<NeteaseCacheProgress> progress,
+        CancellationToken token)
+    {
+        Directory.CreateDirectory(folder);
+        string staging = Path.Combine(folder, Guid.NewGuid().ToString("N"));
+        string input = staging + ".download";
+        string output = staging + ".encoding";
+        try
+        {
+            await DownloadAsync(uri, input, expectedBytes, level, progress, token).ConfigureAwait(false);
+            if (preferLossless)
+            {
+                if (!FFmpegMetadataProbe.TryProbe(input, out var inputInfo, validateDownloadedInput: true))
+                    throw new InvalidDataException("无法确认缓存音源编码");
+                if (!inputInfo.IsLossless)
+                {
+                    outputFormat = "mp3";
+                    file = baseName + ".mp3";
+                    logger.LogInformation("缓存从 FLAC 回退 MP3: MusicId={MusicId}, SourceQuality={SourceQuality}",
+                        music.Id, level);
+                }
+            }
+            if (!stillAuthorized()) return ("", outputFormat);
+            if (File.Exists(file))
+                return (file, outputFormat);
+
+            logger.LogInformation("缓存转码: MusicId={MusicId}, SourceQuality={SourceQuality}, Format={Format}",
+                music.Id, level, outputFormat);
+            progress.Report(new(NeteaseCacheStage.Encoding, 0, OutputFormat: outputFormat));
+            var metadata = new ConversionMetadata { Title = music.Title, Artist = music.Author, Album = music.Album };
+            await Task.Run(() =>
+            {
+                var converter = new FFmpegAudioConverter();
+                double reported = 0;
+                converter.progressEvent += (_, percent) =>
+                {
+                    if (percent < reported + 4 && percent < 100) return;
+                    reported = percent;
+                    progress.Report(new(NeteaseCacheStage.Encoding, percent));
+                };
+                converter.Convert(input, output, outputFormat, metadata: metadata,
+                    cancellationToken: token, validateDownloadedInput: true);
+            }, token).ConfigureAwait(false);
+            token.ThrowIfCancellationRequested();
+            if (!FFmpegMetadataProbe.TryProbe(output, out var info) || info.DurationMs <= 0 ||
+                (music.Duration > TimeSpan.Zero && info.DurationMs + 3000 < music.Duration.TotalMilliseconds))
+                throw new InvalidDataException("缓存文件没有完整音轨");
+            token.ThrowIfCancellationRequested();
+            if (!stillAuthorized()) return ("", outputFormat);
+            await TryEmbedCoverAsync(music, output, token).ConfigureAwait(false);
+            File.Move(output, file);
+            return (file, outputFormat);
+        }
+        finally
+        {
+            DeleteTemporaryFile(input);
+            DeleteTemporaryFile(output);
+        }
+    }
+
+    private async Task TryEmbedCoverAsync(Music music, string audioFilePath, CancellationToken token)
+    {
+        try
+        {
+            byte[] coverBytes = [];
+            if (KugouLibraryService.IsKugouPath(music.Path))
+            {
+                string coverUrl = music.RemoteCoverUrl;
+                if (string.IsNullOrWhiteSpace(coverUrl))
+                    coverUrl = (await kugou.GetTrackInfoAsync(music).ConfigureAwait(false))?.CoverUrl ?? "";
+                if (!string.IsNullOrWhiteSpace(coverUrl))
+                    coverBytes = await KugouCoverDownloader.GetAsync(coverUrl, token).ConfigureAwait(false);
+            }
+            else
+            {
+                string coverUrl = music.RemoteCoverUrl;
+                if (string.IsNullOrWhiteSpace(coverUrl) && music.Id > 0)
+                {
+                    var info = await database.GetDbConnection().Table<NeteaseTrackInfo>()
+                        .Where(t => t.MusicId == music.Id).FirstOrDefaultAsync().ConfigureAwait(false);
+                    coverUrl = info?.CoverUrl ?? "";
+                }
+                if (!string.IsNullOrWhiteSpace(coverUrl))
+                    coverBytes = await NeteaseCoverDownloader.GetAsync(coverUrl, token).ConfigureAwait(false);
+            }
+            if (coverBytes.Length <= 64) return;
+
+            await Task.Run(() =>
+            {
+                var track = new ATL.Track(audioFilePath);
+                track.EmbeddedPictures.Clear();
+                track.EmbeddedPictures.Add(ATL.PictureInfo.fromBinaryData(coverBytes, ATL.PictureInfo.PIC_TYPE.Front));
+                track.Save();
+            }, token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+        catch (Exception ex)
+        {
+            logger.LogDebug(ex, "缓存文件内嵌封面跳过: MusicId={MusicId}", music.Id);
         }
     }
 
@@ -133,7 +275,6 @@ internal sealed class NeteaseCacheService(
         var levels = SongApi.QualityLevels;
         int highestRequested = Array.IndexOf(levels, quality);
         if (highestRequested < 0) highestRequested = levels.Length - 1;
-        // FLAC 在允许的音质范围内优先寻找可能无损的音源，较高的有损档位留作回退。
         int losslessTier = preferLossless ? Array.IndexOf(levels, "lossless") : levels.Length;
         NeteaseSongUrl? best = null;
         NeteaseSongUrl? bestLossless = null;
@@ -222,7 +363,7 @@ internal sealed class NeteaseCacheService(
         try { File.Delete(path); }
         catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            logger.LogWarning(exception, "删除网易云缓存临时文件失败");
+            logger.LogWarning(exception, "删除缓存临时文件失败");
         }
     }
 

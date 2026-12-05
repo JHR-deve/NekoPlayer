@@ -88,6 +88,9 @@ namespace WinUIMusicPlayer
                  services.AddSingleton<WinUIMusicPlayer.Services.Netease.NeteaseSourceService>();
                  services.AddSingleton<WinUIMusicPlayer.Services.Netease.NeteaseLibraryService>();
                  services.AddSingleton<WinUIMusicPlayer.Services.Netease.NeteaseCacheService>();
+                 services.AddSingleton<WinUIMusicPlayer.Services.Kugou.KugouSourceService>();
+                 services.AddSingleton<WinUIMusicPlayer.Services.Kugou.KugouLibraryService>();
+                 services.AddSingleton<WinUIMusicPlayer.ViewModel.KugouSourceViewModel>();
                  services.AddSingleton(p => new NeteaseCacheQueueViewModel(p.GetRequiredService<AppViewModel>(),
                      p.GetRequiredService<WinUIMusicPlayer.Services.Netease.NeteaseCacheService>(),
                      p.GetRequiredService<ApplicationTasks>(), p.GetRequiredService<LibraryNavigationService>(),
@@ -176,7 +179,9 @@ namespace WinUIMusicPlayer
                  services.AddSingleton<WinUIMusicPlayer.Services.Netease.NeteaseSongCollections>();
                  services.AddSingleton(p => new GlobalMusicSearchViewModel(p.GetRequiredService<AppViewModel>(),
                      p.GetRequiredService<MusicDatabaseService>(), p.GetRequiredService<WinUIMusicPlayer.Services.Netease.NeteaseSourceService>(),
-                     p.GetRequiredService<WinUIMusicPlayer.Services.Netease.NeteaseSongCollections>(), p.GetRequiredService<PlaybackCoordinator>(),
+                     p.GetRequiredService<WinUIMusicPlayer.Services.Netease.NeteaseSongCollections>(),
+                     p.GetRequiredService<WinUIMusicPlayer.Services.Kugou.KugouSourceService>(),
+                     p.GetRequiredService<PlaybackCoordinator>(),
                      p.GetRequiredService<ApplicationTasks>(), p.GetRequiredService<ILogger<GlobalMusicSearchViewModel>>()));
                  services.AddSingleton<HomeViewModel>();
                  services.AddSingleton<PlayingDetailViewModel>();
@@ -203,7 +208,8 @@ namespace WinUIMusicPlayer
                  services.AddSingleton<LrcService>(sp =>
                  {
                      var service = new LrcService(sp.GetRequiredService<ILogger<LrcService>>(),
-                         sp.GetRequiredService<Services.Netease.NeteaseSourceService>());
+                         sp.GetRequiredService<Services.Netease.NeteaseSourceService>(),
+                         sp.GetRequiredService<Services.Kugou.KugouSourceService>());
                      sp.GetRequiredService<ShutdownCoordinator>().RegisterCleanup(service.Dispose);
                      return service;
                  });

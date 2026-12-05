@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using System.Windows.Input;
 using WinUIMusicPlayer.Model;
 using WinUIMusicPlayer.Services;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using WinUIMusicPlayer.Utils;
 
@@ -25,6 +26,8 @@ public sealed class NeteaseCacheQueueItem : ObservableObject
 
     public string Title => Music.Title;
     public string Artist => Music.Author;
+    public bool IsKugou { get; }
+    public bool IsNetease => !IsKugou;
     public string FormatLabel { get; private set => SetProperty(ref field, value); }
     public string SourceQuality { get; private set => SetProperty(ref field, value); } = "";
     public string Status { get; private set => SetProperty(ref field, value); } = ToolUtils.GetString("CacheJobWaiting");
@@ -49,6 +52,8 @@ public sealed class NeteaseCacheQueueItem : ObservableObject
         Music = music;
         Format = format;
         Quality = quality;
+        IsKugou = KugouLibraryService.IsKugouPath(music.Path)
+            || NeteaseCacheMarkers.DetectCachePlatform(music.Path) == MusicSourceKind.Kugou;
         FormatLabel = NeteaseCacheFormats.Label(format);
     }
 
@@ -189,6 +194,8 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
             string format = Path.GetExtension(song.Path).TrimStart('.').ToLowerInvariant();
             if (!NeteaseCacheFormats.IsSupported(format)) continue;
             string name = Path.GetFileNameWithoutExtension(song.Path);
+            if (name.StartsWith(NeteaseCacheMarkers.KugouFilePrefix, StringComparison.OrdinalIgnoreCase))
+                name = name[NeteaseCacheMarkers.KugouFilePrefix.Length..];
             int separator = name.IndexOf('-');
             string quality = separator < 0 ? "" : name[(separator + 1)..];
             if (quality.EndsWith(NeteaseCacheService.VerifiedLosslessSuffix, StringComparison.Ordinal))
@@ -215,6 +222,9 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
         string format = settings.NeteaseCacheFormat;
         string quality = settings.NeteaseCacheQuality;
         bool accepted = false;
+        Music? alreadyQueued = null;
+        Music? firstAccepted = null;
+        int acceptedCount = 0;
         foreach (var music in selection)
         {
             if (!NeteaseCacheService.CanCache(music)) continue;
@@ -227,30 +237,41 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
             }
             else if (!item.HasFailed)
             {
+                alreadyQueued ??= music;
                 continue;
             }
             item.Wait();
             _waiting.Enqueue(item);
             accepted = true;
+            firstAccepted ??= music;
+            acceptedCount++;
         }
 
-        if (!accepted) return;
+        if (!accepted)
+        {
+            if (alreadyQueued is not null)
+                ShowNotice($"{ToolUtils.GetString("CacheJobWaiting")} · {alreadyQueued.Title}");
+            return;
+        }
         OnPropertyChanged(nameof(IsEmpty));
-        ShowEnqueueNotice();
+        string addedMsg = acceptedCount == 1 && firstAccepted is not null
+            ? $"{ToolUtils.GetString("CacheQueueAdded")} · {firstAccepted.Title}"
+            : ToolUtils.GetString("CacheQueueAdded");
+        ShowNotice(addedMsg);
         EnsureWorker();
     }
 
-    private void ShowEnqueueNotice()
+    private void ShowNotice(string message)
     {
         _noticeTitle = ToolUtils.GetString("CacheQueueTitle");
-        _noticeMessage = ToolUtils.GetString("CacheQueueAdded");
-        _app.InfoBarTitle = _noticeTitle;
-        _app.InfoBarMessage = _noticeMessage;
-        _app.InfoBarIsOpen = true;
+        _noticeMessage = message;
+        _app.CacheNoticeTitle = _noticeTitle;
+        _app.CacheNoticeMessage = _noticeMessage;
+        _app.CacheNoticeIsOpen = true;
         if (_noticeTimer is null)
         {
             _noticeTimer = App.MainWindow.DispatcherQueue.CreateTimer();
-            _noticeTimer.Interval = TimeSpan.FromSeconds(3);
+            _noticeTimer.Interval = TimeSpan.FromSeconds(3.5);
             _noticeTimer.IsRepeating = false;
             _noticeTimer.Tick += DismissEnqueueNotice;
         }
@@ -260,8 +281,8 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
 
     private void DismissEnqueueNotice(DispatcherQueueTimer sender, object args)
     {
-        if (_app.CanPublishState && _app.InfoBarTitle == _noticeTitle && _app.InfoBarMessage == _noticeMessage)
-            _app.InfoBarIsOpen = false;
+        if (_app.CanPublishState && _app.CacheNoticeTitle == _noticeTitle && _app.CacheNoticeMessage == _noticeMessage)
+            _app.CacheNoticeIsOpen = false;
     }
 
     public void Dispose()
@@ -324,6 +345,7 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
                 if (cached is null)
                 {
                     item.Fail("NeteaseCacheUnavailable");
+                    ShowNotice($"{ToolUtils.GetString("NeteaseCacheUnavailable")} ({item.Title})");
                     continue;
                 }
 
@@ -331,16 +353,23 @@ public sealed class NeteaseCacheQueueViewModel : ObservableObject, IDisposable
                     existing.IsMissing = false;
                 else
                     _app.AppendSongsBatch([cached]);
+                item.Music.HasNeteaseCache = true;
                 _app.NotifySongsSourceChanged();
+                _app.NotifyCurrentMusicCacheState();
                 item.Finish();
                 Remove(item);
+                ShowNotice($"{ToolUtils.GetString("CacheQueueCompleted")} · {item.Title}");
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { return; }
             catch (Exception exception)
             {
-                _logger.LogWarning("网易云缓存失败: MusicId={MusicId}, ErrorType={ErrorType}",
+                _logger.LogWarning("缓存失败: MusicId={MusicId}, ErrorType={ErrorType}",
                     item.Music.Id, exception.GetType().Name);
-                if (!token.IsCancellationRequested) item.Fail("NeteaseCacheFailed");
+                if (!token.IsCancellationRequested)
+                {
+                    item.Fail("NeteaseCacheFailed");
+                    ShowNotice($"{ToolUtils.GetString("NeteaseCacheFailed")} ({item.Title})");
+                }
             }
         }
     }

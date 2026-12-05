@@ -23,6 +23,15 @@
     mc:Ignorable="d">
 
     <Grid>
+        <InfoBar
+            Canvas.ZIndex="10"
+            Margin="0,42,0,0"
+            MaxWidth="460"
+            HorizontalAlignment="Center"
+            VerticalAlignment="Top"
+            Title="{x:Bind ViewModel.AppViewModel.CacheNoticeTitle, Mode=OneWay}"
+            Message="{x:Bind ViewModel.AppViewModel.CacheNoticeMessage, Mode=OneWay}"
+            IsOpen="{x:Bind ViewModel.AppViewModel.CacheNoticeIsOpen, Mode=TwoWay}" />
         <awc:NowPlayingCanvas
             x:Name="NowPlaying"
             x:Load="{x:Bind ViewModel.IsBackgroundCreated, Mode=OneWay}"
@@ -619,6 +628,23 @@
                             RightTapped="LyricsColorFeedback_RightTapped"
                             AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('LyricsColorDislikeFeedback')}">
                             <FontIcon FontSize="14" Glyph="{x:Bind ViewModel.AppViewModel.LyricsColorDislikeGlyph, Mode=OneWay}" />
+                        </Button>
+                        <Button
+                            x:Name="CachePlayingDetailBtn"
+                            Width="30"
+                            Height="30"
+                            Padding="0"
+                            VerticalAlignment="Center"
+                            Background="Transparent"
+                            BorderBrush="Transparent"
+                            BorderThickness="0"
+                            Command="{x:Bind ViewModel.AppViewModel.CacheCurrentMusicCommand}"
+                            CommandParameter="{x:Bind ViewModel.AppViewModel.SelectedPlaybackMusic, Mode=OneWay}"
+                            IsEnabled="{x:Bind ViewModel.AppViewModel.CanCacheCurrentMusic, Mode=OneWay}"
+                            Style="{StaticResource MenuButtonStyle}"
+                            AutomationProperties.Name="{x:Bind tools:ToolUtils.GetString('NeteaseCacheAction')}"
+                            ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('NeteaseCacheAction')}">
+                            <FontIcon FontSize="15" Glyph="{x:Bind ViewModel.AppViewModel.CurrentMusicCacheGlyph, Mode=OneWay}" />
                         </Button>
                         <Button
                             x:Name="VolumePlayingDetailBtn"

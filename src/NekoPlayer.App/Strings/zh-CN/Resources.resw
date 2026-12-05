@@ -1678,7 +1678,7 @@
     <value>Q 值越大，频段越窄；越小，频段越宽。范围 0.1–20，默认 1。</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>音效</value>
+    <value>音质与音效</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>均衡器</value>
@@ -2660,7 +2660,7 @@
     <value>网易云歌单</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>网易云缓存</value>
+    <value>我的缓存</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>打开缓存目录</value>
@@ -2708,7 +2708,7 @@
     <value>已加入缓存列表</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>前往网易云缓存</value>
+    <value>前往我的缓存</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>暂无缓存任务</value>
@@ -2916,7 +2916,7 @@
   <data name="OutputModeLabel" xml:space="preserve"><value>输出模式</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>下载与缓存</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>缓存文件夹</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>新下载存入所选目录下的 NeteaseCache 文件夹；已有文件保留，并继续在歌单库显示。</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>新缓存存入所选目录下的缓存文件夹，统一归入歌单库「我的缓存」；已有文件保留。</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>更改位置</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>打开文件夹</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>在歌单库查看</value></data>
@@ -3204,5 +3204,83 @@
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>全局快捷键未启用，请先开启全局快捷键开关。</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>网易云音乐</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>酷狗音乐</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>酷狗音乐请求失败，请检查网络或稍后重试。</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>已登录酷狗音乐</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>未登录酷狗音乐</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>已将「{0}」设为酷狗主账号</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>正在同步「{0}」的酷狗歌单…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>同步完成，新增 {0} 首酷狗曲目</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>酷狗登录态已失效，请重新扫码登录。</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>请使用酷狗音乐 App 扫描下方二维码登录账号。</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>等待酷狗音乐 App 扫码…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>第三方非官方客户端接入，仅使用公开音频流，不对受版权或会员限制的曲目做任何绕过。</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>尚未登录酷狗音乐账号。点击右上角「添加账号」扫码登录后，即可同步个人歌单并在首页与全局搜索中使用酷狗音源。</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>当前为酷狗主账号：酷狗曲目播放权限与首页酷狗视图均遵循该账号。</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>酷狗在线</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>全部</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>网易云</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>酷狗</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>首页当前遵循：{0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>刷新账号</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>已刷新酷狗账号与 VIP 状态</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>该酷狗曲目需要酷狗 VIP 权益或仅支持试听，当前账号无法完整播放。</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>该酷狗曲目暂无可用明文音频流或版权受限，无法播放。</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>未登录{0}，前往「来源」登录后即可搜索</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>在线播放最高音质</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>优先按所选最高音质播放在线曲目（网易云 / 酷狗）；若当前账号无对应会员权益或曲目不支持，将自动逐级降低音质以确保正常播放。</value>
   </data>
 </root>

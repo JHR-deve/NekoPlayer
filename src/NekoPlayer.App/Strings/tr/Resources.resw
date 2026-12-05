@@ -1679,7 +1679,7 @@
     <value>Yüksek Q bandı daraltır; düşük Q genişletir. Aralık: 0,1–20. Varsayılan: 1.</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>Ses efektleri</value>
+    <value>Ses Kalitesi ve Efektler</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>Ekolayzer</value>
@@ -2661,7 +2661,7 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
     <value>NetEase çalma listeleri</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>NetEase önbelleği</value>
+    <value>Önbelleğim</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>Önbellek klasörünü aç</value>
@@ -2709,7 +2709,7 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
     <value>Önbellek kuyruğuna eklendi</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>NetEase önbelleğini göster</value>
+    <value>Önbelleğim'e Git</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>Önbellek görevi yok</value>
@@ -2917,7 +2917,7 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
   <data name="OutputModeLabel" xml:space="preserve"><value>Çıkış modu</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>İndirmeler ve önbellek</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>İndirme klasörü</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Yeni indirmeler NeteaseCache klasörüne kaydedilir. Eski dosyalar yerinde ve kitaplıkta kalır.</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Yeni önbelleğe alınan parçalar seçilen klasöre kaydedilir ve Önbelleğim altında birlikte gösterilir; mevcut dosyalar korunur.</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>Klasörü değiştir</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>Klasörü aç</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>Kitaplıkta göster</value></data>
@@ -3204,5 +3204,83 @@ Tüm ayrıntılar için günlüğe bakın.</value></data>
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>Genel kısayollar devre dışı. Önce genel kısayollar anahtarını açın.</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>Kugou Music</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>Kugou Music isteği başarısız oldu. Ağ bağlantınızı kontrol edip tekrar deneyin.</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>Kugou Music oturumu açık</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>Kugou Music oturumu kapalı</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>"{0}" birincil Kugou hesabı olarak ayarlandı</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>"{0}" için Kugou çalma listeleri eşitleniyor…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>Eşitleme tamamlandı, {0} Kugou parçası eklendi</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>Kugou oturum süresi doldu. Lütfen QR kodu tekrar tarayın.</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>Giriş yapmak için aşağıdaki QR kodu Kugou Music uygulamasıyla tarayın.</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>Kugou Music uygulamasından tarama bekleniyor…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>Resmi olmayan üçüncü taraf entegrasyonu. Telif veya VIP kısıtlamalarını aşmadan yalnızca standart akışları kullanır.</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>Henüz Kugou Music hesabı eklenmedi. Çalma listelerini eşitlemek için yukarıdan hesap ekleyin.</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>Birincil Kugou hesabı: Kugou çalma izinlerini ve Ana Sayfa Kugou görünümünü yönetir.</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>Kugou Çevrimiçi</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>Tümü</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>NetEase</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>Kugou</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>Ana sayfa kaynağı: {0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>Hesabı yenile</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>Kugou hesabı ve VIP durumu güncellendi</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>Bu Kugou parçası Kugou VIP gerektirir veya yalnızca önizleme destekler.</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>Bu Kugou parçası için oynatılabilir standart ses akışı bulunamadı.</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>{0} oturumu açık değil. Aramak için Kaynaklar bölümünden giriş yapın.</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>Maksimum çevrimiçi oynatma kalitesi</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>Çevrimiçi parçalar (NetEase / Kugou) için bu kaliteye kadar öncelik verir. Hesap veya parça desteklemiyorsa oynatmayı sağlamak için otomatik düşürür.</value>
   </data>
 </root>

@@ -1,0 +1,103 @@
+<UserControl
+    x:Class="WinUIMusicPlayer.View.SubView.KugouSourcesControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:tools="using:WinUIMusicPlayer.Utils"
+    xmlns:vm="using:WinUIMusicPlayer.ViewModel">
+    <StackPanel Spacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                <Image Width="18" Height="18" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}" />
+                <TextBlock Text="{x:Bind tools:ToolUtils.GetString('KugouSourceName')}" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                <ProgressRing Width="20" Height="20" IsActive="{x:Bind ViewModel.IsBusy, Mode=OneWay}" />
+                <Button Click="SignIn_Click" Content="{x:Bind tools:ToolUtils.GetString('NeteaseAddAccount')}" />
+                <Button
+                    Command="{x:Bind ViewModel.RefreshCommand}"
+                    Content="{x:Bind tools:ToolUtils.GetString('KugouRefreshAccount')}"
+                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.IsLoggedIn), Mode=OneWay}" />
+                <Button
+                    Command="{x:Bind ViewModel.ImportCommand}"
+                    Content="{x:Bind tools:ToolUtils.GetString('NeteaseImport')}"
+                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.IsLoggedIn), Mode=OneWay}" />
+            </StackPanel>
+        </Grid>
+        <TextBlock
+            Text="{x:Bind ViewModel.StatusText, Mode=OneWay}"
+            FontSize="12"
+            Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+            TextWrapping="Wrap"
+            Visibility="{x:Bind tools:BindUtils.NonEmptyTextVisibility(ViewModel.StatusText), Mode=OneWay}" />
+        <Border
+            Padding="16" CornerRadius="8"
+            Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+            BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1"
+            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(ViewModel.NoAccounts), Mode=OneWay}">
+            <TextBlock Text="{x:Bind tools:ToolUtils.GetString('KugouNoAccountHint')}"
+                Foreground="{ThemeResource TextFillColorSecondaryBrush}" TextWrapping="Wrap" />
+        </Border>
+        <ListView ItemsSource="{x:Bind ViewModel.Accounts}" SelectionMode="None" IsTabStop="False"
+            ScrollViewer.VerticalScrollBarVisibility="Disabled">
+            <ListView.ItemContainerStyle>
+                <Style BasedOn="{StaticResource DefaultListViewItemStyle}" TargetType="ListViewItem">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                    <Setter Property="Padding" Value="0" />
+                    <Setter Property="Margin" Value="0,0,0,8" />
+                    <Setter Property="CornerRadius" Value="8" />
+                </Style>
+            </ListView.ItemContainerStyle>
+            <ListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:KugouAccountItem">
+                    <Border Padding="12" CornerRadius="8"
+                        Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+                        <Grid MinHeight="56" ColumnDefinitions="40,*,Auto" ColumnSpacing="12">
+                            <Border Width="40" Height="40" VerticalAlignment="Center"
+                                Background="{ThemeResource SubtleFillColorSecondaryBrush}" CornerRadius="20">
+                                <Grid>
+                                    <FontIcon FontSize="18" Glyph="&#xE8D6;" />
+                                    <Image Stretch="UniformToFill"
+                                        Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(HasAvatar)}">
+                                        <Image.Source>
+                                            <BitmapImage UriSource="{x:Bind AvatarUri}" />
+                                        </Image.Source>
+                                    </Image>
+                                </Grid>
+                            </Border>
+                            <StackPanel Grid.Column="1" Spacing="4" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <TextBlock Text="{x:Bind Nickname}" FontSize="15" FontWeight="SemiBold"
+                                        TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+                                    <Border Padding="5,1" CornerRadius="4" VerticalAlignment="Center"
+                                        Background="{ThemeResource AccentFillColorSecondaryBrush}"
+                                        Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsVip)}">
+                                        <TextBlock Text="VIP" FontSize="10" FontWeight="Bold"
+                                            Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                    </Border>
+                                    <Border Padding="5,1" CornerRadius="4" VerticalAlignment="Center"
+                                        Background="{ThemeResource SubtleFillColorSecondaryBrush}"
+                                        Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsPrimary), Mode=OneWay}">
+                                        <TextBlock Text="{x:Bind tools:ToolUtils.GetString('NeteasePrimaryBadge')}"
+                                            FontSize="10" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    </Border>
+                                </StackPanel>
+                                <TextBlock Text="{x:Bind tools:ToolUtils.GetString('KugouPrimaryHint')}"
+                                    FontSize="11" Foreground="{ThemeResource TextFillColorTertiaryBrush}"
+                                    TextWrapping="Wrap"
+                                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsPrimary), Mode=OneWay}" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <Button Content="{x:Bind tools:ToolUtils.GetString('NeteaseSetPrimary')}"
+                                    Command="{x:Bind PromoteCommand}" CommandParameter="{x:Bind}"
+                                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(CanPromote), Mode=OneWay}" />
+                                <Button Content="{x:Bind tools:ToolUtils.GetString('NeteaseSignOut')}"
+                                    Command="{x:Bind SignOutCommand}" CommandParameter="{x:Bind}" />
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+    </StackPanel>
+</UserControl>

@@ -7,9 +7,11 @@ using System.Text.Json.Serialization;
 using System.Threading;
 using System.Threading.Tasks;
 using BassPlayerIpc.Shared;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using WinUIMusicPlayer.Helper;
 using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 
 namespace WinUIMusicPlayer.Services;
@@ -23,10 +25,16 @@ public sealed class RecentPlaybackStore(ILogger<RecentPlaybackStore> logger)
 
     internal Task RecordAsync(Music music, DateTime startedAt)
     {
-        if (music.Path.Length == 0 || (music.Id <= 0 && !NeteaseLibraryService.IsNeteasePath(music.Path)))
+        if (music.Path.Length == 0 || (music.Id <= 0 && !NeteaseLibraryService.IsNeteasePath(music.Path) && !KugouLibraryService.IsKugouPath(music.Path)))
             return Task.CompletedTask;
+        string? mixSongId = null, hash128 = null, hash320 = null, hashFlac = null;
+        if (KugouLibraryService.IsKugouPath(music.Path)
+            && App.Services.GetService<KugouSourceService>()?.TryGetTransientHashes(music.Path, out var h) == true)
+        {
+            (mixSongId, hash128, hash320, hashFlac) = h;
+        }
         return SaveAsync(new(music.Id, music.SourceId, music.Path, music.Title, music.Author,
-            music.Album, music.Duration, music.RemoteCoverUrl, startedAt));
+            music.Album, music.Duration, music.RemoteCoverUrl, startedAt, mixSongId, hash128, hash320, hashFlac));
     }
 
     internal async Task<RecentPlaybackEntry[]> ReadAsync()
@@ -75,18 +83,28 @@ public sealed class RecentPlaybackStore(ILogger<RecentPlaybackStore> logger)
 }
 
 internal sealed record RecentPlaybackEntry(int MusicId, int SourceId, string Path, string Title, string Author,
-    string Album, TimeSpan Duration, string CoverUrl, DateTime StartedAt)
+    string Album, TimeSpan Duration, string CoverUrl, DateTime StartedAt,
+    string? KugouMixSongId = null, string? KugouHash128 = null, string? KugouHash320 = null, string? KugouHashFlac = null)
 {
-    public Music ToTemporaryTrack() => new()
+    public Music ToTemporaryTrack()
     {
-        SourceId = SourceId,
-        Path = Path,
-        Title = Title,
-        Author = Author,
-        Album = Album,
-        Duration = Duration,
-        RemoteCoverUrl = CoverUrl,
-    };
+        if (KugouLibraryService.IsKugouPath(Path)
+            && (!string.IsNullOrWhiteSpace(KugouHash128) || !string.IsNullOrWhiteSpace(KugouHash320) || !string.IsNullOrWhiteSpace(KugouHashFlac)))
+        {
+            App.Services.GetService<KugouSourceService>()?.RestoreTransientHashes(
+                Path, Title, Author, Album, Duration, CoverUrl, KugouMixSongId, KugouHash128, KugouHash320, KugouHashFlac);
+        }
+        return new()
+        {
+            SourceId = SourceId,
+            Path = Path,
+            Title = Title,
+            Author = Author,
+            Album = Album,
+            Duration = Duration,
+            RemoteCoverUrl = CoverUrl,
+        };
+    }
 }
 
 [JsonSerializable(typeof(List<RecentPlaybackEntry>))]

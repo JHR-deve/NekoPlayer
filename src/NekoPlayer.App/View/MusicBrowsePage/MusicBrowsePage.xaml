@@ -173,6 +173,8 @@
                                         <TextBlock Text="{x:Bind Name}" TextTrimming="CharacterEllipsis" />
                                         <Image Width="14" Height="14" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}"
                                             Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsNetease)}" />
+                                        <Image Width="14" Height="14" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}"
+                                            Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsKugou)}" />
                                         <FontIcon FontSize="13" Glyph="&#xE753;"
                                             Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(IsCloud)}" />
                                     </StackPanel>

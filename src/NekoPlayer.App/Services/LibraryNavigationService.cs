@@ -44,6 +44,17 @@ public sealed class LibraryNavigationService(Func<MainPage> getShell, ILogger<Li
         await getShell().ShowFolderLocationAsync(location);
     }
 
+    public async Task ShowKugouPlaylistAsync(int sourceId, string globalCollectionId)
+    {
+        var folders = await App.Services.GetRequiredService<Kugou.KugouLibraryService>().GetPlaylistFoldersAsync();
+        var location = folders.FirstOrDefault(folder => folder.SourceId == sourceId
+            && string.Equals(folder.CloudPlaylistId, globalCollectionId, StringComparison.Ordinal));
+        if (location is null) return;
+        var app = App.Services.GetRequiredService<ViewModel.AppViewModel>();
+        app.State.Browse.SourceFilterId = -1;
+        await getShell().ShowFolderLocationAsync(location);
+    }
+
     public void ShowFolders() => getShell().NavigateToFoldersPage();
 
     internal async Task LocateCurrentTrackAsync()

@@ -25,6 +25,26 @@ public partial class DspSettingsViewModel : ObservableObject
     /// <summary>Gets the existing application preference owner used by the upsampling selector.</summary>
     public AppViewModel AppViewModel { get; }
 
+    private static readonly string[] OnlinePlaybackQualities = ["highest", "hires", "lossless", "exhigh", "standard"];
+
+    public int OnlinePlaybackQualityIndex
+    {
+        get
+        {
+            int idx = Array.IndexOf(OnlinePlaybackQualities, AppViewModel.State.Preferences.General.OnlinePlaybackQuality);
+            return idx >= 0 ? idx : 0;
+        }
+        set
+        {
+            if ((uint)value < OnlinePlaybackQualities.Length
+                && AppViewModel.State.Preferences.General.OnlinePlaybackQuality != OnlinePlaybackQualities[value])
+            {
+                AppViewModel.State.Preferences.General.OnlinePlaybackQuality = OnlinePlaybackQualities[value];
+                OnPropertyChanged();
+            }
+        }
+    }
+
     public DspSettingsViewModel(IpcService ipc, MusicDatabaseService database, AppViewModel appViewModel)
     {
         AppViewModel = appViewModel;
@@ -35,6 +55,11 @@ public partial class DspSettingsViewModel : ObservableObject
         _commitTimer.Interval = TimeSpan.FromMilliseconds(250);
         _commitTimer.IsRepeating = false;
         _commitTimer.Tick += async (_, _) => await CommitAsync();
+        AppViewModel.State.Preferences.General.PropertyChanged += (_, e) =>
+        {
+            if (e.PropertyName == nameof(State.GeneralPreferencesState.OnlinePlaybackQuality))
+                OnPropertyChanged(nameof(OnlinePlaybackQualityIndex));
+        };
     }
 
     /// <summary>DSP 总开关：写入本地偏好并立即提交，子开关随之按存储值重新呈现。</summary>

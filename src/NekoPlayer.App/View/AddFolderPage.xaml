@@ -196,6 +196,7 @@
                     </ListView>
                 </StackPanel>
                 <sub:NeteaseSourcesControl x:Name="NeteaseSources" />
+                <sub:KugouSourcesControl x:Name="KugouSources" />
                 <TextBlock
                     x:Uid="AddFolderPageDragHint"
                     FontSize="12"

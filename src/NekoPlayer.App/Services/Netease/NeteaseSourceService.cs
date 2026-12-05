@@ -1,3 +1,4 @@
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using NekoPlayer.Sources.Netease;
 using NekoPlayer.Sources.Netease.Api;
@@ -492,31 +493,59 @@ public sealed class NeteaseSourceService : IDisposable
     }
 
     /// <summary>
-    /// 为曲库中的网易云曲目取播放地址。返回 null 表示不可播（无版权/未登录/风控），
-    /// 调用方必须显式处理，不能静默当作成功。
+    /// 为曲库中的网易云曲目取播放地址：按用户设置的「在线播放最高音质」从高到低自动降级，
+    /// 遇加密容器或无对应会员权益时逐级退回可用明文档位以保证播放。
     /// </summary>
-    public async Task<NeteaseSongUrl?> ResolveForMusicAsync(Music music, string level = PlaybackQuality,
+    public async Task<NeteaseSongUrl?> ResolveForMusicAsync(Music music, string? level = null,
         CancellationToken token = default)
     {
         string? songId = NeteaseLibraryService.ParseSongId(music.Path);
         if (songId is null) return null;
-        var result = await ResolveUrlAsync(songId, level, token).ConfigureAwait(false);
-        if (level == PlaybackQuality && result?.Availability != NeteaseAvailability.Playable)
+
+        string requested = !string.IsNullOrWhiteSpace(level) ? level : GetPreferredPlaybackQuality();
+        string[] plan = BuildPlaybackQualityPlan(requested);
+        NeteaseSongUrl? best = null;
+
+        foreach (string tier in plan)
         {
+            NeteaseSongUrl? candidate;
             try
             {
-                var standard = await ResolveUrlAsync(songId, StandardQuality, token).ConfigureAwait(false);
-                if (standard is not null && IsBetterPlayback(result, standard)) result = standard;
+                candidate = await ResolveUrlAsync(songId, tier, token).ConfigureAwait(false);
             }
-            catch (NeteaseApiException) when (result?.Availability == NeteaseAvailability.Trial) { }
+            catch (NeteaseApiException) when (best is { Availability: NeteaseAvailability.Trial })
+            {
+                break;
+            }
+            if (candidate is null) continue;
+            if (candidate.Container?.ToLowerInvariant() is "mflac" or "ncm") continue;
+            if (candidate is { Availability: NeteaseAvailability.Playable, Url.Length: > 0 })
+                return candidate;
+            if (IsBetterPlayback(best, candidate))
+                best = candidate;
         }
-        if (result is null || result.Availability == NeteaseAvailability.Unavailable)
+
+        if (best is null || best.Availability == NeteaseAvailability.Unavailable)
         {
-            _logger.LogWarning("网易云曲目不可播: {SongId} code={Code}", songId, result?.Code ?? 0);
+            _logger.LogWarning("网易云曲目不可播: {SongId} code={Code}", songId, best?.Code ?? 0);
             return null;
         }
-        return result;
+        return best;
     }
+
+    private static string GetPreferredPlaybackQuality()
+        => App.Services.GetService<ViewModel.AppViewModel>()?.State.Preferences.General.OnlinePlaybackQuality
+            ?? "highest";
+
+    private static string[] BuildPlaybackQualityPlan(string quality) => quality switch
+    {
+        "highest" or "hires" => ["hires", "lossless", "exhigh", "standard"],
+        "lossless" => ["lossless", "exhigh", "standard"],
+        "exhigh" => ["exhigh", "standard"],
+        "higher" => ["higher", "standard"],
+        "standard" => ["standard"],
+        _ => ["exhigh", "standard"],
+    };
 
     // 曲目可来自其他账号歌单，但播放和上报均使用起播时的主账号。
     internal (NeteaseClient Client, string Credential, string SongId)? CapturePlayback(Music music)

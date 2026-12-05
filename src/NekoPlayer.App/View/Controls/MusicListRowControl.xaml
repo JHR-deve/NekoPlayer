@@ -54,6 +54,35 @@
                         Foreground="{ThemeResource TextFillColorSecondaryBrush}"
                         Glyph="&#xE93C;" />
                 </Grid>
+                <!--  缓存曲目平台角标：在「我的缓存」列表中清晰区分网易云与酷狗来源  -->
+                <Border
+                    Width="15"
+                    Height="15"
+                    CornerRadius="8"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Canvas.ZIndex="2"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('NeteaseSourceName')}"
+                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(Music.IsCachedNetease), Mode=OneWay}">
+                    <Image Width="12" Height="12" Source="{x:Bind tools:BindUtils.GetNeteaseSourceIcon()}" />
+                </Border>
+                <Border
+                    Width="15"
+                    Height="15"
+                    CornerRadius="8"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Canvas.ZIndex="2"
+                    Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1"
+                    ToolTipService.ToolTip="{x:Bind tools:ToolUtils.GetString('KugouSourceName')}"
+                    Visibility="{x:Bind tools:BindUtils.BoolToVisibilityConverter(Music.IsCachedKugou), Mode=OneWay}">
+                    <Image Width="12" Height="12" Source="{x:Bind tools:BindUtils.GetKugouSourceIcon()}" />
+                </Border>
             </Grid>
         </Button>
         <Button

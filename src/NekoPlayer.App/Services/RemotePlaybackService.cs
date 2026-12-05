@@ -1,6 +1,8 @@
 using BassPlayerIpc.Shared;
 using CommunityToolkit.WinUI;
 using Microsoft.Extensions.Logging;
+using NekoPlayer.Sources.Kugou;
+using NekoPlayer.Sources.Kugou.Api;
 using NekoPlayer.Sources.Netease;
 using NekoPlayer.Sources.Netease.Api;
 using System;
@@ -8,6 +10,7 @@ using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
 using WinUIMusicPlayer.Model;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using WinUIMusicPlayer.Services.WebDav;
 using WinUIMusicPlayer.Utils;
@@ -17,9 +20,9 @@ namespace WinUIMusicPlayer.Services;
 
 /// <summary>远程播放控制与供数生命周期。会话身份隔离迟到状态，显式意图独立于实际缓冲状态。</summary>
 public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTransport transport, RemoteAudioCache cache,
-    NeteaseSourceService netease, AppViewModel state, ILogger<RemotePlaybackService> logger)
+    NeteaseSourceService netease, KugouSourceService kugou, AppViewModel state, ILogger<RemotePlaybackService> logger)
 {
-    private static readonly BufferPolicy NeteaseBuffer = new()
+    private static readonly BufferPolicy OnlineStreamBuffer = new()
     {
         InitialMs = 5000,
         ResumeMs = 6000,
@@ -90,10 +93,14 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
                 _music = music;
                 startPositionMs = _startPositionMs;
             }
-            bool isNetease = PlaybackRoute.KindOf(music) == MusicSourceKind.Netease;
-            var (source, expectFullTrack) = isNetease
-                ? await ResolveNeteaseSourceAsync(music, generation, token)
-                : (await ResolveWebDavSourceAsync(music, token), false);
+            var kind = PlaybackRoute.KindOf(music);
+            bool isOnlineStream = kind is MusicSourceKind.Netease or MusicSourceKind.Kugou;
+            var (source, expectFullTrack) = kind switch
+            {
+                MusicSourceKind.Netease => await ResolveNeteaseSourceAsync(music, generation, token),
+                MusicSourceKind.Kugou => await ResolveKugouSourceAsync(music, generation, token),
+                _ => (await ResolveWebDavSourceAsync(music, token), false),
+            };
             token.ThrowIfCancellationRequested();
             bool current;
             lock (_gate) current = generation == _generation;
@@ -102,9 +109,9 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
             lock (_gate) _sessionCancel = new CancellationTokenSource();
             _sessionGeneration = generation;
             _sessionId = Guid.NewGuid();
-            if (isNetease)
-                logger.LogInformation("网易云准备播放: TrackId={MusicId}, Generation={Generation}, SessionId={SessionId}, StartMs={StartMs}, InitialBufferMs={InitialBufferMs}, ResumeBufferMs={ResumeBufferMs}, BufferCapacityMs={BufferCapacityMs}",
-                    music.Id, generation, _sessionId, startPositionMs, source.Buffer.InitialMs,
+            if (isOnlineStream)
+                logger.LogInformation("在线来源准备播放: Kind={Kind}, TrackId={MusicId}, Generation={Generation}, SessionId={SessionId}, StartMs={StartMs}, InitialBufferMs={InitialBufferMs}, ResumeBufferMs={ResumeBufferMs}, BufferCapacityMs={BufferCapacityMs}",
+                    kind, music.Id, generation, _sessionId, startPositionMs, source.Buffer.InitialMs,
                     source.Buffer.ResumeMs, source.Buffer.CapacityMs);
             var reply = await _client.PrepareAsync(source, _sessionId, startPositionMs, token);
             if (!reply.Accepted) throw new WebDavException(reply.Error ?? "PlaybackFailed");
@@ -113,13 +120,13 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
             if (!current) { await StopSessionCoreAsync(); return; }
             await SetIntentAsync(null).WaitAsync(token);
             token.ThrowIfCancellationRequested();
-            _monitor = MonitorAsync(music, _sessionId, generation, isNetease, expectFullTrack, _sessionCancel.Token);
+            _monitor = MonitorAsync(music, _sessionId, generation, isOnlineStream, expectFullTrack, _sessionCancel.Token);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested) { await StopSessionCoreAsync(); }
         catch (Exception ex)
         {
-            if (NeteaseLibraryService.IsNeteasePath(music.Path))
-                logger.LogWarning("网易云播放准备失败: TrackId={MusicId}, Generation={Generation}, ErrorType={ErrorType}",
+            if (NeteaseLibraryService.IsNeteasePath(music.Path) || KugouLibraryService.IsKugouPath(music.Path))
+                logger.LogWarning("在线播放准备失败: TrackId={MusicId}, Generation={Generation}, ErrorType={ErrorType}",
                     music.Id, generation, ex.GetType().Name);
             var failure = _bridge?.SourceFailure;
             await StopSessionCoreAsync();
@@ -151,9 +158,44 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
             ResourceId = music.Path,
             Location = location,
             ContentLength = resolved.SizeBytes > 0 ? resolved.SizeBytes : -1,
-            Buffer = NeteaseBuffer,
+            Buffer = OnlineStreamBuffer,
         };
         return (source, resolved.Availability == NeteaseAvailability.Playable);
+    }
+
+    private async Task<(PlaybackSource Source, bool ExpectFullTrack)> ResolveKugouSourceAsync(Music music, long generation,
+        CancellationToken token)
+    {
+        long started = Stopwatch.GetTimestamp();
+        KugouSongUrl? resolved;
+        try { resolved = await kugou.ResolveForMusicAsync(music, token: token); }
+        catch (KugouApiException ex)
+        {
+            logger.LogWarning("酷狗取址失败: TrackId={MusicId}, Generation={Generation}, Kind={Kind}, Code={Code}, ElapsedMs={ElapsedMs}",
+                music.Id, generation, ex.Kind, ex.Code, (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+            throw;
+        }
+
+        logger.LogInformation("酷狗取址结果: TrackId={MusicId}, Generation={Generation}, Availability={Availability}, Quality={Quality}, Bytes={Bytes}, ElapsedMs={ElapsedMs}",
+            music.Id, generation, resolved?.Availability ?? KugouAvailability.Unavailable,
+            resolved?.Quality, resolved?.SizeBytes, (long)Stopwatch.GetElapsedTime(started).TotalMilliseconds);
+        if (resolved?.Url is not { Length: > 0 } location)
+        {
+            if (resolved?.Availability == KugouAvailability.Trial)
+                throw new WebDavException("KugouVipRequired");
+            throw new WebDavException("KugouTrackUnavailable");
+        }
+        var source = new PlaybackSource
+        {
+            Kind = PlaybackSourceKind.Http,
+            ResourceId = music.Path,
+            Location = location,
+            FileExtension = string.IsNullOrWhiteSpace(resolved.Extension) ? ".mp3" : "." + resolved.Extension.TrimStart('.'),
+            ContentLength = resolved.SizeBytes > 0 ? resolved.SizeBytes : -1,
+            CanSeek = true,
+            Buffer = OnlineStreamBuffer,
+        };
+        return (source, resolved.Availability == KugouAvailability.Playable);
     }
 
     private async Task<PlaybackSource> ResolveWebDavSourceAsync(Music music, CancellationToken token)

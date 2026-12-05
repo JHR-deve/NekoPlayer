@@ -1,3 +1,17 @@
+## 2026-12-05 修复酷狗歌单同步与播放音质上限
+- 云歌单同步和本地收藏会读取完整曲目列表。分页异常时保留原有歌单，支持超过 500 首的云歌单和超过 300 首的收藏。
+- 在线播放仅尝试所选音质及以下档位。
+
+## 2026-12-05 接入酷狗音乐音源、首页多平台切换与全站多平台搜索
+- `NekoPlayer.Sources.Kugou`：新增平台无关的酷狗音乐协议与 API 库，实现设备注册（`dfid`）、扫码登录、VIP/账号信息查询、自建与收藏歌单分页同步、歌曲与歌单搜索、明文音频流取址（支持无损/高品/标准音质优雅降级与可用性判定，严守不解密 DRM 红线）、KRC 原生歌词解压以及每日推荐/随心听/榜单发现接口。
+- `KugouAccount.cs`、`KugouTrackInfo.cs`、`KugouAccountStore.cs`、`KugouPlaylistStore.cs`、`KugouLibraryService.cs`、`KugouSourceService.cs`、`LibraryDatabaseMigration.cs`（v10→v11）、`MusicDatabaseService.cs`、`RemotePlaybackService.cs`、`WebDavText.cs`、`PlaybackRoute.cs`、`PlaybackStatsService.cs`、`LrcService.cs`、`ToolUtils.cs`、`RecentPlaybackStore.cs`：完成酷狗多账号 DPAPI 加密会话持久化、独立于网易云的平台主账号机制、流媒体播放取址路由（区分 VIP 试听限制与音源不可用提示）、封面 CDN 缓存、原生歌词直查、临时酷狗曲目播放时长统计以及跨平台最近播放持久化与重启后取址恢复。
+- `AddFolderPage.xaml`、`KugouSourcesControl.xaml(.cs)`、`KugouSourceViewModel.cs`、`KugouLoginDialog.xaml(.cs)`、`FolderViewModel.cs`、`FolderBrowserIndex.cs`、`FolderBrowserNode.cs`、`FolderBrowsePage.xaml(.cs)`、`MusicBrowsePage.xaml`、`Assets/KugouMusic.png`：来源页新增酷狗音乐账号管理区（支持手动刷新账号/VIP 资料），歌单库来源下拉框与目录树按平台账号根目录并存展示酷狗与网易云歌单并标注平台图标与各平台主账号徽标。
+- `HomePage.xaml`、`HomeViewModel.cs`、`SaveSettings.cs`、`GeneralPreferencesState.cs`：首页采用方案 A，在右上角新增「网易云 / 酷狗」平台切换器（持久化记忆）并在账号胶囊头像右下角显示当前首页遵循平台的角标图标；轮播、每日推荐、随心听、推荐歌单与歌单搜索随当前平台切换，最近播放保持全平台与本地聚合。
+- `GlobalMusicSearchPage.xaml`、`GlobalMusicSearchViewModel.cs`、`Resources.resw`（7 语言）：全站搜索改为并发检索本地与全部已登录在线平台，新增「全部 / 本地 / 网易云 / 酷狗」即时平台筛选条（附各平台命中计数及未登录平台提示）并在每条结果中以平台图标标注来源，同时为在线搜索结果提供快捷缓存按钮。
+- `NeteaseCacheService.cs`、`NeteaseCacheMarkers.cs`、`NeteaseCacheQueueViewModel.cs`、`NeteaseCacheQueuePage.xaml`、`FolderBrowserIndex.cs`、`FolderViewModel.cs`、`FolderBrowsePage.xaml`、`MusicListRowControl.xaml`、`MainPage.xaml`、`PlayingDetailPage.xaml`：打通网易云与酷狗跨平台统一缓存（支持单曲、歌单批量缓存、全局搜索缓存及主底栏/播放详情页底栏快捷缓存按钮，自动内嵌原曲高清封面，缓存队列显示平台图标，全局缓存浮层提示覆盖全部页面）；歌单库仅保留单个「我的缓存」目录，内置「全部 / 网易云 / 酷狗」平台筛选并默认按缓存时间倒序排列，歌曲缩略图右下角附平台图标角标。
+- `DspSettingsControl.xaml`、`DspSettingsViewModel.cs`、`SaveSettings.cs`、`GeneralPreferencesState.cs`、`NeteaseSourceService.cs`、`KugouSourceService.cs`、`Resources.resw`（7 语言）：设置页「音效」分区升级为「音质与音效」，新增「在线播放最高音质」配置项（最高可用 / Hi-Res / 无损 / 高音质 / 标准），网易云与酷狗在线播放按所选最高档位自动逐级降级至可用明文流，确保无会员或低权益账号也可正常播放。
+- `LyricsOnlineSearch.cs`、`LyricsRefreshService.cs`、`LrcService.cs`、`KugouSourceService.cs`：新增酷狗原生 KRC 逐字歌词检索通道（酷狗在线与酷狗缓存曲目优先走精确 hash 匹配 KRC，其余曲目在网易云/QQ 逐字缺失时自动回退 KRC，且存量 LRC 自动升级逐字），并在歌词投影阶段保留 KRC 原始精确逐字起止时序，修复部分歌曲回落普通 LRC 导致整句按平均时长播放的问题。
+
 ## 2026-12-05 修正更新包大小显示
 - 更新提示和下载进度统一按 MiB 显示，保留一位小数。
 

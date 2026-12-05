@@ -2,6 +2,7 @@ using Microsoft.Extensions.Logging;
 using BassPlayerIpc.Shared;
 using NekoPlayer.Sources.Netease;
 using NekoPlayer.Sources.Netease.Api;
+using WinUIMusicPlayer.Services.Kugou;
 using WinUIMusicPlayer.Services.Netease;
 using SQLite;
 using System;
@@ -134,8 +135,8 @@ namespace WinUIMusicPlayer.Services
         {
             if (_currentSession is not { } session) return;
             double playedMediaMs = _clock?.PlayedMediaMs ?? 0;
-            bool isNeteaseTrack = _currentTrack is { Path.Length: > 0 } track &&
-                NeteaseLibraryService.IsNeteasePath(track.Path);
+            bool isOnlineTrack = _currentTrack is { Path.Length: > 0 } track &&
+                (NeteaseLibraryService.IsNeteasePath(track.Path) || KugouLibraryService.IsKugouPath(track.Path));
             _currentSession = null;
             _currentTrack = null;
             _clock = null;
@@ -144,8 +145,8 @@ namespace WinUIMusicPlayer.Services
                 EnqueueReport(target, (long)(session.DurationPlayedMs / 1000), start);
             _reportTarget = null;
             _startReport = null;
-            // 已入库曲目以及私人雷达/首页推荐/搜索等临时网易云曲目均纳入本地统计。
-            if (session.MusicId > 0 || (isNeteaseTrack && !string.IsNullOrWhiteSpace(session.Title)))
+            // 已入库曲目以及首页推荐/搜索/漫游等临时网易云与酷狗曲目均纳入本地统计。
+            if (session.MusicId > 0 || (isOnlineTrack && !string.IsNullOrWhiteSpace(session.Title)))
             {
                 var previous = _pendingHistory;
                 _pendingHistory = Task.Run(async () =>

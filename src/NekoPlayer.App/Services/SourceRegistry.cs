@@ -131,7 +131,10 @@ public sealed class SourceRegistry(SQLiteAsyncConnection database, ILogger<Sourc
         foreach (var row in rows)
         {
             var kind = row.SamplePath?.StartsWith("netease://", StringComparison.Ordinal) == true
-                ? MusicSourceKind.Netease : MusicSourceKind.WebDav;
+                ? MusicSourceKind.Netease
+                : row.SamplePath?.StartsWith("kugou://", StringComparison.Ordinal) == true
+                    ? MusicSourceKind.Kugou
+                    : MusicSourceKind.WebDav;
             await database.ExecuteAsync(
                 "INSERT INTO MusicSource(Id,Kind,Name,Enabled,RefId) VALUES(?,?,?,0,0)",
                 row.SourceId, (int)kind, $"已失效来源 {row.SourceId}").ConfigureAwait(false);

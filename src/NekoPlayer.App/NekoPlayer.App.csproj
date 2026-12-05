@@ -64,6 +64,7 @@
   <ItemGroup>
     <ProjectReference Include="..\NekoPlayer.Core\NekoPlayer.Core.csproj" />
     <ProjectReference Include="..\NekoPlayer.Sources.Netease\NekoPlayer.Sources.Netease.csproj" />
+    <ProjectReference Include="..\NekoPlayer.Sources.Kugou\NekoPlayer.Sources.Kugou.csproj" />
     <ProjectReference Include="..\NekoPlayer.Audio.Ipc\NekoPlayer.Audio.Ipc.csproj" />
     <ProjectReference Include="..\..\third_party\AnimatedWin2dControls\AnimatedWin2dControls\AnimatedWin2dControls.csproj" />
     <ProjectReference Include="..\..\third_party\Lyricify.Lyrics.Helper\Lyricify.Lyrics.Helper.csproj" />

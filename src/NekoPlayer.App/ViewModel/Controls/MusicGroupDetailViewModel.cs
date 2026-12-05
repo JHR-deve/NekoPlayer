@@ -624,7 +624,7 @@ namespace WinUIMusicPlayer.ViewModel.Controls
 
         private IEnumerable<MenuModel> GetContextMenuOptions()
         {
-            if (_kind == GroupKind.Folder && State.Browse.CurrentFolder is { NeteasePlaylistId: not null } folder)
+            if (_kind == GroupKind.Folder && State.Browse.CurrentFolder is { PlaylistOrder: not null } folder)
             {
                 foreach (var option in GetNeteasePlaylistMenu(folder)) yield return option;
                 yield break;

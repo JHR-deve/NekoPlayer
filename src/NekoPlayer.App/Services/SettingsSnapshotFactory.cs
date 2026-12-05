@@ -63,6 +63,8 @@ public sealed partial class SettingsSnapshotFactory(AppState state)
         newSettings.NeteaseCacheLocations = state.Preferences.General.NeteaseCacheLocations;
         newSettings.NeteaseCacheFormat = state.Preferences.General.NeteaseCacheFormat;
         newSettings.NeteaseCacheQuality = state.Preferences.General.NeteaseCacheQuality;
+        newSettings.OnlinePlaybackQuality = state.Preferences.General.OnlinePlaybackQuality;
+        newSettings.HomeActivePlatform = state.Preferences.General.HomeActivePlatform;
         newSettings.LyricsBlurAmount = state.Preferences.LyricsBlurAmount;
         newSettings.UseImageDominantTheme = state.Preferences.UseImageDominantTheme;
         newSettings.EnableLightWave = state.Preferences.EnableLightWave;

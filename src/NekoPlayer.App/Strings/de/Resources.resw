@@ -1676,7 +1676,7 @@
     <value>Höheres Q verengt das Band, niedrigeres Q verbreitert es. Bereich: 0,1–20. Standard: 1.</value>
   </data>
   <data name="SettingsSectionDsp.Text" xml:space="preserve">
-    <value>Klangeffekte</value>
+    <value>Klangqualität &amp; Effekte</value>
   </data>
   <data name="DspEqualizer" xml:space="preserve">
     <value>Equalizer</value>
@@ -2661,7 +2661,7 @@ Vollständige Details stehen im Protokoll.</value></data>
     <value>NetEase-Playlists</value>
   </data>
   <data name="NeteaseCacheFolder" xml:space="preserve">
-    <value>NetEase-Cache</value>
+    <value>Mein Cache</value>
   </data>
   <data name="NeteaseCacheOpenFolder" xml:space="preserve">
     <value>Cacheordner öffnen</value>
@@ -2709,7 +2709,7 @@ Vollständige Details stehen im Protokoll.</value></data>
     <value>Zur Cache-Warteschlange hinzugefügt</value>
   </data>
   <data name="CacheQueueOpenLibrary" xml:space="preserve">
-    <value>NetEase-Cache anzeigen</value>
+    <value>Mein Cache öffnen</value>
   </data>
   <data name="CacheQueueEmpty" xml:space="preserve">
     <value>Keine Cache-Aufgaben</value>
@@ -2917,7 +2917,7 @@ Vollständige Details stehen im Protokoll.</value></data>
   <data name="OutputModeLabel" xml:space="preserve"><value>Ausgabemodus</value></data>
   <data name="SettingsSectionDownloads.Text" xml:space="preserve"><value>Downloads &amp; Cache</value></data>
   <data name="DownloadDirectoryLabel" xml:space="preserve"><value>Downloadordner</value></data>
-  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Neue Downloads werden unter NeteaseCache gespeichert. Vorhandene Dateien bleiben in der Mediathek.</value></data>
+  <data name="DownloadDirectoryDescription" xml:space="preserve"><value>Neue zwischengespeicherte Titel werden im gewählten Ordner gespeichert und gemeinsam in „Mein Cache“ angezeigt; bestehende Dateien bleiben erhalten.</value></data>
   <data name="CacheChangeFolder" xml:space="preserve"><value>Ordner ändern</value></data>
   <data name="CacheOpenFolder" xml:space="preserve"><value>Ordner öffnen</value></data>
   <data name="CacheShowLibrary" xml:space="preserve"><value>In Mediathek zeigen</value></data>
@@ -3204,5 +3204,83 @@ Vollständige Details stehen im Protokoll.</value></data>
   </data>
   <data name="ShortcutCheckGlobalDisabled" xml:space="preserve">
     <value>Globale Tastenkürzel sind deaktiviert. Aktivieren Sie zuerst den Schalter für globale Tastenkürzel.</value>
+  </data>
+  <data name="NeteaseSourceName" xml:space="preserve">
+    <value>NetEase Cloud Music</value>
+  </data>
+  <data name="KugouSourceName" xml:space="preserve">
+    <value>Kugou Music</value>
+  </data>
+  <data name="KugouLoadFailed" xml:space="preserve">
+    <value>Kugou-Anfrage fehlgeschlagen. Bitte Netzwerk prüfen und erneut versuchen.</value>
+  </data>
+  <data name="KugouSignedIn" xml:space="preserve">
+    <value>Bei Kugou Music angemeldet</value>
+  </data>
+  <data name="KugouSignedOut" xml:space="preserve">
+    <value>Nicht bei Kugou Music angemeldet</value>
+  </data>
+  <data name="KugouPrimarySwitched" xml:space="preserve">
+    <value>„{0}“ als primäres Kugou-Konto festgelegt</value>
+  </data>
+  <data name="KugouSyncing" xml:space="preserve">
+    <value>Synchronisiere Kugou-Wiedergabelisten für „{0}“…</value>
+  </data>
+  <data name="KugouImportDone" xml:space="preserve">
+    <value>Synchronisierung abgeschlossen, {0} Kugou-Titel hinzugefügt</value>
+  </data>
+  <data name="KugouSessionExpired" xml:space="preserve">
+    <value>Kugou-Sitzung abgelaufen. Bitte erneut per QR-Code anmelden.</value>
+  </data>
+  <data name="KugouLoginHint" xml:space="preserve">
+    <value>Scannen Sie den QR-Code mit der Kugou-Music-App zum Anmelden.</value>
+  </data>
+  <data name="KugouQrWaiting" xml:space="preserve">
+    <value>Warte auf Scan durch die Kugou-Music-App…</value>
+  </data>
+  <data name="KugouUnofficialNotice" xml:space="preserve">
+    <value>Inoffizielle Drittanbieter-Integration. Verwendet nur reguläre Streams ohne Umgehung von Urheberrechts- oder VIP-Beschränkungen.</value>
+  </data>
+  <data name="KugouNoAccountHint" xml:space="preserve">
+    <value>Noch kein Kugou-Music-Konto angemeldet. Klicken Sie oben auf „Konto hinzufügen“, um Playlists zu synchronisieren.</value>
+  </data>
+  <data name="KugouPrimaryHint" xml:space="preserve">
+    <value>Primäres Kugou-Konto: steuert Kugou-Wiedergaberechte und die Kugou-Startseite.</value>
+  </data>
+  <data name="KugouAccessOnline" xml:space="preserve">
+    <value>Kugou Online</value>
+  </data>
+  <data name="GlobalSearchFilterAll" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="HomePlatformNetease" xml:space="preserve">
+    <value>NetEase</value>
+  </data>
+  <data name="HomePlatformKugou" xml:space="preserve">
+    <value>Kugou</value>
+  </data>
+  <data name="HomeAccountFollowing" xml:space="preserve">
+    <value>Startseite folgt: {0} · {1}</value>
+  </data>
+  <data name="KugouRefreshAccount" xml:space="preserve">
+    <value>Konto aktualisieren</value>
+  </data>
+  <data name="KugouProfileRefreshed" xml:space="preserve">
+    <value>Kugou-Konto und VIP-Status aktualisiert</value>
+  </data>
+  <data name="KugouVipRequiredError" xml:space="preserve">
+    <value>Dieser Kugou-Titel erfordert Kugou VIP oder ist nur als Vorschau verfügbar.</value>
+  </data>
+  <data name="KugouTrackUnavailableError" xml:space="preserve">
+    <value>Für diesen Kugou-Titel ist kein regulärer Audiostream verfügbar.</value>
+  </data>
+  <data name="GlobalSearchPlatformNotSignedIn" xml:space="preserve">
+    <value>Nicht bei {0} angemeldet. Unter „Quellen“ anmelden, um dort zu suchen.</value>
+  </data>
+  <data name="OnlinePlaybackQualityHeader" xml:space="preserve">
+    <value>Maximale Online-Wiedergabequalität</value>
+  </data>
+  <data name="OnlinePlaybackQualityDescription" xml:space="preserve">
+    <value>Bevorzugt bis zu dieser Qualität für Online-Titel (NetEase / Kugou). Stuft automatisch herunter, falls Konto oder Titel dies nicht unterstützen.</value>
   </data>
 </root>

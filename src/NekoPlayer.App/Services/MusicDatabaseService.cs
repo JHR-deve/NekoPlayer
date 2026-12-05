@@ -117,6 +117,9 @@ namespace WinUIMusicPlayer.Services
             await EnsureNeteaseAccountColumnsAsync(db);
             await db.CreateTableAsync<NeteaseTrackInfo>();
             await Netease.NeteaseLibraryService.EnsureSchemaAsync(db);
+            await db.CreateTableAsync<KugouAccount>();
+            await db.CreateTableAsync<KugouTrackInfo>();
+            await Kugou.KugouLibraryService.EnsureSchemaAsync(db);
             Sources = new SourceRegistry(db, App.GetLogger<SourceRegistry>());
             await Sources.MirrorWebDavSourcesAsync();
             await Sources.RepairOrphansAsync();
@@ -1232,6 +1235,8 @@ namespace WinUIMusicPlayer.Services
                 Helper.AppPaths.SetNeteaseCacheDirectories(AppViewModel.State.Preferences.General.NeteaseCacheFolder, settings.NeteaseCacheLocations);
                 AppViewModel.State.Preferences.General.NeteaseCacheFormat = settings.NeteaseCacheFormat;
                 AppViewModel.State.Preferences.General.NeteaseCacheQuality = settings.NeteaseCacheQuality;
+                AppViewModel.State.Preferences.General.OnlinePlaybackQuality = settings.OnlinePlaybackQuality;
+                AppViewModel.State.Preferences.General.HomeActivePlatform = settings.HomeActivePlatform;
                 AppViewModel.SpectralEnhancement = (int)audio.SpectralEnhancement;
                 AppViewModel.RestoreOutputPreferences(audio);
                 AppViewModel.AtmosEndpointId = audio.AtmosEndpointId ?? "";
@@ -1417,6 +1422,20 @@ namespace WinUIMusicPlayer.Services
             "SELECT COALESCE(s.Id,0) FROM NeteaseAccount a JOIN MusicSource s ON s.RefId=a.Id AND s.Kind=? " +
             "WHERE a.IsPrimary=1 LIMIT 1", (int)MusicSourceKind.Netease);
 
+        public Task<int> GetPrimaryKugouSourceIdAsync() => _dbConnection.ExecuteScalarAsync<int>(
+            "SELECT COALESCE(s.Id,0) FROM KugouAccount a JOIN MusicSource s ON s.RefId=a.Id AND s.Kind=? " +
+            "WHERE a.IsPrimary=1 LIMIT 1", (int)MusicSourceKind.Kugou);
+
+        public async Task<HashSet<int>> GetPrimaryOnlineSourceIdsAsync()
+        {
+            var result = new HashSet<int>();
+            int netease = await GetPrimaryNeteaseSourceIdAsync().ConfigureAwait(false);
+            if (netease > 0) result.Add(netease);
+            int kugou = await GetPrimaryKugouSourceIdAsync().ConfigureAwait(false);
+            if (kugou > 0) result.Add(kugou);
+            return result;
+        }
+
         /// <summary>某来源下仍在库的曲目数，供删除确认提示使用。</summary>
         public Task<int> CountSongsInSourceAsync(int sourceId) =>
             _dbConnection.ExecuteScalarAsync<int>(
@@ -1430,6 +1449,15 @@ namespace WinUIMusicPlayer.Services
         {
             db.Execute("UPDATE Music SET IsDetached=1, IsMissing=1 WHERE SourceId=?", sourceId);
             db.Execute("DELETE FROM NeteaseTrackInfo WHERE SourceId=?", sourceId);
+        });
+
+        public Task RemoveKugouSourceTracksAsync(int sourceId) => _dbConnection.RunInTransactionAsync(db =>
+        {
+            db.Execute("UPDATE Music SET IsDetached=1, IsMissing=1 WHERE SourceId=?", sourceId);
+            db.Execute("DELETE FROM KugouTrackInfo WHERE SourceId=?", sourceId);
+            db.Execute("DELETE FROM KugouLibraryPlaylistTrack WHERE SourceId=?", sourceId);
+            db.Execute("DELETE FROM KugouLibraryPlaylist WHERE SourceId=?", sourceId);
+            db.Execute("DELETE FROM KugouLibrarySync WHERE SourceId=?", sourceId);
         });
 
         public async Task RemoveMusic(int musicId)
