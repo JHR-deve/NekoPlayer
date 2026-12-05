@@ -65,9 +65,11 @@ public sealed class AccountApi(KugouClient client)
 
         var results = new List<KugouPlaylist>();
         var seen = new HashSet<string>(StringComparer.Ordinal);
+        var seenPages = new HashSet<string>(StringComparer.Ordinal);
         const int pageSize = 50;
+        const int maxPages = 100;
 
-        for (int page = 1;; page++)
+        for (int page = 1; page <= maxPages; page++)
         {
             string body = new JsonObject
             {
@@ -88,29 +90,38 @@ public sealed class AccountApi(KugouClient client)
                 token: token).ConfigureAwait(false);
 
             if (!doc.RootElement.TryGetProperty("data", out var data)
-                || data.ValueKind != JsonValueKind.Object
-                || !data.TryGetProperty("info", out var info)
-                || info.ValueKind != JsonValueKind.Array)
+                || data.ValueKind != JsonValueKind.Object)
             {
-                throw new InvalidDataException("酷狗歌单分页响应缺少 data.info 数组");
+                throw new InvalidDataException("酷狗歌单分页响应缺少 data 对象");
             }
 
-            int previousCount = seen.Count;
+            if (!data.TryGetProperty("info", out var info) || info.ValueKind == JsonValueKind.Null)
+                break;
+
+            if (info.ValueKind != JsonValueKind.Array)
+                throw new InvalidDataException("酷狗歌单分页响应缺少 data.info 数组");
+
+            int batch = info.GetArrayLength();
+            if (batch == 0)
+                break;
+
+            var pageKeys = new List<string>(batch);
             foreach (var item in info.EnumerateArray())
             {
                 string? gcid = KugouJson.ReadString(item, "global_collection_id");
                 string listId = KugouJson.ReadString(item, "listid") ?? "";
                 string name = KugouJson.ReadString(item, "name")?.Trim() ?? "";
+                pageKeys.Add(!string.IsNullOrWhiteSpace(gcid) ? gcid : (!string.IsNullOrWhiteSpace(listId) ? listId : name));
 
-                // 跳过系统默认空占位列表（如“本地列表”“默认收藏”如果 count==0 且无实质内容仍保留“我喜欢”）
-                int isDef = KugouJson.ReadInt(item, "is_def");
-                int count = KugouJson.ReadInt(item, "count");
-                if (!string.IsNullOrWhiteSpace(gcid) && !seen.Add(gcid)) continue;
-                if (isDef == 1 && count == 0 && name is "默认收藏" or "本地列表")
+                // 跳过无云端标识或无名称的本地/系统占位列表
+                if (string.IsNullOrWhiteSpace(gcid) || string.IsNullOrWhiteSpace(name))
                     continue;
 
-                if (string.IsNullOrWhiteSpace(gcid) || string.IsNullOrWhiteSpace(name))
-                    throw new InvalidDataException("酷狗歌单记录缺少标识或名称");
+                int isDef = KugouJson.ReadInt(item, "is_def");
+                int count = KugouJson.ReadInt(item, "count");
+                if (!seen.Add(gcid)) continue;
+                if (isDef == 1 && count == 0 && name is "默认收藏" or "本地列表")
+                    continue;
 
                 string? pic = KugouJson.NormalizeImageUrl(KugouJson.ReadString(item, "pic"));
                 string? creator = KugouJson.ReadString(item, "list_create_username");
@@ -129,9 +140,9 @@ public sealed class AccountApi(KugouClient client)
                     isOwned));
             }
 
-            if (info.GetArrayLength() < pageSize) break;
-            if (seen.Count == previousCount)
-                throw new InvalidDataException("酷狗歌单分页未前进");
+            if (batch < pageSize) break;
+            if (!seenPages.Add(string.Join('\n', pageKeys)))
+                break;
         }
 
         // “我喜欢”优先排在最前

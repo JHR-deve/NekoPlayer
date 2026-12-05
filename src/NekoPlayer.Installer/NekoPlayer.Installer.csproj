@@ -7,9 +7,9 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>NekoPlayer.Setup</AssemblyName>
     <RootNamespace>NekoPlayer.Installer</RootNamespace>
-    <Version>2.0.0</Version>
-    <AssemblyVersion>2.0.0.0</AssemblyVersion>
-    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.1</Version>
+    <AssemblyVersion>2.0.1.0</AssemblyVersion>
+    <FileVersion>2.0.1.0</FileVersion>
     <Product>NekoPlayer 安装程序</Product>
     <Authors>JHR-deve</Authors>
     <ApplicationIcon>..\NekoPlayer.App\Assets\icon.ico</ApplicationIcon>

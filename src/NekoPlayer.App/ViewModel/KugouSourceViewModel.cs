@@ -178,12 +178,26 @@ public partial class KugouSourceViewModel : ObservableObject
                 }
                 _nextBackgroundAttempt = DateTime.UtcNow + RetryInterval;
                 int totalAdded = 0;
+                int failedAccounts = 0;
+                Exception? lastError = null;
                 foreach (var acc in signedIn)
                 {
                     token.ThrowIfCancellationRequested();
                     StatusText = string.Format(ToolUtils.GetString("KugouSyncing"), acc.Nickname);
-                    totalAdded += await _service.SyncPlaylistsAsync(acc.Id, token);
+                    try
+                    {
+                        totalAdded += await _service.SyncPlaylistsAsync(acc.Id, token);
+                    }
+                    catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+                    catch (Exception ex)
+                    {
+                        failedAccounts++;
+                        lastError = ex;
+                        _logger.LogWarning(ex, "酷狗账号歌单同步失败：{Nickname}", acc.Nickname);
+                    }
                 }
+                if (failedAccounts > 0 && lastError is not null)
+                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(lastError).Throw();
                 StatusText = string.Format(ToolUtils.GetString("KugouImportDone"), totalAdded);
             });
         }
