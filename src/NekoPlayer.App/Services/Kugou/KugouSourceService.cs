@@ -279,14 +279,31 @@ public sealed class KugouSourceService : IDisposable
             var catalog = new CatalogApi(ctx.Client);
             var tracksByPlaylist = new Dictionary<string, IReadOnlyList<KugouTrack>>(StringComparer.Ordinal);
 
+            int failedPlaylists = 0;
+            Exception? firstPlaylistError = null;
             foreach (var playlist in playlists)
             {
                 token.ThrowIfCancellationRequested();
                 if (previous.TryGetValue(playlist.GlobalCollectionId, out var prev) && prev.IsHidden)
                     continue;
-                tracksByPlaylist[playlist.GlobalCollectionId] = await catalog.GetAllPlaylistTracksAsync(playlist, token)
-                    .ConfigureAwait(false);
+                try
+                {
+                    tracksByPlaylist[playlist.GlobalCollectionId] = await catalog.GetAllPlaylistTracksAsync(playlist, token)
+                        .ConfigureAwait(false);
+                }
+                catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+                catch (KugouApiException ex) when (ex.Kind == KugouErrorKind.NotLoggedIn) { throw; }
+                catch (Exception ex)
+                {
+                    failedPlaylists++;
+                    firstPlaylistError ??= ex;
+                    _logger.LogWarning(ex, "拉取酷狗歌单曲目失败：{Playlist} (gcid={Gcid}, expected={Count})",
+                        playlist.Name, playlist.GlobalCollectionId, playlist.TrackCount);
+                }
             }
+
+            if (playlists.Count > 0 && tracksByPlaylist.Count == 0 && failedPlaylists > 0 && firstPlaylistError is not null)
+                System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(firstPlaylistError).Throw();
 
             return await _library.SyncAsync(ctx.SourceId, playlists, previous, tracksByPlaylist, token,
                 reconcileAll: true, saveLocally: false).ConfigureAwait(false);

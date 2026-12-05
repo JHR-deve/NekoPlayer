@@ -5,9 +5,9 @@
     <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <AssemblyName>NekoPlayer</AssemblyName>
-    <Version>2.0.0</Version>
-    <AssemblyVersion>2.0.0.0</AssemblyVersion>
-    <FileVersion>2.0.0.0</FileVersion>
+    <Version>2.0.1</Version>
+    <AssemblyVersion>2.0.1.0</AssemblyVersion>
+    <FileVersion>2.0.1.0</FileVersion>
     <!-- 命名空间暂沿用上游，便于原核心页面逐文件移植；统一改名留待收尾清理。 -->
     <RootNamespace>WinUIMusicPlayer</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>

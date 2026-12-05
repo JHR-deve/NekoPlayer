@@ -110,26 +110,27 @@ public sealed class CatalogApi(KugouClient client)
 
     public Task<IReadOnlyList<KugouTrack>> GetAllPlaylistTracksAsync(
         KugouPlaylist playlist, CancellationToken token = default)
-        => ReadPlaylistTracksAsync(playlist.GlobalCollectionId, int.MaxValue, playlist.TrackCount, token);
+        => ReadPlaylistTracksAsync(playlist.GlobalCollectionId, int.MaxValue, token);
 
     public Task<IReadOnlyList<KugouTrack>> GetPlaylistTracksAsync(
         string globalCollectionId, int maxTracks = 500, CancellationToken token = default)
     {
         if (string.IsNullOrWhiteSpace(globalCollectionId)) return Task.FromResult<IReadOnlyList<KugouTrack>>([]);
-        return ReadPlaylistTracksAsync(globalCollectionId, maxTracks, null, token);
+        return ReadPlaylistTracksAsync(globalCollectionId, maxTracks, token);
     }
 
     private async Task<IReadOnlyList<KugouTrack>> ReadPlaylistTracksAsync(
-        string globalCollectionId, int maxTracks, int? expectedCount, CancellationToken token)
+        string globalCollectionId, int maxTracks, CancellationToken token)
     {
         if (string.IsNullOrWhiteSpace(globalCollectionId)) throw new ArgumentException("歌单标识不能为空", nameof(globalCollectionId));
-        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var seenPages = new HashSet<string>(StringComparer.Ordinal);
 
         var result = new List<KugouTrack>();
         const int pageSize = 100;
+        const int maxPages = 500;
         int beginIdx = 0;
 
-        while (result.Count < maxTracks)
+        for (int page = 0; page < maxPages && result.Count < maxTracks; page++)
         {
             var extra = new Dictionary<string, string>(StringComparer.Ordinal)
             {
@@ -153,40 +154,60 @@ public sealed class CatalogApi(KugouClient client)
                 token: token).ConfigureAwait(false);
 
             if (!doc.RootElement.TryGetProperty("data", out var data)
-                || data.ValueKind != JsonValueKind.Object
-                || !data.TryGetProperty("songs", out var songs)
-                || songs.ValueKind != JsonValueKind.Array)
+                || data.ValueKind != JsonValueKind.Object)
             {
-                throw new InvalidDataException("酷狗曲目分页响应缺少 data.songs 数组");
+                throw new InvalidDataException("酷狗曲目分页响应缺少 data 对象");
             }
 
-            int previousCount = seen.Count;
+            if (!data.TryGetProperty("songs", out var songs) || songs.ValueKind == JsonValueKind.Null)
+                break;
+
+            if (songs.ValueKind != JsonValueKind.Array)
+                throw new InvalidDataException("酷狗曲目分页响应缺少 data.songs 数组");
+
+            int batch = songs.GetArrayLength();
+            if (batch == 0)
+                break;
+
+            var pageKeys = new List<string>(batch);
             foreach (var item in songs.EnumerateArray())
             {
                 var track = ParsePlaylistTrack(item);
-                string? id = track?.Id ?? KugouJson.ReadString(item, "mixsongid");
-                if (!string.IsNullOrWhiteSpace(id) && id != "0")
-                    seen.Add(id);
-                else if (expectedCount.HasValue)
-                    throw new InvalidDataException("酷狗歌单曲目记录缺少标识");
+                pageKeys.Add(ReadTrackPaginationKey(item, track));
                 if (track is not null)
                     result.Add(track);
                 if (result.Count >= maxTracks) break;
             }
 
-            int batch = songs.GetArrayLength();
+            string pageSignature = string.Join('\n', pageKeys);
+            if (!seenPages.Add(pageSignature))
+                throw new InvalidDataException("酷狗曲目分页未前进");
+
             beginIdx = checked(beginIdx + batch);
             if (batch < pageSize)
-            {
-                if (expectedCount is int expected && beginIdx < expected)
-                    throw new InvalidDataException("酷狗歌单曲目分页提前结束");
                 break;
-            }
-            if (result.Count < maxTracks && seen.Count == previousCount)
-                throw new InvalidDataException("酷狗曲目分页未前进");
         }
 
         return result;
+    }
+
+    private static string ReadTrackPaginationKey(JsonElement item, KugouTrack? track)
+    {
+        string? fileId = KugouJson.ReadString(item, "fileid");
+        if (!string.IsNullOrWhiteSpace(fileId) && fileId != "0")
+            return "f:" + fileId;
+        if (track is not null && !string.IsNullOrWhiteSpace(track.Id) && track.Id != "0")
+            return "t:" + track.Id;
+        string? mixSongId = KugouJson.ReadString(item, "mixsongid");
+        if (!string.IsNullOrWhiteSpace(mixSongId) && mixSongId != "0")
+            return "m:" + mixSongId;
+        string? audioId = KugouJson.ReadString(item, "audio_id") ?? KugouJson.ReadString(item, "album_audio_id");
+        if (!string.IsNullOrWhiteSpace(audioId) && audioId != "0")
+            return "a:" + audioId;
+        string? hash = KugouJson.ReadString(item, "hash");
+        if (!string.IsNullOrWhiteSpace(hash))
+            return "h:" + hash;
+        return "r:" + item.GetRawText();
     }
 
     internal static KugouTrack? ParseSearchTrack(JsonElement item)
@@ -225,6 +246,7 @@ public sealed class CatalogApi(KugouClient client)
         string hash128 = KugouJson.ReadString(item, "hash") ?? "";
         string? hash320 = null;
         string? hashFlac = null;
+        string? fallbackHash = null;
 
         if (item.TryGetProperty("relate_goods", out var goods) && goods.ValueKind == JsonValueKind.Array)
         {
@@ -246,11 +268,20 @@ public sealed class CatalogApi(KugouClient client)
                 {
                     hashFlac ??= gHash;
                 }
+                else if (level != 6)
+                {
+                    fallbackHash ??= gHash;
+                }
             }
         }
 
         if (string.IsNullOrWhiteSpace(hash128) && string.IsNullOrWhiteSpace(hash320) && string.IsNullOrWhiteSpace(hashFlac))
-            return null;
+        {
+            if (!string.IsNullOrWhiteSpace(fallbackHash))
+                hash128 = fallbackHash;
+            else
+                return null;
+        }
 
         string mixSongId = KugouJson.ReadString(item, "mixsongid") ?? "0";
         string rawName = KugouJson.ReadString(item, "name") ?? "";
