@@ -88,7 +88,7 @@ internal static class PayloadArchive
         }
 
         if (string.IsNullOrWhiteSpace(currentSlot) || !currentSlot.StartsWith('v'))
-            currentSlot = "v1.0.2";
+            currentSlot = "v2.0.0";
 
         return new PayloadMetadata(currentSlot, totalBytes, archive.Entries.Count);
     }
