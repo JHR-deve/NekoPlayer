@@ -1,0 +1,23 @@
+diff --git a/src/NekoPlayer.App/App.xaml.cs b/src/NekoPlayer.App/App.xaml.cs
+index e5e88a0..3d670c9 100644
+--- a/src/NekoPlayer.App/App.xaml.cs
++++ b/src/NekoPlayer.App/App.xaml.cs
+@@ -336,4 +336,5 @@ namespace WinUIMusicPlayer
+-                if (trial)
+-                    await startup.ConfirmUpdateStartupAsync();
+-                if (Services.GetRequiredService<AppLifecycle>().Phase != AppPhase.Stopping)
+-                    startup.EnableInteraction(trial);
++                await Upgrade200.PrepareAsync();
++                if (trial) await startup.ConfirmUpdateStartupAsync();
++                if (Services.GetRequiredService<AppLifecycle>().Phase == AppPhase.Stopping) return;
++                Upgrade200.HandOff();
++                await Current_Exit();
+diff --git a/src/NekoPlayer.App/Program.cs b/src/NekoPlayer.App/Program.cs
+index 74d0d31..ea46936 100644
+--- a/src/NekoPlayer.App/Program.cs
++++ b/src/NekoPlayer.App/Program.cs
+@@ -14 +14 @@ internal static class Program
+-    private static int Main()
++    private static int Main(string[] args)
+@@ -15,0 +16 @@ internal static class Program
++        if (Upgrade200.IsWorker(args) || Upgrade200.NeedsRecovery) return Upgrade200.Complete(args);
