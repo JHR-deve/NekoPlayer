@@ -164,11 +164,6 @@ public sealed class PlaybackApi(KugouClient client)
             list.Add(("320", hash320));
         if (!string.IsNullOrWhiteSpace(hash128))
             list.Add(("128", hash128));
-        // 若主 hash 缺失则兜底使用高码率 hash
-        if (list.Count == 0 && !string.IsNullOrWhiteSpace(hash320))
-            list.Add(("320", hash320));
-        if (list.Count == 0 && !string.IsNullOrWhiteSpace(hashFlac))
-            list.Add(("flac", hashFlac));
         return list;
     }
 

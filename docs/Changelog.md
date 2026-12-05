@@ -1,3 +1,7 @@
+## 2026-12-05 修复酷狗歌单同步与播放音质上限
+- 云歌单同步和本地收藏会读取完整曲目列表。分页异常时保留原有歌单，支持超过 500 首的云歌单和超过 300 首的收藏。
+- 在线播放仅尝试所选音质及以下档位。
+
 ## 2026-12-05 接入酷狗音乐音源、首页多平台切换与全站多平台搜索
 - `NekoPlayer.Sources.Kugou`：新增平台无关的酷狗音乐协议与 API 库，实现设备注册（`dfid`）、扫码登录、VIP/账号信息查询、自建与收藏歌单分页同步、歌曲与歌单搜索、明文音频流取址（支持无损/高品/标准音质优雅降级与可用性判定，严守不解密 DRM 红线）、KRC 原生歌词解压以及每日推荐/随心听/榜单发现接口。
 - `KugouAccount.cs`、`KugouTrackInfo.cs`、`KugouAccountStore.cs`、`KugouPlaylistStore.cs`、`KugouLibraryService.cs`、`KugouSourceService.cs`、`LibraryDatabaseMigration.cs`（v10→v11）、`MusicDatabaseService.cs`、`RemotePlaybackService.cs`、`WebDavText.cs`、`PlaybackRoute.cs`、`PlaybackStatsService.cs`、`LrcService.cs`、`ToolUtils.cs`、`RecentPlaybackStore.cs`：完成酷狗多账号 DPAPI 加密会话持久化、独立于网易云的平台主账号机制、流媒体播放取址路由（区分 VIP 试听限制与音源不可用提示）、封面 CDN 缓存、原生歌词直查、临时酷狗曲目播放时长统计以及跨平台最近播放持久化与重启后取址恢复。

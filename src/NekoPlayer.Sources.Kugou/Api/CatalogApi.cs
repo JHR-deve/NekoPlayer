@@ -108,11 +108,22 @@ public sealed class CatalogApi(KugouClient client)
         return result;
     }
 
-    /// <summary>按 global_collection_id 分页拉取歌单内全部曲目。</summary>
-    public async Task<IReadOnlyList<KugouTrack>> GetPlaylistTracksAsync(
+    public Task<IReadOnlyList<KugouTrack>> GetAllPlaylistTracksAsync(
+        KugouPlaylist playlist, CancellationToken token = default)
+        => ReadPlaylistTracksAsync(playlist.GlobalCollectionId, int.MaxValue, playlist.TrackCount, token);
+
+    public Task<IReadOnlyList<KugouTrack>> GetPlaylistTracksAsync(
         string globalCollectionId, int maxTracks = 500, CancellationToken token = default)
     {
-        if (string.IsNullOrWhiteSpace(globalCollectionId)) return [];
+        if (string.IsNullOrWhiteSpace(globalCollectionId)) return Task.FromResult<IReadOnlyList<KugouTrack>>([]);
+        return ReadPlaylistTracksAsync(globalCollectionId, maxTracks, null, token);
+    }
+
+    private async Task<IReadOnlyList<KugouTrack>> ReadPlaylistTracksAsync(
+        string globalCollectionId, int maxTracks, int? expectedCount, CancellationToken token)
+    {
+        if (string.IsNullOrWhiteSpace(globalCollectionId)) throw new ArgumentException("歌单标识不能为空", nameof(globalCollectionId));
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
         var result = new List<KugouTrack>();
         const int pageSize = 100;
@@ -146,21 +157,33 @@ public sealed class CatalogApi(KugouClient client)
                 || !data.TryGetProperty("songs", out var songs)
                 || songs.ValueKind != JsonValueKind.Array)
             {
-                break;
+                throw new InvalidDataException("酷狗曲目分页响应缺少 data.songs 数组");
             }
 
-            int batch = 0;
+            int previousCount = seen.Count;
             foreach (var item in songs.EnumerateArray())
             {
-                batch++;
                 var track = ParsePlaylistTrack(item);
+                string? id = track?.Id ?? KugouJson.ReadString(item, "mixsongid");
+                if (!string.IsNullOrWhiteSpace(id) && id != "0")
+                    seen.Add(id);
+                else if (expectedCount.HasValue)
+                    throw new InvalidDataException("酷狗歌单曲目记录缺少标识");
                 if (track is not null)
                     result.Add(track);
                 if (result.Count >= maxTracks) break;
             }
 
-            if (batch < pageSize) break;
-            beginIdx += batch;
+            int batch = songs.GetArrayLength();
+            beginIdx = checked(beginIdx + batch);
+            if (batch < pageSize)
+            {
+                if (expectedCount is int expected && beginIdx < expected)
+                    throw new InvalidDataException("酷狗歌单曲目分页提前结束");
+                break;
+            }
+            if (result.Count < maxTracks && seen.Count == previousCount)
+                throw new InvalidDataException("酷狗曲目分页未前进");
         }
 
         return result;

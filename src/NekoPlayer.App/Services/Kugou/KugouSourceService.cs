@@ -284,17 +284,8 @@ public sealed class KugouSourceService : IDisposable
                 token.ThrowIfCancellationRequested();
                 if (previous.TryGetValue(playlist.GlobalCollectionId, out var prev) && prev.IsHidden)
                     continue;
-                try
-                {
-                    var tracks = await catalog.GetPlaylistTracksAsync(playlist.GlobalCollectionId, maxTracks: 500, token: token)
-                        .ConfigureAwait(false);
-                    tracksByPlaylist[playlist.GlobalCollectionId] = tracks;
-                }
-                catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
-                catch (Exception ex)
-                {
-                    _logger.LogWarning(ex, "拉取酷狗歌单曲目失败：{Playlist}", playlist.Name);
-                }
+                tracksByPlaylist[playlist.GlobalCollectionId] = await catalog.GetAllPlaylistTracksAsync(playlist, token)
+                    .ConfigureAwait(false);
             }
 
             return await _library.SyncAsync(ctx.SourceId, playlists, previous, tracksByPlaylist, token,
@@ -315,7 +306,7 @@ public sealed class KugouSourceService : IDisposable
 
             var previous = await _library.GetPlaylistStatesAsync(ctx.SourceId).ConfigureAwait(false);
             var tracks = await new CatalogApi(ctx.Client)
-                .GetPlaylistTracksAsync(playlist.GlobalCollectionId, maxTracks: 300, token: token)
+                .GetAllPlaylistTracksAsync(playlist, token)
                 .ConfigureAwait(false);
             var map = new Dictionary<string, IReadOnlyList<KugouTrack>>(StringComparer.Ordinal)
             {

@@ -67,7 +67,7 @@ public sealed class AccountApi(KugouClient client)
         var seen = new HashSet<string>(StringComparer.Ordinal);
         const int pageSize = 50;
 
-        for (int page = 1; page <= 20; page++)
+        for (int page = 1;; page++)
         {
             string body = new JsonObject
             {
@@ -92,25 +92,25 @@ public sealed class AccountApi(KugouClient client)
                 || !data.TryGetProperty("info", out var info)
                 || info.ValueKind != JsonValueKind.Array)
             {
-                break;
+                throw new InvalidDataException("酷狗歌单分页响应缺少 data.info 数组");
             }
 
-            int pageCount = 0;
+            int previousCount = seen.Count;
             foreach (var item in info.EnumerateArray())
             {
-                pageCount++;
                 string? gcid = KugouJson.ReadString(item, "global_collection_id");
                 string listId = KugouJson.ReadString(item, "listid") ?? "";
                 string name = KugouJson.ReadString(item, "name")?.Trim() ?? "";
-                if (string.IsNullOrWhiteSpace(gcid) || string.IsNullOrWhiteSpace(name))
-                    continue;
-                if (!seen.Add(gcid)) continue;
 
                 // 跳过系统默认空占位列表（如“本地列表”“默认收藏”如果 count==0 且无实质内容仍保留“我喜欢”）
                 int isDef = KugouJson.ReadInt(item, "is_def");
                 int count = KugouJson.ReadInt(item, "count");
+                if (!string.IsNullOrWhiteSpace(gcid) && !seen.Add(gcid)) continue;
                 if (isDef == 1 && count == 0 && name is "默认收藏" or "本地列表")
                     continue;
+
+                if (string.IsNullOrWhiteSpace(gcid) || string.IsNullOrWhiteSpace(name))
+                    throw new InvalidDataException("酷狗歌单记录缺少标识或名称");
 
                 string? pic = KugouJson.NormalizeImageUrl(KugouJson.ReadString(item, "pic"));
                 string? creator = KugouJson.ReadString(item, "list_create_username");
@@ -129,7 +129,9 @@ public sealed class AccountApi(KugouClient client)
                     isOwned));
             }
 
-            if (pageCount < pageSize) break;
+            if (info.GetArrayLength() < pageSize) break;
+            if (seen.Count == previousCount)
+                throw new InvalidDataException("酷狗歌单分页未前进");
         }
 
         // “我喜欢”优先排在最前
