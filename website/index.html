@@ -8,7 +8,7 @@
   <title>NekoPlayer · Windows 桌面音乐播放器</title>
   <link rel="icon" href="./assets/icon.png">
   <link rel="preload" as="image" href="./assets/record.webp">
-  <link rel="stylesheet" href="./style.css?v=tidal-1">
+  <link rel="stylesheet" href="./style.css?v=app-case-1">
   <script src="./main.js?v=tidal-1" defer></script>
 </head>
 <body>
@@ -26,8 +26,8 @@
           <p class="hero-kicker"><span class="windows-mark" aria-hidden="true"></span> WINDOWS 桌面音乐播放器</p>
           <h1 id="hero-title">Neko<span>Player</span><i aria-hidden="true"></i></h1>
           <h2>把音乐，调成你的样子。</h2>
-          <p class="hero-description">打开本地唱片，或从网易云选一首歌。让封面的颜色铺满屏幕，看歌词随人声逐字亮起。</p>
-          <div class="actions"><a class="button primary" href="#download">下载 Windows 版</a><a class="button outline" href="#visual">探索播放界面</a></div>
+          <p class="hero-description">一次搜索本地、网易云和酷狗，从来源标识找到想听的版本。为耳机保存校正曲线，让歌词跟随人声逐字亮起。</p>
+          <div class="actions"><a class="button primary" href="#download">下载 Windows 版</a><a class="button outline" href="#case-study">看实机与开发记录</a></div>
         </div>
         <div class="transport" id="listen">
           <button class="play-toggle" type="button" aria-label="试听潮汐线" data-play><span class="play-icon" aria-hidden="true"></span></button>
@@ -36,6 +36,15 @@
           <span class="clock"><span id="elapsed">0:00</span> / <span id="duration">1:30</span></span>
         </div>
       </div>
+    </section>
+    <section id="case-study" class="section app-case" aria-labelledby="case-heading">
+      <div class="wrap"><p class="kicker">Personal App <span>/</span> 开发实录</p>
+      <div class="section-head"><h2 id="case-heading">从一句歌名，<br>到自己的听感。</h2><p>我用 Codex 开发曲库与缓存功能，用 Antigravity 辅助 Windows 页面与动效。以下是播放器运行时保留下来的画面。</p></div>
+      <div class="case-grid"><article><a href="./assets/app-search.webp"><img src="./assets/app-search.webp" alt="全站搜索结果实机，可放大查看来源标识" loading="lazy"></a><h3>找到歌，也认得来源</h3><p>早期搜索只匹配已入库曲目。我要求把本地和已登录音源放进同一结果页，并用图标保留来源。在线搜索在提交关键词后发出，换词时取消上一轮查询。</p></article>
+      <article><a href="./assets/app-equalizer.webp"><img src="./assets/app-equalizer.webp" alt="实机十段均衡器与摇滚预设的频响曲线" loading="lazy"></a><h3>看见声音如何改变</h3><p>十段 EQ 的设置直接反映在频响曲线上。需要设备校正时，还能导入 WAV 脉冲响应做卷积，并按输出设备保存曲线。</p></article></div>
+      <div class="case-note"><h3>我给 Codex 的原始需求</h3><blockquote>“现在这个搜索音乐的逻辑是什么，想改成名字叫全站搜索音乐，从我们本地的和已经登录的全平台进行搜索 可以做到吗 本地或者不同平台就用对应的图像小标志来进行区分”</blockquote>
+      <p>接入酷狗时，我保留了相同的搜索入口和来源标识。缓存则依据实际音源回退格式，避免把有损文件转成 FLAC 后给人无损的错觉。</p>
+      <p><a href="https://github.com/JHR-deve/NekoPlayer/pull/6">查看多音源改动 ↗</a>　<a href="./assets/lyric-demo.mp4">播放实机歌词录屏 ↗</a>　<a href="https://github.com/JHR-deve/NekoPlayer/releases/tag/v2.0.1">运行 Windows 版 ↗</a></p></div></div>
     </section>
     <section class="visual section" id="visual" aria-labelledby="visual-title">
       <div class="wrap">

@@ -204,3 +204,5 @@ figcaption { display: flex; align-items: center; justify-content: space-between;
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+.app-case{background:#e9ede4;scroll-margin-top:4rem}.case-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(1rem,3vw,3rem)}.case-grid img{display:block;background:#212320;width:100%;height:clamp(200px,22vw,345px);object-fit:contain}.case-grid h3,.case-note h3{font-size:1.35rem;margin:.8rem 0 .35rem}.case-note{max-width:60rem;margin-top:2rem;padding:1rem 0;border-top:1px solid #a9b1a1}.case-note blockquote{margin:.5rem 0;font-size:1.13rem}.case-note p{margin:.65rem 0}.case-note a{text-decoration:underline;text-underline-offset:3px}@media(max-width:700px){.case-grid{grid-template-columns:1fr}.case-grid img{height:auto;max-height:330px}}
