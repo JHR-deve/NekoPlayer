@@ -5,7 +5,7 @@ namespace WinUIMusicPlayer.Helper
 {
     [JsonSerializable(typeof(SavePlayState))]
     [JsonSourceGenerationOptions(WriteIndented = true)]
-    public partial class PlayStateJsonContext : JsonSerializerContext
+    internal partial class PlayStateJsonContext : JsonSerializerContext
     {
     }
 }

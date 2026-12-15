@@ -135,6 +135,7 @@ internal static class InstallerEngine
         string stagingDir = Path.Combine(stagingRoot, txId);
         string? backupSlotDir = null;
         string? installedSlotDir = null;
+        string? backupDestination = null;
 
         progress.Report(new InstallProgress(3, "正在检查运行中的 NekoPlayer 进程...", 0));
         await ProcessControlHelper.CloseRunningAppAsync(installDir, cancellationToken).ConfigureAwait(false);
@@ -175,6 +176,7 @@ internal static class InstallerEngine
             {
                 backupSlotDir = Path.Combine(versionsRoot, $"{newSlot}.bak-{txId}");
                 Directory.Move(destVersionDir, backupSlotDir);
+                backupDestination = destVersionDir;
             }
 
             Directory.Move(stagedVersionDir, destVersionDir);
@@ -185,6 +187,11 @@ internal static class InstallerEngine
             File.Move(stagedLauncher, tmpLauncher, overwrite: true);
             File.Move(tmpLauncher, destLauncher, overwrite: true);
 
+            progress.Report(new InstallProgress(90, "正在生成卸载程序与系统登记...", 2));
+            string uninstallerPath = Path.Combine(installDir, "Uninstall.exe");
+            if (!string.Equals(Path.GetFullPath(descriptor.ExecutablePath), uninstallerPath, StringComparison.OrdinalIgnoreCase))
+                await PayloadArchive.CopyStubToAsync(descriptor, uninstallerPath, cancellationToken).ConfigureAwait(false);
+
             if (!string.IsNullOrEmpty(previousSlot) &&
                 !string.Equals(previousSlot, newSlot, StringComparison.Ordinal))
             {
@@ -192,11 +199,6 @@ internal static class InstallerEngine
             }
 
             WriteSlotFile(Path.Combine(installDir, PortableUpdateLayout.Current), newSlot);
-
-            progress.Report(new InstallProgress(90, "正在生成卸载程序与系统登记...", 2));
-            string uninstallerPath = Path.Combine(installDir, "Uninstall.exe");
-            if (!string.Equals(Path.GetFullPath(descriptor.ExecutablePath), uninstallerPath, StringComparison.OrdinalIgnoreCase))
-                await PayloadArchive.CopyStubToAsync(descriptor, uninstallerPath, cancellationToken).ConfigureAwait(false);
 
             committed = true;
 
@@ -245,9 +247,9 @@ internal static class InstallerEngine
             {
                 if (installedSlotDir is not null && Directory.Exists(installedSlotDir))
                     TryDeleteDirectory(installedSlotDir);
-                if (backupSlotDir is not null && Directory.Exists(backupSlotDir) && installedSlotDir is not null && !Directory.Exists(installedSlotDir))
+                if (backupSlotDir is not null && Directory.Exists(backupSlotDir) && backupDestination is not null && !Directory.Exists(backupDestination))
                 {
-                    try { Directory.Move(backupSlotDir, installedSlotDir); } catch { }
+                    try { Directory.Move(backupSlotDir, backupDestination); } catch { }
                 }
             }
             throw;

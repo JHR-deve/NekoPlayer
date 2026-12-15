@@ -18,6 +18,13 @@ using Windows.Foundation;
 
 namespace AnimatedWin2dControls.Controls
 {
+    public enum NowPlayingBackgroundMode
+    {
+        Shader,
+        Image,
+        Transparent
+    }
+
     /// <summary>
     /// 合成宿主：单一 <see cref="CanvasAnimatedControl"/> 在同一 DrawingSession 内依次绘制
     /// 流体/雪/雾/雨背景栈与高级歌词，根治多交换链合成竞争导致的掉帧。
@@ -101,13 +108,13 @@ namespace AnimatedWin2dControls.Controls
             set => SetValue(BackgroundShaderIndexProperty, value);
         }
 
-        public static readonly DependencyProperty UseImageBackgroundProperty =
-            DependencyProperty.Register(nameof(UseImageBackground), typeof(bool),
-                typeof(NowPlayingCanvas), new PropertyMetadata(false, OnImageBackgroundChanged));
-        public bool UseImageBackground
+        public static readonly DependencyProperty BackgroundModeProperty =
+            DependencyProperty.Register(nameof(BackgroundMode), typeof(NowPlayingBackgroundMode),
+                typeof(NowPlayingCanvas), new PropertyMetadata(NowPlayingBackgroundMode.Shader, OnBackgroundModeChanged));
+        public NowPlayingBackgroundMode BackgroundMode
         {
-            get => (bool)GetValue(UseImageBackgroundProperty);
-            set => SetValue(UseImageBackgroundProperty, value);
+            get => (NowPlayingBackgroundMode)GetValue(BackgroundModeProperty);
+            set => SetValue(BackgroundModeProperty, value);
         }
 
         public static readonly DependencyProperty BackgroundImagePathProperty =
@@ -209,9 +216,6 @@ namespace AnimatedWin2dControls.Controls
         private bool _enableLightWave;
         private bool _isDark = true;
         private bool _useImageDominantTheme;
-        private bool _useImageBackground;
-        private string _backgroundImagePath = string.Empty;
-        private double _backgroundImageBlurAmount = 20;
 
         private bool _pausedByParent;
         private bool _pausedByWindow;
@@ -254,25 +258,18 @@ namespace AnimatedWin2dControls.Controls
         private static void OnBackgroundShaderIndexChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var ctrl = (NowPlayingCanvas)d;
-            ctrl.SwapBackgroundRenderer();
+            if (ctrl.BackgroundMode == NowPlayingBackgroundMode.Shader)
+                ctrl.SwapBackgroundRenderer();
         }
+
+        private static void OnBackgroundModeChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+            => ((NowPlayingCanvas)d).SwapBackgroundRenderer();
 
         private static void OnImageBackgroundChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
         {
             var ctrl = (NowPlayingCanvas)d;
-            bool wasImageBackground = ctrl._useImageBackground;
-            ctrl._useImageBackground = ctrl.UseImageBackground;
-            ctrl._backgroundImagePath = ctrl.BackgroundImagePath ?? string.Empty;
-            ctrl._backgroundImageBlurAmount = ctrl.BackgroundImageBlurAmount;
-
-            if (wasImageBackground != ctrl._useImageBackground)
-            {
-                ctrl.SwapBackgroundRenderer();
-            }
-            else if (ctrl._background is ImageBackgroundRenderer image)
-            {
-                image.SetSource(ctrl._backgroundImagePath, ctrl._backgroundImageBlurAmount);
-            }
+            if (ctrl._background is ImageBackgroundRenderer image)
+                image.SetSource(ctrl.BackgroundImagePath, ctrl.BackgroundImageBlurAmount);
         }
 
         private static void OnAdvancedLyricsChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
@@ -392,6 +389,8 @@ namespace AnimatedWin2dControls.Controls
                     var newBg = CreateActiveBackgroundRenderer();
                     _background = newBg;
                     SyncStateFromProperties();
+                    if (newBg is null) return;
+
                     if (_lastPalette is not null) newBg.SetPalette(_lastPalette);
                     else newBg.RefreshColors();
                     if (_lastArtwork is not null) newBg.SetArtwork(_lastArtwork);
@@ -430,14 +429,17 @@ namespace AnimatedWin2dControls.Controls
             _ => new FluidBackgroundRenderer(),
         };
 
-        private BaseBackgroundRenderer CreateActiveBackgroundRenderer()
+        private BaseBackgroundRenderer? CreateActiveBackgroundRenderer()
         {
-            if (!_useImageBackground)
+            if (BackgroundMode == NowPlayingBackgroundMode.Transparent)
+                return null;
+
+            if (BackgroundMode == NowPlayingBackgroundMode.Shader)
                 return CreateBackgroundRenderer(BackgroundShaderIndex);
 
             _imageBackground ??= new ImageBackgroundRenderer(
-                _backgroundImagePath, _backgroundImageBlurAmount);
-            _imageBackground.SetSource(_backgroundImagePath, _backgroundImageBlurAmount);
+                BackgroundImagePath, BackgroundImageBlurAmount);
+            _imageBackground.SetSource(BackgroundImagePath, BackgroundImageBlurAmount);
             _imageBackground.SetActive(_isActive);
             return _imageBackground;
         }
@@ -448,26 +450,27 @@ namespace AnimatedWin2dControls.Controls
                 return;
 
             SyncStateFromProperties();
-            if (_background is null)
-                _background = CreateActiveBackgroundRenderer();
+            var background = _background ??= CreateActiveBackgroundRenderer();
+            if (background is not null)
+            {
+                if (background is ImageBackgroundRenderer image)
+                    image.SetActive(true);
+                background.EnableLightWave = _enableLightWave;
+                background.IsDark = _isDark;
+                background.UseImageDominantTheme = _useImageDominantTheme;
+                if (_lastPalette is not null)
+                    background.SetPalette(_lastPalette);
+                else
+                    background.RefreshColors();
+                background.SetArtwork(_lastArtwork);
 
-            var background = _background;
-            if (background is ImageBackgroundRenderer image)
-                image.SetActive(true);
-            background.EnableLightWave = _enableLightWave;
-            background.IsDark = _isDark;
-            background.UseImageDominantTheme = _useImageDominantTheme;
-            if (_lastPalette is not null)
-                background.SetPalette(_lastPalette);
-            else
-                background.RefreshColors();
-            background.SetArtwork(_lastArtwork);
+                background.LoadResources();
+                if (background is RotatingMeshBackgroundRenderer)
+                    _rotatingMeshResourcesInitialized = true;
+                else if (background is ImageBackgroundRenderer)
+                    _imageBackgroundResourcesInitialized = true;
+            }
 
-            background.LoadResources();
-            if (background is RotatingMeshBackgroundRenderer)
-                _rotatingMeshResourcesInitialized = true;
-            else if (background is ImageBackgroundRenderer)
-                _imageBackgroundResourcesInitialized = true;
             _fog.LoadResources();
             _snow.LoadResources();
             _raindrop.LoadResources();
@@ -485,10 +488,6 @@ namespace AnimatedWin2dControls.Controls
             _enableLightWave = EnableLightWave;
             _isDark = IsDark;
             _useImageDominantTheme = UseImageDominantTheme;
-            _useImageBackground = UseImageBackground;
-            _backgroundImagePath = BackgroundImagePath ?? string.Empty;
-            _backgroundImageBlurAmount = BackgroundImageBlurAmount;
-
             if (_background is not null)
             {
                 _background.EnableLightWave = _enableLightWave;
@@ -804,6 +803,16 @@ namespace AnimatedWin2dControls.Controls
             try
             {
                 var bg = _background;
+                if (bg is ImageBackgroundRenderer image && !_snow.IsEnabled && !_fog.IsEnabled && !_raindrop.IsEnabled)
+                {
+                    // The static image already includes its blur and veil. An intermediate
+                    // composition target is only needed when animating weather over it.
+                    _bgCache?.Dispose();
+                    _bgCache = null;
+                    image.Draw(sender, ds);
+                    return;
+                }
+
                 if (_bgCache is null || _bgCacheWidthDip != widthDip || _bgCacheHeightDip != heightDip
                     || _bgCacheDpi != sender.Dpi)
                 {
@@ -819,6 +828,8 @@ namespace AnimatedWin2dControls.Controls
                 {
                     using var cacheSession = CanvasDrawingSessionScope.Create(_bgCache!);
                     var cds = cacheSession.Context;
+                    if (bg is null)
+                        cds.Clear(Colors.Transparent);
                     bg?.Draw(sender, cds);
                     _snow.Draw(sender, cds);
                     _fog.Draw(sender, cds);

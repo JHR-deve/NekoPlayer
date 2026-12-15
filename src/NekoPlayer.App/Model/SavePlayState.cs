@@ -1,4 +1,7 @@
 using static WinUIMusicPlayer.Utils.ToolUtils;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+using WinUIMusicPlayer.Services;
 
 namespace WinUIMusicPlayer.Model
 {
@@ -15,10 +18,15 @@ namespace WinUIMusicPlayer.Model
         public string?[]? QueueFolderPaths { get; set; }
         public PlayMode PlayMode { get; set; } = PlayMode.ListLoop;
         public int? LastPlayedMusicId { get; set; }
+        public long LastPositionMs { get; set; }
+        [JsonInclude] internal RecentPlaybackEntry? LastTemporaryTrack { get; set; }
+        [JsonInclude] internal Dictionary<int, RecentPlaybackEntry>? QueueTemporaryTracks { get; set; }
         public long[]? QueueEntryIds { get; set; }
         public long[]? QueueOrderIds { get; set; }
         public int[]? QueueMusicIds { get; set; }
         public long CurrentQueueEntryId { get; set; }
+        public int RadioAccountId { get; set; }
+        public bool ContinueWithRadio { get; set; }
         public double Volume { get; set; } = 50;
         public string SortOrder { get; set; } = "DefaultOrder";
         public bool HasWindowBounds { get; set; } = false;

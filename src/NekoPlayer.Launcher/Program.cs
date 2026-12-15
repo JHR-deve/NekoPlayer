@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
-using System.Security.Cryptography;
 using System.Text;
 using WinUIMusicPlayer.Helper;
 
@@ -10,10 +9,18 @@ internal static class Program
     private static int Main(string[] args)
     {
         string root = Path.TrimEndingDirectorySeparator(AppContext.BaseDirectory);
-        string key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(root.ToUpperInvariant())));
+        bool packaged = args is ["--apply-package", ..];
         try
         {
-            using var gate = new Mutex(false, $@"Local\NekoPlayer.Portable.{key}");
+            if (packaged)
+            {
+                if (args is not [_, var tx, _, _] || !Guid.TryParseExact(tx, "N", out _) ||
+                    new DirectoryInfo(root) is not { Name: PortableUpdateLayout.Staging, Parent: { } installation } ||
+                    !string.Equals(Environment.ProcessPath, PortableUpdateLayout.ControllerPath(installation.FullName, tx),
+                        StringComparison.OrdinalIgnoreCase)) return 1;
+                root = installation.FullName;
+            }
+            using var gate = new Mutex(false, PortableUpdateLayout.InstallationMutexName(root));
             try
             {
                 if (!gate.WaitOne(TimeSpan.FromMinutes(4))) return 1;
@@ -21,15 +28,17 @@ internal static class Program
             catch (AbandonedMutexException) { }
             try
             {
-                if (args is ["--apply", var transaction, var pid, var started] &&
+                if (args is ["--apply" or "--apply-package", var transaction, var pid, var started] &&
                     Guid.TryParseExact(transaction, "N", out _) &&
                     int.TryParse(pid, NumberStyles.None, CultureInfo.InvariantCulture, out int processId) &&
                     long.TryParse(started, NumberStyles.None, CultureInfo.InvariantCulture, out long startTicks))
                 {
+                    if (packaged) ConfirmHandoff(root, transaction, processId, startTicks);
                     Apply(root, transaction, processId, startTicks);
                     return 0;
                 }
 
+                if (packaged) return 1;
                 using var process = StartActive(root, args);
                 return 0;
             }
@@ -37,9 +46,34 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            MessageBox(IntPtr.Zero, ex.Message, "NekoPlayer", 0x10);
+            if (packaged) LogFailure(root, ex);
+            else MessageBox(IntPtr.Zero, ex.Message, "NekoPlayer", 0x10);
             return 1;
         }
+    }
+
+    private static void ConfirmHandoff(string root, string id, int pid, long startTicks)
+    {
+        string slot = PortableUpdateLayout.ReadSlot(root, PortableUpdateLayout.Current)
+            ?? throw new InvalidDataException("No active version.");
+        string active = PortableUpdateLayout.VersionDirectory(root, slot);
+        using var parent = FindPrevious(pid, startTicks, active) ?? throw new IOException("Unexpected update parent.");
+        string package = Path.Combine(root, PortableUpdateLayout.Staging, id, "package");
+        string target = PortableUpdateLayout.ReadSlot(package, PortableUpdateLayout.Current)
+            ?? throw new InvalidDataException("Missing update version.");
+        string candidate = PortableUpdateLayout.VersionDirectory(package, target);
+        string sourceSchema = File.ReadAllText(Path.Combine(active, PortableUpdateLayout.Schema)).Trim();
+        string targetSchema = File.ReadAllText(Path.Combine(candidate, PortableUpdateLayout.Schema)).Trim();
+        // This controller only ships the same-schema path. A later controller can implement
+        // a tested migration for its own target without replacing an older root launcher.
+        if (sourceSchema != targetSchema || !PortableUpdateLayout.HasPayload(candidate) ||
+            !PortableUpdateLayout.SupportsHandoff(candidate, sourceSchema, targetSchema))
+            throw new InvalidDataException("Incompatible update package.");
+
+        using var ready = EventWaitHandle.OpenExisting(PortableUpdateLayout.EventName(id, "controller"));
+        using var proceed = EventWaitHandle.OpenExisting(PortableUpdateLayout.EventName(id, "proceed"));
+        ready.Set();
+        if (!proceed.WaitOne(TimeSpan.FromSeconds(30))) throw new IOException("Update handoff cancelled.");
     }
 
     private static void Apply(string root, string id, int pid, long startTicks)
@@ -105,9 +139,7 @@ internal static class Program
         }
         catch (Exception ex) when (!committed)
         {
-            try { File.AppendAllText(Path.Combine(root, "update-errors.log"), $"{DateTimeOffset.UtcNow:O} {ex}\r\n"); }
-            catch (IOException) { }
-            catch (UnauthorizedAccessException) { }
+            LogFailure(root, ex);
             using var old = StartVersion(oldPath, []);
         }
         finally
@@ -116,6 +148,13 @@ internal static class Program
             if (!committed && newPath is not null)
                 TryDeleteDirectory(newPath);
         }
+    }
+
+    private static void LogFailure(string root, Exception ex)
+    {
+        try { File.AppendAllText(Path.Combine(root, "update-errors.log"), $"{DateTimeOffset.UtcNow:O} {ex}\r\n"); }
+        catch (IOException) { }
+        catch (UnauthorizedAccessException) { }
     }
 
     private static Process? FindPrevious(int pid, long startTicks, string oldPath)

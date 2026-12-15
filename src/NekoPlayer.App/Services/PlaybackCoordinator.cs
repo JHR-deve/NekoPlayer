@@ -60,22 +60,27 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
     public Task ResumeCurrentAsync()
     {
         var music = state.CurrentPlayingMusic;
-        if (music is null || !PlaybackRoute.UsesRemoteStream(music)) return Task.CompletedTask;
+        if (music is null) return Task.CompletedTask;
+        var resume = state.State.Playback.StartupResume;
+        if (resume is not null && ReferenceEquals(resume.Music, music))
+            return SelectMusicAsync(music, state.State.Queue.CurrentEntryId, resumeInterrupted: false,
+                exactVersion: music.IsPlayable, restartPositionMs: resume.PositionMs);
+        if (!PlaybackRoute.UsesRemoteStream(music)) return Task.CompletedTask;
         return SelectMusicAsync(music, state.State.Queue.CurrentEntryId, resumeInterrupted: true,
             exactVersion: !music.IsMissing && !music.IsDetached);
     }
 
-    private Task SelectMusicAsync(Music music, long entryId, bool resumeInterrupted, bool exactVersion)
+    private Task SelectMusicAsync(Music music, long entryId, bool resumeInterrupted, bool exactVersion, long? restartPositionMs = null)
     {
         if (_disposed || !state.CanStartPlayback || music is null) return Task.CompletedTask;
         _failedEntries.Clear();
         if (entryId == 0) entryId = state.State.Queue.EntryIdAt(state.State.Queue.IndexOf(music));
-        if (exactVersion && !resumeInterrupted) state.State.Queue.SetRequestedVersion(entryId, music.Id);
+        if (exactVersion && !resumeInterrupted && restartPositionMs is null) state.State.Queue.SetRequestedVersion(entryId, music.Id);
         int requested = state.State.Queue.RequestedVersion(entryId);
-        BeginVersionIntent(music, entryId, exactVersion || requested > 0, false);
+        BeginVersionIntent(music, entryId, exactVersion || requested > 0, restartPositionMs.HasValue && HasRadioSession);
         return RunSelectionAsync(async token =>
         {
-            if (!await PlayVersionIntentAsync(token, resumeInterrupted)) ShowVersionFailure();
+            if (!await PlayVersionIntentAsync(token, resumeInterrupted, restartPositionMs)) ShowVersionFailure();
         }, music, entryId);
     }
 
@@ -275,11 +280,14 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
         return null;
     }
 
-    private async Task<bool> PlayVersionIntentAsync(CancellationToken token, bool resumeInterrupted = false)
+    private async Task<bool> PlayVersionIntentAsync(CancellationToken token, bool resumeInterrupted = false, long? restartPositionMs = null)
     {
         var version = await ResolveVersionAsync(token);
         if (version is null) return false;
-        await PlayCoreAsync(version, _intentEntry, token, resumeInterrupted);
+        long positionMs = restartPositionMs.GetValueOrDefault();
+        if (!ReferenceEquals(version, _intentMusic) ||
+            (version.Duration > TimeSpan.Zero && positionMs >= version.Duration.TotalMilliseconds)) positionMs = 0;
+        await PlayCoreAsync(version, _intentEntry, token, resumeInterrupted, positionMs);
         return true;
     }
 
@@ -292,6 +300,8 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
 
     private void OnRemotePlaybackStarted(Music music, BassPlayerIpc.Shared.ProgressSnapshot progress, bool resumed)
     {
+        if (ReferenceEquals(state.CurrentPlayingMusic, music))
+            state.State.Playback.ConfirmedTimeline = (progress.Epoch, progress.GaplessToken);
         statistics.ConfirmPlaybackStarted(music, progress, resumed);
         ConfirmVersion(music);
         PlaybackConfirmed?.Invoke(music, progress);
@@ -311,7 +321,7 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
         }
     }
 
-    private async Task PlayCoreAsync(Music music, long entryId, CancellationToken token, bool resumeInterrupted = false)
+    private async Task PlayCoreAsync(Music music, long entryId, CancellationToken token, bool resumeInterrupted = false, long restartPositionMs = 0)
     {
         token.ThrowIfCancellationRequested();
         if (_disposed || !state.CanStartPlayback) return;
@@ -321,7 +331,8 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
             statistics.FlushSession();
         long previousEpoch = 0;
         bool usesRemoteStream = PlaybackRoute.UsesRemoteStream(music);
-        long remoteGeneration = usesRemoteStream ? remote.BeginSelection(music, resumeInterrupted) : 0;
+        state.State.Playback.ConfirmedTimeline = null;
+        long remoteGeneration = usesRemoteStream ? remote.BeginSelection(music, resumeInterrupted, restartPositionMs) : 0;
         _playingGeneration = remoteGeneration;
         _playingVersion = _selectionVersion;
         _deferredFailure = null;
@@ -331,7 +342,7 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
             await remote.StopAsync().WaitAsync(token);
             token.ThrowIfCancellationRequested();
             previousEpoch = ipc.TryGetProgressSnapshot(out var before) ? before.Epoch : 0;
-            player.PlayMusic(music);
+            player.PlayMusic(music, restartPositionMs);
         }
         await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
         {
@@ -339,6 +350,7 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
             state.State.Queue.SelectEntry(entryId, music);
             _activeIntent = (music, entryId, exact, mayAdvance, false);
             _activeSelectionVersion = _selectionVersion;
+            state.State.Playback.StartupResume = null;
             state.CurrentPlayingMusic = music;
             state.RemotePlaybackStatus = usesRemoteStream ? Utils.ToolUtils.GetString("WebDavOpening") : "";
             if (usesRemoteStream) { state.IsPlaying = false; state.StopProgressTimer(); }
@@ -376,6 +388,7 @@ public sealed partial class PlaybackCoordinator(AppViewModel state, BassPlayerCo
                         if (!_disposed && state.CanPublishState && !token.IsCancellationRequested
                             && ReferenceEquals(state.CurrentPlayingMusic, music))
                         {
+                            state.State.Playback.ConfirmedTimeline = (progress.Epoch, progress.GaplessToken);
                             statistics.ConfirmPlaybackStarted(music, progress);
                             ConfirmVersion(music);
                             PlaybackConfirmed?.Invoke(music, progress);

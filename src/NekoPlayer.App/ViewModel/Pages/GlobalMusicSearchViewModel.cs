@@ -741,6 +741,7 @@ public sealed class GlobalMusicSearchViewModel : ObservableObject
         if (result.IsNetease && (!_netease.IsLoggedIn || _netease.SourceId != music.SourceId)) return Task.CompletedTask;
         // 每次播放保留所点击结果的来源，避免同名歌曲切到另一个平台版本。
         _app.SetBrowseQueue(new([music]), exactFiles: true, sourceScope: music.SourceId);
+        _app.State.Queue.ContinueWithRadio = true;
         return _playback.PlayAsync(music, exactVersion: true);
     }
 

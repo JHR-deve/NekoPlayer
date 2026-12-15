@@ -27,14 +27,7 @@ public sealed class RecentPlaybackStore(ILogger<RecentPlaybackStore> logger)
     {
         if (music.Path.Length == 0 || (music.Id <= 0 && !NeteaseLibraryService.IsNeteasePath(music.Path) && !KugouLibraryService.IsKugouPath(music.Path)))
             return Task.CompletedTask;
-        string? mixSongId = null, hash128 = null, hash320 = null, hashFlac = null;
-        if (KugouLibraryService.IsKugouPath(music.Path)
-            && App.Services.GetService<KugouSourceService>()?.TryGetTransientHashes(music.Path, out var h) == true)
-        {
-            (mixSongId, hash128, hash320, hashFlac) = h;
-        }
-        return SaveAsync(new(music.Id, music.SourceId, music.Path, music.Title, music.Author,
-            music.Album, music.Duration, music.RemoteCoverUrl, startedAt, mixSongId, hash128, hash320, hashFlac));
+        return SaveAsync(RecentPlaybackEntry.FromTrack(music, startedAt));
     }
 
     internal async Task<RecentPlaybackEntry[]> ReadAsync()
@@ -86,6 +79,23 @@ internal sealed record RecentPlaybackEntry(int MusicId, int SourceId, string Pat
     string Album, TimeSpan Duration, string CoverUrl, DateTime StartedAt,
     string? KugouMixSongId = null, string? KugouHash128 = null, string? KugouHash320 = null, string? KugouHashFlac = null)
 {
+    public static RecentPlaybackEntry FromTrack(Music music, DateTime startedAt = default)
+    {
+        string? mixSongId = null, hash128 = null, hash320 = null, hashFlac = null;
+        if (KugouLibraryService.IsKugouPath(music.Path)
+            && App.Services.GetService<KugouSourceService>()?.TryGetTransientHashes(music.Path, out var hashes) == true)
+            (mixSongId, hash128, hash320, hashFlac) = hashes;
+        return new(music.Id, music.SourceId, music.Path, music.Title, music.Author, music.Album, music.Duration,
+            music.RemoteCoverUrl, startedAt, mixSongId, hash128, hash320, hashFlac);
+    }
+
+    public bool MatchesTrack(Music music) => music.SourceId == SourceId &&
+        string.Equals(music.Path, Path, StringComparison.OrdinalIgnoreCase);
+
+    public Music? RestoreTemporaryTrack() => !string.IsNullOrWhiteSpace(Path) &&
+        (NeteaseLibraryService.IsNeteasePath(Path) || KugouLibraryService.IsKugouPath(Path) || File.Exists(Path))
+        ? ToTemporaryTrack() : null;
+
     public Music ToTemporaryTrack()
     {
         if (KugouLibraryService.IsKugouPath(Path)

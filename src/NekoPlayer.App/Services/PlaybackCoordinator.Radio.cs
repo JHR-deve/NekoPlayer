@@ -28,15 +28,27 @@ public sealed partial class PlaybackCoordinator
     {
         get
         {
-            if (_radio is not { } session) return false;
-            if (OwnsRadioQueue(session)) return true;
+            if (_disposed) return false;
+            if (_radio is { } session && OwnsRadioQueue(session)) return true;
             StopRadioSession();
-            return false;
+            var queue = state.State.Queue;
+            if (queue.RadioAccountId <= 0 || queue.RadioAccountId != netease.PrimaryAccountId || !netease.IsLoggedIn)
+                return false;
+            _radio = new(queue.RadioAccountId, netease.SourceId, queue.ReplacementVersion,
+                GetRadioHistory(queue.RadioAccountId, queue.Sequential));
+            return true;
         }
     }
     private bool OwnsRadioQueue(RadioSession session) => !_disposed && ReferenceEquals(_radio, session)
         && session.QueueVersion == state.State.Queue.ReplacementVersion && netease.IsLoggedIn
         && netease.PrimaryAccountId == session.AccountId && netease.SourceId == session.SourceId;
+
+    private NeteaseRadioHistory GetRadioHistory(int accountId, IEnumerable<Music>? restoredQueue = null)
+    {
+        if (_radioHistories.TryGetValue(accountId, out var history)) return history;
+        if (_radioHistories.Count >= 8) _radioHistories.Clear();
+        return _radioHistories[accountId] = new(restoredQueue);
+    }
     private void StopRadioSession()
     {
         var previous = _radio;
@@ -56,21 +68,17 @@ public sealed partial class PlaybackCoordinator
             deadline.CancelAfter(TimeSpan.FromSeconds(12));
             try
             {
-                if (!_radioHistories.TryGetValue(accountId, out var history))
-                {
-                    if (_radioHistories.Count >= 8) _radioHistories.Clear();
-                    _radioHistories.Add(accountId, history = new());
-                }
+                var history = GetRadioHistory(accountId);
                 var songs = await history.ReadFreshAsync(token => netease.GetRadioTracksAsync(accountId, token), deadline.Token);
                 deadline.Token.ThrowIfCancellationRequested();
                 if (!netease.IsLoggedIn || netease.PrimaryAccountId != accountId || netease.SourceId != sourceId) return;
                 if (songs.Count == 0) { state.RemotePlaybackStatus = ToolUtils.GetString("RadioNoFreshTracks"); return; }
                 StopRadioSession();
                 state.SetBrowseQueue(new(songs), exactFiles: true, sourceScope: sourceId);
+                state.State.Queue.SetRadioAccount(accountId);
                 var first = songs[0];
                 long entry = state.State.Queue.SequentialEntryIdAt(0);
                 SetPending(new(first, entry));
-                _radio = new(accountId, sourceId, state.State.Queue.ReplacementVersion, history);
                 _failedEntries.Clear();
                 BeginVersionIntent(first, entry, exact: true, mayAdvance: true);
                 logger.LogInformation("Radio started: {Count} fresh recommendations", songs.Count);
@@ -90,6 +98,10 @@ public sealed partial class PlaybackCoordinator
     /// <summary>Consumes the radio session before ordinary queue wrapping can replay an old batch.</summary>
     internal async Task<bool> TryAdvanceRadioAsync(bool backwards = false)
     {
+        var queue = state.State.Queue;
+        if (!backwards && queue.ContinueWithRadio && queue.Sequential.Count == 1 && netease.IsLoggedIn &&
+            RadioPosition(state.SelectedPlaybackMusic) == 0)
+            queue.SetRadioAccount(netease.PrimaryAccountId);
         if (!HasRadioSession) return false;
         var session = _radio!;
         var anchor = state.SelectedPlaybackMusic;
@@ -161,7 +173,7 @@ public sealed partial class PlaybackCoordinator
     private Task RefillRadioAsync(RadioSession session, bool force)
     {
         if (!OwnsRadioQueue(session)) return Task.CompletedTask;
-        if (session.Refilling is { } pending) return pending;
+        if (session.Refilling is { IsCompleted: false } pending) return pending;
         if (!force && Environment.TickCount64 < session.RetryAfter) return Task.CompletedTask;
         var lifetime = session.Lifetime.Token;
         session.Refilling = tasks.RunAsync(async stopping =>
@@ -175,7 +187,7 @@ public sealed partial class PlaybackCoordinator
                 if (!OwnsRadioQueue(session)) return;
                 if (songs.Count == 0) { session.RetryAfter = Environment.TickCount64 + 30000; return; }
                 var queue = state.State.Queue;
-                queue.InsertNext(queue.Playing.Count > 0 ? queue.Playing[^1] : null, songs, session.SourceId, exactFiles: true);
+                queue.InsertNext(queue.Sequential.Count > 0 ? queue.Sequential[^1] : null, songs, session.SourceId, exactFiles: true);
                 session.RetryAfter = 0;
                 logger.LogInformation("Radio replenished: {Count} fresh recommendations", songs.Count);
             }
@@ -185,7 +197,6 @@ public sealed partial class PlaybackCoordinator
                 session.RetryAfter = Environment.TickCount64 + 30000;
                 logger.LogWarning("Radio refill failed: {ErrorType}", ex.GetType().Name);
             }
-            finally { session.Refilling = null; }
         });
         return session.Refilling;
     }

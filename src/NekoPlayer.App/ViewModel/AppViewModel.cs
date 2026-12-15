@@ -683,6 +683,9 @@ namespace WinUIMusicPlayer.ViewModel
         {
             App.Services.GetRequiredService<PlaybackCoordinator>().CancelPendingSelection();
             App.Services.GetRequiredService<BassPlayerCommandService>().MusicEnd();
+            State.Playback.ConfirmedTimeline = null;
+            if (CurrentPlayingMusic is { } music)
+                State.Playback.StartupResume = new(music, 0);
             ProgressSlider = 0;
         }
 

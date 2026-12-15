@@ -27,6 +27,10 @@ $songVersion = [regex]::Match($song, 'const int CurrentVersion = (\d+);').Groups
 if (!$libraryVersion -or !$songVersion) { throw 'Could not find the compiled library schema versions.' }
 
 [IO.File]::WriteAllText((Join-Path $payload 'portable-schema.txt'), "${libraryVersion}:$songVersion")
+# Target first, then one supported input schema per line. Only declare additional
+# inputs once the matching migration and rollback are tested in the package controller.
+$schema = "${libraryVersion}:$songVersion"
+[IO.File]::WriteAllLines((Join-Path $payload 'portable-update-v1.txt'), [string[]]@($schema, $schema))
 [IO.File]::WriteAllText((Join-Path $layout 'current.txt'), "v$version")
 $archive = Join-Path $OutputDirectory "NekoPlayer-v$version-win-x64.zip"
 [IO.Compression.ZipFile]::CreateFromDirectory($layout, $archive, [IO.Compression.CompressionLevel]::Optimal, $false)

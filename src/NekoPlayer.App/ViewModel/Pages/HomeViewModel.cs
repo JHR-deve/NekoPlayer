@@ -231,7 +231,7 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         SelectPlatformCommand = new RelayCommand<string>(SelectPlatform);
         _collect = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => CollectAsync(item, token)));
         _playPlaylist = new AsyncRelayCommand<HomePlaylistItem>(item => RunAsync(token => PlayPlaylistAsync(item, token)));
-        _playSong = new AsyncRelayCommand<HomeSongItem>(item => RunAsync(token => item is null ? Task.CompletedTask : PlayAsync([item.Music], true, token)));
+        _playSong = new AsyncRelayCommand<HomeSongItem>(item => RunAsync(token => item is null ? Task.CompletedTask : PlayAsync([item.Music], true, token, continueWithRadio: true)));
         _playBanner = new AsyncRelayCommand<HomeBannerItem>(item => RunAsync(token => PlayBannerAsync(item, token)));
         _searchTag = new RelayCommand<string>(tag => { SearchText = tag ?? ""; IsSearchOpen = true; SearchCommand.Execute(null); });
         ToggleSearchCommand = new RelayCommand(() => IsSearchOpen = !IsSearchOpen);
@@ -470,14 +470,15 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
             var tracks = await _kugou.GetRankTracksAsync(kugouBanner.RankId, 30, token);
             token.ThrowIfCancellationRequested();
             if (tracks.Count > 0)
-                await PlayAsync(tracks.Select(t => _kugou.ProjectTransientTrack(t)).ToArray(), true, token);
+                await PlayAsync(tracks.Select(t => _kugou.ProjectTransientTrack(t)).Where(track => track.IsPlayable).Take(1).ToArray(),
+                    true, token, continueWithRadio: true);
             return;
         }
         if (item.NeteaseData is { } neteaseBanner && RequireActivePlatformLogin())
         {
             int scope = _source.SourceId;
             var rows = await (await CatalogAsync(token)).GetTracksAsync([neteaseBanner.TargetId], token);
-            if (scope == _source.SourceId) await PlayAsync(ProjectNetease(rows, scope), true, token);
+            if (scope == _source.SourceId) await PlayAsync(ProjectNetease(rows, scope), true, token, continueWithRadio: true);
         }
     }
 
@@ -854,12 +855,13 @@ public sealed class HomeViewModel : ObservableObject, IDisposable
         }
     }
 
-    private async Task PlayAsync(IReadOnlyList<Music> songs, bool expand, CancellationToken token)
+    private async Task PlayAsync(IReadOnlyList<Music> songs, bool expand, CancellationToken token, bool continueWithRadio = false)
     {
         if (!_app.CanStartPlayback) return;
         var playable = songs.Where(row => row.IsPlayable).ToList();
         if (playable.Count == 0) { Status = ToolUtils.GetString("HomeNoPlayable"); return; }
         _app.SetBrowseQueue(new(playable), exactFiles: true, sourceScope: playable[0].SourceId);
+        _app.State.Queue.ContinueWithRadio = continueWithRadio && playable.Count == 1;
         int index = _app.CurrentPlayMode == ToolUtils.PlayMode.RandomLoop ? Random.Shared.Next(playable.Count) : 0;
         await _playback.PlayAsync(playable[index], exactVersion: true);
         token.ThrowIfCancellationRequested();

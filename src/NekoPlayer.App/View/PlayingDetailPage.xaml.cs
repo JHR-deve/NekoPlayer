@@ -106,6 +106,9 @@ namespace WinUIMusicPlayer.View
             if (e.PropertyName is null or ""
                 or nameof(AppViewModel.IsFluidBackgroundEnabled)
                 or nameof(AppViewModel.EnableAdvancedLyricsEffect)
+                or nameof(AppViewModel.IsFogEffectEnabled)
+                or nameof(AppViewModel.IsRaindropEffectEnabled)
+                or nameof(AppViewModel.IsSnowEffectEnabled)
                 or nameof(AppViewModel.WindowBackgroundImagePath)
                 or nameof(AppViewModel.IsWin2dAnimatedText))
             {
