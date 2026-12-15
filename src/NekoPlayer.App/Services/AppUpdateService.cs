@@ -26,7 +26,7 @@ public sealed class AppUpdateService : IDisposable
 {
     public const string GitHubOwner = "JHR-deve";
     public const string GitHubRepo = "NekoPlayer";
-    public const string GitHubRepoUrl = "https://github.com/JHR-deve/NekoPlayer";
+    public const string GitHubRepoUrl = UpdateManifest.Repository;
     public const string GitHubReleasesUrl = "https://github.com/JHR-deve/NekoPlayer/releases";
     private const string LatestReleaseWebUrl = "https://github.com/JHR-deve/NekoPlayer/releases/latest";
     private const string ReleasesListApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases?per_page=20";
@@ -191,7 +191,7 @@ public sealed class AppUpdateService : IDisposable
                 ErrorMessage = string.Empty,
             });
 
-            var (release, noPublishedReleasesYet, errorMessage) = await FetchLatestReleaseAsync(cancellationToken);
+            var (release, noPublishedReleasesYet, errorMessage) = await FetchLatestReleaseAsync(manual, cancellationToken);
             DateTimeOffset checkedAt = DateTimeOffset.UtcNow;
 
             if (noPublishedReleasesYet)
@@ -523,33 +523,33 @@ public sealed class AppUpdateService : IDisposable
             await Launcher.LaunchUriAsync(uri);
     }
 
-    public bool CanSelfUpdate(AppReleaseInfo? release)
-    {
-        if (release is null || release.AssetSizeBytes <= 0 || release.AssetName is null ||
-            !HasSha256Digest(release.AssetDigest) ||
-            !Uri.TryCreate(release.AssetDownloadUrl, UriKind.Absolute, out Uri? uri))
-            return false;
+    public bool CanSelfUpdate(AppReleaseInfo? release) =>
+        UpdateManifest.HasTrustedPackage(release) &&
+        PortableUpdateLayout.FindCurrentRoot(AppContext.BaseDirectory) is { } root &&
+        IsDirectoryWritable(root);
 
-        string expectedPath = $"/{GitHubOwner}/{GitHubRepo}/releases/download/{Uri.EscapeDataString(release.VersionTag)}/{Uri.EscapeDataString(release.AssetName)}";
-        return uri.Scheme == Uri.UriSchemeHttps &&
-            string.Equals(uri.Host, "github.com", StringComparison.OrdinalIgnoreCase) &&
-            uri.IsDefaultPort && uri.UserInfo.Length == 0 &&
-            string.Equals(uri.AbsolutePath, expectedPath, StringComparison.Ordinal) &&
-            PortableUpdateLayout.FindCurrentRoot(AppContext.BaseDirectory) is { } root &&
-            IsDirectoryWritable(root);
-    }
-
-    private static bool HasSha256Digest(string? digest)
+    private async Task<(AppReleaseInfo? Release, bool NoPublishedReleasesYet, string ErrorMessage)> FetchLatestReleaseAsync(
+        bool manual, CancellationToken ct)
     {
-        if (digest is null || digest.Length != 71 || !digest.StartsWith("sha256:", StringComparison.OrdinalIgnoreCase))
-            return false;
-        foreach (char character in digest.AsSpan(7))
-            if (!char.IsAsciiHexDigit(character)) return false;
-        return true;
-    }
+        // Pages is independent of the anonymous GitHub API quota. Never follow a
+        // redirect to another host when reading the package metadata.
+        try
+        {
+            var manifest = await UpdateManifest.FetchAsync(_webRedirectClient, manual, ct);
+            ct.ThrowIfCancellationRequested();
+            if (manifest is not null)
+            {
+                _logger.LogInformation("官网更新清单已验证，最新正式版 {Tag}", manifest.VersionTag);
+                return (manifest, false, string.Empty);
+            }
+            _logger.LogDebug("官网更新清单不可用，改查 GitHub Releases");
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
+        catch (Exception ex) when (ex is HttpRequestException or IOException or JsonException or OperationCanceledException)
+        {
+            _logger.LogDebug(ex, "官网更新清单读取失败，改查 GitHub Releases");
+        }
 
-    private async Task<(AppReleaseInfo? Release, bool NoPublishedReleasesYet, string ErrorMessage)> FetchLatestReleaseAsync(CancellationToken ct)
-    {
         try
         {
             using var req = new HttpRequestMessage(HttpMethod.Get, ReleasesListApiUrl);
@@ -569,15 +569,12 @@ public sealed class AppUpdateService : IDisposable
                 GitHubReleaseDto? best = null;
                 foreach (var item in releases ?? [])
                 {
-                    if (item.Draft || item.Prerelease ||
-                        !AppVersionComparer.TryParse(item.TagName, out _, out var pre) || pre is not null ||
-                        !item.TagName.Equals("v" + AppVersionComparer.NormalizeTag(item.TagName), StringComparison.Ordinal))
-                        continue;
+                    if (item is null || !UpdateManifest.IsStable(item)) continue;
                     if (best is null || AppVersionComparer.IsNewer(item.TagName, best.TagName)) best = item;
                 }
                 if (best is not null)
                 {
-                    var mapped = MapRelease(best);
+                    var mapped = UpdateManifest.MapRelease(best);
                     _lastLatestRelease = mapped;
                     _lastLatestEtag = resp.Headers.ETag;
                     return (mapped, false, string.Empty);
@@ -664,30 +661,6 @@ public sealed class AppUpdateService : IDisposable
             _logger.LogDebug(ex, "GitHub 网页重定向回退探测失败");
             return null;
         }
-    }
-
-    private static AppReleaseInfo MapRelease(GitHubReleaseDto dto)
-    {
-        string normalized = AppVersionComparer.NormalizeTag(dto.TagName);
-        string tag = string.IsNullOrWhiteSpace(dto.TagName) ? $"v{normalized}" : dto.TagName.Trim();
-        string expectedName = $"NekoPlayer-{tag}-win-x64.zip";
-        var chosenAsset = dto.Assets.Find(asset =>
-            string.Equals(asset.Name, expectedName, StringComparison.OrdinalIgnoreCase));
-        string title = string.IsNullOrWhiteSpace(dto.Name) ? tag : dto.Name.Trim();
-        string htmlUrl = string.IsNullOrWhiteSpace(dto.HtmlUrl) ? GitHubReleasesUrl : dto.HtmlUrl.Trim();
-
-        return new AppReleaseInfo(
-            tag,
-            normalized,
-            title,
-            dto.Body ?? string.Empty,
-            htmlUrl,
-            dto.PublishedAt,
-            chosenAsset?.Name,
-            chosenAsset?.BrowserDownloadUrl,
-            chosenAsset?.Size ?? 0,
-            chosenAsset?.Digest,
-            dto.Prerelease);
     }
 
     private void TrySendSystemUpdateNotification(AppReleaseInfo release)

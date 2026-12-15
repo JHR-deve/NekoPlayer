@@ -5,7 +5,10 @@ on:
     branches: [master]
     paths:
       - 'website/**'
+      - 'tools/GenerateUpdateManifest.py'
       - '.github/workflows/website.yml'
+  release:
+    types: [published, edited, deleted, unpublished, released]
   workflow_dispatch:
 
 permissions: {}
@@ -15,12 +18,35 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Only master may deploy to the github-pages environment. A release event
+  # runs at a tag, so request a fresh build of the protected branch.
+  refresh:
+    if: github.event_name == 'release'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Refresh the site from master
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run website.yml --repo "$GITHUB_REPOSITORY" --ref master
+
   package:
+    if: github.event_name != 'release' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Generate update.json from published release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            python3 tools/GenerateUpdateManifest.py website
       - uses: actions/upload-pages-artifact@v5
         with:
           path: website
