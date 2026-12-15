@@ -157,7 +157,7 @@
                                 IsOn="{x:Bind ViewModel.AppViewModel.EnableLightWave, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.AppViewModel.IsFluidBackgroundEnabled, Mode=OneWay}">
+                        <controls:SettingsCard>
                             <controls:SettingsCard.Header>
                                 <TextBlock
                                     x:Uid="FogEffect"
@@ -168,7 +168,7 @@
                                 IsOn="{x:Bind ViewModel.AppViewModel.IsFogEffectEnabled, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.AppViewModel.IsFluidBackgroundEnabled, Mode=OneWay}">
+                        <controls:SettingsCard>
                             <controls:SettingsCard.Header>
                                 <TextBlock
                                     x:Uid="SnowEffect"
@@ -179,7 +179,7 @@
                                 IsOn="{x:Bind ViewModel.AppViewModel.IsSnowEffectEnabled, Mode=TwoWay}" />
                         </controls:SettingsCard>
 
-                        <controls:SettingsCard IsEnabled="{x:Bind ViewModel.AppViewModel.IsFluidBackgroundEnabled, Mode=OneWay}">
+                        <controls:SettingsCard>
                             <controls:SettingsCard.Header>
                                 <TextBlock
                                     x:Uid="RaindropEffect"

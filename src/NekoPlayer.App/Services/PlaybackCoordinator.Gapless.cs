@@ -297,6 +297,7 @@ public sealed partial class PlaybackCoordinator
             if (!hasProgress)
                 confirmed = new(0, 0, 0, (long)plan.Next.Duration.TotalMilliseconds,
                     System.Diagnostics.Stopwatch.GetTimestamp(), true, GaplessToken: plan.Token);
+            state.State.Playback.ConfirmedTimeline = (confirmed.Epoch, confirmed.GaplessToken);
             statistics.ConfirmPlaybackStarted(plan.Next, confirmed);
             PlaybackConfirmed?.Invoke(plan.Next, confirmed);
         }

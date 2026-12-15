@@ -206,10 +206,11 @@ namespace WinUIMusicPlayer.Services
             catch (Exception ex) { _logger.LogError(ex, $"PlayNextTrack failed: {ex.Message}"); }
         }
 
-        public void PlayMusic(Music music)
+        public void PlayMusic(Music music, long restartPositionMs = 0)
         {
             if (!CanPlay) return;
             IpcService.Play(music.Path);
+            if (restartPositionMs > 0) IpcService.SetPosition(restartPositionMs);
             AppViewModel.StartProgressTimer();
         }
 
@@ -245,6 +246,12 @@ namespace WinUIMusicPlayer.Services
 
         public void ChangeWaveChannelTime(long positionMs)
         {
+            if (AppViewModel.State.Playback.StartupResume is { } resume)
+            {
+                AppViewModel.State.Playback.StartupResume = resume with { PositionMs = Math.Max(0, positionMs) };
+                AppViewModel.UpdateProgressTimerUI();
+                return;
+            }
             if (_remote.IsActive) { _ = _remote.SeekAsync(positionMs); return; }
             IpcService.SetPosition(positionMs);
         }

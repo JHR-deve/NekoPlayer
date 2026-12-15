@@ -879,12 +879,8 @@
                 BorderBrush="Transparent"
                 BorderThickness="0"
                 Click="CancelPlayingDetailButton_Click"
-                Opacity="{x:Bind tools:BindUtils.BoolToOpacityConverter(ViewModel.AppViewModel.IsPointerOverTitleBar), Mode=OneWay}"
                 Style="{StaticResource TitleBarButtonStyle}"
                 Visibility="{x:Bind ViewModel.AppViewModel.IsPlayingDetailVisible, Mode=OneWay}">
-                <Button.OpacityTransition>
-                    <ScalarTransition />
-                </Button.OpacityTransition>
                 <FontIcon FontSize="18" Glyph="&#xE70D;" />
             </Button>
             <StackPanel

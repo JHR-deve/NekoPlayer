@@ -29,8 +29,7 @@ public sealed class AppUpdateService : IDisposable
     public const string GitHubRepoUrl = "https://github.com/JHR-deve/NekoPlayer";
     public const string GitHubReleasesUrl = "https://github.com/JHR-deve/NekoPlayer/releases";
     private const string LatestReleaseWebUrl = "https://github.com/JHR-deve/NekoPlayer/releases/latest";
-    private const string LatestReleaseApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases/latest";
-    private const string ReleasesListApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases?per_page=5";
+    private const string ReleasesListApiUrl = "https://api.github.com/repos/JHR-deve/NekoPlayer/releases?per_page=20";
     private static readonly TimeSpan CheckInterval = TimeSpan.FromHours(6);
     private static readonly TimeSpan InitialDelay = TimeSpan.FromSeconds(6);
 
@@ -292,7 +291,7 @@ public sealed class AppUpdateService : IDisposable
         var operation = BeginOperation(externalCt, downloading: true);
         if (operation is null) return;
 
-        string? staging = null;
+        string? staging = null, stagedController = null;
         bool handedOff = false;
         var ct = operation.Token;
         try
@@ -379,31 +378,62 @@ public sealed class AppUpdateService : IDisposable
                 throw new InvalidDataException(ToolUtils.GetString("UpdateErrorExtractFailed"));
 
             string schema = (await File.ReadAllTextAsync(Path.Combine(candidate, PortableUpdateLayout.Schema), ct)).Trim();
-            if (schema != PortableUpdateTrial.Schema)
-            {
-                PublishSnapshot(CurrentSnapshot with { Status = AppUpdateStatus.UpdateAvailable, CanSelfUpdate = false, DownloadProgress = 0 });
-                await OpenReleasePageAsync(release.HtmlUrl);
-                return;
-            }
+            bool usePackage = PortableUpdateLayout.SupportsHandoff(candidate, PortableUpdateTrial.Schema, schema);
+            if (!usePackage && (schema != PortableUpdateTrial.Schema || File.Exists(Path.Combine(candidate, PortableUpdateLayout.Protocol))))
+                throw new InvalidDataException(ToolUtils.GetString("UpdateErrorExtractFailed"));
 
             ct.ThrowIfCancellationRequested();
             using var current = Process.GetCurrentProcess();
-            var launch = new ProcessStartInfo(Path.Combine(root, PortableUpdateLayout.Entry))
+            string executable = Path.Combine(root, PortableUpdateLayout.Entry);
+            if (usePackage)
+            {
+                executable = PortableUpdateLayout.ControllerPath(root, transaction);
+                File.Move(Path.Combine(package, PortableUpdateLayout.Entry), executable);
+                stagedController = executable;
+            }
+            var launch = new ProcessStartInfo(executable)
             {
                 WorkingDirectory = root,
                 UseShellExecute = false,
             };
-            launch.ArgumentList.Add("--apply");
+            launch.ArgumentList.Add(usePackage ? "--apply-package" : "--apply");
             launch.ArgumentList.Add(transaction);
             launch.ArgumentList.Add(Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture));
             launch.ArgumentList.Add(current.StartTime.ToUniversalTime().Ticks.ToString(System.Globalization.CultureInfo.InvariantCulture));
+            // Keep the player alive if the new controller cannot load or rejects this installation.
+            using var ready = usePackage ? new EventWaitHandle(false, EventResetMode.ManualReset,
+                PortableUpdateLayout.EventName(transaction, "controller")) : null;
+            using var proceed = usePackage ? new EventWaitHandle(false, EventResetMode.ManualReset,
+                PortableUpdateLayout.EventName(transaction, "proceed")) : null;
+            Process started;
             lock (_operationsLock)
             {
                 if (_stopping) return;
                 ct.ThrowIfCancellationRequested();
-                using var controller = Process.Start(launch) ?? throw new IOException("Could not start the update launcher.");
-                handedOff = true;
-                _stopping = true;
+                started = Process.Start(launch) ?? throw new IOException("Could not start the update launcher.");
+                if (!usePackage) handedOff = _stopping = true;
+            }
+            using var controller = started;
+            if (ready is not null)
+            {
+                await Task.Run(() =>
+                {
+                    var elapsed = Stopwatch.StartNew();
+                    while (!ready.WaitOne(100))
+                    {
+                        ct.ThrowIfCancellationRequested();
+                        if (controller.HasExited || elapsed.Elapsed > TimeSpan.FromSeconds(30))
+                            throw new IOException("The update controller did not accept this installation.");
+                    }
+                }, ct);
+                lock (_operationsLock)
+                {
+                    if (_stopping) return;
+                    ct.ThrowIfCancellationRequested();
+                    if (controller.HasExited) throw new IOException("Update controller exited early.");
+                    proceed!.Set();
+                    handedOff = _stopping = true;
+                }
             }
         }
         catch (OperationCanceledException) when (ct.IsCancellationRequested)
@@ -424,7 +454,11 @@ public sealed class AppUpdateService : IDisposable
         {
             if (staging is not null && !handedOff)
             {
-                try { Directory.Delete(staging, recursive: true); }
+                try
+                {
+                    Directory.Delete(staging, recursive: true);
+                    if (stagedController is not null) File.Delete(stagedController);
+                }
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 { _logger.LogDebug(ex, "清理未安装的更新包失败"); }
             }
@@ -518,7 +552,7 @@ public sealed class AppUpdateService : IDisposable
     {
         try
         {
-            using var req = new HttpRequestMessage(HttpMethod.Get, LatestReleaseApiUrl);
+            using var req = new HttpRequestMessage(HttpMethod.Get, ReleasesListApiUrl);
             if (_lastLatestEtag is not null && _lastLatestRelease is not null)
                 req.Headers.IfNoneMatch.Add(_lastLatestEtag);
 
@@ -529,10 +563,21 @@ public sealed class AppUpdateService : IDisposable
             if (resp.StatusCode == HttpStatusCode.OK)
             {
                 string json = await resp.Content.ReadAsStringAsync(ct);
-                var dto = JsonSerializer.Deserialize(json, AppUpdateJsonContext.Default.GitHubReleaseDto);
-                if (dto is not null && !dto.Draft)
+                // Older clients can stay on a bridge marked Latest. New clients discover
+                // newer stable releases independently, never drafts or previews.
+                var releases = JsonSerializer.Deserialize(json, AppUpdateJsonContext.Default.ListGitHubReleaseDto);
+                GitHubReleaseDto? best = null;
+                foreach (var item in releases ?? [])
                 {
-                    var mapped = MapRelease(dto);
+                    if (item.Draft || item.Prerelease ||
+                        !AppVersionComparer.TryParse(item.TagName, out _, out var pre) || pre is not null ||
+                        !item.TagName.Equals("v" + AppVersionComparer.NormalizeTag(item.TagName), StringComparison.Ordinal))
+                        continue;
+                    if (best is null || AppVersionComparer.IsNewer(item.TagName, best.TagName)) best = item;
+                }
+                if (best is not null)
+                {
+                    var mapped = MapRelease(best);
                     _lastLatestRelease = mapped;
                     _lastLatestEtag = resp.Headers.ETag;
                     return (mapped, false, string.Empty);
@@ -548,39 +593,7 @@ public sealed class AppUpdateService : IDisposable
             }
 
             if (resp.StatusCode == HttpStatusCode.NotFound)
-            {
-                // 仓库尚无正式 Release 或只有预发布时，/releases/latest 返回 404；回查 /releases 区分无 Release 与仓库不可达。
-                using var listResp = await _apiClient.GetAsync(ReleasesListApiUrl, ct);
-                if (listResp.StatusCode == HttpStatusCode.OK)
-                {
-                    string listJson = await listResp.Content.ReadAsStringAsync(ct);
-                    var items = JsonSerializer.Deserialize(listJson, AppUpdateJsonContext.Default.ListGitHubReleaseDto);
-                    if (items is null || items.Count == 0)
-                        return (null, true, string.Empty);
-
-                    GitHubReleaseDto? bestStable = null;
-                    GitHubReleaseDto? bestAny = null;
-                    foreach (var item in items)
-                    {
-                        if (item.Draft) continue;
-                        bestAny ??= item;
-                        if (!item.Prerelease) { bestStable = item; break; }
-                    }
-                    var chosen = bestStable ?? bestAny;
-                    return chosen is not null
-                        ? (MapRelease(chosen), false, string.Empty)
-                        : (null, true, string.Empty);
-                }
-
-                if (listResp.StatusCode == HttpStatusCode.NotFound)
-                    return (null, false, ToolUtils.GetString("UpdateErrorNotFound"));
-                if (listResp.StatusCode is HttpStatusCode.Forbidden or (HttpStatusCode)429)
-                {
-                    var fallback = await TryFetchLatestReleaseViaWebRedirectAsync(ct);
-                    if (fallback is not null) return fallback.Value;
-                    return (null, false, ToolUtils.GetString("UpdateErrorRateLimited"));
-                }
-            }
+                return (null, false, ToolUtils.GetString("UpdateErrorNotFound"));
 
             return (null, false, string.Format(ToolUtils.GetString("UpdateErrorHttpStatus"), (int)resp.StatusCode));
         }

@@ -23,6 +23,16 @@ public sealed class PlaybackQueueState : ObservableObject
     private readonly Dictionary<long, string> _folderPaths = [];
     private bool _mutating;
     public long CurrentEntryId => _currentEntryId;
+    internal int RadioAccountId { get; private set; }
+    internal bool ContinueWithRadio { get; set; }
+    private bool IsShuffled => Mode == PlayMode.RandomLoop && RadioAccountId == 0;
+
+    internal void SetRadioAccount(int accountId)
+    {
+        RadioAccountId = accountId;
+        ContinueWithRadio = false;
+        RebuildOrder();
+    }
     public string? FolderPath(long entryId) => _folderPaths.GetValueOrDefault(entryId);
     /// <summary>Published after a complete order mutation, once per bulk operation.</summary>
     public long Version { get; private set; }
@@ -97,13 +107,13 @@ public sealed class PlaybackQueueState : ObservableObject
         }
         CommitOrderChange();
     }
-    public void RestoreEntries(long[]? ids, long[]? order, int[]? musicIds, long currentId,
-        int[]? requestedVersions = null, int[]? sourceScopes = null, bool legacyExact = false, int[]? playlistEntries = null, string?[]? folderPaths = null)
+    internal void RestoreEntries(SavePlayState saved, Func<int, Music?> findById)
     {
-        if (ids is null || order is null || musicIds is null || ids.Length != Sequential.Count || musicIds.Length != ids.Length) return;
+        if (saved.QueueEntryIds is not { } ids || saved.QueueOrderIds is not { } order ||
+            saved.QueueMusicIds is not { } musicIds || musicIds.Length != ids.Length) return;
         var seen = new HashSet<long>();
-        for (int i = 0; i < ids.Length; i++)
-            if (ids[i] <= 0 || !seen.Add(ids[i]) || Sequential[i].Id != musicIds[i]) return;
+        foreach (long id in ids)
+            if (id <= 0 || !seen.Add(id)) return;
         if (order.Length != ids.Length || !seen.SetEquals(order) || order.Distinct().Count() != order.Length) return;
         ReplacementVersion++;
         _entries = new(ids.Length);
@@ -114,20 +124,30 @@ public sealed class PlaybackQueueState : ObservableObject
         var byId = new Dictionary<long, Entry>(ids.Length);
         for (int i = 0; i < ids.Length; i++)
         {
-            var entry = new Entry(ids[i], Sequential[i]);
+            var music = musicIds[i] > 0 ? findById(musicIds[i]) :
+                saved.QueueTemporaryTracks?.GetValueOrDefault(i)?.RestoreTemporaryTrack();
+            if (music is null) continue;
+            var entry = new Entry(ids[i], music);
             _entries.Add(entry);
             byId.Add(entry.Id, entry);
             _nextId = Math.Max(_nextId, entry.Id);
-            int requested = requestedVersions?.Length == ids.Length ? requestedVersions[i] : legacyExact ? musicIds[i] : 0;
+            int requested = saved.QueueRequestedVersionIds?.Length == ids.Length ? saved.QueueRequestedVersionIds[i] : saved.SchemaVersion == 0 ? musicIds[i] : 0;
             if (requested > 0) _requestedVersions[entry.Id] = requested;
-            if (sourceScopes?.Length == ids.Length) _sourceScopes[entry.Id] = sourceScopes[i];
-            if (playlistEntries?.Length == ids.Length) _playlistEntries[entry.Id] = playlistEntries[i];
-            if (folderPaths?.Length == ids.Length && folderPaths[i] is { } path) _folderPaths[entry.Id] = path;
+            if (saved.QueueSourceScopes?.Length == ids.Length) _sourceScopes[entry.Id] = saved.QueueSourceScopes[i];
+            if (saved.QueuePlaylistEntryIds?.Length == ids.Length) _playlistEntries[entry.Id] = saved.QueuePlaylistEntryIds[i];
+            if (saved.QueueFolderPaths?.Length == ids.Length && saved.QueueFolderPaths[i] is { } path) _folderPaths[entry.Id] = path;
         }
-        _currentEntryId = seen.Contains(currentId) ? currentId : 0;
-        _order = Mode == PlayMode.RandomLoop ? order.Select(id => byId[id]).ToList() : new(_entries);
+        _currentEntryId = byId.ContainsKey(saved.CurrentQueueEntryId) ? saved.CurrentQueueEntryId : 0;
+        RadioAccountId = _entries.Count > 0 ? Math.Max(0, saved.RadioAccountId) : 0;
+        ContinueWithRadio = RadioAccountId == 0 && _entries.Count == 1 && saved.ContinueWithRadio;
+        _order = IsShuffled ? order.Where(byId.ContainsKey).Select(id => byId[id]).ToList() : new(_entries);
+        Sequential.CollectionChanged -= SequentialChanged;
+        Sequential = new(_entries.Select(entry => entry.Music));
+        Sequential.CollectionChanged += SequentialChanged;
+        OnPropertyChanged(nameof(Sequential));
         PublishOrder();
     }
+    internal Music? CurrentEntryMusic => _entries.Find(entry => entry.Id == _currentEntryId).Music;
     /// <summary>库刷新按条目批量替换引用，保留顺序和游标；避免每首更新都重建整条队列。</summary>
     public void ReconcileLibrary(IReadOnlyDictionary<int, Music> songs, Music? current, Func<int, int, Music?>? findDisplayVersion = null)
     {
@@ -138,7 +158,7 @@ public sealed class PlaybackQueueState : ObservableObject
             var entry = _entries[i];
             songs.TryGetValue(entry.Music.Id, out var refreshed);
             bool currentFile = entry.Music.Id == current?.Id && (_currentEntryId == 0 || entry.Id == _currentEntryId);
-            var music = currentFile ? entry.Music : refreshed;
+            var music = currentFile || entry.Music.Id <= 0 ? entry.Music : refreshed;
             if ((refreshed is null || refreshed.IsMissing) && entry.Music.SongId > 0 && RequestedVersion(entry.Id) == 0)
                 music = findDisplayVersion?.Invoke(refreshed?.SongId ?? entry.Music.SongId, SourceScope(entry.Id)) ?? music;
             if (music is null) continue;
@@ -182,7 +202,7 @@ public sealed class PlaybackQueueState : ObservableObject
             updated.Add(available.TryGetValue(music, out var bucket) && bucket.Count > 0 ? bucket.Dequeue() : new(++_nextId, music));
         _entries = updated;
         PruneEntryOptions();
-        if (Mode == PlayMode.RandomLoop)
+        if (IsShuffled)
         {
             var remaining = new HashSet<long>(_entries.Select(entry => entry.Id));
             _order.RemoveAll(entry => !remaining.Contains(entry.Id));
@@ -198,7 +218,7 @@ public sealed class PlaybackQueueState : ObservableObject
     }
     private void PublishOrder()
     {
-        Playing = Mode == PlayMode.RandomLoop ? new(_order.Select(entry => entry.Music)) : Sequential;
+        Playing = IsShuffled ? new(_order.Select(entry => entry.Music)) : Sequential;
         OnPropertyChanged(nameof(Playing));
         CommitOrderChange();
     }
@@ -230,6 +250,8 @@ public sealed class PlaybackQueueState : ObservableObject
     {
         if (ReferenceEquals(Sequential, songs)) return;
         ReplacementVersion++;
+        RadioAccountId = 0;
+        ContinueWithRadio = false;
         Sequential.CollectionChanged -= SequentialChanged;
         Sequential = songs ?? [];
         Sequential.CollectionChanged += SequentialChanged;
@@ -257,7 +279,7 @@ public sealed class PlaybackQueueState : ObservableObject
     private void RebuildOrder()
     {
         _order = new(_entries);
-        if (Mode == PlayMode.RandomLoop)
+        if (IsShuffled)
             for (int i = _order.Count - 1; i > 0; i--)
             {
                 int j = Random.Shared.Next(i + 1);
@@ -276,7 +298,8 @@ public sealed class PlaybackQueueState : ObservableObject
             if (ReferenceEquals(Playing[i], current)) return i;
         for (int i = 0; i < Playing.Count; i++)
             if (current.Id != 0 ? Playing[i].Id == current.Id
-                : Playing[i].Id == 0 && string.Equals(Playing[i].Path, current.Path, StringComparison.OrdinalIgnoreCase)) return i;
+                : Playing[i].Id == 0 && Playing[i].SourceId == current.SourceId &&
+                    string.Equals(Playing[i].Path, current.Path, StringComparison.OrdinalIgnoreCase)) return i;
         if (current.SongId > 0)
             for (int i = 0; i < Playing.Count; i++) if (Playing[i].SongId == current.SongId) return i;
         return -1;

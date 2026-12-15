@@ -808,17 +808,19 @@ namespace WinUIMusicPlayer.Services
             }
         }
 
-        private async Task WritePlayStateToJson(SavePlayState state)
+        private async Task<bool> WritePlayStateToJson(SavePlayState state)
         {
             await _playStateIoGate.WaitAsync();
             try
             {
-                string json = JsonSerializer.Serialize(state, PlayStateJsonContext.Default.SavePlayState);
-                await File.WriteAllTextAsync(PlayStatePath, json);
+                await BassPlayerIpc.Shared.AtomicSettingsFile.WriteAsync(PlayStatePath,
+                    JsonSerializer.SerializeToUtf8Bytes(state, PlayStateJsonContext.Default.SavePlayState));
+                return true;
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, $"WritePlayStateToJson 写入播放状态文件时出错: {ex.Message}");
+                return false;
             }
             finally
             {
@@ -1015,16 +1017,28 @@ namespace WinUIMusicPlayer.Services
             playState ??= new SavePlayState();
             await App.MainWindow.DispatcherQueue.EnqueueAsync(() =>
             {
-                if (playState.LastPlayedMusicId is null && AppViewModel.SongsSource.Count > 0)
-                {
-                    playState.LastPlayedMusicId = AppViewModel.SongsSource[0].Id;
-                }
                 AppViewModel.CurrentPlayMode = playState.PlayMode;
-                AppViewModel.State.Queue.RestoreEntries(playState.QueueEntryIds, playState.QueueOrderIds,
-                    playState.QueueMusicIds, playState.CurrentQueueEntryId, playState.QueueRequestedVersionIds,
-                    playState.QueueSourceScopes, legacyExact: playState.SchemaVersion == 0, playlistEntries: playState.QueuePlaylistEntryIds,
-                    folderPaths: playState.QueueFolderPaths);
-                AppViewModel.CurrentPlayingMusic = LoadCurrentPlayingMusic(playState.LastPlayedMusicId);
+                var queue = AppViewModel.State.Queue;
+                queue.RestoreEntries(playState, AppViewModel.FindById);
+                var temporary = playState.LastTemporaryTrack;
+                var savedTrack = temporary is null
+                    ? LoadCurrentPlayingMusic(playState.LastPlayedMusicId)
+                    : queue.CurrentEntryMusic is { } entry && temporary.MatchesTrack(entry)
+                        ? entry : temporary.RestoreTemporaryTrack();
+                bool sameTrack = savedTrack is { IsPlayable: true } &&
+                    (temporary is not null || savedTrack.Id == playState.LastPlayedMusicId);
+                var current = savedTrack is { IsPlayable: true } ? savedTrack :
+                    queue.Playing.FirstOrDefault(track => track.IsPlayable) ?? AppViewModel.SongsSource.FirstOrDefault(track => track.IsPlayable);
+                AppViewModel.CurrentPlayingMusic = current;
+                if (current is not null)
+                {
+                    queue.SelectEntry(queue.CurrentEntryId, current);
+                    long position = sameTrack ? Math.Max(0, playState.LastPositionMs) : 0;
+                    if (position >= TimeSpan.MaxValue.Ticks / TimeSpan.TicksPerMillisecond ||
+                        (current.Duration > TimeSpan.Zero && position >= current.Duration.TotalMilliseconds)) position = 0;
+                    AppViewModel.State.Playback.StartupResume = new(current, position);
+                    AppViewModel.UpdateProgressTimerUI();
+                }
                 AppViewModel.Volume = playState.Volume;
                 AppViewModel.TempVolume = playState.Volume;
                 AppViewModel.SelectedSortOption = AppViewModel.SortOptions.AsValueEnumerable().FirstOrDefault(item => item.Tag == playState.SortOrder)
@@ -1518,16 +1532,22 @@ namespace WinUIMusicPlayer.Services
             return saved;
         }
 
-        public async Task SavePlayStateAsync(SavePlayState playState, IEnumerable<Music> currentPlayingList)
+        public async Task SavePlayStateAsync(SavePlayState playState)
         {
             try
             {
-                await _dbConnection.DeleteAllAsync<LastPlayListState>().ConfigureAwait(false);
-                var musicIds = string.Join(',', currentPlayingList.AsValueEnumerable().Select(m => m.Id).ToArray());
-                await _dbConnection.InsertAsync(new LastPlayListState { PlayListMusicIds = musicIds }).ConfigureAwait(false);
-
-                await WritePlayStateToJson(playState);
+                if (!await WritePlayStateToJson(playState)) return;
                 _currentPlayState = playState;
+                _logger.LogInformation("退出播放快照: QueueCount={Count}, Entry={Entry}, MusicId={MusicId}, RadioAccountId={RadioAccountId}, PositionMs={PositionMs}",
+                    playState.QueueMusicIds?.Length ?? 0, playState.CurrentQueueEntryId, playState.LastPlayedMusicId,
+                    playState.RadioAccountId, playState.LastPositionMs);
+                // Older builds still read the SQLite list. Current builds restore the queue from the JSON snapshot.
+                var musicIds = string.Join(',', playState.QueueMusicIds ?? []);
+                await _dbConnection.RunInTransactionAsync(db =>
+                {
+                    db.DeleteAll<LastPlayListState>();
+                    db.Insert(new LastPlayListState { PlayListMusicIds = musicIds });
+                }).ConfigureAwait(false);
             }
             catch (Exception ex)
             {

@@ -15,6 +15,14 @@ internal sealed class NeteaseRadioHistory
 
     private readonly SemaphoreSlim _gate = new(1, 1);
 
+    internal NeteaseRadioHistory(IEnumerable<Music>? restoredQueue = null)
+    {
+        if (restoredQueue is null) return;
+        foreach (var row in restoredQueue)
+            if (!string.IsNullOrEmpty(row.Path) && _seen.Add(row.Path)) _recent.Enqueue(row.Path);
+        Trim();
+    }
+
     // Restarting radio and its prefetch share the same account history.
     internal async Task<IReadOnlyList<Music>> ReadFreshAsync(
         Func<CancellationToken, Task<IReadOnlyList<Music>>> read, CancellationToken token)
@@ -38,9 +46,14 @@ internal sealed class NeteaseRadioHistory
                 _recent.Enqueue(row.Path);
                 fresh.Add(row);
             }
-            while (_recent.Count > Capacity) _seen.Remove(_recent.Dequeue());
+            Trim();
             if (fresh.Count > 0) return fresh;
         }
         return Array.Empty<Music>();
+    }
+
+    private void Trim()
+    {
+        while (_recent.Count > Capacity) _seen.Remove(_recent.Dequeue());
     }
 }

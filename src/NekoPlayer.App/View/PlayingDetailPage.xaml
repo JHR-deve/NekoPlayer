@@ -39,6 +39,7 @@
             BackgroundShaderIndex="{x:Bind ViewModel.AppViewModel.BackgroundShaderIndex, Mode=OneWay}"
             BackgroundImageBlurAmount="{x:Bind ViewModel.AppViewModel.WindowBackgroundBlurAmount, Mode=OneWay}"
             BackgroundImagePath="{x:Bind ViewModel.AppViewModel.WindowBackgroundImagePath, Mode=OneWay}"
+            BackgroundMode="{x:Bind ViewModel.BackgroundMode, Mode=OneWay}"
             EnableAdvancedLyrics="{x:Bind ViewModel.AppViewModel.EnableAdvancedLyricsEffect, Mode=OneWay}"
             EnableLightWave="{x:Bind ViewModel.AppViewModel.EnableLightWave, Mode=OneWay}"
             ExceptionOccurred="BackGround_ExceptionOccurred"
@@ -50,7 +51,6 @@
             RenderError="LyricsView_ExceptionInteracted"
             ThemeResolved="BackGround_ThemeResolved"
             IsActive="{x:Bind ViewModel.IsBackgroundActive, Mode=OneWay}"
-            UseImageBackground="{x:Bind tool:BindUtils.IsImageBackgroundMode(ViewModel.AppViewModel.IsFluidBackgroundEnabled, ViewModel.AppViewModel.EnableAdvancedLyricsEffect, ViewModel.AppViewModel.WindowBackgroundImagePath), Mode=OneWay}"
             UseImageDominantTheme="{x:Bind ViewModel.AppViewModel.UseImageDominantTheme, Mode=OneWay}" />
         <!--  右上角极简无框工具图标栏  -->
         <StackPanel

@@ -46,9 +46,14 @@ public sealed class HotKeyService(AppState state, MusicDatabaseService database,
         }
     }
 
-    private void AdjustVolume(double delta)
+    private void AdjustVolume(bool increase)
     {
-        if (state.Lifecycle.IsReady) state.Playback.Volume = Math.Clamp(state.Playback.Volume + delta, 0, 100);
+        if (!state.Lifecycle.IsReady) return;
+
+        var volume = state.Playback.Volume;
+        var step = volume <= 20 ? 3 : 5;
+        var delta = increase ? step : -step;
+        state.Playback.Volume = Math.Clamp(volume + delta, 0, 100);
     }
 
     private void OnGlobalHotKeyConflictsChanged(object? sender, EventArgs e)
@@ -152,10 +157,10 @@ public sealed class HotKeyService(AppState state, MusicDatabaseService database,
                 App.Services.GetRequiredService<PlaybackCommands>().PreviousCommand.Execute(null);
                 break;
             case ShortcutId.VolumeUp:
-                AdjustVolume(5);
+                AdjustVolume(increase: true);
                 break;
             case ShortcutId.VolumeDown:
-                AdjustVolume(-5);
+                AdjustVolume(increase: false);
                 break;
             case ShortcutId.TogglePlayingDetail:
                 if (window is not { Visible: true }) return;

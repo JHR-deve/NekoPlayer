@@ -1,12 +1,39 @@
 using Microsoft.UI.Windowing;
 using Microsoft.Extensions.Logging;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using WinUIMusicPlayer.Model;
 using WinUIMusicPlayer.ViewModel;
 namespace WinUIMusicPlayer.Services;
-public sealed class PlaybackStatePersistence(MusicDatabaseService db, AppViewModel appvm, ILogger<PlaybackStatePersistence> _logger)
+public sealed class PlaybackStatePersistence(MusicDatabaseService db, AppViewModel appvm, IpcService ipc,
+    ILogger<PlaybackStatePersistence> _logger)
 {
+    private (Music? Music, long PositionMs) _lastPlayback;
+
+    internal Task CapturePlaybackAsync()
+    {
+        var play = appvm.State.Playback;
+        var music = play.CurrentPlayingMusic;
+        if (play.StartupResume is { } resume && ReferenceEquals(music, resume.Music))
+        {
+            _lastPlayback = (music, resume.PositionMs);
+        }
+        else if (music is not null && play.ConfirmedTimeline is { } timeline &&
+            ipc.TryGetProgressSnapshot(out var progress) &&
+            progress.GaplessToken == timeline.GaplessToken &&
+            (timeline.Epoch < 0 ? progress.Epoch == timeline.Epoch : progress.Epoch > 0 && progress.Epoch >= timeline.Epoch))
+        {
+            long position = progress.TotalMs > 0 && progress.CurrentMs >= progress.TotalMs ? 0 : Math.Max(0, progress.CurrentMs);
+            _lastPlayback = (music, position);
+        }
+        else
+        {
+            _lastPlayback = (music, 0);
+        }
+        return Task.CompletedTask;
+    }
+
     public async Task SaveAsync(MainWindow MainWindow)
     {
         try
@@ -105,9 +132,16 @@ public sealed class PlaybackStatePersistence(MusicDatabaseService db, AppViewMod
                 isMaximized = existing?.IsMaximized ?? false;
             }
 
+            Dictionary<int, RecentPlaybackEntry>? temporaryTracks = null;
+            var queue = appvm.SequentialPlayingList;
+            for (int i = 0; i < queue.Count; i++)
+                if (queue[i] is { Id: <= 0, Path.Length: > 0 } track)
+                    (temporaryTracks ??= [])[i] = RecentPlaybackEntry.FromTrack(track);
+
+            var (music, positionMs) = _lastPlayback;
             var playState = new SavePlayState
             {
-                SchemaVersion = 1,
+                SchemaVersion = 3,
                 QueueRequestedVersionIds = appvm.State.Queue.CaptureRequestedVersions(),
                 QueueSourceScopes = appvm.State.Queue.CaptureSourceScopes(),
                 QueuePlaylistEntryIds = appvm.State.Queue.CapturePlaylistEntries(),
@@ -117,8 +151,12 @@ public sealed class PlaybackStatePersistence(MusicDatabaseService db, AppViewMod
                 QueueOrderIds = appvm.State.Queue.CaptureOrderIds(),
                 QueueMusicIds = appvm.State.Queue.CaptureMusicIds(),
                 CurrentQueueEntryId = appvm.State.Queue.CurrentEntryId,
-                // 未入库的一次性外部曲目（Id=0）不覆盖当前曲存档，避免下次启动恢复不出任何曲目。
-                LastPlayedMusicId = appvm.CurrentPlayingMusic is { Id: > 0 } current ? current.Id : existing?.LastPlayedMusicId,
+                RadioAccountId = appvm.State.Queue.RadioAccountId,
+                ContinueWithRadio = appvm.State.Queue.ContinueWithRadio,
+                LastPlayedMusicId = music is { Id: > 0 } ? music.Id : null,
+                LastTemporaryTrack = music is { Id: <= 0, Path.Length: > 0 } ? RecentPlaybackEntry.FromTrack(music) : null,
+                QueueTemporaryTracks = temporaryTracks,
+                LastPositionMs = positionMs,
                 Volume = appvm.Volume,
                 SortOrder = appvm.SelectedSortOption?.Tag?.ToString() ?? "DefaultOrder",
                 HasWindowBounds = hasWindowBounds,
@@ -128,7 +166,7 @@ public sealed class PlaybackStatePersistence(MusicDatabaseService db, AppViewMod
                 WindowHeight = h,
                 IsMaximized = isMaximized
             };
-            await db.SavePlayStateAsync(playState, appvm.SequentialPlayingList);
+            await db.SavePlayStateAsync(playState);
         }
         catch (Exception ex)
         {

@@ -95,6 +95,8 @@ namespace WinUIMusicPlayer.Services
             ipcService.AttachRemoteProgress(remotePlayback.GetProgress);
             var applicationTasks = App.Services.GetRequiredService<ApplicationTasks>();
             // Register before the first startup await, including the initialization-failure path.
+            var stateStore = App.Services.GetRequiredService<PlaybackStatePersistence>();
+            shutdown.RegisterStop(stateStore.CapturePlaybackAsync);
             shutdown.RegisterStop(applicationTasks.DrainCommittedAsync);
             shutdown.RegisterStop(remotePlayback.StopAsync);
             shutdown.RegisterStop(remoteLibrary.StopAsync);
@@ -149,7 +151,6 @@ namespace WinUIMusicPlayer.Services
             var settingsSync = App.Services.GetRequiredService<AudioSettingsSynchronizer>();
             shutdown.RegisterCleanup(settingsSync.Dispose);
             settingsSync.Start();
-            var stateStore = App.Services.GetRequiredService<PlaybackStatePersistence>();
             var statistics = App.Services.GetRequiredService<PlaybackStatsService>();
             var player = App.Services.GetRequiredService<BassPlayerCommandService>();
             shutdown.RegisterCleanup(player.Dispose);
@@ -269,8 +270,25 @@ namespace WinUIMusicPlayer.Services
             DesktopLyricsManager.RestoreFromSettings();
             appViewModel.InitHotKeys();
             StartLibraryScan();
+            _ = App.Services.GetRequiredService<ApplicationTasks>().RunAsync(CleanupInstalledVersionsAsync);
             App.Services.GetRequiredService<AppUpdateService>().StartBackgroundChecks();
             App.GetLogger<StartupCoordinator>().LogInformation("启动完成，主界面与系统交互已启用");
+        }
+
+        private async Task CleanupInstalledVersionsAsync(CancellationToken token)
+        {
+            var logger = App.GetLogger<StartupCoordinator>();
+            try
+            {
+                if (_engineInitialization is { } engine) await engine.WaitAsync(token);
+                if (_engineInitialized)
+                    await Task.Run(() => PortableVersionCleanup.Run(AppContext.BaseDirectory, logger, token), token);
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception ex)
+            {
+                logger.LogWarning(ex, "清理旧程序版本失败");
+            }
         }
 
         private static Task WaitForContentLoadedAsync(FrameworkElement content)

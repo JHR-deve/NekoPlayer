@@ -88,7 +88,7 @@ internal static class PayloadArchive
         }
 
         if (string.IsNullOrWhiteSpace(currentSlot) || !currentSlot.StartsWith('v'))
-            currentSlot = "v2.0.1";
+            throw new InvalidDataException("安装包中缺少有效的版本清单。");
 
         return new PayloadMetadata(currentSlot, totalBytes, archive.Entries.Count);
     }

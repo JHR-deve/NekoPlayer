@@ -51,6 +51,7 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
 
     internal void SampleCurrentPlayback()
     {
+        if (state.Playback.StartupResume is not null) return;
         if (_source?.TryGetProgressSnapshot(out var snapshot) != true) return;
         _cache.Apply(snapshot);
         PlaybackSampled?.Invoke(snapshot);
@@ -128,14 +129,15 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
         Dispatch(UpdateCore);
     }
 
-    public (long curMs, long totalMs) GetTimeProgressCache() => _cache.Load();
+    public (long curMs, long totalMs) GetTimeProgressCache() => state.Playback.StartupResume is { } resume
+        ? (resume.PositionMs, Math.Max(resume.PositionMs, (long)resume.Music.Duration.TotalMilliseconds)) : _cache.Load();
     public void BeginProgressSeek(long positionMs, long seekId)
     {
         TimelineReset?.Invoke();
         _cache.BeginSeek(positionMs, seekId);
     }
     public void CancelProgressSeek(long seekId) => _cache.CancelSeek(seekId);
-    private long ReadPlaybackClock() => _cache.Load().curMs;
+    private long ReadPlaybackClock() => GetTimeProgressCache().curMs;
 
     public void MarkPlaybackEnded(long totalMs) => _cache.MarkPlaybackEnded(totalMs);
 
@@ -171,7 +173,7 @@ public sealed class PlaybackProgressService(AppState state, SystemMediaControlsS
         if (_isDisposed || state.Playback.IsUserDraggingProgressSlider) return;
         try
         {
-            var (curMs, totalMs) = _cache.Load();
+            var (curMs, totalMs) = GetTimeProgressCache();
             TotalTime = TimeSpan.FromMilliseconds(totalMs);
             CurrentTime = TimeSpan.FromMilliseconds(curMs);
             state.Playback.CurrentPlayingTime = CurrentTime;

@@ -1,6 +1,8 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace WinUIMusicPlayer.Helper;
 
@@ -16,6 +18,27 @@ internal static class PortableUpdateLayout
     internal const string TrialVariable = "NEKOPLAYER_UPDATE_TRIAL";
 
     internal static string EventName(string id, string signal) => $@"Local\NekoPlayer.Update.{id}.{signal}";
+
+    internal static string InstallationMutexName(string root)
+    {
+        string path = Path.TrimEndingDirectorySeparator(Path.GetFullPath(root));
+        string key = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(path.ToUpperInvariant())));
+        return $@"Local\NekoPlayer.Portable.{key}";
+    }
+
+    // An explicit source -> target declaration lets a verified future package own
+    // its migration without depending on the launcher originally installed on disk.
+    internal const string Protocol = "portable-update-v1.txt";
+    internal static string ControllerPath(string root, string transaction) =>
+        Path.Combine(root, Staging, $"controller-{transaction}.exe");
+
+    internal static bool SupportsHandoff(string candidate, string source, string target)
+    {
+        var file = new FileInfo(Path.Combine(candidate, Protocol));
+        if (!file.Exists || file.Length > 4096) return false;
+        string[] lines = File.ReadAllLines(file.FullName);
+        return lines.Length >= 2 && lines[0] == target && Array.IndexOf(lines, source, 1) >= 1;
+    }
 
     internal static string? FindCurrentRoot(string baseDirectory)
     {

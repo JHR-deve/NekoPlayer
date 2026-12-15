@@ -62,6 +62,20 @@ public sealed class PlaybackCommands : IDisposable, INotifyPropertyChanged
     {
         if (!CanPlay) return;
         var remote = _services.GetRequiredService<RemotePlaybackService>();
+        var playback = _state.State.Playback;
+        if (playback.StartupResume is { } resume && ReferenceEquals(resume.Music, _state.CurrentPlayingMusic))
+        {
+            var coordinator = _services.GetRequiredService<PlaybackCoordinator>();
+            if (playing == false || (playing is null && playback.PendingSelection is not null))
+            {
+                coordinator.CancelPendingSelection();
+            }
+            else if (playback.PendingSelection is null)
+            {
+                await coordinator.ResumeCurrentAsync();
+            }
+            return;
+        }
         // 远程缓冲阶段尚未起播，切换按钮仍需按用户已有的播放意图决定暂停或继续。
         bool pausing = playing == false || (playing is null &&
             (_state.CurrentPlayingMusic is { } current0 && PlaybackRoute.UsesRemoteStream(current0)
@@ -118,7 +132,7 @@ public sealed class PlaybackCommands : IDisposable, INotifyPropertyChanged
         var coordinator = _services.GetRequiredService<PlaybackCoordinator>();
         if (await coordinator.TryAdvanceRadioAsync(backwards: true)) return;
         int index = coordinator.GetNavigationIndex();
-        if (index < 0) return;
+        if (index < 0) index = 0;
         int previous = FindCandidateIndex(_state, index, -1);
         if (previous >= 0) await coordinator.PlayAtAsync(previous, direction: -1);
     }

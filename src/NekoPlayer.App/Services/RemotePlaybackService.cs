@@ -57,15 +57,16 @@ public sealed class RemotePlaybackService(WebDavLibraryService library, WebDavTr
             : null;
     }
 
-    public long BeginSelection(Music music, bool resumeInterrupted = false)
+    public long BeginSelection(Music music, bool resumeInterrupted = false, long restartPositionMs = 0)
     {
         lock (_gate)
         {
             _resumingInterruptedTrack = resumeInterrupted && _needsRestart && ReferenceEquals(_music, music);
-            _startPositionMs = _resumingInterruptedTrack && _canResumePosition ? _failedPositionMs : 0;
+            _startPositionMs = _resumingInterruptedTrack && _canResumePosition ? _failedPositionMs : restartPositionMs;
             _canResumePosition = true;
             _retainInterruptedTrack = false;
-            long totalMs = _snapshot?.Progress.TotalMs ?? (long)music.Duration.TotalMilliseconds;
+            long totalMs = _resumingInterruptedTrack ? _snapshot?.Progress.TotalMs ?? (long)music.Duration.TotalMilliseconds
+                : (long)music.Duration.TotalMilliseconds;
             _failedPositionMs = 0;
             _active = true;
             _needsRestart = false;

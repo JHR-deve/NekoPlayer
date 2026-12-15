@@ -453,7 +453,6 @@
                         FontWeight="SemiBold" />
                     <ToggleSwitch
                         MinWidth="0"
-                        IsEnabled="{x:Bind VM.IsFluidBackgroundEnabled, Mode=OneWay}"
                         IsOn="{x:Bind VM.IsFogEffectEnabled, Mode=TwoWay}" />
                 </StackPanel>
 
@@ -468,7 +467,6 @@
                         FontWeight="SemiBold" />
                     <ToggleSwitch
                         MinWidth="0"
-                        IsEnabled="{x:Bind VM.IsFluidBackgroundEnabled, Mode=OneWay}"
                         IsOn="{x:Bind VM.IsSnowEffectEnabled, Mode=TwoWay}" />
                 </StackPanel>
                 <StackPanel
@@ -481,7 +479,6 @@
                         FontWeight="SemiBold" />
                     <ToggleSwitch
                         MinWidth="0"
-                        IsEnabled="{x:Bind VM.IsFluidBackgroundEnabled, Mode=OneWay}"
                         IsOn="{x:Bind VM.IsRaindropEffectEnabled, Mode=TwoWay}" />
                 </StackPanel>
 

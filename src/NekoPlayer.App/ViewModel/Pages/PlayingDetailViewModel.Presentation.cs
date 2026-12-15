@@ -1,16 +1,29 @@
-using WinUIMusicPlayer.Utils;
+using AnimatedWin2dControls.Controls;
 
 namespace WinUIMusicPlayer.ViewModel.Pages;
 
 public partial class PlayingDetailViewModel
 {
-    public bool IsBackgroundActive => BindUtils.IsNowPlayingCanvasEnabled(
-        AppViewModel.IsFluidBackgroundEnabled, AppViewModel.EnableAdvancedLyricsEffect,
-        AppViewModel.WindowBackgroundImagePath);
+    private bool HasWeatherEffects => AppViewModel.IsFogEffectEnabled
+        || AppViewModel.IsSnowEffectEnabled || AppViewModel.IsRaindropEffectEnabled;
 
-    public bool IsLyricsActive => BindUtils.IsLyricsControlEnabled(
-        AppViewModel.IsFluidBackgroundEnabled, AppViewModel.EnableAdvancedLyricsEffect,
-        AppViewModel.WindowBackgroundImagePath);
+    public NowPlayingBackgroundMode BackgroundMode
+    {
+        get
+        {
+            if (AppViewModel.IsFluidBackgroundEnabled)
+                return NowPlayingBackgroundMode.Shader;
+
+            return !string.IsNullOrWhiteSpace(AppViewModel.WindowBackgroundImagePath)
+                && (AppViewModel.EnableAdvancedLyricsEffect || HasWeatherEffects)
+                ? NowPlayingBackgroundMode.Image
+                : NowPlayingBackgroundMode.Transparent;
+        }
+    }
+
+    public bool IsBackgroundActive => BackgroundMode != NowPlayingBackgroundMode.Transparent || HasWeatherEffects;
+
+    public bool IsLyricsActive => !AppViewModel.EnableAdvancedLyricsEffect || !IsBackgroundActive;
 
     public bool IsAnimatedTextActive => AppViewModel.IsWin2dAnimatedText;
 
@@ -25,6 +38,7 @@ public partial class PlayingDetailViewModel
         IsBackgroundCreated |= IsBackgroundActive;
         IsLyricsCreated |= IsLyricsActive;
         IsAnimatedTextCreated |= IsAnimatedTextActive;
+        OnPropertyChanged(nameof(BackgroundMode));
         OnPropertyChanged(nameof(IsBackgroundActive));
         OnPropertyChanged(nameof(IsLyricsActive));
         OnPropertyChanged(nameof(IsAnimatedTextActive));

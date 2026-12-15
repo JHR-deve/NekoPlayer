@@ -30,6 +30,11 @@ namespace AnimatedWin2dControls.Renderer.Background
         private PendingImage? _pending;
         private CanvasBitmap? _bitmap;
         private GaussianBlurEffect? _blur;
+        private float _appliedBlurAmount;
+        private CanvasRenderTarget? _compositedImage;
+        private (float Width, float Height, float Dpi) _compositedImageSize;
+        private bool _compositedImageDirty = true;
+        private bool _compositedImageIsDark;
         private bool _resourcesInvalid = true;
         private bool _disposed;
         private bool _decodeEnabled = true;
@@ -48,7 +53,6 @@ namespace AnimatedWin2dControls.Renderer.Background
         {
             string path = sourcePath ?? string.Empty;
             double normalizedBlur = NormalizeBlur(blurAmount);
-            bool sourceChanged;
             bool startWorker = false;
 
             lock (_pendingGate)
@@ -56,7 +60,7 @@ namespace AnimatedWin2dControls.Renderer.Background
                 if (_disposed)
                     return;
 
-                sourceChanged = !string.Equals(_sourcePath, path, StringComparison.Ordinal);
+                bool sourceChanged = !string.Equals(_sourcePath, path, StringComparison.Ordinal);
                 _blurAmount = normalizedBlur;
                 _sourcePath = path;
                 if (sourceChanged)
@@ -79,16 +83,6 @@ namespace AnimatedWin2dControls.Renderer.Background
                 }
             }
 
-            // A blur-only change does not require another file read. A pending decode
-            // observes the new amount when it creates the Win2D effect.
-            if (!sourceChanged)
-            {
-                lock (_resourceGate)
-                {
-                    if (_blur is not null)
-                        _blur.BlurAmount = (float)normalizedBlur;
-                }
-            }
             if (startWorker)
             {
                 SignalDecodeWorker();
@@ -121,6 +115,12 @@ namespace AnimatedWin2dControls.Renderer.Background
                     EnsureDecodeWorker();
                     startWorker = true;
                 }
+            }
+
+            if (!active)
+            {
+                lock (_resourceGate)
+                    ReleaseCompositedImage();
             }
 
             if (startWorker)
@@ -202,13 +202,18 @@ namespace AnimatedWin2dControls.Renderer.Background
 
             try
             {
-                if (_disposed || control.Size.Width <= 0 || control.Size.Height <= 0)
+                if (_disposed)
                     return;
 
-                float width = (float)control.Size.Width;
-                float height = (float)control.Size.Height;
+                var size = control.Size;
+                float width = (float)size.Width;
+                float height = (float)size.Height;
+                if (width <= 0 || height <= 0)
+                    return;
+
                 var destination = new Windows.Foundation.Rect(0, 0, width, height);
-                var veil = IsDark
+                bool isDark = IsDark;
+                var veil = isDark
                     ? Windows.UI.Color.FromArgb(204, 32, 32, 32)
                     : Windows.UI.Color.FromArgb(204, 255, 255, 255);
 
@@ -219,13 +224,31 @@ namespace AnimatedWin2dControls.Renderer.Background
                     return;
                 }
 
-                var source = GetUniformToFillSource(_bitmap.Size.Width, _bitmap.Size.Height, width, height);
-                ds.DrawImage(_blur, destination, source);
+                var targetSize = (Width: width, Height: height, Dpi: control.Dpi);
+                if (_compositedImage is null || _compositedImageSize != targetSize)
+                {
+                    ReleaseCompositedImage();
+                    _compositedImage = new CanvasRenderTarget(control, width, height, targetSize.Dpi);
+                    _compositedImageSize = targetSize;
+                    _compositedImageDirty = true;
+                }
 
-                // WindowBackgroundImage previously used the page veil above the image.
-                // Keep that visual treatment in the same session instead of relying on a
-                // second composition visual behind a swap chain.
-                ds.FillRectangle(destination, veil);
+                if (_compositedImageDirty || _compositedImageIsDark != isDark)
+                {
+                    var bitmapSize = _bitmap.Size;
+                    var source = GetUniformToFillSource(bitmapSize.Width, bitmapSize.Height, width, height);
+                    using (var session = CanvasDrawingSessionScope.Create(_compositedImage))
+                    {
+                        var target = session.Context;
+                        target.Clear(Microsoft.UI.Colors.Transparent);
+                        target.DrawImage(_blur, destination, source);
+                        target.FillRectangle(destination, veil);
+                    }
+                    _compositedImageIsDark = isDark;
+                    _compositedImageDirty = false;
+                }
+
+                ds.DrawImage(_compositedImage);
             }
             finally
             {
@@ -237,11 +260,11 @@ namespace AnimatedWin2dControls.Renderer.Background
         {
             PendingImage? pending = null;
             int version;
-            double blurAmount;
+            float blurAmount;
             lock (_pendingGate)
             {
                 version = _sourceVersion;
-                blurAmount = _blurAmount;
+                blurAmount = (float)_blurAmount;
                 if (_pending is { } candidate && candidate.Version == version)
                 {
                     pending = candidate;
@@ -249,18 +272,27 @@ namespace AnimatedWin2dControls.Renderer.Background
                 }
             }
 
-            if (_resourcesInvalid || _loadedVersion != version)
+            if (_resourcesInvalid)
+                ReleaseCompositedImage();
+
+            if (_resourcesInvalid || _loadedVersion != version || pending is not null)
             {
-                _blur?.Dispose();
-                _blur = null;
-                _bitmap?.Dispose();
-                _bitmap = null;
+                ReleaseBitmap();
                 _loadedVersion = version;
                 _resourcesInvalid = false;
+                _compositedImageDirty = true;
             }
 
-            if (pending is null || pending.Version != _loadedVersion)
+            if (pending is null)
+            {
+                if (_blur is { } blur && _appliedBlurAmount != blurAmount)
+                {
+                    blur.BlurAmount = blurAmount;
+                    _appliedBlurAmount = blurAmount;
+                    _compositedImageDirty = true;
+                }
                 return;
+            }
 
             try
             {
@@ -275,17 +307,29 @@ namespace AnimatedWin2dControls.Renderer.Background
                 _blur = new GaussianBlurEffect
                 {
                     Source = _bitmap,
-                    BlurAmount = (float)blurAmount,
+                    BlurAmount = blurAmount,
                     BorderMode = EffectBorderMode.Hard
                 };
+                _appliedBlurAmount = blurAmount;
             }
             catch
             {
-                _bitmap?.Dispose();
-                _bitmap = null;
-                _blur?.Dispose();
-                _blur = null;
+                ReleaseBitmap();
             }
+        }
+
+        private void ReleaseBitmap()
+        {
+            _blur?.Dispose();
+            _blur = null;
+            _bitmap?.Dispose();
+            _bitmap = null;
+        }
+
+        private void ReleaseCompositedImage()
+        {
+            _compositedImage?.Dispose();
+            _compositedImage = null;
         }
 
         private async Task DecodeLoopAsync(CancellationToken lifetimeToken)
@@ -424,10 +468,8 @@ namespace AnimatedWin2dControls.Renderer.Background
 
             lock (_resourceGate)
             {
-                _blur?.Dispose();
-                _blur = null;
-                _bitmap?.Dispose();
-                _bitmap = null;
+                ReleaseCompositedImage();
+                ReleaseBitmap();
             }
 
             // The worker is cancellation-aware. Dispose the synchronization objects
