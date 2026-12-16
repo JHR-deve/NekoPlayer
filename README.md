@@ -4,11 +4,13 @@
 
 # NekoPlayer
 
-[访问 NekoPlayer 官网](https://jhr-deve.github.io/NekoPlayer/)
+[![Release](https://img.shields.io/github/v/release/JHR-deve/NekoPlayer?style=flat&color=8234E9)](https://github.com/JHR-deve/NekoPlayer/releases/latest) [![Windows 10 / 11 x64](https://img.shields.io/badge/platform-Windows%2010%2F11%20x64-0078D4?style=flat)](#下载与运行) [![License](https://img.shields.io/github/license/JHR-deve/NekoPlayer?style=flat&color=24905C)](./LICENSE) [![官网](https://img.shields.io/badge/website-NekoPlayer-5865F2?style=flat)](https://jhr-deve.github.io/NekoPlayer/)
+
+[下载与运行](#下载与运行) · [动态背景与歌词](#动态着色器背景与逐字歌词) · [专业音频处理](#专业音频处理) · [构建与开发](#构建与开发)
 
 基于 WinUI 3 的 Windows 桌面音乐播放器，支持本地、网易云音乐，兼顾无损播放、专业音频处理和动态歌词。
 
-**平台**：Windows 10 19041+ / Windows 11，仅 x64 &nbsp;|&nbsp; **许可证**：AGPL-3.0<br/>
+**系统要求**：Windows 10 19041+ / Windows 11，仅 x64<br/>
 **技术栈**：C# / .NET 11 / WinUI 3（Windows App SDK 2.6.5）/ Win2D / SQLite / FFmpeg
 
 </div>
@@ -17,7 +19,9 @@
 
 ## 下载与运行
 
-从 [Releases](https://github.com/JHR-deve/NekoPlayer/releases) 下载 `NekoPlayer-vX.Y.Z-win-x64.setup.exe`，执行安装程序即可。也可以下载.zip进行构建开发
+前往 [最新版本](https://github.com/JHR-deve/NekoPlayer/releases/latest) 下载 `NekoPlayer-vX.Y.Z-win-x64-setup.exe` 安装包，或下载 `NekoPlayer-vX.Y.Z-win-x64.zip` 后解压运行。
+
+[![GitHub Releases 总下载量](https://img.shields.io/github/downloads/JHR-deve/NekoPlayer/total?style=flat&label=downloads&color=4C9B12)](https://github.com/JHR-deve/NekoPlayer/releases) · [更新日志](./docs/Changelog.md)
 
 ---
 
@@ -192,6 +196,8 @@
 ---
 
 ## 构建与开发
+
+[![官网部署状态](https://img.shields.io/github/actions/workflow/status/JHR-deve/NekoPlayer/website.yml?branch=master&label=website%20deploy&style=flat)](https://github.com/JHR-deve/NekoPlayer/actions/workflows/website.yml)
 
 ### 环境要求
 
