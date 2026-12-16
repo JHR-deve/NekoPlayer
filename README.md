@@ -260,6 +260,8 @@ dotnet publish src/NekoPlayer.Audio.Analysis/AudioAnalysisWorker.csproj -c Relea
 
 基于 [Johnwikix/original-sound-hq-player](https://github.com/Johnwikix/original-sound-hq-player)（AGPL-3.0）二次开发，感谢原作者的音频引擎与界面工作。
 
+感谢 [Gemini](https://github.com/gemini-code-assist) 协助调整播放器界面。
+
 | 主要第三方组件 | 用途 | 许可证 |
 | :--- | :--- | :--- |
 | [FFmpeg](https://ffmpeg.org/) 9.0.1（音频最小化构建） | 解码 / 重采样 / 转码 | LGPL-2.1+ |
